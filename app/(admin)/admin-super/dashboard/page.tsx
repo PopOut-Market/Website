@@ -1,7 +1,8 @@
 "use client";
 
+import { CityActivity } from "@/components/admin/city-activity";
 import { adminApiFetch } from "@/lib/supabase/admin-fetch";
-import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
+import { Suspense, type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import {
   CartesianGrid,
   Line,
@@ -859,6 +860,9 @@ export default function DashboardPage() {
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Dashboard</h1>
+      <Suspense>
+        <CityActivity />
+      </Suspense>
 
       {error && (
         <div className="rounded-xl border border-rose-300 bg-rose-50 px-4 py-2 text-sm text-rose-700">
