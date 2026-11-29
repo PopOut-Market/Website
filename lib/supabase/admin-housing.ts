@@ -71,8 +71,8 @@ export type Listing = Evidence & {
 export type Snapshot = Evidence & { edited_since_report: boolean };
 export function housingTitle(row: Summary) {
   const kind = { rooms: "Share", entire: "Rent" }[row.kind];
-  return kind && row.suburb
-    ? kind + " · " + row.suburb
+  return kind
+    ? kind + " · " + (row.suburb || row.housing_listing_id)
     : "Housing listing · " + row.housing_listing_id;
 }
 export function reportTarget(

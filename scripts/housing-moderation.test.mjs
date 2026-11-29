@@ -29,6 +29,7 @@ test("report targets preserve post titles and distinguish Housing UUIDs", () => 
   assert.equal(reportTarget(12, null, titles, labels), "Post #12");
   assert.equal(reportTarget(null, id, titles, labels), "Share · Carlton");
   assert.equal(housingTitle({ ...listing, kind: "entire" }), "Rent · Carlton");
+  assert.equal(housingTitle({ ...listing, suburb: null }), "Share · " + id);
   assert.equal(reportTarget(null, id, titles, new Map()), "Housing listing · " + id);
 });
 test("render report-time evidence, changes, legacy reports and deleted listings", () => {
