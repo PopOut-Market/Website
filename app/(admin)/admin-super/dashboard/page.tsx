@@ -1,5 +1,7 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
+import { cities } from "@/lib/admin-city-activity";
 import { CityActivity } from "@/components/admin/city-activity";
 import { adminApiFetch } from "@/lib/supabase/admin-fetch";
 import { Suspense, type ReactNode, useCallback, useEffect, useRef, useState } from "react";
@@ -809,6 +811,24 @@ function DashboardCharts({ data }: { data: Overview }) {
 }
 
 export default function DashboardPage() {
+  return (
+    <div className="space-y-6">
+      <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Dashboard</h1>
+      <Suspense>
+        <CityActivity />
+        <CityOverview />
+      </Suspense>
+    </div>
+  );
+}
+
+function CityOverview() {
+  const selected = useSearchParams().get("city");
+  const city = selected === "Unassigned" || cities.some((c) => c === selected) ? selected : null;
+  return <OverviewPanels key={city ?? "All cities"} city={city} />;
+}
+
+function OverviewPanels({ city }: { city: string | null }) {
   const [data, setData] = useState<Overview | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -827,10 +847,13 @@ export default function DashboardPage() {
       setLoading(true);
       setError(null);
       try {
-        const res = await adminApiFetch("/api/admin/overview", {
-          cache: "no-store",
-          signal: ac.signal,
-        });
+        const res = await adminApiFetch(
+          city ? "/api/admin/overview?city=" + encodeURIComponent(city) : "/api/admin/overview",
+          {
+            cache: "no-store",
+            signal: ac.signal,
+          },
+        );
         if (cancelled) return;
         if (!res.ok) {
           const j = await res.json().catch(() => null);
@@ -855,26 +878,24 @@ export default function DashboardPage() {
       cancelled = true;
       ac.abort();
     };
-  }, []);
+  }, [city]);
 
+  if (error)
+    return (
+      <div
+        role="alert"
+        className="rounded-xl border border-rose-300 bg-rose-50 px-4 py-2 text-sm text-rose-700"
+      >
+        {error}
+      </div>
+    );
   return (
-    <div className="space-y-6">
-      <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Dashboard</h1>
-      <Suspense>
-        <CityActivity />
-      </Suspense>
-
-      {error && (
-        <div className="rounded-xl border border-rose-300 bg-rose-50 px-4 py-2 text-sm text-rose-700">
-          {error}
-        </div>
-      )}
-
+    <div className="space-y-6" aria-label={city ?? "All cities"}>
       {/* Left: the all-time counts, stacked. Middle: how long we have been live.
           Right: engagement — the DAU/WAU/MAU numbers are placeholders until that
           source is wired up, and they are labelled as such so nobody reads a hard
           zero as a measurement; the two 7-day counts under them are real. */}
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className={city ? "grid gap-4 lg:grid-cols-2" : "grid gap-4 lg:grid-cols-3"}>
         <Panel className="justify-center divide-y divide-slate-100">
           <StatRow label="Available posts" value={data?.posts.available ?? 0} loading={loading} />
           <StatRow label="Active users" value={data?.users.active ?? 0} loading={loading} />
@@ -888,20 +909,23 @@ export default function DashboardPage() {
               the engagement rows on the right. */}
           <StatRow
             label="Messages · total"
+            hint={city ? "By sender’s verified city" : undefined}
             value={data?.activity.messagesTotal ?? 0}
             loading={loading}
           />
           {/* Downloads is the one row here that does not come from this database.
               The hint carries the date so a stale figure looks stale instead of
               looking live. */}
-          <StatRow
-            label="Downloads"
-            value={APP_DOWNLOADS.display}
-            hint={`Manual · ${APP_DOWNLOADS.checked}`}
-          />
+          {!city && (
+            <StatRow
+              label="Downloads"
+              value={APP_DOWNLOADS.display}
+              hint={`Manual · ${APP_DOWNLOADS.checked}`}
+            />
+          )}
         </Panel>
 
-        <DayCounter />
+        {!city && <DayCounter />}
 
         {/* DAU / WAU / MAU are placeholders awaiting a real source, and are NOT
             computed here. The only signal this database holds is
@@ -911,9 +935,9 @@ export default function DashboardPage() {
             nightly snapshot. The hint stops a hard zero being read as a
             measurement. */}
         <Panel className="justify-center divide-y divide-slate-100">
-          <StatRow label="DAU" value={0} hint="Not connected yet" />
-          <StatRow label="WAU" value={0} hint="Not connected yet" />
-          <StatRow label="MAU" value={0} hint="Not connected yet" />
+          <StatRow label="DAU" value="—" hint="Not connected yet" />
+          <StatRow label="WAU" value="—" hint="Not connected yet" />
+          <StatRow label="MAU" value="—" hint="Not connected yet" />
           {/* The two rolling-7-day counts sit together so they read as a pair:
               what was listed against what was said in the same window. */}
           <StatRow label="Posts · last 7 days" value={data?.posts.last7d ?? 0} loading={loading} />

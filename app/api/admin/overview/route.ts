@@ -1,6 +1,8 @@
 import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
-import { fetchAllRows } from "@/lib/supabase/admin-fetch-all";
+import { cities } from "@/lib/admin-city-activity";
+import { loadCitySuburbs } from "@/lib/supabase/admin-city-suburbs";
+import { fetchAllRows, type RangeableQuery } from "@/lib/supabase/admin-fetch-all";
 import { requireAdmin } from "@/lib/supabase/admin-server-auth";
 
 /**
@@ -43,6 +45,32 @@ const COMMUNITY_TOPICS: { slug: string; label: string }[] = [
   { slug: "other", label: "Other" },
 ];
 
+async function readRows<T>(query: () => RangeableQuery) {
+  const { data, error } = await fetchAllRows(query);
+  if (error) throw new Error(error.message);
+  return data as T[];
+}
+
+type DashboardPost = {
+  id: number;
+  suburb_id: number | null;
+  created_at: string;
+  status: string | null;
+  category_id: number | null;
+  batch_id: string | null;
+  price_cents: number | null;
+  last_price_cents: number | null;
+};
+type DashboardUser = {
+  id: string;
+  verified_suburb_id: number | null;
+  created_at: string;
+  language: string | null;
+  is_deleted: boolean | null;
+  is_banned: boolean | null;
+  deleted_at: string | null;
+};
+
 export async function GET(req: Request) {
   const gate = await requireAdmin(req);
   if (gate instanceof NextResponse) return gate;
@@ -82,182 +110,110 @@ export async function GET(req: Request) {
   for (let k = WEEK_COUNT - 1; k >= 0; k--) {
     weekStarts.push(todayUTCms - (k * 7 + 6) * DAY_MS);
   }
-  const weekWindowStartISO = new Date(weekStarts[0]).toISOString();
+  const windowStartMs = Date.parse(windowStartISO);
   const weekLabels = weekStarts.map((ms) => new Date(ms).toISOString().slice(5, 10));
 
   try {
-    const [
-      { count: totalPosts, error: e1 },
-      { count: postsLast7d, error: e2 },
-      { count: totalUsersAll, error: e3 },
-      { count: activeUsers, error: e3b },
-      statusCounts,
-      { data: activeProfileRows, error: e5 },
-      { data: suburbNames, error: e7 },
-      { data: windowPosts, error: e8 },
-      { data: categoryRows, error: e9 },
-      { data: availablePosts, error: e10 },
-      { data: windowProfiles, error: e11 },
-      { count: messages7d, error: e15 },
-      { count: messagesTotal, error: e15b },
-      { count: bulkPosts, error: e16 },
-      { data: soldPosts, error: e17 },
-      { data: salesRows, error: e18 },
-      { data: communityRows, error: e19 },
-      { count: communityReplies, error: e20 },
-      { data: priceDropRows, error: e21 },
-    ] = await Promise.all([
-      sb.from("posts").select("*", { count: "exact", head: true }),
-      sb
-        .from("posts")
-        .select("*", { count: "exact", head: true })
-        .gte("created_at", windowStartISO),
-      sb.from("profiles").select("*", { count: "exact", head: true }),
-      // User metrics exclude deleted (is_deleted / deleted_at) and banned accounts.
-      sb
-        .from("profiles")
-        .select("*", { count: "exact", head: true })
-        .eq("is_deleted", false)
-        .eq("is_banned", false)
-        .is("deleted_at", null),
-      // Posts by status: one exact head count per status (zero rows transferred),
-      // so the tally can never be truncated by the 1000-row response cap.
-      Promise.all(
-        POST_STATUSES.map((status) =>
-          sb.from("posts").select("*", { count: "exact", head: true }).eq("status", status),
+    const city = new URL(req.url).searchParams.get("city");
+    if (city !== null && city !== "Unassigned" && !cities.some((c) => c === city)) {
+      return NextResponse.json({ error: "Unknown dashboard city" }, { status: 400 });
+    }
+    const [suburbs, allPosts, allUsers, allCommunity, categoryRows, salesRows, priceDropRows] =
+      await Promise.all([
+        loadCitySuburbs(sb),
+        readRows<DashboardPost>(() =>
+          sb
+            .from("posts")
+            .select(
+              "id,suburb_id,created_at,status,category_id,batch_id,price_cents,last_price_cents",
+            )
+            .order("id"),
         ),
-      ),
-      // ONE scan of the active-profile set feeds BOTH the language split and the
-      // suburb split. These were two separate `fetchAllRows` calls with
-      // byte-identical predicates, so every request paged the whole table twice
-      // and threw half of it away. Same rows, same filters, same order — the two
-      // tallies just read different columns off the one result.
-      fetchAllRows(() =>
-        sb
-          .from("profiles")
-          .select("language, verified_suburb_id")
-          .eq("is_deleted", false)
-          .eq("is_banned", false)
-          .is("deleted_at", null)
-          .order("id"),
-      ),
-      sb.from("suburbs").select("id, name"),
-      // Posts created over the last 8 weeks (feeds the daily/weekly series and,
-      // via category_id, the per-bucket category breakdown shown on hover).
-      fetchAllRows(() =>
-        sb
-          .from("posts")
-          .select("created_at, category_id")
-          .gte("created_at", weekWindowStartISO)
-          .order("id"),
-      ),
-      sb.from("categories").select("id, name, slug"),
-      // Currently-available posts: rows drive the category + suburb splits, and
-      // their row total is the exact available count once every page is fetched.
-      fetchAllRows(() =>
-        sb.from("posts").select("category_id, suburb_id").eq("status", "available").order("id"),
-      ),
-      // New signups over the last 8 weeks (excludes deleted/banned, like active
-      // users). `language` feeds the per-bucket language breakdown shown on hover.
-      fetchAllRows(() =>
-        sb
-          .from("profiles")
-          .select("created_at, language")
-          .eq("is_deleted", false)
-          .eq("is_banned", false)
-          .is("deleted_at", null)
-          .gte("created_at", weekWindowStartISO)
-          .order("id"),
-      ),
+        readRows<DashboardUser>(() =>
+          sb
+            .from("profiles")
+            .select("id,verified_suburb_id,created_at,language,is_deleted,is_banned,deleted_at")
+            .order("id"),
+        ),
+        readRows<{
+          anchor_suburb_id: number | null;
+          topic: string;
+          restricted_at: string | null;
+          replies: { count: number }[];
+        }>(() =>
+          sb
+            .from("community_posts")
+            .select(
+              "anchor_suburb_id,topic,restricted_at,replies:community_post_replies!post_id(count)",
+            )
+            .order("id"),
+        ),
+        readRows<{ id: number; name: unknown; slug: string | null }>(() =>
+          sb.from("categories").select("id,name,slug").order("id"),
+        ),
+        readRows<{ post_id: number; conversation_id: string | null; sold_at: string | null }>(() =>
+          sb.from("transactions").select("post_id,conversation_id,sold_at").order("id"),
+        ),
+        readRows<{ payload: { post_id?: number }; created_at: string }>(() =>
+          sb
+            .from("notifications")
+            .select("payload,created_at")
+            .eq("kind", "price_drop")
+            .order("id"),
+        ),
+      ]);
+    const matchesCity = (id: number | null) =>
+      city === null || (suburbs.get(String(id))?.city ?? "Unassigned") === city;
+    const posts = allPosts.filter((p) => matchesCity(p.suburb_id));
+    const users = allUsers.filter((p) => matchesCity(p.verified_suburb_id));
+    const communityRows = allCommunity.filter((p) => matchesCity(p.anchor_suburb_id));
+    const communityReplies = communityRows.reduce((sum, p) => sum + p.replies[0].count, 0);
+    const activeProfileRows = users.filter(
+      (p) => p.is_deleted === false && p.is_banned === false && p.deleted_at === null,
+    );
+    const totalPosts = posts.length;
+    const totalUsersAll = users.length;
+    const activeUsers = activeProfileRows.length;
+    const availablePosts = posts.filter((p) => p.status === "available");
+    const soldPosts = posts.filter((p) => p.status === "sold");
+    const bulkPosts = posts.filter((p) => p.batch_id !== null).length;
+    const windowPosts = posts.filter((p) => Date.parse(p.created_at) >= weekStarts[0]);
+    const windowProfiles = activeProfileRows.filter(
+      (p) => Date.parse(p.created_at) >= weekStarts[0],
+    );
+    const postsLast7d = windowPosts.filter((p) => Date.parse(p.created_at) >= windowStartMs).length;
 
-      // DAU / WAU / MAU are not computed here — the dashboard shows placeholders
-      // until a real source exists. `profiles.last_active_at` is the only signal
-      // in this database and it is a single overwritten timestamp per account: it
-      // can answer "active right now" but can never be replayed into a historical
-      // curve. To reinstate a point-in-time count, add head counts filtered on
-      // `last_active_at >= now - N days` alongside the message count below; for a
-      // real series, add an event table or a nightly snapshot.
-
-      sb
-        .from("messages")
-        .select("*", { count: "exact", head: true })
-        .gte("created_at", windowStartISO),
-
-      // Every message ever sent. A head count, so the 1000-row response cap
-      // cannot truncate it however large the table gets.
-      sb.from("messages").select("*", { count: "exact", head: true }),
-
-      // How the listing was created. `batch_id` is set only by the bulk flow.
-      sb.from("posts").select("*", { count: "exact", head: true }).not("batch_id", "is", null),
-
-      // Sold listings with both prices and the listing date, so the discount and
-      // the time it took to sell can be measured.
-      //
-      // LIMITATION, and it bounds every discount figure below: `last_price_cents`
-      // is the IMMEDIATELY PREVIOUS price, overwritten on each edit, and there is
-      // no price-history table. A seller who went 100 -> 80 -> 65 leaves only
-      // 80 -> 65 behind, so a multi-step drop is understated. Every discount here
-      // is therefore a FLOOR, not the true drop from the original asking price.
-      // Fixing it properly needs an `original_price_cents` column written once at
-      // publish, or a price-history table.
-      fetchAllRows(() =>
-        sb
-          .from("posts")
-          .select("id, price_cents, last_price_cents, created_at")
-          .eq("status", "sold")
-          .order("id"),
-      ),
-      // Every recorded sale, with the conversation it was completed in.
-      fetchAllRows(() =>
-        sb.from("transactions").select("post_id, conversation_id, sold_at").order("id"),
-      ),
-
-      // Community posts. Small table today, but paged like every other tally so
-      // it cannot silently truncate later.
-      fetchAllRows(() => sb.from("community_posts").select("topic, restricted_at").order("id")),
-      sb.from("community_post_replies").select("*", { count: "exact", head: true }),
-
-      // Price-drop history. `posts` keeps only the immediately previous price and
-      // no timestamp for the change, so the ONLY record of when a seller dropped
-      // a price is the notification that went out to the people who had saved the
-      // listing. Payload carries { post_id, old_price_cents, new_price_cents }.
-      //
-      // COVERAGE IS PARTIAL AND NOT RANDOM: a notification only exists if somebody
-      // had saved the listing. Nobody saved it, nothing fired, no trace. The
-      // dashboard states the covered count next to the figure for that reason.
-      fetchAllRows(() =>
-        sb.from("notifications").select("payload, created_at").eq("kind", "price_drop").order("id"),
-      ),
-    ]);
-
-    const e4 = statusCounts.find((r) => r.error)?.error ?? null;
-    const firstErr =
-      e1 ??
-      e2 ??
-      e3 ??
-      e3b ??
-      e4 ??
-      e5 ??
-      e7 ??
-      e8 ??
-      e9 ??
-      e10 ??
-      e11 ??
-      e15 ??
-      e15b ??
-      e16 ??
-      e17 ??
-      e18 ??
-      e19 ??
-      e20 ??
-      e21;
-    if (firstErr) {
-      return NextResponse.json(
-        {
-          error: `Supabase query failed: ${firstErr.message || "(empty)"} (code: ${(firstErr as { code?: string }).code ?? "unknown"}).`,
-        },
-        { status: 500 },
+    // A message belongs to the sender's current verified city. Senderless system
+    // messages and messages from removed profiles remain in Unassigned.
+    async function messageCount(ids?: string[] | null, recent = false) {
+      let q = sb.from("messages").select("*", { count: "exact", head: true });
+      if (ids === null) q = q.is("sender_id", null);
+      else if (ids) q = q.in("sender_id", ids);
+      if (recent) q = q.gte("created_at", windowStartISO);
+      const { count, error } = await q;
+      if (error || count === null) throw new Error(error?.message ?? "Missing message count");
+      return count;
+    }
+    // Keep PostgREST URLs below the gateway limit and bound concurrent requests.
+    const groups: (string[] | null | undefined)[] = [];
+    if (!city) groups.push(undefined);
+    else {
+      for (let i = 0; i < users.length; i += 100)
+        groups.push(users.slice(i, i + 100).map((p) => p.id));
+      if (city === "Unassigned") groups.push(null);
+    }
+    let messagesTotal = 0,
+      messages7d = 0;
+    for (let i = 0; i < groups.length; i += 4) {
+      const counts = await Promise.all(
+        groups
+          .slice(i, i + 4)
+          .map((ids) => Promise.all([messageCount(ids), messageCount(ids, true)])),
       );
+      for (const [total, recent] of counts) {
+        messagesTotal += total;
+        messages7d += recent;
+      }
     }
 
     const tally = (rows: unknown[] | null, key: string, fallback: string) => {
@@ -270,14 +226,12 @@ export async function GET(req: Request) {
       return m;
     };
 
-    const byStatus: { status: string; count: number }[] = POST_STATUSES.map((status, i) => ({
+    const byStatus: { status: string; count: number }[] = POST_STATUSES.map((status) => ({
       status,
-      count: statusCounts[i].count ?? 0,
+      count: posts.filter((p) => p.status === status).length,
     }));
     // Fold any post whose status is null or outside POST_STATUSES into "(other)"
-    // so the breakdown reconciles with the total. (The counts are separate
-    // queries, so a mid-fetch write can make this drift by a row; the > 0 guard
-    // keeps that from ever showing a negative bucket.)
+    // so the breakdown reconciles with the total.
     const otherStatus = (totalPosts ?? 0) - byStatus.reduce((a, r) => a + r.count, 0);
     if (otherStatus > 0) byStatus.push({ status: "(other)", count: otherStatus });
     byStatus.sort((a, b) => b.count - a.count);
@@ -286,15 +240,10 @@ export async function GET(req: Request) {
       .map(([code, count]) => ({ code, count }))
       .sort((a, b) => b.count - a.count);
 
-    const nameById = new Map<string, string>();
-    for (const s of suburbNames ?? []) {
-      const row = s as { id: string | number; name: string | null };
-      if (row.name) nameById.set(String(row.id), row.name);
-    }
     const suburbCounts = new Map<string, number>();
     for (const r of activeProfileRows ?? []) {
       const id = (r as { verified_suburb_id: string | number | null }).verified_suburb_id;
-      const label = id == null ? "(not set)" : (nameById.get(String(id)) ?? `Suburb #${id}`);
+      const label = id == null ? "(not set)" : (suburbs.get(String(id))?.name ?? `Suburb #${id}`);
       suburbCounts.set(label, (suburbCounts.get(label) ?? 0) + 1);
     }
     const bySuburb = [...suburbCounts.entries()]
@@ -388,7 +337,7 @@ export async function GET(req: Request) {
     const availBySuburb = new Map<string, number>();
     for (const p of availablePosts ?? []) {
       const id = (p as { suburb_id: string | number | null }).suburb_id;
-      const label = id == null ? "(not set)" : (nameById.get(String(id)) ?? `Suburb #${id}`);
+      const label = id == null ? "(not set)" : (suburbs.get(String(id))?.name ?? `Suburb #${id}`);
       availBySuburb.set(label, (availBySuburb.get(label) ?? 0) + 1);
     }
     const postsBySuburb = [...availBySuburb.entries()]
