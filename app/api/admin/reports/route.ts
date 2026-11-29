@@ -1,5 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
+import { housingTitle, reportTarget } from "@/lib/supabase/admin-housing";
 import { requireAdmin } from "@/lib/supabase/admin-server-auth";
 
 function env(name: string): string {
@@ -19,6 +20,7 @@ type ReportRow = {
   target: string;
   // ids the client uses to lazily load expand detail
   postId: number | null;
+  housingListingId?: string | null;
   conversationId: string | null;
   reporterId: string | null;
   reportedId: string | null;
@@ -42,7 +44,9 @@ export async function GET(req: Request) {
   const [postRes, userRes] = await Promise.all([
     sb
       .from("post_reports")
-      .select("id, reporter_id, post_id, reason, details, status, admin_notes, created_at")
+      .select(
+        "id, reporter_id, post_id, housing_listing_id, reason, details, status, admin_notes, created_at",
+      )
       .order("created_at", { ascending: false }),
     sb
       .from("user_reports")
@@ -60,7 +64,8 @@ export async function GET(req: Request) {
   const postReports = (postRes.data ?? []) as Array<{
     id: string;
     reporter_id: string | null;
-    post_id: number;
+    post_id: number | null;
+    housing_listing_id: string | null;
     reason: string;
     details: string | null;
     status: string;
@@ -80,7 +85,12 @@ export async function GET(req: Request) {
   }>;
 
   // Batch-resolve referenced post titles and profile nicknames.
-  const postIds = Array.from(new Set(postReports.map((r) => r.post_id)));
+  const postIds = Array.from(
+    new Set(postReports.flatMap((r) => (r.post_id == null ? [] : [r.post_id]))),
+  );
+  const housingIds = [
+    ...new Set(postReports.flatMap((r) => (r.housing_listing_id ? [r.housing_listing_id] : []))),
+  ];
   const userIds = Array.from(
     new Set(
       [
@@ -91,15 +101,39 @@ export async function GET(req: Request) {
     ),
   );
 
-  const [postsData, profilesData] = await Promise.all([
+  const [postsData, profilesData, housingData] = await Promise.all([
     postIds.length > 0
       ? sb.from("posts").select("id, raw_title").in("id", postIds)
       : Promise.resolve({ data: [] as { id: number; raw_title: string | null }[] }),
     userIds.length > 0
       ? sb.from("profiles").select("id, nickname").in("id", userIds)
       : Promise.resolve({ data: [] as { id: string; nickname: string | null }[] }),
+    housingIds.length
+      ? sb
+          .from("housing_listings")
+          .select("id,kind:detail->>kind,suburb_id:detail->>suburb_id")
+          .in("id", housingIds)
+          .is("tombstoned_at", null)
+      : Promise.resolve({ data: [] }),
   ]);
-
+  const housingRows = housingData.data ?? [];
+  const suburbIds = [
+    ...new Set(housingRows.flatMap((row) => (row.suburb_id ? [row.suburb_id] : []))),
+  ];
+  const suburbs = suburbIds.length
+    ? await sb.from("suburbs").select("id,name").in("id", suburbIds)
+    : { data: [] };
+  const suburbNames = new Map((suburbs.data ?? []).map((s) => [String(s.id), s.name]));
+  const labels = new Map(
+    housingRows.map((row) => [
+      row.id,
+      housingTitle({
+        housing_listing_id: row.id,
+        kind: row.kind,
+        suburb: suburbNames.get(String(row.suburb_id)) ?? null,
+      }),
+    ]),
+  );
   const titleMap = new Map<number, string>();
   (postsData.data ?? []).forEach((p: { id: number; raw_title: string | null }) =>
     titleMap.set(p.id, p.raw_title?.trim() || `Post #${p.id}`),
@@ -119,7 +153,8 @@ export async function GET(req: Request) {
       admin_notes: r.admin_notes,
       created_at: r.created_at,
       reporterName: (r.reporter_id && nameMap.get(r.reporter_id)) || "Unknown",
-      target: titleMap.get(r.post_id) ?? `Post #${r.post_id}`,
+      target: reportTarget(r.post_id, r.housing_listing_id, titleMap, labels),
+      ...(r.housing_listing_id && { housingListingId: r.housing_listing_id }),
       postId: r.post_id,
       conversationId: null,
       reporterId: r.reporter_id,

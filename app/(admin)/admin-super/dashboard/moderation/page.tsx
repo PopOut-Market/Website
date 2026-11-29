@@ -1,5 +1,7 @@
 "use client";
 
+import { DomainSwitch } from "@/components/admin/housing-evidence";
+import { HousingModeration } from "@/components/admin/housing-moderation";
 import { RestrictReasonHelp } from "@/components/admin/restrict-reason-help";
 import {
   getAdminAuthBrowserClient,
@@ -76,6 +78,34 @@ type Busy = null | "restrict" | "reinstate" | "lookup" | "search";
 const SEARCH_MIN_LEN = 2;
 
 export default function ListingModerationPage() {
+  const [housing, setHousing] = useState(false);
+  const [initialId, setInitialId] = useState("");
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    setHousing(params.get("domain") === "housing");
+    setInitialId(params.get("id") ?? "");
+  }, []);
+  return (
+    <div className="space-y-4">
+      <DomainSwitch
+        housing={housing}
+        onChange={(next) => {
+          if (next === housing) return;
+          setInitialId("");
+          setHousing(next);
+          const url = new URL(window.location.href);
+          url.searchParams.delete("id");
+          url.searchParams.delete("domain");
+          if (next) url.searchParams.set("domain", "housing");
+          window.history.replaceState(null, "", url);
+        }}
+      />
+      {housing ? <HousingModeration initialId={initialId} /> : <SecondhandModeration />}
+    </div>
+  );
+}
+
+function SecondhandModeration() {
   const [postId, setPostId] = useState("");
   const [reason, setReason] = useState<RestrictReasonCode | "">("");
   const [note, setNote] = useState("");

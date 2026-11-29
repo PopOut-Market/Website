@@ -528,9 +528,9 @@ export default function RewardReviewPage() {
       .filter((c) => !decided.has(c.claim_id))
       .map(createdMs)
       .filter((t) => t > 0);
-    if (times.length === 0) return 0;
-    return Math.floor((Date.now() - Math.min(...times)) / 86_400_000);
-  }, [lanes.review, decided]);
+    if (!loadedAt || times.length === 0) return 0;
+    return Math.floor((Date.parse(loadedAt) - Math.min(...times)) / 86_400_000);
+  }, [lanes.review, decided, loadedAt]);
 
   const pendingCountFor = useCallback(
     (sellerId: string | undefined) => {

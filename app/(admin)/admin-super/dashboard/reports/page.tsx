@@ -1,5 +1,6 @@
 "use client";
 
+import { HousingReport } from "@/components/admin/housing-evidence";
 import { KpiCard } from "@/components/admin/kpi-card";
 import { adminApiFetch } from "@/lib/supabase/admin-fetch";
 import { getPostImageUrl } from "@/lib/supabase/post-image-url";
@@ -16,6 +17,7 @@ type ReportRow = {
   reporterName: string;
   target: string;
   postId: number | null;
+  housingListingId?: string | null;
   conversationId: string | null;
   reporterId: string | null;
   reportedId: string | null;
@@ -153,7 +155,7 @@ export default function ReportsPage() {
   function toggle(row: ReportRow) {
     setExpandedId((prev) => {
       const next = prev === row.id ? null : row.id;
-      if (next) loadDetail(row);
+      if (next && !row.housingListingId) loadDetail(row);
       return next;
     });
   }
@@ -293,7 +295,11 @@ function ReportCard({
                     : "bg-rose-100 text-rose-700"
                 }`}
               >
-                {row.kind === "post" ? "post report" : "user report"}
+                {row.housingListingId
+                  ? "housing report"
+                  : row.kind === "post"
+                    ? "post report"
+                    : "user report"}
               </span>
               <span className="truncate text-sm font-semibold text-slate-900">{row.target}</span>
               <span
@@ -375,7 +381,9 @@ function ReportCard({
 
       {isOpen && (
         <div className="border-t border-slate-100 bg-slate-50/60 p-4">
-          {!detail || detail.loading ? (
+          {row.housingListingId ? (
+            <HousingReport id={row.housingListingId} reportId={row.id} />
+          ) : !detail || detail.loading ? (
             <div className="h-40 animate-pulse rounded-lg bg-slate-100" />
           ) : detail.error ? (
             <p className="text-sm text-rose-600">{detail.error}</p>
