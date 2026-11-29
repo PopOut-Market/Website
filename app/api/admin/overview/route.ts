@@ -183,25 +183,22 @@ export async function GET(req: Request) {
     );
     const postsLast7d = windowPosts.filter((p) => Date.parse(p.created_at) >= windowStartMs).length;
 
-    // A message belongs to the sender's current verified city. Senderless system
-    // messages and messages from removed profiles remain in Unassigned.
-    async function messageCount(ids?: string[] | null, recent = false) {
-      let q = sb.from("messages").select("*", { count: "exact", head: true });
-      if (ids === null) q = q.is("sender_id", null);
-      else if (ids) q = q.in("sender_id", ids);
+    // Use the same active senders as the user card, including in All cities.
+    async function messageCount(ids: string[], recent = false) {
+      let q = sb
+        .from("messages")
+        .select("*", { count: "exact", head: true })
+        .in("sender_id", ids)
+        .neq("message_type", "system");
       if (recent) q = q.gte("created_at", windowStartISO);
       const { count, error } = await q;
       if (error || count === null) throw new Error(error?.message ?? "Missing message count");
       return count;
     }
     // Keep PostgREST URLs below the gateway limit and bound concurrent requests.
-    const groups: (string[] | null | undefined)[] = [];
-    if (!city) groups.push(undefined);
-    else {
-      for (let i = 0; i < users.length; i += 100)
-        groups.push(users.slice(i, i + 100).map((p) => p.id));
-      if (city === "Unassigned") groups.push(null);
-    }
+    const groups: string[][] = [];
+    for (let i = 0; i < activeProfileRows.length; i += 100)
+      groups.push(activeProfileRows.slice(i, i + 100).map((p) => p.id));
     let messagesTotal = 0,
       messages7d = 0;
     for (let i = 0; i < groups.length; i += 4) {
