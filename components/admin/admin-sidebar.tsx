@@ -18,6 +18,7 @@ const NAV_ITEMS = [
   { label: "Vouchers", href: "/admin-super/dashboard/vouchers", icon: "🎟️" },
   { label: "Reports", href: "/admin-super/dashboard/reports", icon: "🚩" },
   { label: "Feedback", href: "/admin-super/dashboard/feedback", icon: "💬" },
+  { label: "Account inbox", href: "/admin-super/dashboard/account-inbox", icon: "📥" },
 ] as const;
 
 export function AdminSidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
