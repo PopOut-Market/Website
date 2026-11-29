@@ -11,7 +11,7 @@ import {
   getSupabaseBrowserClient,
   isSupabaseBrowserConfigured,
 } from "@/lib/supabase/browser-client";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 type MarketFeedProps = {
   suburbId: number;
@@ -105,7 +105,9 @@ export function MarketFeed({ suburbId, suburbName, locale, t, initialItems }: Ma
   const scrollRef = useRef<HTMLDivElement | null>(null);
 
   const itemsRef = useRef<MarketProduct[]>(items);
-  itemsRef.current = items;
+  useLayoutEffect(() => {
+    itemsRef.current = items;
+  }, [items]);
 
   if (seedRef.current === null) {
     seedRef.current = newSeed();
