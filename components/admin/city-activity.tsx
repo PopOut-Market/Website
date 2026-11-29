@@ -81,6 +81,21 @@ export function CityActivity() {
       <h2 className="text-lg font-semibold">
         {metric ? city + " · " + metrics[metric] : "City activity"}
       </h2>
+      <nav className="flex flex-wrap gap-2" aria-label="Dashboard city">
+        {areas.map((c) => (
+          <Link
+            key={c}
+            href={href(c, metric)}
+            aria-current={city === c ? "page" : undefined}
+            className={
+              "rounded-full px-3 py-1 text-sm " +
+              (city === c ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700")
+            }
+          >
+            {c}
+          </Link>
+        ))}
+      </nav>
       {error ? (
         <div role="alert">
           {error}{" "}
@@ -162,21 +177,6 @@ export function CityActivity() {
         </>
       ) : (
         <>
-          <nav className="flex flex-wrap gap-2" aria-label="Filter city activity">
-            {areas.map((c) => (
-              <Link
-                key={c}
-                href={href(c)}
-                aria-current={city === c ? "page" : undefined}
-                className={
-                  "rounded-full px-3 py-1 text-sm " +
-                  (city === c ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700")
-                }
-              >
-                {c}
-              </Link>
-            ))}
-          </nav>
           <div className="overflow-x-auto">
             <table className="w-full text-right text-sm">
               <thead className="bg-slate-50 text-slate-600">

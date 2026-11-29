@@ -1,13 +1,8 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
-import {
-  cities,
-  cityStates,
-  type ActivityRow,
-  type City,
-  type Metric,
-} from "@/lib/admin-city-activity";
+import { cities, cityStates, type ActivityRow, type Metric } from "@/lib/admin-city-activity";
 import { fetchAllRows, type RangeableQuery } from "@/lib/supabase/admin-fetch-all";
+import { loadCitySuburbs } from "@/lib/supabase/admin-city-suburbs";
 import { requireAdmin } from "@/lib/supabase/admin-server-auth";
 
 type Place = { suburb_id: number | string | null };
@@ -25,7 +20,7 @@ type CommunityReport = Report & {
   post: { anchor_suburb_id: number } | null;
   reply: { post: { anchor_suburb_id: number } | null } | null;
 };
-type Suburb = { id: number; name: string };
+
 type FeedListing = Housing & { id: string; created_at: string };
 
 async function all<T>(query: () => RangeableQuery): Promise<T[]> {
@@ -69,24 +64,9 @@ export async function GET(req: Request) {
     { auth: { persistSession: false, autoRefreshToken: false } },
   );
   try {
-    const [areas, users, posts, housing, postReports, userReports, communityReports] =
+    const [suburbs, users, posts, housing, postReports, userReports, communityReports] =
       await Promise.all([
-        Promise.all(
-          cities.map(async (city) => ({
-            city,
-            suburbs: await all<Suburb>(() => ({
-              async range(from, to) {
-                const { data, error } = await sb
-                  .rpc("get_city_suburbs", { p_city: city.toLowerCase() })
-                  .select("id,name")
-                  .order("id")
-                  .range(from, to);
-                if (!error && !Array.isArray(data)) throw new Error("Invalid city suburb response");
-                return { data: Array.isArray(data) ? data : null, error };
-              },
-            })),
-          })),
-        ),
+        loadCitySuburbs(sb),
         all<RecordDate & { nickname: string | null; verified_suburb_id: number | null }>(() =>
           sb
             .from("profiles")
@@ -130,9 +110,6 @@ export async function GET(req: Request) {
             .order("id"),
         ),
       ]);
-    const suburbs = new Map<string, { city: City; name: string }>();
-    for (const { city, suburbs: places } of areas)
-      for (const place of places) suburbs.set(String(place.id), { city, name: place.name });
     const rows: ActivityRow[] = [];
     function add(
       record: RecordDate,
