@@ -7,6 +7,7 @@ export const cityStates = {
 export type City = keyof typeof cityStates;
 export const cities = Object.keys(cityStates) as City[];
 export const metrics = {
+  users: "Users",
   secondhand: "Active secondhand",
   share: "Share recruiting",
   rent: "Rent recruiting",
@@ -25,7 +26,7 @@ export type ActivityRow = {
 };
 
 export function cityCounts(rows: ActivityRow[], city: Area | "All cities") {
-  const counts = { secondhand: 0, share: 0, rent: 0, reports: 0 };
+  const counts = { users: 0, secondhand: 0, share: 0, rent: 0, reports: 0 };
   for (const row of rows) if (city === "All cities" || row.city === city) counts[row.metric]++;
   return counts;
 }
