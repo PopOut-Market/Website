@@ -69,57 +69,67 @@ export async function GET(req: Request) {
     { auth: { persistSession: false, autoRefreshToken: false } },
   );
   try {
-    const [areas, posts, housing, postReports, userReports, communityReports] = await Promise.all([
-      Promise.all(
-        cities.map(async (city) => ({
-          city,
-          suburbs: await all<Suburb>(() => ({
-            async range(from, to) {
-              const { data, error } = await sb
-                .rpc("get_city_suburbs", { p_city: city.toLowerCase() })
-                .select("id,name")
-                .order("id")
-                .range(from, to);
-              if (!error && !Array.isArray(data)) throw new Error("Invalid city suburb response");
-              return { data: Array.isArray(data) ? data : null, error };
-            },
+    const [areas, users, posts, housing, postReports, userReports, communityReports] =
+      await Promise.all([
+        Promise.all(
+          cities.map(async (city) => ({
+            city,
+            suburbs: await all<Suburb>(() => ({
+              async range(from, to) {
+                const { data, error } = await sb
+                  .rpc("get_city_suburbs", { p_city: city.toLowerCase() })
+                  .select("id,name")
+                  .order("id")
+                  .range(from, to);
+                if (!error && !Array.isArray(data)) throw new Error("Invalid city suburb response");
+                return { data: Array.isArray(data) ? data : null, error };
+              },
+            })),
           })),
-        })),
-      ),
-      all<Post & RecordDate>(() =>
-        sb
-          .from("posts")
-          .select("id,raw_title,suburb_id,created_at")
-          .eq("status", "available")
-          .order("id"),
-      ),
-      Promise.all(cities.map((city) => recruiting(sb, cityStates[city]))),
-      all<PostReport>(() =>
-        sb
-          .from("post_reports")
-          .select(
-            "id,created_at,reason,post:posts!post_id(raw_title,suburb_id),housing:housing_listings!housing_listing_id(kind:detail->>kind,suburb_id:detail->>suburb_id)",
-          )
-          .eq("status", "pending")
-          .order("id"),
-      ),
-      all<UserReport>(() =>
-        sb
-          .from("user_reports")
-          .select("id,created_at,reason,member:profiles!reported_id(nickname,verified_suburb_id)")
-          .eq("status", "pending")
-          .order("id"),
-      ),
-      all<CommunityReport>(() =>
-        sb
-          .from("community_content_reports")
-          .select(
-            "id,created_at,reason,target_kind,snapshot_title,post:community_posts!post_id(anchor_suburb_id),reply:community_post_replies!reply_id(post:community_posts!post_id(anchor_suburb_id))",
-          )
-          .eq("status", "pending")
-          .order("id"),
-      ),
-    ]);
+        ),
+        all<RecordDate & { nickname: string | null; verified_suburb_id: number | null }>(() =>
+          sb
+            .from("profiles")
+            .select("id,nickname,created_at,verified_suburb_id")
+            .eq("is_deleted", false)
+            .eq("is_banned", false)
+            .is("deleted_at", null)
+            .order("id"),
+        ),
+        all<Post & RecordDate>(() =>
+          sb
+            .from("posts")
+            .select("id,raw_title,suburb_id,created_at")
+            .eq("status", "available")
+            .order("id"),
+        ),
+        Promise.all(cities.map((city) => recruiting(sb, cityStates[city]))),
+        all<PostReport>(() =>
+          sb
+            .from("post_reports")
+            .select(
+              "id,created_at,reason,post:posts!post_id(raw_title,suburb_id),housing:housing_listings!housing_listing_id(kind:detail->>kind,suburb_id:detail->>suburb_id)",
+            )
+            .eq("status", "pending")
+            .order("id"),
+        ),
+        all<UserReport>(() =>
+          sb
+            .from("user_reports")
+            .select("id,created_at,reason,member:profiles!reported_id(nickname,verified_suburb_id)")
+            .eq("status", "pending")
+            .order("id"),
+        ),
+        all<CommunityReport>(() =>
+          sb
+            .from("community_content_reports")
+            .select(
+              "id,created_at,reason,target_kind,snapshot_title,post:community_posts!post_id(anchor_suburb_id),reply:community_post_replies!reply_id(post:community_posts!post_id(anchor_suburb_id))",
+            )
+            .eq("status", "pending")
+            .order("id"),
+        ),
+      ]);
     const suburbs = new Map<string, { city: City; name: string }>();
     for (const { city, suburbs: places } of areas)
       for (const place of places) suburbs.set(String(place.id), { city, name: place.name });
@@ -143,6 +153,8 @@ export async function GET(req: Request) {
         reason,
       });
     }
+    for (const user of users)
+      add(user, "users", user.verified_suburb_id, user.nickname || "Unnamed user");
     for (const post of posts)
       add(post, "secondhand", post.suburb_id, post.raw_title || "Post #" + post.id);
     for (const listing of housing.flat()) {

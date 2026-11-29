@@ -65,6 +65,12 @@ export function CityActivity() {
     metric && rows
       ? rows.filter((r) => r.metric === metric && (city === allCities || r.city === city))
       : [];
+  const listLabels =
+    metric === "users"
+      ? { unit: "users", target: "User", date: "Joined" }
+      : metric === "reports"
+        ? { unit: "pending reports", target: "Reported target", date: "Reported" }
+        : { unit: "listings", target: "Listing", date: "Published" };
   const pages = Math.max(1, Math.ceil(filtered.length / pageSize));
   const page = Math.min(pages, Math.max(1, Number.parseInt(params.get("page") ?? "1", 10) || 1));
   return (
@@ -96,21 +102,16 @@ export function CityActivity() {
             Back to city activity
           </Link>
           <p className="text-sm text-slate-600">
-            {filtered.length.toLocaleString()}{" "}
-            {metric === "reports" ? "pending reports" : "listings"}
+            {filtered.length.toLocaleString()} {listLabels.unit}
           </p>
           {filtered.length === 0 ? (
-            <p>No matching {metric === "reports" ? "reports" : "listings"}.</p>
+            <p>No matching {listLabels.unit}.</p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead className="bg-slate-50 text-slate-600">
                   <tr>
-                    {[
-                      metric === "reports" ? "Reported target" : "Listing",
-                      "Location",
-                      metric === "reports" ? "Reported" : "Published",
-                    ].map((h) => (
+                    {[listLabels.target, "Location", listLabels.date].map((h) => (
                       <th className="p-3" key={h}>
                         {h}
                       </th>
