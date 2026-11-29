@@ -909,7 +909,11 @@ function OverviewPanels({ city }: { city: string | null }) {
               the engagement rows on the right. */}
           <StatRow
             label="Messages · total"
-            hint={city ? "By sender’s verified city" : undefined}
+            hint={
+              city === "Unassigned"
+                ? "Chat from active accounts with no assigned city"
+                : "Chat from active accounts"
+            }
             value={data?.activity.messagesTotal ?? 0}
             loading={loading}
           />
