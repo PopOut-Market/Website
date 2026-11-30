@@ -1,4 +1,5 @@
 "use client";
+import { FilterPills } from "@/components/admin/filter-pills";
 
 import { RestrictionLookup } from "@/components/admin/content-review/restriction-lookup";
 import { ACCESS_ENDED_MESSAGE } from "@/lib/supabase/admin-content-review";
@@ -609,20 +610,15 @@ function SecondhandModeration() {
           >
             Reason (required)
           </label>
-          <select
-            id="restrict-reason"
+          <FilterPills
+            label="Restriction reason"
+            options={Object.fromEntries(
+              RESTRICT_REASON_CODES.map((c) => [c, RESTRICTION_REASON_LABELS[c]]),
+            )}
             value={reason}
-            onChange={(e) => setReason(e.target.value as RestrictReasonCode | "")}
+            onChange={(v) => setReason(v as RestrictReasonCode)}
             disabled={busyAny || unauthorized}
-            className="w-full max-w-sm rounded-lg border border-slate-300 px-3 py-2 text-base sm:text-sm outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-200 disabled:opacity-50"
-          >
-            <option value="">Select a reason…</option>
-            {RESTRICT_REASON_CODES.map((code) => (
-              <option key={code} value={code}>
-                {RESTRICTION_REASON_LABELS[code]}
-              </option>
-            ))}
-          </select>
+          />
           {reason && (
             <div className="mt-2 max-w-sm">
               <RestrictReasonHelp reason={reason} />

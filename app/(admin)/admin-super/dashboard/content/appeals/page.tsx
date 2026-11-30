@@ -1,10 +1,10 @@
 "use client";
+import { FilterPills } from "@/components/admin/filter-pills";
 import { useEffect, useState } from "react";
 import { ListingAppealCard, type Appeal } from "@/components/admin/listing-appeal-card";
 import { CommunityAppealCard } from "@/components/admin/content-review/appeals-queue";
 import { type CommunityAppealRow, ACCESS_ENDED_MESSAGE } from "@/lib/supabase/admin-content-review";
 import { allPages } from "@/lib/supabase/admin-queue-pages";
-import { button } from "@/lib/supabase/admin-trust";
 
 type Row =
   | { type: "Community"; data: CommunityAppealRow; date: string }
@@ -48,16 +48,20 @@ export default function Appeals() {
   }
   return (
     <section className="space-y-4">
-      <div className="flex gap-2">
-        {["All", "Secondhand", "Housing", "Community"].map((s) => (
-          <button className={button} key={s} aria-pressed={filter === s} onClick={() => choose(s)}>
-            {s}
-          </button>
-        ))}
-      </div>
+      <FilterPills
+        label="Appeal type"
+        options={{
+          All: "All",
+          Secondhand: "Secondhand",
+          Housing: "Housing",
+          Community: "Community",
+        }}
+        value={filter}
+        onChange={choose}
+      />
       {err && <p role="alert">{err}</p>}
       {message && <p role="status">{message}</p>}
-      {loading ? "Loading appeals…" : !err && !shown.length ? "No open appeals." : null}
+      {loading ? "Loading appeals…" : !err && !shown.length ? "None yet" : null}
       {shown.map((r) => {
         const key = r.type + r.data.appeal_id;
         function done(text: string) {

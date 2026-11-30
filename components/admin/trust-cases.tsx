@@ -1,4 +1,5 @@
 "use client";
+import { FilterPills } from "./filter-pills";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -20,7 +21,10 @@ function Person({ p, label }: { p: Party | null; label: string }) {
       <h3>{label}</h3>
       {p ? (
         <>
-          <Link href={userLink(p.id)} className="font-semibold underline">
+          <Link
+            href={userLink(p.id)}
+            className="rounded-md bg-slate-100 px-2 py-1 font-semibold text-slate-800 hover:bg-slate-200"
+          >
             {p.nickname}
           </Link>
           <p>
@@ -33,7 +37,7 @@ function Person({ p, label }: { p: Party | null; label: string }) {
           <details>
             <summary>Past verdicts</summary>
             {p.past.length === 0
-              ? "No past verdicts"
+              ? "None yet"
               : p.past.map((v) => (
                   <p key={v.id}>
                     {fmt(v.decided_at)} · {v.direction} · {v.reason} · {v.evidence}
@@ -87,21 +91,15 @@ function Chat({ detail }: { detail: CaseDetail }) {
         <p>No shared chat record</p>
       ) : (
         <>
-          <select
-            aria-label="Shared chat"
+          <FilterPills
+            label="Shared chat"
             value={thread}
-            onChange={(e) => {
-              setThread(e.target.value);
+            options={Object.fromEntries(detail.threads.map((t, i) => [t, "Chat " + (i + 1)]))}
+            onChange={(t) => {
+              setThread(t);
               page(0);
             }}
-          >
-            {detail.threads.map((t, i) => (
-              <option key={t} value={t}>
-                Chat {i + 1}
-                {t === detail.threads[0] ? " · first available" : ""}
-              </option>
-            ))}
-          </select>
+          />
           {rows.map((r) => (
             <div className="border-t py-2 text-sm" key={r.id}>
               <strong>
@@ -366,34 +364,32 @@ export function TrustCases() {
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(16rem,1fr)_2fr]">
         <section className={panel}>
           <div className="flex flex-wrap gap-2">
-            <select
-              aria-label="Case status"
+            <FilterPills
+              label="Case status"
               value={state}
-              onChange={(e) => {
-                filter(e.target.value);
+              options={{
+                waiting: "Waiting",
+                judged: "Judged",
+                archive: "Before 3.2.0 — not scored",
+              }}
+              onChange={(v) => {
+                filter(v);
                 page(0);
                 choose("");
               }}
-            >
-              <option value="waiting">Waiting</option>
-              <option value="judged">Judged</option>
-              <option value="archive">Before 3.2.0 — not scored</option>
-            </select>
-            <select
-              aria-label="Source"
+            />
+            <FilterPills
+              label="Source"
               value={category}
-              onChange={(e) => {
-                kind(e.target.value);
+              options={{ all: "All", rating: "Ratings", report: "User reports" }}
+              onChange={(v) => {
+                kind(v);
                 page(0);
                 choose("");
               }}
-            >
-              <option value="all">All</option>
-              <option value="rating">Ratings</option>
-              <option value="report">User reports</option>
-            </select>
+            />
           </div>
-          {loading ? "Loading…" : error || (!rows.length ? "No cases" : "")}
+          {loading ? "Loading…" : error || (!rows.length ? "None yet" : "")}
           {rows.map((r) => (
             <button
               className="block w-full border-t py-2 text-left"

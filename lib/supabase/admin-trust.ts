@@ -108,7 +108,11 @@ export type Monitor = {
   days: { date: string; mismatches: number | null; checked: number | null }[];
 };
 export const fmt = (iso: string) =>
-  new Date(iso).toLocaleString("en-AU", { timeZone: "Australia/Melbourne" });
-export const panel = "space-y-3 rounded-xl border border-slate-200 bg-white p-4";
+  new Date(iso).toLocaleString("en-AU", {
+    timeZone: "Australia/Melbourne",
+    dateStyle: "medium",
+    timeStyle: "short",
+  });
+export const panel = "space-y-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm";
 export const button =
   "rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium disabled:opacity-50";

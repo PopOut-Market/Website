@@ -161,7 +161,10 @@ export function ListingAppealCard({
           <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
             {housingId ? (
               <>
-                <a href={moderationHref(housingId)} className="text-sky-700 underline">
+                <a
+                  href={moderationHref(housingId)}
+                  className="rounded-md bg-sky-50 px-2 py-1 text-sky-800"
+                >
                   Open in Listing moderation
                 </a>
                 {appeal.listing && (

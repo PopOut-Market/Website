@@ -1,4 +1,5 @@
 "use client";
+import { FilterPills } from "@/components/admin/filter-pills";
 
 import { EmptyQueue, Notice } from "@/components/admin/content-review/shared";
 import { getAdminAuthBrowserClient } from "@/lib/supabase/admin-auth-browser-client";
@@ -133,7 +134,7 @@ export function PhotoQueue({ onAccessEnded }: { onAccessEnded: () => void }) {
         </div>
       ) : rows.length === 0 && !hasMore && !error ? (
         // See the note in community-queue: an emptied page is not an all-clear.
-        <EmptyQueue label="No profile photos waiting for review." />
+        <EmptyQueue label="None yet" />
       ) : (
         <>
           {rows.length === 0 && hasMore && (
@@ -420,20 +421,15 @@ function PhotoCard({
                 >
                   Reason
                 </label>
-                <select
-                  id={`preason-${row.photo_path}`}
+                <FilterPills
+                  label="Photo restriction reason"
+                  options={Object.fromEntries(
+                    PHOTO_REASON_CODES.map((c) => [c, PHOTO_REASON_LABELS[c]]),
+                  )}
                   value={reason}
-                  onChange={(e) => setReason(e.target.value as PhotoReasonCode)}
+                  onChange={(v) => setReason(v as PhotoReasonCode)}
                   disabled={busy !== null}
-                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base sm:text-sm outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-200 disabled:opacity-50"
-                >
-                  <option value="">Pick a reason…</option>
-                  {PHOTO_REASON_CODES.map((code) => (
-                    <option key={code} value={code}>
-                      {PHOTO_REASON_LABELS[code]}
-                    </option>
-                  ))}
-                </select>
+                />
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 <button

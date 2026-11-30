@@ -1,4 +1,5 @@
 "use client";
+import { FilterPills } from "@/components/admin/filter-pills";
 
 import Link from "next/link";
 import { adminApiFetch } from "@/lib/supabase/admin-fetch";
@@ -55,7 +56,7 @@ const SORTS: { key: SortKey; label: string }[] = [
 
 const aud = new Intl.NumberFormat("en-AU", { style: "currency", currency: "AUD" });
 function priceLabel(cents: number | null): string {
-  return cents == null ? "—" : aud.format(cents / 100);
+  return cents == null ? "—" : cents === 0 ? "Free" : aud.format(cents / 100);
 }
 function fmtDate(iso: string | null): string {
   if (!iso) return "—";
@@ -65,7 +66,13 @@ function fmtDate(iso: string | null): string {
 function fmtDateTime(iso: string | null): string {
   if (!iso) return "—";
   const t = new Date(iso).getTime();
-  return Number.isFinite(t) ? new Date(t).toLocaleString() : "—";
+  return Number.isFinite(t)
+    ? new Date(t).toLocaleString("en-AU", {
+        dateStyle: "medium",
+        timeStyle: "short",
+        timeZone: "Australia/Melbourne",
+      })
+    : "—";
 }
 
 function metric(u: ManagedUser, key: SortKey): number {
@@ -147,18 +154,12 @@ export default function UsersPage() {
             className="w-full rounded-lg border border-slate-300 py-2 pl-9 pr-3 text-base sm:text-sm outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200"
           />
         </div>
-        <select
+        <FilterPills
+          label="Sort users"
           value={sortKey}
-          onChange={(e) => setSortKey(e.target.value as SortKey)}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-base sm:text-sm outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200"
-          aria-label="Sort users"
-        >
-          {SORTS.map((s) => (
-            <option key={s.key} value={s.key}>
-              Sort: {s.label}
-            </option>
-          ))}
-        </select>
+          options={Object.fromEntries(SORTS.map((s) => [s.key, s.label]))}
+          onChange={(v) => setSortKey(v as SortKey)}
+        />
       </div>
 
       {error && (
@@ -181,7 +182,7 @@ export default function UsersPage() {
           ))}
         </div>
       ) : shown.length === 0 ? (
-        <p className="text-sm text-slate-400">No users found.</p>
+        <p className="text-sm text-slate-400">None yet</p>
       ) : (
         <div className="space-y-2.5">
           {shown.map((u) => (
@@ -304,7 +305,7 @@ function UserRow({
       {isOpen && (
         <div className="space-y-5 border-t border-slate-100 bg-slate-50/50 p-4">
           <Link
-            className="text-sm font-semibold text-sky-700 underline"
+            className="text-sm font-semibold rounded-md bg-sky-50 px-2 py-1 text-sky-800"
             href={"/admin-super/dashboard/trust/users/" + user.id}
           >
             Trust Meter, chats and account actions

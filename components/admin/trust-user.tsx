@@ -162,7 +162,14 @@ export function TrustUser({ id, fromCase }: { id: string; fromCase?: string }) {
             <button className={button} onClick={() => open(!chat)}>
               {chat ? "Close chats" : "Open chats"}
             </button>{" "}
-            <button className={button} onClick={() => arm(!confirm)}>
+            <button
+              className={
+                p.banned
+                  ? button
+                  : "rounded-lg bg-red-700 px-3 py-1.5 text-sm font-semibold text-white hover:bg-red-800"
+              }
+              onClick={() => arm(!confirm)}
+            >
               {p.banned ? "Unban" : "Ban"}
             </button>
             {confirm && (
@@ -173,7 +180,15 @@ export function TrustUser({ id, fromCase }: { id: string; fromCase?: string }) {
                   value={reason}
                   onChange={(e) => note(e.target.value)}
                 />
-                <button className={button} disabled={!reason.trim() || busy} onClick={act}>
+                <button
+                  className={
+                    p.banned
+                      ? button
+                      : "rounded-lg bg-red-700 px-3 py-1.5 text-sm font-semibold text-white disabled:opacity-50"
+                  }
+                  disabled={!reason.trim() || busy}
+                  onClick={act}
+                >
                   Confirm {p.banned ? "unban" : "ban"}
                 </button>
               </div>
@@ -182,10 +197,11 @@ export function TrustUser({ id, fromCase }: { id: string; fromCase?: string }) {
           {chat && <UserChats id={id} />}
           <section className={panel}>
             <h2>Ratings and reports</h2>
+            {!p.cases.length && <p>None yet</p>}
             {p.cases.map((c) => (
               <button
                 key={c.case_key}
-                className="block py-1 underline"
+                className="block rounded-lg bg-slate-50 px-3 py-2 text-left text-sm font-medium hover:bg-slate-100"
                 onClick={() => choose(c.case_key)}
               >
                 {c.direction} · {c.category} · {c.reasons.join(", ")} · {fmt(c.created_at)}

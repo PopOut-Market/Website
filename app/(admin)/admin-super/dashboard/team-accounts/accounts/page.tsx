@@ -99,7 +99,7 @@ function AccountCard({ account }: { account: Account }) {
             {account.totalPosts > account.posts.length ? ` · latest ${account.posts.length}` : ""}
           </h3>
           {account.posts.length === 0 ? (
-            <p className="text-sm text-slate-400">No posts.</p>
+            <p className="text-sm text-slate-400">None yet</p>
           ) : (
             <div className="max-h-96 space-y-2 overflow-y-auto pr-1">
               {account.posts.map((p) => (
@@ -117,7 +117,7 @@ function AccountCard({ account }: { account: Account }) {
               : ""}
           </h3>
           {account.messages.length === 0 ? (
-            <p className="text-sm text-slate-400">No messages.</p>
+            <p className="text-sm text-slate-400">None yet</p>
           ) : (
             <div className="max-h-96 space-y-2 overflow-y-auto pr-1">
               {account.messages.map((m) => (
@@ -127,7 +127,11 @@ function AccountCard({ account }: { account: Account }) {
                       {m.from}
                     </span>
                     <span className="shrink-0 text-xs text-slate-400">
-                      {new Date(m.created_at).toLocaleString()}
+                      {new Date(m.created_at).toLocaleString("en-AU", {
+                        dateStyle: "medium",
+                        timeStyle: "short",
+                        timeZone: "Australia/Melbourne",
+                      })}
                     </span>
                   </div>
                   <p className="mt-0.5 truncate text-sm text-slate-600">{m.preview}</p>
@@ -160,8 +164,12 @@ function PostRow({ post }: { post: Post }) {
       <div className="min-w-0 flex-1">
         <p className="truncate text-sm text-slate-800">{post.title || "(untitled)"}</p>
         <p className="text-xs text-slate-400">
-          {post.price_cents != null ? aud.format(post.price_cents / 100) : "—"} ·{" "}
-          {new Date(post.created_at).toLocaleDateString()}
+          {post.price_cents === 0
+            ? "Free"
+            : post.price_cents != null
+              ? aud.format(post.price_cents / 100)
+              : "—"}{" "}
+          · {new Date(post.created_at).toLocaleDateString()}
         </p>
       </div>
     </div>

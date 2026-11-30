@@ -21,7 +21,7 @@ export function ChangeTable({ rows }: { rows: Change[] }) {
             <tr key={r.id} className="border-t">
               <td className="p-2">
                 <Link
-                  className="text-sky-700 underline"
+                  className="rounded-md bg-sky-50 px-2 py-1 font-medium text-sky-800"
                   href={"/admin-super/dashboard/trust/users/" + r.subject_id}
                 >
                   {r.nickname || "User details"}
@@ -40,7 +40,7 @@ export function ChangeTable({ rows }: { rows: Change[] }) {
           ))}
         </tbody>
       </table>
-      {rows.length === 0 && <p className="p-2 text-sm">No score changes in this period.</p>}
+      {rows.length === 0 && <p className="p-2 text-sm">None yet</p>}
     </div>
   );
 }

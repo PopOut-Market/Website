@@ -1,4 +1,5 @@
 "use client";
+import { FilterPills } from "@/components/admin/filter-pills";
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
@@ -15,7 +16,13 @@ import {
   COMMUNITY_REASON_LABELS,
   type CommunityQueueRow,
 } from "@/lib/supabase/admin-content-review";
-import { housingReasons, housingTitle, type Listing } from "@/lib/supabase/admin-housing";
+import {
+  housingApi,
+  housingReasons,
+  housingTitle,
+  type Summary,
+  type Listing,
+} from "@/lib/supabase/admin-housing";
 import { HousingEvidence } from "@/components/admin/housing-evidence";
 import { getPostImageUrl } from "@/lib/supabase/post-image-url";
 import { button, panel, fmt } from "@/lib/supabase/admin-trust";
@@ -34,7 +41,6 @@ type Item = {
   claim?: number;
   version?: string;
   images: (string | null)[];
-  housing?: Listing;
 };
 type Claim = {
   claim_id?: number;
@@ -48,7 +54,7 @@ type Claim = {
   photos: string[] | null;
   seller: { id: string; nickname: string | null } | null;
 };
-type Home = Listing & { version: string; submitted_at: string };
+type Home = Summary & { version: string; submitted_at: string };
 const domains = ["All", "Secondhand", "Housing", "Community"] as const;
 import { allPages } from "@/lib/supabase/admin-queue-pages";
 async function loadQueue() {
@@ -73,7 +79,7 @@ async function loadQueue() {
           body: x.description,
           name: x.seller?.nickname || null,
           owner: x.seller?.id || null,
-          price: formatAudCents(x.price_cents),
+          price: x.price_cents === 0 ? "Free" : formatAudCents(x.price_cents),
           images: (x.photos || []).map((p) => getPostImageUrl(p)),
         }),
       ),
@@ -85,11 +91,10 @@ async function loadQueue() {
         version: x.version,
         date: x.submitted_at,
         title: housingTitle(x),
-        body: x.description || null,
-        name: x.owner_display_name || null,
-        owner: x.owner_id,
+        body: null,
+        name: null,
+        owner: null,
         images: [],
-        housing: x,
       }),
     ),
     ...posts.map(
@@ -150,6 +155,58 @@ export function UnifiedReview() {
   }, [rev]);
   const filtered = rows.filter((x) => domain === "All" || x.domain === domain),
     r = filtered.find((x) => x.key === key) || filtered[0];
+  const selectedDomain = r?.domain,
+    selectedId = r?.id;
+  const [home, setHome] = useState<Listing | null>(null);
+  const [homeError, setHomeError] = useState("");
+  useEffect(() => {
+    let current = true;
+    setHome(null);
+    setHomeError("");
+    if (selectedDomain === "Housing" && selectedId)
+      housingApi(getAdminAuthBrowserClient())
+        .listing(selectedId)
+        .then((data) => {
+          if (current) {
+            setHome(data);
+            if (!data) setHomeError("Listing unavailable");
+          }
+        })
+        .catch((e) => {
+          if (current) setHomeError(e.message);
+        });
+    return () => {
+      current = false;
+    };
+  }, [selectedDomain, selectedId, rev]);
+  const evidence = home?.housing_listing_id === selectedId ? home : null;
+  const [author, setAuthor] = useState<{
+    key: string;
+    nickname: string | null;
+    score: number | null;
+    posted: string;
+  } | null>(null);
+  useEffect(() => {
+    const abort = new AbortController();
+    if (selectedDomain && selectedId)
+      adminApiFetch(
+        "/api/admin/review-author?" +
+          new URLSearchParams({ domain: selectedDomain, id: selectedId }),
+        { signal: abort.signal },
+      )
+        .then(async (res) => {
+          if (!res.ok) throw Error("Author unavailable");
+          return res.json();
+        })
+        .then((data) => {
+          if (!abort.signal.aborted) setAuthor({ ...data, key: selectedDomain + selectedId });
+        })
+        .catch(() => {
+          if (!abort.signal.aborted) setAuthor(null);
+        });
+    return () => abort.abort();
+  }, [selectedDomain, selectedId]);
+  const visibleAuthor = author?.key === String(selectedDomain) + String(selectedId) ? author : null;
   const options =
     r?.domain === "Housing"
       ? housingReasons
@@ -249,7 +306,7 @@ export function UnifiedReview() {
               </button>
             ))}
           </div>
-          {loading ? "Loading…" : !error && !filtered.length ? "Queue is empty" : null}
+          {loading ? "Loading…" : !error && !filtered.length ? "None yet" : null}
           {filtered.map((x) => (
             <button
               disabled={busy}
@@ -274,7 +331,8 @@ export function UnifiedReview() {
               <span>
                 <strong>{x.title}</strong>
                 <span className="block text-sm text-slate-600">
-                  {x.domain} · {x.price} {x.name}
+                  {x.domain} · {x.price && x.price + " · "}
+                  {x.name || (x.domain === "Housing" ? "New listing" : "Unknown author")}
                 </span>
               </span>
             </button>
@@ -284,12 +342,23 @@ export function UnifiedReview() {
           <article className="space-y-4">
             <section className={panel}>
               <p>
-                {r.domain} · {fmt(r.date)}
+                {r.domain} · Posted {visibleAuthor?.posted ? fmt(visibleAuthor.posted) : "—"}
               </p>
               <h2 className="text-xl font-semibold">{r.title}</h2>
-              {r.price} {r.name}
-              {r.housing ? (
-                <HousingEvidence value={r.housing} />
+              {r.price && <strong>{r.price}</strong>}
+              <p className="text-sm text-slate-600">
+                {r.domain === "Secondhand" ? "Seller" : "Posted by"}{" "}
+                <strong className="text-slate-900">
+                  {visibleAuthor?.nickname || evidence?.owner_display_name || r.name || "—"}
+                </strong>{" "}
+                · Trust Meter {visibleAuthor?.score ?? "—"}
+              </p>
+              {r.domain === "Housing" ? (
+                evidence ? (
+                  <HousingEvidence value={evidence} />
+                ) : (
+                  <p role="status">{homeError || "Loading listing…"}</p>
+                )
               ) : (
                 <>
                   <div className="flex flex-wrap gap-2">
@@ -330,14 +399,14 @@ export function UnifiedReview() {
               <div className="flex gap-2">
                 <button
                   className="flex-1 rounded-lg bg-emerald-100 p-3 text-left font-semibold text-emerald-900 hover:bg-emerald-200 disabled:opacity-50"
-                  disabled={busy}
+                  disabled={busy || (r.domain === "Housing" && !evidence)}
                   onClick={() => act(true)}
                 >
                   Keep
                 </button>
                 <button
                   className="flex-1 rounded-lg bg-rose-100 p-3 text-left font-semibold text-rose-900 hover:bg-rose-200 disabled:opacity-50"
-                  disabled={busy}
+                  disabled={busy || (r.domain === "Housing" && !evidence)}
                   onClick={() => ask(!restrict)}
                 >
                   Restrict
@@ -345,18 +414,12 @@ export function UnifiedReview() {
               </div>
               {restrict && (
                 <div className="flex gap-2">
-                  <select
-                    aria-label="Restriction reason"
+                  <FilterPills
+                    label="Restriction reason"
+                    options={options}
                     value={reason}
-                    onChange={(e) => pick(e.target.value)}
-                  >
-                    <option value="">Choose a reason</option>
-                    {Object.entries(options).map(([v, l]) => (
-                      <option key={v} value={v}>
-                        {l}
-                      </option>
-                    ))}
-                  </select>
+                    onChange={pick}
+                  />
                   <button className={button} disabled={busy || !reason} onClick={() => act(false)}>
                     Confirm restriction
                   </button>

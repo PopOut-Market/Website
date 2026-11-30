@@ -1,4 +1,5 @@
 "use client";
+import { FilterPills } from "@/components/admin/filter-pills";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -48,17 +49,20 @@ function Listing({ id }: { id: string }) {
   return (
     <div>
       {error || post?.description}
-      {post?.photos?.map(p=>getPostImageUrl(p)).filter((url):url is string=>!!url).map((p) => (
-        <Image
-          unoptimized
-          width={240}
-          height={160}
-          key={p}
-          src={p}
-          className="inline max-h-28"
-          alt="Reported listing"
-        />
-      ))}
+      {post?.photos
+        ?.map((p) => getPostImageUrl(p))
+        .filter((url): url is string => !!url)
+        .map((p) => (
+          <Image
+            unoptimized
+            width={240}
+            height={160}
+            key={p}
+            src={p}
+            className="inline max-h-28"
+            alt="Reported listing"
+          />
+        ))}
     </div>
   );
 }
@@ -135,24 +139,27 @@ export default function Reports() {
   }
   return (
     <div className="space-y-3">
-      <select
-        aria-label="Report status"
+      <FilterPills
+        label="Report status"
         value={status}
-        onChange={(e) => {
-          filter(e.target.value);
+        options={{
+          pending: "Pending",
+          all: "All",
+          actioned: "Actioned",
+          dismissed: "Dismissed",
+          reviewed: "Reviewed",
+        }}
+        onChange={(v) => {
+          filter(v);
           pick("");
         }}
-      >
-        {["pending", "all", "actioned", "dismissed", "reviewed"].map((x) => (
-          <option key={x}>{x}</option>
-        ))}
-      </select>
+      />
       {err && <p role="alert">{err}</p>}
       {message && <p role="status">{message}</p>}
       <div className="grid items-start gap-4 lg:grid-cols-[1fr_2fr]">
         <section className={panel}>
           <h2>Content reports</h2>
-          {loading ? "Loading…" : !err && !visible.length ? "No reports" : null}
+          {loading ? "Loading…" : !err && !visible.length ? "None yet" : null}
           {visible.map((x) => (
             <button
               disabled={busy}
@@ -198,7 +205,7 @@ export default function Reports() {
             )}
             {r.author_id && (
               <Link
-                className="block text-sky-700 underline"
+                className="inline-flex rounded-lg bg-sky-50 px-3 py-1.5 text-sm font-semibold text-sky-800"
                 href={"/admin-super/dashboard/trust/users/" + r.author_id}
               >
                 {r.target_kind === "reply" ? "Comment author" : "Author"} · Trust &amp; Safety
@@ -206,18 +213,12 @@ export default function Reports() {
             )}
             {r.status === "pending" && (
               <div className="flex flex-wrap gap-2">
-                <select
+                <FilterPills
+                  label="Restriction reason"
+                  options={options}
                   value={reason}
-                  aria-label="Restriction reason"
-                  onChange={(e) => pick(e.target.value)}
-                >
-                  <option value="">Choose a reason</option>
-                  {Object.entries(options).map(([v, l]) => (
-                    <option key={v} value={v}>
-                      {l}
-                    </option>
-                  ))}
-                </select>
+                  onChange={pick}
+                />
                 <button
                   disabled={busy || !reason || !r.target_id}
                   className={button}

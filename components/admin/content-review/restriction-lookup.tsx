@@ -1,4 +1,5 @@
 "use client";
+import { FilterPills } from "@/components/admin/filter-pills";
 
 import { CommunityPhotoStrip, Notice } from "@/components/admin/content-review/shared";
 import { getAdminAuthBrowserClient } from "@/lib/supabase/admin-auth-browser-client";
@@ -352,20 +353,15 @@ export function RestrictionLookup({ onAccessEnded }: { onAccessEnded: () => void
                   >
                     New reason (a different one earns the member a fresh appeal)
                   </label>
-                  <select
-                    id="replace-reason"
+                  <FilterPills
+                    label="Replacement reason"
+                    options={Object.fromEntries(
+                      COMMUNITY_REASON_CODES.map((c) => [c, COMMUNITY_REASON_LABELS[c]]),
+                    )}
                     value={reason}
-                    onChange={(e) => setReason(e.target.value as CommunityReasonCode)}
+                    onChange={(v) => setReason(v as CommunityReasonCode)}
                     disabled={busy !== null}
-                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base sm:text-sm outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-200 disabled:opacity-50 sm:max-w-xs"
-                  >
-                    <option value="">Pick a reason…</option>
-                    {COMMUNITY_REASON_CODES.map((code) => (
-                      <option key={code} value={code}>
-                        {COMMUNITY_REASON_LABELS[code]}
-                      </option>
-                    ))}
-                  </select>
+                  />
                 </div>
                 <div>
                   <label

@@ -372,7 +372,13 @@ export async function takedownProfilePhoto(
 export function formatDateTime(iso: string | null | undefined): string {
   if (!iso) return "";
   const t = new Date(iso).getTime();
-  return Number.isFinite(t) ? new Date(t).toLocaleString() : "";
+  return Number.isFinite(t)
+    ? new Date(t).toLocaleString("en-AU", {
+        dateStyle: "medium",
+        timeStyle: "short",
+        timeZone: "Australia/Melbourne",
+      })
+    : "";
 }
 
 /** "ask_locals" -> "Ask locals" (topics are display-only; we never filter by them). */
