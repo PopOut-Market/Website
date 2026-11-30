@@ -68,7 +68,11 @@ export async function GET(req: Request) {
     const unique = [...new Set(ids.filter((x): x is string => Boolean(x)))];
     const map = new Map<string, string>();
     if (unique.length === 0) return map;
-    const { data } = await sb.from("profiles").select("id, nickname").in("id", unique);
+    const { data, error: nameError } = await sb
+      .from("profiles")
+      .select("id, nickname")
+      .in("id", unique);
+    if (nameError) throw new Error(nameError.message);
     for (const p of (data ?? []) as { id: string; nickname: string | null }[]) {
       map.set(p.id, p.nickname || "Unknown");
     }
@@ -140,6 +144,8 @@ export async function GET(req: Request) {
           .limit(MESSAGE_LIMIT),
       ]);
 
+      const detailError = postRes.error ?? msgsRes.error;
+      if (detailError) throw new Error(detailError.message);
       const msgs = (msgsRes.data ?? []) as {
         id: string;
         sender_id: string | null;

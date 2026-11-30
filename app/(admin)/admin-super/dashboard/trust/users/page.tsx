@@ -131,6 +131,15 @@ export default function UsersPage() {
     return sorted;
   }, [users, search, sortKey]);
 
+  if (error)
+    return (
+      <p
+        role="alert"
+        className="rounded-xl border border-rose-300 bg-rose-50 px-4 py-2 text-sm text-rose-700"
+      >
+        {error}
+      </p>
+    );
   return (
     <div className="space-y-6">
       <div>
@@ -162,12 +171,6 @@ export default function UsersPage() {
           onChange={(v) => setSortKey(v as SortKey)}
         />
       </div>
-
-      {error && (
-        <div className="rounded-xl border border-rose-300 bg-rose-50 px-4 py-2 text-sm text-rose-700">
-          {error}
-        </div>
-      )}
 
       {!loading && users && (
         <p className="text-xs text-slate-500">

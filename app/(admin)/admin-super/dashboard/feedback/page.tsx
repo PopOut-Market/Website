@@ -21,6 +21,7 @@ function initialOf(name: string) {
 }
 
 export default function FeedbackPage() {
+  const [error, setError] = useState(false);
   const [rows, setRows] = useState<FeedbackRow[]>([]);
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
@@ -33,21 +34,22 @@ export default function FeedbackPage() {
       try {
         const res = await adminApiFetch("/api/admin/feedback", { cache: "no-store" });
         if (!res.ok) {
-          setLoading(false);
-          return;
+          throw new Error("Feedback unavailable");
         }
         const json = await res.json();
         setTotalCount(json.total ?? 0);
         setTodayCount(json.today ?? 0);
         setRows((json.rows ?? []) as FeedbackRow[]);
       } catch {
-        /* network error — leave empty */
+        setError(true);
       } finally {
         setLoading(false);
       }
     }
     load();
   }, []);
+
+  if (error) return <p role="alert">Could not load feedback. Refresh to try again.</p>;
 
   const filtered = search
     ? rows.filter(

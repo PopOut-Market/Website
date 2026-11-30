@@ -65,7 +65,8 @@ async function handle(req: Request, ctx: Context, write: boolean) {
     const signed = paths.length
       ? await db.storage.from("chat_images").createSignedUrls(paths, 60)
       : null;
-    if (signed?.error) return reply({ error: "Could not load chat photos" }, 502);
+    if (signed?.error || signed?.data?.some((item) => item.error || !item.signedUrl))
+      return reply({ error: "Could not load chat photos" }, 502);
     const urls = new Map(signed?.data?.map((r) => [r.path, r.signedUrl]));
     return reply(
       rows.map(({ image_path, ...r }) => ({

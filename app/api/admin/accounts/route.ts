@@ -90,6 +90,9 @@ export async function GET(req: Request) {
             .limit(MESSAGE_LIMIT),
         ]);
 
+        const error = profileRes.error ?? postsRes.error ?? msgsRes.error;
+        if (error) throw new Error(error.message);
+
         const posts = ((postsRes.data ?? []) as PostRow[]).map((p) => ({
           id: p.id,
           title: p.raw_title,

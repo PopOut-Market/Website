@@ -92,20 +92,22 @@ export async function GET(req: Request) {
   });
 
   try {
-    const [boundaries, profRes, { count: activeSuburbCount }] = await Promise.all([
-      loadBoundaries(sb),
-      fetchAllRows(() =>
-        sb
-          .from("profiles")
-          .select("id, verified_suburb_id, is_banned")
-          // `not.is.true` (not `eq false`) so a NULL `is_deleted` still counts as
-          // a live user — same rule as /api/admin/users.
-          .not("is_deleted", "is", true)
-          .order("id"),
-      ),
-      sb.from("suburbs").select("*", { count: "exact", head: true }).eq("is_active", true),
-    ]);
+    const [boundaries, profRes, { count: activeSuburbCount, error: suburbError }] =
+      await Promise.all([
+        loadBoundaries(sb),
+        fetchAllRows(() =>
+          sb
+            .from("profiles")
+            .select("id, verified_suburb_id, is_banned")
+            // `not.is.true` (not `eq false`) so a NULL `is_deleted` still counts as
+            // a live user — same rule as /api/admin/users.
+            .not("is_deleted", "is", true)
+            .order("id"),
+        ),
+        sb.from("suburbs").select("*", { count: "exact", head: true }).eq("is_active", true),
+      ]);
 
+    if (suburbError) throw new Error(suburbError.message);
     if (profRes.error) {
       return NextResponse.json(
         { error: `Supabase query failed: ${profRes.error.message || "(empty)"}` },

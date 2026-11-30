@@ -129,10 +129,11 @@ export async function GET(req: Request) {
     }
     const nickById = new Map<string, string | null>();
     if (ids.size) {
-      const { data: profs } = await sb
+      const { data: profs, error: nameError } = await sb
         .from("profiles")
         .select("id, nickname")
         .in("id", [...ids]);
+      if (nameError) throw new Error(nameError.message);
       for (const p of (profs ?? []) as { id: string; nickname: string | null }[]) {
         nickById.set(p.id, p.nickname);
       }

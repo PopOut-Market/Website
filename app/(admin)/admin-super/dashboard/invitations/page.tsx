@@ -36,6 +36,15 @@ export default function InvitationsPage() {
       ? `${Math.round((data.links.filter((l) => l.paid).length / data.links.length) * 100)}%`
       : "0%";
 
+  if (error)
+    return (
+      <p
+        role="alert"
+        className="rounded-xl border border-rose-300 bg-rose-50 px-4 py-2 text-sm text-rose-700"
+      >
+        {error}
+      </p>
+    );
   return (
     <div className="space-y-6">
       <div>
@@ -45,12 +54,6 @@ export default function InvitationsPage() {
           invited and which rewards were paid.
         </p>
       </div>
-
-      {error && (
-        <div className="rounded-xl border border-rose-300 bg-rose-50 px-4 py-2 text-sm text-rose-700">
-          {error}
-        </div>
-      )}
 
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         <KpiCard label="Invitations" total={data?.links.length ?? 0} loading={loading} />

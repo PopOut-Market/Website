@@ -77,9 +77,9 @@ export async function GET(req: Request) {
       fetchAllRows(() =>
         sb
           .from("profiles")
-          .select("suburb_verified_at")
-          .gte("suburb_verified_at", startISO)
-          .lte("suburb_verified_at", endISO)
+          .select("created_at")
+          .gte("created_at", startISO)
+          .lte("created_at", endISO)
           .order("id"),
       ),
       fetchAllRows(() =>
@@ -106,7 +106,8 @@ export async function GET(req: Request) {
       interestsRes.error ??
       txRes.error ??
       profilesRes.error ??
-      allStatusRes.error;
+      allStatusRes.error ??
+      msgRes.error;
 
     if (firstErr) {
       return NextResponse.json(
@@ -115,28 +116,13 @@ export async function GET(req: Request) {
       );
     }
 
-    let messagesData: { created_at: string }[] = [];
-    let msgCountFallback: number | null = null;
-
-    if (msgRes.error) {
-      const { count } = await sb
-        .from("messages")
-        .select("*", { count: "exact", head: true })
-        .gte("created_at", startISO)
-        .lte("created_at", endISO);
-      msgCountFallback = count ?? 0;
-    } else {
-      messagesData = (msgRes.data ?? []) as { created_at: string }[];
-    }
-
     return NextResponse.json({
       posts: postsRes.data ?? [],
       interests: interestsRes.data ?? [],
       transactions: txRes.data ?? [],
       profiles: profilesRes.data ?? [],
       allPostStatuses: allStatusRes.data ?? [],
-      messages: messagesData,
-      msgCountFallback,
+      messages: msgRes.data ?? [],
     });
   } catch (err) {
     return NextResponse.json(

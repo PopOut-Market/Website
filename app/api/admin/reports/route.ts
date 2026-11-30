@@ -104,25 +104,28 @@ export async function GET(req: Request) {
   const [postsData, profilesData, housingData] = await Promise.all([
     postIds.length > 0
       ? sb.from("posts").select("id, raw_title").in("id", postIds)
-      : Promise.resolve({ data: [] as { id: number; raw_title: string | null }[] }),
+      : Promise.resolve({ error: null, data: [] as { id: number; raw_title: string | null }[] }),
     userIds.length > 0
       ? sb.from("profiles").select("id, nickname").in("id", userIds)
-      : Promise.resolve({ data: [] as { id: string; nickname: string | null }[] }),
+      : Promise.resolve({ error: null, data: [] as { id: string; nickname: string | null }[] }),
     housingIds.length
       ? sb
           .from("housing_listings")
           .select("id,kind:detail->>kind,suburb_id:detail->>suburb_id")
           .in("id", housingIds)
           .is("tombstoned_at", null)
-      : Promise.resolve({ data: [] }),
+      : Promise.resolve({ error: null, data: [] }),
   ]);
+  const lookupError = postsData.error ?? profilesData.error ?? housingData.error;
+  if (lookupError) return NextResponse.json({ error: lookupError.message }, { status: 500 });
   const housingRows = housingData.data ?? [];
   const suburbIds = [
     ...new Set(housingRows.flatMap((row) => (row.suburb_id ? [row.suburb_id] : []))),
   ];
   const suburbs = suburbIds.length
     ? await sb.from("suburbs").select("id,name").in("id", suburbIds)
-    : { data: [] };
+    : { error: null, data: [] };
+  if (suburbs.error) return NextResponse.json({ error: suburbs.error.message }, { status: 500 });
   const suburbNames = new Map((suburbs.data ?? []).map((s) => [String(s.id), s.name]));
   const labels = new Map(
     housingRows.map((row) => [

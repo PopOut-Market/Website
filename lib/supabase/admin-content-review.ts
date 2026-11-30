@@ -95,7 +95,8 @@ export function unwrapDecision(data: unknown): DecisionPayload | null {
 
 /** The list RPCs return a jsonb array, coalesced to `[]` server-side. */
 export function asRows<T>(data: unknown): T[] {
-  return Array.isArray(data) ? (data as T[]) : [];
+  if (!Array.isArray(data)) throw new Error("Invalid review queue response.");
+  return data as T[];
 }
 
 /**

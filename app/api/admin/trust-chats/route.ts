@@ -52,7 +52,8 @@ export async function GET(req: Request) {
   const signed = paths.length
     ? await db.storage.from("chat_images").createSignedUrls(paths, 60)
     : null;
-  if (signed?.error) return NextResponse.json({ error: "Unable to load photos" }, { status: 502 });
+  if (signed?.error || signed?.data?.some((item) => item.error || !item.signedUrl))
+    return NextResponse.json({ error: "Unable to load photos" }, { status: 502 });
   const urls = new Map(signed?.data?.map((x) => [x.path, x.signedUrl]));
   return NextResponse.json(
     m.data.map(({ image_path, author, ...msg }) => ({
