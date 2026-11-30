@@ -33,6 +33,21 @@ const nextConfig: NextConfig = {
   // render for visitors or how crawlers read content. A full Content-Security-
   // Policy is intentionally deferred (needs testing against inline JSON-LD,
   // Supabase, and Leaflet tile hosts).
+  async redirects() {
+    const base = "/admin-super/dashboard";
+    return Object.entries({
+      users: "trust/users",
+      appeals: "content/appeals",
+      reports: "content/reports",
+      moderation: "content/moderation",
+      "reward-review": "content/review",
+      "content-review": "content/review",
+    }).map(([oldPath, newPath]) => ({
+      source: base + "/" + oldPath,
+      destination: base + "/" + newPath,
+      permanent: false,
+    }));
+  },
   async headers() {
     return [
       // App-association files. Netlify sets these too (see netlify.toml, which

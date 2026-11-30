@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { adminApiFetch } from "@/lib/supabase/admin-fetch";
 import { getPostImageUrl } from "@/lib/supabase/post-image-url";
 import { useEffect, useMemo, useState } from "react";
@@ -302,7 +303,12 @@ function UserRow({
 
       {isOpen && (
         <div className="space-y-5 border-t border-slate-100 bg-slate-50/50 p-4">
-          {/* Quick facts */}
+          <Link
+            className="text-sm font-semibold text-sky-700 underline"
+            href={"/admin-super/dashboard/trust/users/" + user.id}
+          >
+            Trust Meter, chats and account actions
+          </Link>
           <div className="flex flex-wrap gap-x-6 gap-y-1 text-xs text-slate-600">
             <span>
               Last active: <span className="font-medium">{fmtDateTime(user.lastActiveAt)}</span>

@@ -1,5 +1,7 @@
 "use client";
 
+import { RestrictionLookup } from "@/components/admin/content-review/restriction-lookup";
+import { ACCESS_ENDED_MESSAGE } from "@/lib/supabase/admin-content-review";
 import { DomainSwitch } from "@/components/admin/housing-evidence";
 import { HousingModeration } from "@/components/admin/housing-moderation";
 import { RestrictReasonHelp } from "@/components/admin/restrict-reason-help";
@@ -79,12 +81,14 @@ const SEARCH_MIN_LEN = 2;
 
 export default function ListingModerationPage() {
   const [housing, setHousing] = useState(false);
+  const [denied, deny] = useState(false);
   const [initialId, setInitialId] = useState("");
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     setHousing(params.get("domain") === "housing");
     setInitialId(params.get("id") ?? "");
   }, []);
+  if (denied) return <p role="alert">{ACCESS_ENDED_MESSAGE}</p>;
   return (
     <div className="space-y-4">
       <DomainSwitch
@@ -101,6 +105,7 @@ export default function ListingModerationPage() {
         }}
       />
       {housing ? <HousingModeration initialId={initialId} /> : <SecondhandModeration />}
+      <RestrictionLookup onAccessEnded={() => deny(true)} />
     </div>
   );
 }

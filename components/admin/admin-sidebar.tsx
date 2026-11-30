@@ -4,21 +4,34 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAdminAuth } from "./admin-auth-guard";
 
-const NAV_ITEMS = [
-  { label: "Shop requests", href: "/admin-super/dashboard/shop-requests", icon: "🏪" },
-  { label: "Dashboard", href: "/admin-super/dashboard", icon: "📊" },
-  { label: "Reward review", href: "/admin-super/dashboard/reward-review", icon: "🪙" },
-  { label: "Appeals", href: "/admin-super/dashboard/appeals", icon: "⚖️" },
-  { label: "Listing moderation", href: "/admin-super/dashboard/moderation", icon: "🚫" },
-  { label: "Content review", href: "/admin-super/dashboard/content-review", icon: "🛡️" },
-  { label: "User management", href: "/admin-super/dashboard/users", icon: "👥" },
-  { label: "Suburb map", href: "/admin-super/dashboard/user-map", icon: "🗺️" },
-  { label: "Invitations", href: "/admin-super/dashboard/invitations", icon: "🔗" },
-  { label: "My accounts", href: "/admin-super/dashboard/accounts", icon: "🗂️" },
-  { label: "Vouchers", href: "/admin-super/dashboard/vouchers", icon: "🎟️" },
-  { label: "Reports", href: "/admin-super/dashboard/reports", icon: "🚩" },
-  { label: "Feedback", href: "/admin-super/dashboard/feedback", icon: "💬" },
-  { label: "Account inbox", href: "/admin-super/dashboard/account-inbox", icon: "📥" },
+const NAV_GROUPS = [
+  {
+    label: "Overview",
+    items: [
+      { label: "Dashboard", href: "/admin-super/dashboard", icon: "📊" },
+      { label: "Suburb map", href: "/admin-super/dashboard/user-map", icon: "🗺️" },
+      { label: "Feedback", href: "/admin-super/dashboard/feedback", icon: "💬" },
+    ],
+  },
+  {
+    label: "People",
+    items: [{ label: "Trust & Safety", href: "/admin-super/dashboard/trust", icon: "🛡️" }],
+  },
+  {
+    label: "Content",
+    items: [{ label: "Content", href: "/admin-super/dashboard/content", icon: "🗂️" }],
+  },
+  {
+    label: "Rewards",
+    items: [
+      { label: "Invitations", href: "/admin-super/dashboard/invitations", icon: "🔗" },
+      { label: "Vouchers", href: "/admin-super/dashboard/vouchers", icon: "🎟️" },
+    ],
+  },
+  {
+    label: "Team",
+    items: [{ label: "Team accounts", href: "/admin-super/dashboard/team-accounts", icon: "🗂️" }],
+  },
 ] as const;
 
 export function AdminSidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -26,7 +39,8 @@ export function AdminSidebar({ open, onClose }: { open: boolean; onClose: () => 
   const { identity, logout } = useAdminAuth();
 
   function isActive(href: string) {
-    if (href === "/admin-super/dashboard") return pathname === href;
+    if (href === "/admin-super/dashboard")
+      return pathname === href || pathname === href + "/generate-report";
     return pathname.startsWith(href);
   }
 
@@ -72,20 +86,27 @@ export function AdminSidebar({ open, onClose }: { open: boolean; onClose: () => 
         </div>
 
         <nav className="flex-1 overflow-y-auto px-2 py-3">
-          {NAV_ITEMS.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={onClose}
-              className={`mb-0.5 flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition ${
-                isActive(item.href)
-                  ? "bg-slate-900 text-white"
-                  : "text-slate-700 hover:bg-slate-100"
-              }`}
-            >
-              <span className="text-base">{item.icon}</span>
-              {item.label}
-            </Link>
+          {NAV_GROUPS.map((group) => (
+            <div key={group.label} className="mb-4">
+              <p className="mb-1 px-3 text-xs font-semibold uppercase tracking-wide text-slate-500">
+                {group.label}
+              </p>
+              {group.items.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={onClose}
+                  className={`mb-0.5 flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition ${
+                    isActive(item.href)
+                      ? "bg-slate-900 text-white"
+                      : "text-slate-700 hover:bg-slate-100"
+                  }`}
+                >
+                  <span className="text-base">{item.icon}</span>
+                  {item.label}
+                </Link>
+              ))}
+            </div>
           ))}
         </nav>
 
