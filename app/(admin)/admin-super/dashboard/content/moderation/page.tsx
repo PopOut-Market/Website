@@ -1,5 +1,8 @@
 "use client";
+import { FilterPills } from "@/components/admin/filter-pills";
 
+import { RestrictionLookup } from "@/components/admin/content-review/restriction-lookup";
+import { ACCESS_ENDED_MESSAGE } from "@/lib/supabase/admin-content-review";
 import { DomainSwitch } from "@/components/admin/housing-evidence";
 import { HousingModeration } from "@/components/admin/housing-moderation";
 import { RestrictReasonHelp } from "@/components/admin/restrict-reason-help";
@@ -79,12 +82,14 @@ const SEARCH_MIN_LEN = 2;
 
 export default function ListingModerationPage() {
   const [housing, setHousing] = useState(false);
+  const [denied, deny] = useState(false);
   const [initialId, setInitialId] = useState("");
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     setHousing(params.get("domain") === "housing");
     setInitialId(params.get("id") ?? "");
   }, []);
+  if (denied) return <p role="alert">{ACCESS_ENDED_MESSAGE}</p>;
   return (
     <div className="space-y-4">
       <DomainSwitch
@@ -101,6 +106,7 @@ export default function ListingModerationPage() {
         }}
       />
       {housing ? <HousingModeration initialId={initialId} /> : <SecondhandModeration />}
+      <RestrictionLookup onAccessEnded={() => deny(true)} />
     </div>
   );
 }
@@ -604,20 +610,15 @@ function SecondhandModeration() {
           >
             Reason (required)
           </label>
-          <select
-            id="restrict-reason"
+          <FilterPills
+            label="Restriction reason"
+            options={Object.fromEntries(
+              RESTRICT_REASON_CODES.map((c) => [c, RESTRICTION_REASON_LABELS[c]]),
+            )}
             value={reason}
-            onChange={(e) => setReason(e.target.value as RestrictReasonCode | "")}
+            onChange={(v) => setReason(v as RestrictReasonCode)}
             disabled={busyAny || unauthorized}
-            className="w-full max-w-sm rounded-lg border border-slate-300 px-3 py-2 text-base sm:text-sm outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-200 disabled:opacity-50"
-          >
-            <option value="">Select a reason…</option>
-            {RESTRICT_REASON_CODES.map((code) => (
-              <option key={code} value={code}>
-                {RESTRICTION_REASON_LABELS[code]}
-              </option>
-            ))}
-          </select>
+          />
           {reason && (
             <div className="mt-2 max-w-sm">
               <RestrictReasonHelp reason={reason} />

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { cities } from "@/lib/admin-city-activity";
 import { CityActivity } from "@/components/admin/city-activity";
@@ -813,7 +814,15 @@ function DashboardCharts({ data }: { data: Overview }) {
 export default function DashboardPage() {
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Dashboard</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Dashboard</h1>
+        <Link
+          href="/admin-super/dashboard/generate-report"
+          className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium"
+        >
+          Generate report
+        </Link>
+      </div>
       <Suspense>
         <CityActivity />
         <CityOverview />

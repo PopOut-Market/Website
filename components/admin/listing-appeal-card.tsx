@@ -1,6 +1,6 @@
 "use client";
+import { ReasonChip } from "./reason-chip";
 
-import { DomainSwitch } from "@/components/admin/housing-evidence";
 import {
   housingApi,
   housingError,
@@ -9,21 +9,16 @@ import {
   moderationHref,
   type Summary,
 } from "@/lib/supabase/admin-housing";
-import { KpiCard } from "@/components/admin/kpi-card";
-import {
-  getAdminAuthBrowserClient,
-  isAdminAuthConfigured,
-} from "@/lib/supabase/admin-auth-browser-client";
+
+import { getAdminAuthBrowserClient } from "@/lib/supabase/admin-auth-browser-client";
 import {
   formatDateTime,
-  humanize,
   isNotAuthorized,
   mapRpcError,
   reasonLabel,
-  UNAUTHORIZED_MESSAGE,
   unwrapRpc,
 } from "@/lib/supabase/admin-rpc";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useState } from "react";
 
 /**
  * Appeal queue — review seller appeals against restricted listings.
@@ -44,7 +39,7 @@ type AppealReport = {
   reported_at: string | null;
 };
 
-type Appeal = {
+export type Appeal = {
   appeal_id: number;
   restriction_id: number;
   post_id?: number;
@@ -60,225 +55,7 @@ type Appeal = {
   reports: AppealReport[] | null;
 };
 
-const PAGE_SIZE = 50;
-
-export default function AppealsPage() {
-  const [housing, setHousing] = useState(false);
-  const [visited, setVisited] = useState(false);
-  return (
-    <div className="space-y-4">
-      <DomainSwitch
-        housing={housing}
-        onChange={(next) => {
-          setHousing(next);
-          if (next) setVisited(true);
-        }}
-      />
-      <div hidden={housing}>
-        <AppealsQueue housing={false} />
-      </div>
-      {visited && (
-        <div hidden={!housing}>
-          <AppealsQueue housing />
-        </div>
-      )}
-    </div>
-  );
-}
-
-function AppealsQueue({ housing }: { housing: boolean }) {
-  const [appeals, setAppeals] = useState<Appeal[]>([]);
-  const [expanded, setExpanded] = useState<Set<number>>(new Set());
-  const [loading, setLoading] = useState(true);
-  const [loadingMore, setLoadingMore] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [offset, setOffset] = useState(0);
-  const [hasMore, setHasMore] = useState(false);
-  const [unauthorized, setUnauthorized] = useState(false);
-  const [toast, setToast] = useState<string | null>(null);
-  const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  const handleUnauthorized = useCallback(() => {
-    setUnauthorized(true);
-    setAppeals([]);
-    setHasMore(false);
-    setError(UNAUTHORIZED_MESSAGE);
-    setLoading(false);
-    setLoadingMore(false);
-  }, []);
-
-  const fetchPage = useCallback(
-    async (nextOffset: number, append: boolean) => {
-      if (!isAdminAuthConfigured()) {
-        setError("Supabase is not configured.");
-        setLoading(false);
-        return;
-      }
-      if (append) setLoadingMore(true);
-      else setLoading(true);
-      setError(null);
-      try {
-        const sb = getAdminAuthBrowserClient();
-        const { data, error: rpcError } = await sb.rpc(
-          housing ? "admin_list_housing_appeals" : "admin_list_appeals",
-          {
-            p_limit: PAGE_SIZE,
-            p_offset: nextOffset,
-          },
-        );
-        if (rpcError) {
-          if (isNotAuthorized(rpcError)) {
-            handleUnauthorized();
-            return;
-          }
-          setError(
-            housing ? housingError(rpcError) : mapRpcError(rpcError, "Failed to load appeals."),
-          );
-          return;
-        }
-        const rows = Array.isArray(data) ? (data as Appeal[]) : [];
-        setAppeals((prev) => (append ? [...prev, ...rows] : rows));
-        setOffset(nextOffset + rows.length);
-        setHasMore(rows.length === PAGE_SIZE);
-      } catch (e) {
-        setError(e instanceof Error ? e.message : "Failed to load appeals.");
-      } finally {
-        if (append) setLoadingMore(false);
-        else setLoading(false);
-      }
-    },
-    [handleUnauthorized, housing],
-  );
-
-  useEffect(() => {
-    fetchPage(0, false);
-  }, [fetchPage]);
-
-  useEffect(
-    () => () => {
-      if (toastTimer.current) clearTimeout(toastTimer.current);
-    },
-    [],
-  );
-
-  const handleResolved = useCallback((appealId: number, message: string) => {
-    // The server's open set shrank by one — remove the card and pull the paging
-    // offset back in step so the next "Load more" doesn't skip an appeal.
-    setAppeals((prev) => prev.filter((a) => a.appeal_id !== appealId));
-    setOffset((o) => Math.max(0, o - 1));
-    setExpanded((prev) => {
-      if (!prev.has(appealId)) return prev;
-      const next = new Set(prev);
-      next.delete(appealId);
-      return next;
-    });
-    setToast(message);
-    if (toastTimer.current) clearTimeout(toastTimer.current);
-    toastTimer.current = setTimeout(() => setToast(null), 4000);
-  }, []);
-
-  const toggleExpand = useCallback((appealId: number) => {
-    setExpanded((prev) => {
-      const next = new Set(prev);
-      if (next.has(appealId)) next.delete(appealId);
-      else next.add(appealId);
-      return next;
-    });
-  }, []);
-
-  const autoCount = appeals.filter((a) => a.source === "auto").length;
-  const manualCount = appeals.filter((a) => a.source === "manual").length;
-
-  return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Appeals</h1>
-        <p className="mt-1 text-sm text-slate-600">
-          {housing
-            ? "Owner appeals against restricted Housing listings, oldest first."
-            : "Seller appeals against restricted listings, oldest first."}{" "}
-          <span className="font-medium">Uphold</span> reinstates the listing;{" "}
-          <span className="font-medium">Decline</span> keeps it restricted and the seller can&apos;t
-          appeal again.
-        </p>
-      </div>
-
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-        <KpiCard
-          label="Open appeals"
-          total={hasMore ? `${appeals.length}+` : appeals.length}
-          loading={loading}
-        />
-        {!housing && (
-          <KpiCard
-            label="Community (auto)"
-            total={hasMore ? `${autoCount}+` : autoCount}
-            loading={loading}
-          />
-        )}
-        {!housing && (
-          <KpiCard
-            label="Manual"
-            total={hasMore ? `${manualCount}+` : manualCount}
-            loading={loading}
-          />
-        )}
-      </div>
-
-      {toast && (
-        <div className="rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-2 text-sm text-emerald-800">
-          {toast}
-        </div>
-      )}
-
-      {error && (
-        <div className="rounded-xl border border-rose-300 bg-rose-50 px-4 py-2 text-sm text-rose-700">
-          {error}
-        </div>
-      )}
-
-      {loading ? (
-        <div className="space-y-4">
-          {[...Array(3)].map((_, i) => (
-            <div key={i} className="h-20 animate-pulse rounded-xl bg-slate-100" />
-          ))}
-        </div>
-      ) : unauthorized ? null : appeals.length === 0 && !error ? (
-        <div className="flex flex-col items-center justify-center rounded-xl border border-slate-200 bg-white py-16 text-center shadow-sm">
-          <div className="mb-3 text-4xl">🎉</div>
-          <p className="text-sm text-slate-600">No open appeals.</p>
-        </div>
-      ) : (
-        <div className="space-y-3">
-          {appeals.map((appeal) => (
-            <AppealCard
-              key={appeal.appeal_id}
-              appeal={appeal}
-              isOpen={expanded.has(appeal.appeal_id)}
-              onToggle={() => toggleExpand(appeal.appeal_id)}
-              onResolved={handleResolved}
-              onUnauthorized={handleUnauthorized}
-            />
-          ))}
-          {hasMore && (
-            <div className="flex justify-center pt-2">
-              <button
-                type="button"
-                onClick={() => fetchPage(offset, true)}
-                disabled={loadingMore}
-                className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"
-              >
-                {loadingMore ? "Loading…" : "Load more"}
-              </button>
-            </div>
-          )}
-        </div>
-      )}
-    </div>
-  );
-}
-
-function AppealCard({
+export function ListingAppealCard({
   appeal,
   isOpen,
   onToggle,
@@ -384,7 +161,10 @@ function AppealCard({
           <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
             {housingId ? (
               <>
-                <a href={moderationHref(housingId)} className="text-sky-700 underline">
+                <a
+                  href={moderationHref(housingId)}
+                  className="rounded-md bg-sky-50 px-2 py-1 text-sky-800"
+                >
                   Open in Listing moderation
                 </a>
                 {appeal.listing && (
@@ -441,11 +221,7 @@ function AppealCard({
                       className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"
                     >
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="rounded-full bg-rose-100 px-2 py-0.5 text-xs font-medium text-rose-700">
-                          {housingId && r.reason
-                            ? housingReasonLabel(r.reason)
-                            : humanize(r.reason)}
-                        </span>
+                        {r.reason && <ReasonChip code={r.reason} source="post" />}
                         {r.reported_at && (
                           <span className="text-xs text-slate-400">
                             {formatDateTime(r.reported_at)}

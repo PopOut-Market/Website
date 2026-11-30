@@ -168,13 +168,19 @@ export function mapRpcError(error: RpcError, fallback = "Action failed."): strin
 const AUD = new Intl.NumberFormat("en-AU", { style: "currency", currency: "AUD" });
 
 export function formatAudCents(cents: number | null | undefined): string {
-  return cents == null ? "—" : AUD.format(cents / 100);
+  return cents == null ? "—" : cents === 0 ? "Free" : AUD.format(cents / 100);
 }
 
 export function formatDateTime(iso: string | null | undefined): string {
   if (!iso) return "";
   const t = new Date(iso).getTime();
-  return Number.isFinite(t) ? new Date(t).toLocaleString() : "";
+  return Number.isFinite(t)
+    ? new Date(t).toLocaleString("en-AU", {
+        dateStyle: "medium",
+        timeStyle: "short",
+        timeZone: "Australia/Melbourne",
+      })
+    : "";
 }
 
 /** "scam_fraud" / "fake item" -> "Scam fraud" / "Fake item" (for free-text report reasons). */

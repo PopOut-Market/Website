@@ -126,7 +126,7 @@ export function AppealsQueue({ onAccessEnded }: { onAccessEnded: () => void }) {
             </Notice>
           )}
           {rows.map((row) => (
-            <AppealCard
+            <CommunityAppealCard
               key={row.appeal_id}
               row={row}
               onAccessEnded={onAccessEnded}
@@ -154,7 +154,7 @@ export function AppealsQueue({ onAccessEnded }: { onAccessEnded: () => void }) {
   );
 }
 
-function AppealCard({
+export function CommunityAppealCard({
   row,
   onAccessEnded,
   onResolved,
