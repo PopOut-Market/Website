@@ -1,4 +1,5 @@
 "use client";
+import { ReasonChip } from "@/components/admin/reason-chip";
 import { FilterPills } from "@/components/admin/filter-pills";
 
 import Image from "next/image";
@@ -170,7 +171,14 @@ export default function Reports() {
                 pick("");
               }}
             >
-              <strong>{x.title || x.reason}</strong>
+              <strong>
+                {x.title || (
+                  <ReasonChip
+                    code={x.reason}
+                    source={x.domain === "Community" ? "Community" : "post"}
+                  />
+                )}
+              </strong>
               <p>
                 {x.domain} · {x.target_kind} · {fmt(x.created_at)}
               </p>
@@ -181,7 +189,11 @@ export default function Reports() {
           <article className={panel}>
             <h2>{r.title || r.target_kind}</h2>
             <p>
-              {r.reason} · {r.status}
+              <ReasonChip
+                code={r.reason}
+                source={r.domain === "Community" ? "Community" : "post"}
+              />{" "}
+              · {r.status}
             </p>
             <p className="whitespace-pre-wrap">{r.details || r.body}</p>
             {r.domain === "Housing" && r.target_id && (

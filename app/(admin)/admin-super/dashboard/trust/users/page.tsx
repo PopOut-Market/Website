@@ -1,4 +1,5 @@
 "use client";
+import { ReasonChip } from "@/components/admin/reason-chip";
 import { FilterPills } from "@/components/admin/filter-pills";
 
 import Link from "next/link";
@@ -352,7 +353,9 @@ function UserRow({
                     <span className="rounded bg-slate-100 px-1.5 py-0.5 text-xs font-medium text-slate-600">
                       {r.kind === "post" ? "on a post" : "on the user"}
                     </span>
-                    <span className="text-slate-700">{r.reason}</span>
+                    <span className="text-slate-700">
+                      <ReasonChip code={r.reason} source={r.kind} />
+                    </span>
                     <ReportStatusBadge status={r.status} />
                     <span className="ml-auto text-xs text-slate-400">{fmtDate(r.createdAt)}</span>
                   </li>

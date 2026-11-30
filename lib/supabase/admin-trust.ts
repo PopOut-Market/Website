@@ -25,6 +25,8 @@ export async function trustWrite(op: string, body: Record<string, string>) {
 }
 
 export type CaseRow = {
+  reporter_name?: string | null;
+  subject_name?: string | null;
   case_key: string;
   category: string;
   reasons: string[];
@@ -77,6 +79,7 @@ export type CaseDetail = CaseRow & {
   appointments: Appointment[];
 };
 export type Change = {
+  reasons?: string[];
   id: number;
   subject_id: string;
   nickname: string | null;

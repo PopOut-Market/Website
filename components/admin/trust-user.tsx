@@ -1,4 +1,5 @@
 "use client";
+import { ReasonChips } from "@/components/admin/reason-chip";
 import { useEffect, useState } from "react";
 import {
   button,
@@ -18,9 +19,16 @@ import { CaseView } from "./trust-cases";
 function UserChats({ id }: { id: string }) {
   const [thread, open] = useState(""),
     [offset, page] = useState(0),
-    [rows, set] = useState<{ id: string; content?: string; photo?: string; created_at: string }[]>(
-      [],
-    ),
+    [rows, set] = useState<
+      {
+        id: string;
+        sender_id?: string;
+        nickname?: string;
+        content?: string;
+        photo?: string;
+        created_at: string;
+      }[]
+    >([]),
     [err, fail] = useState("");
   useEffect(() => {
     const a = new AbortController();
@@ -55,7 +63,18 @@ function UserChats({ id }: { id: string }) {
       {err ||
         rows.map((r) =>
           thread ? (
-            <p key={r.id}>
+            <div
+              key={r.id}
+              className={
+                "w-fit max-w-[85%] rounded-xl px-3 py-2 text-sm " +
+                (!r.sender_id
+                  ? "mx-auto"
+                  : r.sender_id === id
+                    ? "ml-auto bg-blue-50"
+                    : "mr-auto bg-slate-100")
+              }
+            >
+              <strong>{r.nickname || (r.sender_id ? "Unknown user" : "System")}</strong> ·{" "}
               {fmt(r.created_at)} ·{" "}
               {r.photo ? (
                 <a href={r.photo} target="_blank" rel="noreferrer">
@@ -64,7 +83,7 @@ function UserChats({ id }: { id: string }) {
               ) : (
                 r.content
               )}
-            </p>
+            </div>
           ) : (
             <button
               className={button}
@@ -204,7 +223,8 @@ export function TrustUser({ id, fromCase }: { id: string; fromCase?: string }) {
                 className="block rounded-lg bg-slate-50 px-3 py-2 text-left text-sm font-medium hover:bg-slate-100"
                 onClick={() => choose(c.case_key)}
               >
-                {c.direction} · {c.category} · {c.reasons.join(", ")} · {fmt(c.created_at)}
+                {c.direction} · {c.category} · <ReasonChips codes={c.reasons} source={c.case_key} />{" "}
+                · {fmt(c.created_at)}
               </button>
             ))}
           </section>

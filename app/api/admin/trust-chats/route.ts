@@ -38,7 +38,9 @@ export async function GET(req: Request) {
   if (!r.data.length) return NextResponse.json({ error: "Chat unavailable" }, { status: 404 });
   const m = await db
     .from("messages")
-    .select("id,sender_id,message_type,content,image_path,created_at")
+    .select(
+      "id,sender_id,message_type,content,image_path,created_at,author:profiles!messages_sender_id_fkey(nickname)",
+    )
     .eq("conversation_id", thread)
     .order("created_at")
     .order("id")
@@ -53,7 +55,11 @@ export async function GET(req: Request) {
   if (signed?.error) return NextResponse.json({ error: "Unable to load photos" }, { status: 502 });
   const urls = new Map(signed?.data?.map((x) => [x.path, x.signedUrl]));
   return NextResponse.json(
-    m.data.map(({ image_path, ...msg }) => ({ ...msg, photo: urls.get(image_path) || null })),
+    m.data.map(({ image_path, author, ...msg }) => ({
+      ...msg,
+      nickname: (Array.isArray(author) ? author[0] : author)?.nickname,
+      photo: urls.get(image_path) || null,
+    })),
     { headers: { "Cache-Control": "private, no-store" } },
   );
 }

@@ -1,4 +1,5 @@
 "use client";
+import { ReasonChip } from "./reason-chip";
 
 import {
   housingApi,
@@ -12,7 +13,6 @@ import {
 import { getAdminAuthBrowserClient } from "@/lib/supabase/admin-auth-browser-client";
 import {
   formatDateTime,
-  humanize,
   isNotAuthorized,
   mapRpcError,
   reasonLabel,
@@ -221,11 +221,7 @@ export function ListingAppealCard({
                       className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"
                     >
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="rounded-full bg-rose-100 px-2 py-0.5 text-xs font-medium text-rose-700">
-                          {housingId && r.reason
-                            ? housingReasonLabel(r.reason)
-                            : humanize(r.reason)}
-                        </span>
+                        {r.reason && <ReasonChip code={r.reason} source="post" />}
                         {r.reported_at && (
                           <span className="text-xs text-slate-400">
                             {formatDateTime(r.reported_at)}

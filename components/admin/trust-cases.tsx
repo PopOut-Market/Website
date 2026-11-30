@@ -1,5 +1,6 @@
 "use client";
 import { FilterPills } from "./filter-pills";
+import { ReasonChip, ReasonChips, seriousReason } from "./reason-chip";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -40,7 +41,8 @@ function Person({ p, label }: { p: Party | null; label: string }) {
               ? "None yet"
               : p.past.map((v) => (
                   <p key={v.id}>
-                    {fmt(v.decided_at)} · {v.direction} · {v.reason} · {v.evidence}
+                    {fmt(v.decided_at)} · {v.direction} · <ReasonChip code={v.reason} /> ·{" "}
+                    {v.evidence}
                     {v.voided_at ? " · voided" : ""}
                   </p>
                 ))}
@@ -100,37 +102,50 @@ function Chat({ detail }: { detail: CaseDetail }) {
               page(0);
             }}
           />
-          {rows.map((r) => (
-            <div className="border-t py-2 text-sm" key={r.id}>
-              <strong>
-                {r.sender_id === detail.reporter?.id
-                  ? "Reporter"
-                  : r.sender_id === detail.subject?.id
-                    ? "Reported user"
-                    : "System"}
-              </strong>{" "}
-              · {fmt(r.created_at)}
-              {r.message_type === "image" ? (
-                r.photo ? (
-                  <a href={r.photo} target="_blank" rel="noreferrer">
-                    <Image
-                      unoptimized
-                      width={240}
-                      height={160}
-                      loading="lazy"
-                      className="max-h-48 rounded"
-                      src={r.photo}
-                      alt="Chat attachment"
-                    />
-                  </a>
+          {rows.map((r) => {
+            const reporter = r.sender_id != null && r.sender_id === detail.reporter?.id;
+            const subject = r.sender_id != null && r.sender_id === detail.subject?.id;
+            const name = reporter
+              ? detail.reporter?.nickname || "Reporter"
+              : subject
+                ? detail.subject?.nickname || "Reported user"
+                : "System";
+            return (
+              <div
+                key={r.id}
+                className={
+                  "w-fit max-w-[85%] rounded-xl px-3 py-2 text-sm " +
+                  (reporter
+                    ? "mr-auto bg-slate-100"
+                    : subject
+                      ? "ml-auto bg-blue-50"
+                      : "mx-auto bg-white text-slate-500")
+                }
+              >
+                <strong>{name}</strong>{" "}
+                <span className="text-xs text-slate-500">{fmt(r.created_at)}</span>
+                {r.message_type === "image" ? (
+                  r.photo ? (
+                    <a href={r.photo} target="_blank" rel="noreferrer">
+                      <Image
+                        unoptimized
+                        width={240}
+                        height={160}
+                        loading="lazy"
+                        className="max-h-48 rounded"
+                        src={r.photo}
+                        alt="Chat attachment"
+                      />
+                    </a>
+                  ) : (
+                    <p>Photo unavailable</p>
+                  )
                 ) : (
-                  <p>Photo unavailable</p>
-                )
-              ) : (
-                <p className="whitespace-pre-wrap">{r.content}</p>
-              )}
-            </div>
-          ))}
+                  <p className="whitespace-pre-wrap">{r.content}</p>
+                )}
+              </div>
+            );
+          })}
           <div className="flex gap-2">
             <button className={button} disabled={!offset} onClick={() => page(offset - 50)}>
               Previous
@@ -174,9 +189,7 @@ export function CaseView({ caseKey, onChange }: { caseKey: string; onChange: () 
   }, [caseKey, rev]);
   if (!d) return <p role="status">{err || "Loading case…"}</p>;
   const subjective = ["turned_up_late", "rude_or_pushy"].includes(d.tag || "");
-  const severe = ["threats_harassment", "sexual_discrimination", "scam_fraud"].includes(
-    d.tag || "",
-  );
+  const severe = seriousReason(d.tag || "");
   async function decide(outcome: string) {
     if (!d || busy) return;
     lock(true);
@@ -212,9 +225,60 @@ export function CaseView({ caseKey, onChange }: { caseKey: string; onChange: () 
       </div>
       <section className={panel}>
         <p>
-          {fmt(d.created_at)} · {d.reasons.join(", ") || "No recorded reason"}
+          {fmt(d.created_at)} ·{" "}
+          {d.reasons.length ? (
+            <ReasonChips codes={d.reasons} source={d.case_key} />
+          ) : (
+            "No recorded reason"
+          )}
         </p>
         <p className="whitespace-pre-wrap">{d.note || "No private note"}</p>
+      </section>
+      <section className={panel}>
+        <h3>Appointment timeline</h3>
+        {!d.appointments.length && <p>No linked appointment</p>}
+        {d.appointments.map((a) => (
+          <div key={a.id} className="border-t py-2">
+            <p>
+              Scheduled {fmt(a.scheduled_at)} · {a.status}
+            </p>
+            <p>
+              Proposed by {who(a.proposer_id)} · {fmt(a.proposed_at)}
+            </p>
+            {a.accepted_at && (
+              <p>
+                Accepted by {who(a.recipient_id)} · {fmt(a.accepted_at)}
+              </p>
+            )}
+            {a.declined_at && (
+              <p>
+                Declined by {who(a.recipient_id)} · {fmt(a.declined_at)}
+              </p>
+            )}
+            {a.cancelled_at && (
+              <p>
+                Cancelled by {who(a.cancelled_by)} · {fmt(a.cancelled_at)}
+              </p>
+            )}
+            {[d.reporter, d.subject].filter(Boolean).map((p) => (
+              <p key={p.id}>
+                {who(p.id)} ·{" "}
+                {a.arrivals
+                  .filter((z) => z.user_id === p.id)
+                  .map(
+                    (z) =>
+                      fmt(z.checked_at) +
+                      (z.accuracy_m === null ? "" : " (±" + z.accuracy_m + " m)"),
+                  )
+                  .join(", ") || "No check-in record"}
+              </p>
+            ))}
+          </div>
+        ))}
+      </section>
+      <Chat detail={d} />
+      <section className={panel}>
+        <h3 className="font-semibold">Verdict</h3>
         {d.state === "archive" ? (
           <strong>Before 3.2.0 — not scored</strong>
         ) : d.state === "judged" ? (
@@ -266,7 +330,20 @@ export function CaseView({ caseKey, onChange }: { caseKey: string; onChange: () 
                   ]
                 : [["dismiss", "Dismiss"]]
               ).map(([v, l]) => (
-                <button key={v} className={button} disabled={busy} onClick={() => decide(v)}>
+                <button
+                  key={v}
+                  className={
+                    v === "confirmed"
+                      ? "rounded-lg bg-red-700 px-4 py-2 text-sm font-semibold text-white hover:bg-red-800 disabled:opacity-50"
+                      : v === "false"
+                        ? "rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-50"
+                        : v === "unconfirmed"
+                          ? "rounded-lg bg-slate-700 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-50"
+                          : button
+                  }
+                  disabled={busy}
+                  onClick={() => decide(v)}
+                >
                   {l}
                 </button>
               ))}
@@ -283,53 +360,20 @@ export function CaseView({ caseKey, onChange }: { caseKey: string; onChange: () 
         )}
         {err && <p role="alert">{err}</p>}
       </section>
-      <section className={panel}>
-        <h3>Appointment timeline</h3>
-        {!d.appointments.length && <p>No linked appointment</p>}
-        {d.appointments.map((a) => (
-          <div key={a.id} className="border-t py-2">
-            <p>
-              Scheduled {fmt(a.scheduled_at)} · {a.status}
-            </p>
-            <p>
-              Proposed by {who(a.proposer_id)} · {fmt(a.proposed_at)}
-            </p>
-            {a.accepted_at && (
-              <p>
-                Accepted by {who(a.recipient_id)} · {fmt(a.accepted_at)}
-              </p>
-            )}
-            {a.declined_at && (
-              <p>
-                Declined by {who(a.recipient_id)} · {fmt(a.declined_at)}
-              </p>
-            )}
-            {a.cancelled_at && (
-              <p>
-                Cancelled by {who(a.cancelled_by)} · {fmt(a.cancelled_at)}
-              </p>
-            )}
-            {[d.reporter, d.subject].filter(Boolean).map((p) => (
-              <p key={p.id}>
-                {who(p.id)} ·{" "}
-                {a.arrivals
-                  .filter((z) => z.user_id === p.id)
-                  .map(
-                    (z) =>
-                      fmt(z.checked_at) +
-                      (z.accuracy_m === null ? "" : " (±" + z.accuracy_m + " m)"),
-                  )
-                  .join(", ") || "No check-in record"}
-              </p>
-            ))}
-          </div>
-        ))}
-      </section>
-      <Chat detail={d} />
     </article>
   );
 }
+function remaining(due: string, now: number) {
+  const ms = Date.parse(due) - now;
+  const minutes = Math.ceil(Math.abs(ms) / 60000);
+  return Math.floor(minutes / 60) + "h " + (minutes % 60) + "m " + (ms < 0 ? "overdue" : "left");
+}
 export function TrustCases() {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const t = setInterval(() => setNow(Date.now()), 30000);
+    return () => clearInterval(t);
+  }, []);
   const [state, filter] = useState("waiting"),
     [category, kind] = useState("all"),
     [offset, page] = useState(0),
@@ -392,29 +436,54 @@ export function TrustCases() {
           {loading ? "Loading…" : error || (!rows.length ? "None yet" : "")}
           {rows.map((r) => (
             <button
-              className="block w-full border-t py-2 text-left"
+              aria-pressed={selected === r.case_key}
+              className="block w-full space-y-2 rounded-lg border border-slate-200 p-3 text-left hover:bg-slate-50 aria-pressed:border-sky-600 aria-pressed:bg-sky-50 aria-pressed:ring-1 aria-pressed:ring-sky-600"
               onClick={() => choose(r.case_key)}
               key={r.case_key}
             >
-              <strong>{r.reasons.join(", ") || "No recorded reason"}</strong>
-              <br />
-              {fmt(r.created_at)} · {r.category}
+              <span className="block font-semibold">
+                {r.reporter_name || "Unknown reporter"} → {r.subject_name || "Unknown user"}
+              </span>
+              {r.reasons.length ? (
+                <ReasonChips codes={r.reasons} source={r.case_key} />
+              ) : (
+                "No recorded reason"
+              )}
+              <span className="block text-xs text-slate-600">
+                {fmt(r.created_at)}
+                {r.state === "waiting" && (
+                  <>
+                    {" "}
+                    · <strong>{remaining(r.due_at, now)}</strong>
+                  </>
+                )}
+              </span>
             </button>
           ))}
           <div className="flex gap-2">
-            <button className={button} disabled={!offset} onClick={() => page(offset - 50)}>
+            <button
+              className={button}
+              disabled={!offset}
+              onClick={() => {
+                choose("");
+                page(offset - 50);
+              }}
+            >
               Previous
             </button>
             <button
               className={button}
               disabled={rows.length < 50}
-              onClick={() => page(offset + 50)}
+              onClick={() => {
+                choose("");
+                page(offset + 50);
+              }}
             >
               Next
             </button>
           </div>
         </section>
-        {selected && (
+        {rows.some((row) => row.case_key === selected) && (
           <CaseView key={selected} caseKey={selected} onChange={() => reload((n) => n + 1)} />
         )}
       </div>

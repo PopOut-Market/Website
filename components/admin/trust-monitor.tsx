@@ -1,4 +1,5 @@
 "use client";
+import { ReasonChips } from "@/components/admin/reason-chip";
 import { useEffect, useState } from "react";
 import { trustRead, fmt, panel, type Monitor, type Change } from "@/lib/supabase/admin-trust";
 import Link from "next/link";
@@ -34,7 +35,10 @@ export function ChangeTable({ rows }: { rows: Change[] }) {
                 {r.delta > 0 ? "+" : ""}
                 {r.delta}
               </td>
-              <td>{r.cause.replaceAll("_", " ")}</td>
+              <td>
+                {r.cause.replaceAll("_", " ")}{" "}
+                {r.reasons?.length ? <ReasonChips codes={r.reasons} /> : null}
+              </td>
               <td>{fmt(r.applied_at)}</td>
             </tr>
           ))}
