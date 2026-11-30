@@ -48,7 +48,8 @@ export async function paidCountsByOwner(
 
   if (countErr) return { ok: false, error: countErr.message || "(empty)" };
 
-  const total = count ?? 0;
+  if (count === null) return { ok: false, error: "Reward count unavailable" };
+  const total = count;
   const counts: Record<string, number> = {};
   if (total === 0) return { ok: true, data: { counts, total: 0, sellers: 0 } };
 
@@ -58,6 +59,7 @@ export async function paidCountsByOwner(
       .from("reward_listing_claims")
       .select("owner_id")
       .eq("status", "approved")
+      .order("id")
       .range(collected, collected + PAGE - 1);
 
     if (error) return { ok: false, error: error.message || "(empty)" };
@@ -75,5 +77,6 @@ export async function paidCountsByOwner(
     collected += rows.length;
   }
 
+  if (collected !== total) return { ok: false, error: "Incomplete reward counts" };
   return { ok: true, data: { counts, total, sellers: Object.keys(counts).length } };
 }

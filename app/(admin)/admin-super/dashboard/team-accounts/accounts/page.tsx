@@ -44,6 +44,15 @@ export default function AccountsPage() {
       .finally(() => setLoading(false));
   }, []);
 
+  if (error)
+    return (
+      <p
+        role="alert"
+        className="rounded-xl border border-rose-300 bg-rose-50 px-4 py-2 text-sm text-rose-700"
+      >
+        {error}
+      </p>
+    );
   return (
     <div className="space-y-6">
       <div>
@@ -52,12 +61,6 @@ export default function AccountsPage() {
           Posts and recently-received messages for your operator accounts.
         </p>
       </div>
-
-      {error && (
-        <div className="rounded-xl border border-rose-300 bg-rose-50 px-4 py-2 text-sm text-rose-700">
-          {error}
-        </div>
-      )}
 
       {loading ? (
         <div className="space-y-4">

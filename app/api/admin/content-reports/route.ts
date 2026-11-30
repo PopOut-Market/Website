@@ -55,6 +55,8 @@ async function handle(req: Request, write: boolean) {
   const signed = paths.length
     ? await storage.from("community_moderation_evidence").createSignedUrls(paths, 120)
     : null;
+  if (signed?.error || signed?.data?.some((item) => item.error || !item.signedUrl))
+    return reply({ error: "Unable to load evidence photos" }, 502);
   const urls = new Map(signed?.data?.map((item) => [item.path, item.signedUrl]));
   return reply(
     rows.map(({ snapshot_photos, ...row }) => ({

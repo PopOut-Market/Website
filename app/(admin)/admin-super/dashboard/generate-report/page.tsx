@@ -3,7 +3,7 @@
 import { adminApiFetch } from "@/lib/supabase/admin-fetch";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import {
   Area,
   AreaChart,
@@ -57,11 +57,11 @@ const STATUS_COLORS = [
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 function fmtDate(d: Date): string {
-  return `${String(d.getDate()).padStart(2, "0")}/${MONTHS[d.getMonth()]}/${d.getFullYear()}`;
+  return `${String(d.getUTCDate()).padStart(2, "0")}/${MONTHS[d.getUTCMonth()]}/${d.getUTCFullYear()}`;
 }
 
 function fmtDateShort(d: Date): string {
-  return `${String(d.getDate()).padStart(2, "0")} ${MONTHS[d.getMonth()]}`;
+  return `${String(d.getUTCDate()).padStart(2, "0")} ${MONTHS[d.getUTCMonth()]}`;
 }
 
 function typeLabel(t: ReportType): string {
@@ -76,17 +76,19 @@ function buildPeriods(
   const periods: { label: string; start: string; end: string }[] = [];
   const cursor = new Date(start);
 
-  while (cursor < end) {
+  while (cursor <= end) {
     const pStart = new Date(cursor);
     let pEnd: Date;
 
     if (type === "weekly") {
       pEnd = new Date(cursor);
-      pEnd.setDate(pEnd.getDate() + 6);
+      pEnd.setUTCDate(pEnd.getUTCDate() + 6);
     } else if (type === "monthly") {
-      pEnd = new Date(cursor.getFullYear(), cursor.getMonth() + 1, 0);
+      pEnd = new Date(Date.UTC(cursor.getUTCFullYear(), cursor.getUTCMonth() + 1, 0));
     } else {
-      pEnd = new Date(cursor.getFullYear(), cursor.getMonth() + 3, 0);
+      pEnd = new Date(
+        Date.UTC(cursor.getUTCFullYear(), (Math.floor(cursor.getUTCMonth() / 3) + 1) * 3, 0),
+      );
     }
 
     if (pEnd > end) pEnd = new Date(end);
@@ -95,8 +97,8 @@ function buildPeriods(
       type === "weekly"
         ? `${fmtDateShort(pStart)} – ${fmtDateShort(pEnd)}`
         : type === "monthly"
-          ? `${MONTHS[pStart.getMonth()]} ${pStart.getFullYear()}`
-          : `Q${Math.floor(pStart.getMonth() / 3) + 1} ${pStart.getFullYear()}`;
+          ? `${MONTHS[pStart.getUTCMonth()]} ${pStart.getUTCFullYear()}`
+          : `Q${Math.floor(pStart.getUTCMonth() / 3) + 1} ${pStart.getUTCFullYear()}`;
 
     periods.push({
       label,
@@ -104,15 +106,8 @@ function buildPeriods(
       end: pEnd.toISOString().slice(0, 10),
     });
 
-    if (type === "weekly") {
-      cursor.setDate(cursor.getDate() + 7);
-    } else if (type === "monthly") {
-      cursor.setMonth(cursor.getMonth() + 1);
-      cursor.setDate(1);
-    } else {
-      cursor.setMonth(cursor.getMonth() + 3);
-      cursor.setDate(1);
-    }
+    cursor.setTime(pEnd.getTime());
+    cursor.setUTCDate(cursor.getUTCDate() + 1);
   }
 
   return periods;
@@ -169,24 +164,28 @@ async function fetchReportData(
   );
 
   if (!res.ok) {
-    console.warn("[Report] API route failed, status", res.status);
-    return {
-      periods: buckets,
-      totalPosts: 0,
-      totalLikes: 0,
-      totalDealResults: 0,
-      totalNewUsers: 0,
-      totalMessages: 0,
-      statusDist: [],
-    };
+    throw new Error("Could not load the report. Refresh the page to try again.");
   }
 
   const raw = await res.json();
 
+  if (
+    ![
+      raw.posts,
+      raw.interests,
+      raw.transactions,
+      raw.profiles,
+      raw.allPostStatuses,
+      raw.messages,
+    ].every(Array.isArray)
+  ) {
+    throw new Error("Incomplete report response.");
+  }
+
   const posts: { created_at?: string }[] = raw.posts ?? [];
   const interests: { created_at?: string }[] = raw.interests ?? [];
   const transactions: { sold_at?: string }[] = raw.transactions ?? [];
-  const profiles: { suburb_verified_at?: string }[] = raw.profiles ?? [];
+  const profiles: { created_at?: string }[] = raw.profiles ?? [];
   const allPostStatuses: { status?: string }[] = raw.allPostStatuses ?? [];
   const messagesRows: { created_at?: string }[] = raw.messages ?? [];
 
@@ -200,7 +199,7 @@ async function fetchReportData(
     if (r.sold_at) assignToBucket(r.sold_at, "dealResults");
   });
   profiles.forEach((r) => {
-    if (r.suburb_verified_at) assignToBucket(r.suburb_verified_at, "newUsers");
+    if (r.created_at) assignToBucket(r.created_at, "newUsers");
   });
   messagesRows.forEach((r) => {
     if (r.created_at) assignToBucket(r.created_at, "messages");
@@ -211,26 +210,13 @@ async function fetchReportData(
     if (p.status) statusCounts[p.status] = (statusCounts[p.status] ?? 0) + 1;
   });
 
-  let totalMessages = 0;
-  for (const b of buckets) {
-    totalMessages += b.messages;
-  }
-
-  if (totalMessages === 0 && raw.msgCountFallback != null && raw.msgCountFallback > 0) {
-    totalMessages = raw.msgCountFallback;
-    const avg = Math.round(totalMessages / buckets.length);
-    buckets.forEach((b, i) => {
-      b.messages = i === buckets.length - 1 ? totalMessages - avg * (buckets.length - 1) : avg;
-    });
-  }
-
   return {
     periods: buckets,
     totalPosts: posts.length,
     totalLikes: interests.length,
     totalDealResults: transactions.length,
     totalNewUsers: profiles.length,
-    totalMessages,
+    totalMessages: messagesRows.length,
     statusDist: Object.entries(statusCounts).map(([name, value]) => ({ name, value })),
   };
 }
@@ -280,16 +266,26 @@ function ReportContent() {
   const startLabel = useMemo(() => fmtDate(new Date(startDate)), [startDate]);
   const endLabel = useMemo(() => fmtDate(new Date(endDate)), [endDate]);
 
-  const loadData = useCallback(async () => {
-    setLoading(true);
-    const result = await fetchReportData(startDate, endDate, type);
-    setData(result);
-    setLoading(false);
-  }, [startDate, endDate, type]);
-
+  const [error, setError] = useState(false);
   useEffect(() => {
-    loadData();
-  }, [loadData]);
+    let active = true;
+    setLoading(true);
+    setError(false);
+    setData(null);
+    fetchReportData(startDate, endDate, type)
+      .then((result) => {
+        if (active) setData(result);
+      })
+      .catch(() => {
+        if (active) setError(true);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [startDate, endDate, type]);
 
   async function handleExport() {
     setExporting(true);
@@ -322,7 +318,7 @@ function ReportContent() {
         <button
           type="button"
           onClick={handleExport}
-          disabled={loading || exporting}
+          disabled={!data || loading || exporting}
           className="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-800 disabled:opacity-50"
         >
           <svg
@@ -346,6 +342,8 @@ function ReportContent() {
         <div className="flex items-center justify-center py-32">
           <div className="h-8 w-8 animate-spin rounded-full border-4 border-slate-200 border-t-slate-700" />
         </div>
+      ) : error ? (
+        <p role="alert">Could not load the report. Refresh the page to try again.</p>
       ) : data ? (
         <div id="report-content" className="space-y-8 rounded-xl bg-white p-8">
           {/* Report Header */}
@@ -789,7 +787,7 @@ function KeyInsights({ data, type }: { data: ReportData; type: ReportType }) {
 
   if (data.totalNewUsers > 0 && n > 0) {
     insights.push(
-      `${data.totalNewUsers} new verified users joined, averaging ${(data.totalNewUsers / n).toFixed(1)} per ${periodName}.`,
+      `${data.totalNewUsers} new users joined, averaging ${(data.totalNewUsers / n).toFixed(1)} per ${periodName}.`,
     );
   }
 

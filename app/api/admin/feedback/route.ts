@@ -35,7 +35,11 @@ export async function GET(req: Request) {
   const todayISO = new Date();
   todayISO.setHours(0, 0, 0, 0);
 
-  const [{ count: total }, { count: today }, { data, error }] = await Promise.all([
+  const [
+    { count: total, error: totalError },
+    { count: today, error: todayError },
+    { data, error: rowsError },
+  ] = await Promise.all([
     sb.from("user_feedback").select("*", { count: "exact", head: true }),
     sb
       .from("user_feedback")
@@ -48,6 +52,7 @@ export async function GET(req: Request) {
       .limit(200),
   ]);
 
+  const error = totalError ?? todayError ?? rowsError;
   if (error) {
     return NextResponse.json({ error: `Query failed: ${error.message}` }, { status: 500 });
   }
@@ -58,7 +63,12 @@ export async function GET(req: Request) {
   const userIds = Array.from(new Set(records.map((r) => r.user_id).filter(Boolean) as string[]));
   const nameMap = new Map<string, string>();
   if (userIds.length > 0) {
-    const { data: profiles } = await sb.from("profiles").select("id, nickname").in("id", userIds);
+    const { data: profiles, error: profileError } = await sb
+      .from("profiles")
+      .select("id, nickname")
+      .in("id", userIds);
+    if (profileError)
+      return NextResponse.json({ error: "Unable to load feedback authors." }, { status: 500 });
     profiles?.forEach((p: { id: string; nickname: string | null }) =>
       nameMap.set(p.id, p.nickname ?? "Unknown"),
     );

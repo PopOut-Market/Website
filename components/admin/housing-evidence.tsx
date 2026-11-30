@@ -48,7 +48,8 @@ function HousingPhotos({ paths }: { paths: string[] }) {
         const { data, error } = await getAdminAuthBrowserClient()
           .storage.from("housing_upload_images")
           .createSignedUrls(paths, 60);
-        if (error) throw error;
+        if (error || data?.some((item) => item.error || !item.signedUrl))
+          throw new Error("Photo unavailable");
         if (active) {
           setPhotos((data ?? []).map((p) => p.signedUrl || null));
           setError("");

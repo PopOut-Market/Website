@@ -22,7 +22,8 @@ export async function fetchAllRows(
   for (let from = 0; ; from += PAGE_SIZE) {
     const { data, error } = await makeQuery().range(from, from + PAGE_SIZE - 1);
     if (error) return { data: all, error };
-    const rows = data ?? [];
+    if (!Array.isArray(data)) return { data: all, error: { message: "Invalid query response" } };
+    const rows = data;
     for (const r of rows) all.push(r);
     if (rows.length < PAGE_SIZE) break;
   }

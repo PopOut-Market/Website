@@ -125,6 +125,7 @@ export function UnifiedReview() {
     [busy, lock] = useState(false),
     [restrict, ask] = useState(false),
     [reason, pick] = useState(""),
+    [countsError, setCountsError] = useState(false),
     [counts, cap] = useState<Record<string, number> | null>(null);
   useEffect(() => {
     let live = true;
@@ -141,13 +142,18 @@ export function UnifiedReview() {
       .finally(() => {
         if (live) load(false);
       });
+    setCountsError(false);
+    cap(null);
     adminApiFetch("/api/admin/reward-approved-counts")
-      .then(async (r) => (r.ok ? (await r.json()).counts : null))
+      .then(async (r) => {
+        if (!r.ok) throw new Error("Reward counts unavailable");
+        return (await r.json()).counts;
+      })
       .then((c) => {
         if (live) cap(c);
       })
       .catch(() => {
-        if (live) cap(null);
+        if (live) setCountsError(true);
       });
     return () => {
       live = false;
@@ -180,6 +186,7 @@ export function UnifiedReview() {
     };
   }, [selectedDomain, selectedId, rev]);
   const evidence = home?.housing_listing_id === selectedId ? home : null;
+  const [authorError, setAuthorError] = useState(false);
   const [author, setAuthor] = useState<{
     key: string;
     nickname: string | null;
@@ -187,6 +194,7 @@ export function UnifiedReview() {
     posted: string;
   } | null>(null);
   useEffect(() => {
+    setAuthorError(false);
     const abort = new AbortController();
     if (selectedDomain && selectedId)
       adminApiFetch(
@@ -202,7 +210,10 @@ export function UnifiedReview() {
           if (!abort.signal.aborted) setAuthor({ ...data, key: selectedDomain + selectedId });
         })
         .catch(() => {
-          if (!abort.signal.aborted) setAuthor(null);
+          if (!abort.signal.aborted) {
+            setAuthor(null);
+            setAuthorError(true);
+          }
         });
     return () => abort.abort();
   }, [selectedDomain, selectedId]);
@@ -282,6 +293,8 @@ export function UnifiedReview() {
           </button>
         </p>
       )}
+      {countsError && <p role="alert">Could not load reward counts.</p>}
+      {authorError && <p role="alert">Could not load the author and Trust Meter.</p>}
       {notice && <p role="status">{notice}</p>}
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(16rem,1fr)_2fr]">
         <section className={panel + " max-h-[80vh] overflow-y-auto"}>

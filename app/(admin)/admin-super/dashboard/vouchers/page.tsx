@@ -56,6 +56,15 @@ export default function VouchersPage() {
 
   const products = data?.products ?? [];
 
+  if (error)
+    return (
+      <p
+        role="alert"
+        className="rounded-xl border border-rose-300 bg-rose-50 px-4 py-2 text-sm text-rose-700"
+      >
+        {error}
+      </p>
+    );
   return (
     <div className="space-y-6">
       <div>
@@ -65,12 +74,6 @@ export default function VouchersPage() {
           revealed them.
         </p>
       </div>
-
-      {error && (
-        <div className="rounded-xl border border-rose-300 bg-rose-50 px-4 py-2 text-sm text-rose-700">
-          {error}
-        </div>
-      )}
 
       {/* Overall roll-up across every product */}
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">

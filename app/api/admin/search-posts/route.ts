@@ -146,7 +146,11 @@ export async function GET(req: Request) {
       // Resolve nicknames for just this page's sellers.
       const ids = [...new Set(rows.map((r) => r.seller_id).filter((v): v is string => !!v))];
       if (ids.length > 0) {
-        const { data: profs } = await sb.from("profiles").select("id, nickname").in("id", ids);
+        const { data: profs, error: nameError } = await sb
+          .from("profiles")
+          .select("id, nickname")
+          .in("id", ids);
+        if (nameError) throw new Error(nameError.message);
         for (const p of (profs ?? []) as { id: string; nickname: string | null }[]) {
           nicknameById.set(p.id, p.nickname);
         }
