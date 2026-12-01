@@ -89,16 +89,23 @@
     padding: 10px;
   }
   & .sc {
-    background: var(--color-pop-canvas);
+    display: grid;
+    place-items: center;
+    container-type: size;
+    background: linear-gradient(#f9f9f9 80%, #f3f3f3 94%);
     border-radius: 38px;
-    padding: 16px;
+    padding: 8px;
     height: 100%;
     overflow: hidden;
   }
+  & .sc.housingScreen {
+    background: linear-gradient(#f3f3f3 82%, white 96%);
+  }
   & .sc > img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
+    /* Clip the poster outside the rounded app screen at the image's own bounds. */
+    width: min(100cqw, calc(100cqh * 568 / 1162));
+    height: auto;
+    border-radius: 14% / 7%;
     display: block;
   }
   & .ah {
@@ -546,7 +553,7 @@
     & .phone {
       top: 16px;
       width: 280px;
-      height: 480px;
+      height: 552px;
     }
     & .publisher {
       top: 168px;
