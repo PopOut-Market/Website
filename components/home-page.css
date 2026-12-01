@@ -480,14 +480,12 @@
     display: grid;
     align-content: start;
     gap: 12px;
-    background: var(--color-pop-canvas);
-    border-radius: var(--radius-pop-card);
-    padding: 32px 16px 16px;
+    background: var(--color-pop-surface);
+    border-radius: var(--radius-pop-control);
+    padding: 16px;
   }
   & .profile {
-    background: white;
-    border-radius: var(--radius-pop-card);
-    padding: 16px;
+    flex-wrap: wrap;
     font-size: 14px;
     line-height: 20px;
     text-align: left;

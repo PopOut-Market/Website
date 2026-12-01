@@ -186,24 +186,26 @@ export function HomePageContent({
         </div>
       </section>
       <section id="trust-meter" className="wh">
-        <div className="w trust">
-          <h2>
-            {h.trustStart} <em>{h.trustAccent}</em>
-          </h2>
-          <p>{h.trustBody}</p>
-          <div className="levels">
-            {[180, 426, 780].map((score, i) => (
-              <div className="level" key={score}>
-                <div className="profile">
-                  <span className="av" aria-hidden="true">
-                    {["😶", "🙂", "😄"][i]}
-                  </span>
-                  <b>{[h.nick, "Mia", "Jun"][i]}</b>
-                  <HomeTrustChip score={score} />
+        <div className="w">
+          <div className="big trust">
+            <h2>
+              {h.trustStart} <em>{h.trustAccent}</em>
+            </h2>
+            <p>{h.trustBody}</p>
+            <div className="levels">
+              {[180, 426, 780].map((score, i) => (
+                <div className="level" key={score}>
+                  <div className="profile">
+                    <span className="av" aria-hidden="true">
+                      {["😶", "🙂", "😄"][i]}
+                    </span>
+                    <b>{[h.nick, "Mia", "Jun"][i]}</b>
+                    <HomeTrustChip score={score} />
+                  </div>
+                  <div className="cap">{h.captions[i]}</div>
                 </div>
-                <div className="cap">{h.captions[i]}</div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </section>
