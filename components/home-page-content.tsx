@@ -222,10 +222,7 @@ export function HomePageContent({
       </section>
       <section className="w closing">
         <div className="band">
-          <div>
-            <h2>{h.close}</h2>
-            <p>{h.closeSub}</p>
-          </div>
+          <h2>{h.close}</h2>
           <StoreLinks />
         </div>
       </section>
