@@ -44,16 +44,15 @@
     gap: 8px;
   }
   & .stores a {
-    background: var(--color-pop-ink);
-    color: white;
-    border-radius: var(--radius-pop-control);
     display: inline-flex;
-    gap: 4px;
     align-items: center;
-    padding: 0 16px;
-    height: 48px;
-    font-weight: 600;
-    white-space: nowrap;
+    min-width: 0;
+    min-height: 48px;
+  }
+  & .stores img {
+    display: block;
+    max-width: 100%;
+    height: auto;
   }
   & .cities,
   & .meta,

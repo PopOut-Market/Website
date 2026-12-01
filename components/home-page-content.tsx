@@ -2,7 +2,12 @@
 import { Fragment, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { APP_STORE_URL, GOOGLE_PLAY_URL } from "@/lib/site-config";
+import {
+  APP_STORE_BADGE_SRC,
+  APP_STORE_URL,
+  GOOGLE_PLAY_BADGE_SRC,
+  GOOGLE_PLAY_URL,
+} from "@/lib/site-config";
 import { suburbDisplayName } from "@/lib/suburb-display";
 import type { FeedListing } from "@/lib/supabase/server-feed";
 import { useSiteShell } from "./site-chrome-context";
@@ -14,11 +19,26 @@ import "./home-page.css";
 // PopOut's secondhand, room share and Trust Meter homepage. Only the phone and
 // example profiles use demo people. Market and housing inventory are server-rendered.
 function StoreLinks() {
+  const { t } = useSiteShell();
   return (
     <div className="stores">
-      <a href={APP_STORE_URL}>App Store</a>
+      <a href={APP_STORE_URL}>
+        <Image
+          src={APP_STORE_BADGE_SRC + "#svgView(viewBox(0,0,119.664,40))"}
+          alt={t.appStoreAlt}
+          width={120}
+          height={40}
+          unoptimized
+        />
+      </a>
       <a href={GOOGLE_PLAY_URL}>
-        <span aria-hidden="true">▶ </span>Google Play
+        <Image
+          src={GOOGLE_PLAY_BADGE_SRC + "#svgView(viewBox(0,0,2999,890))"}
+          alt={t.googlePlayAlt}
+          width={135}
+          height={40}
+          unoptimized
+        />
       </a>
     </div>
   );

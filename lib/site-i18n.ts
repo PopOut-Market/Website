@@ -1494,7 +1494,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonFbCard3Body: "호주 휴대폰 번호와 한 번의 위치 확인",
     home: {
       heroStart: "중고거래도",
-      heroMiddle: "방 구하기도",
+      heroMiddle: "쉐어 구하기도",
       heroAccent: "우리 동네에서",
       secondhand: "중고거래",
       roomNav: "쉐어",
