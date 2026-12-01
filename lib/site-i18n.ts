@@ -1500,7 +1500,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       roomNav: "쉐어",
       roomTitle: "쉐어 & 렌트",
       download: "무료 다운로드",
-      cities: "지금 멜버른 · 시드니 · 브리즈번",
+      cities: "멜버른 · 시드니 · 브리즈번 오픈!",
       secondPoints: [
         "동네 인증을 마친 진짜 이웃들만 모여있어요",
         "노쇼하거나 매너없는 이웃은 신뢰도가 낮아져요",
