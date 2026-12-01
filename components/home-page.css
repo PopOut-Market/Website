@@ -86,17 +86,19 @@
     height: 560px;
     border-radius: 48px;
     background: var(--color-pop-ink);
-    padding: 16px;
+    padding: 10px;
   }
   & .sc {
     background: var(--color-pop-canvas);
-    border-radius: 32px;
+    border-radius: 38px;
+    padding: 16px;
     height: 100%;
     overflow: hidden;
   }
   & .sc > img {
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: contain;
     display: block;
   }
   & .ah {
@@ -321,6 +323,7 @@
     gap: 16px;
   }
   & .big {
+    min-width: 0;
     border-radius: var(--radius-pop-card);
     background: white;
     padding: 24px;
@@ -347,40 +350,86 @@
     color: var(--color-pop-brand);
     font-weight: 700;
   }
-  & .mini,
   & .levels {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
   }
+  & .mini {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 45%;
+    gap: 8px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    padding-bottom: 6px;
+    scrollbar-width: thin;
+  }
+  & #room-share .mini {
+    grid-auto-columns: 72%;
+  }
   & .mini li {
-    border-radius: var(--radius-pop-media);
+    min-width: 0;
+    scroll-snap-align: start;
+    border: 1px solid var(--color-pop-hairline);
+    border-radius: var(--radius-pop-control);
+    background: white;
     overflow: hidden;
-    background: var(--color-pop-canvas);
+  }
+  & .mini a {
+    display: block;
+  }
+  & .mini a:focus-visible {
+    outline-offset: -3px;
   }
   & .im {
-    height: 96px;
-    font-size: 32px;
+    aspect-ratio: 1;
+    background: var(--color-pop-canvas);
+  }
+  & #room-share .im {
+    aspect-ratio: 1.618;
   }
   & .im img {
     object-fit: cover;
   }
   & .tx {
-    padding: 8px 12px 12px;
-    overflow-wrap: anywhere;
+    padding: 8px;
   }
-  &:lang(ko) .tx,
-  &:lang(zh) .tx,
-  &:lang(ja) .tx {
-    overflow-wrap: normal;
-    padding-inline: 8px;
+  & .itemTitle {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    overflow-wrap: break-word;
+    min-height: 40px;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 600;
+    color: var(--color-pop-ink);
+  }
+  & .itemMeta {
+    margin-top: 4px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 6px;
   }
   & .tx b {
-    display: block;
-    white-space: nowrap;
     font-size: 16px;
     line-height: 24px;
     color: var(--color-pop-ink);
+  }
+  & #room-share .tx {
+    padding: 12px 16px;
+  }
+  & #room-share .tx b {
+    display: block;
+    font-size: 20px;
+    line-height: 28px;
+  }
+  & #room-share .tx small {
+    font-weight: 400;
   }
   & .marketLink {
     text-decoration: underline;

@@ -33,7 +33,7 @@ function ListingPhoto({ src }: { src: string | null }) {
           unoptimized={src.startsWith("/l/")}
           fill
           alt=""
-          sizes="(max-width:600px) 28vw, 150px"
+          sizes="(max-width:600px) 65vw, 300px"
           onError={() => setFailedSrc(src)}
         />
       ) : (
@@ -102,17 +102,21 @@ export function HomePageContent({
                   >
                     <ListingPhoto src={item.imageUrl} />
                     <div className="tx">
-                      <b>{item.priceLabel}</b>
-                      {item.titleParts.map((part, index) => (
-                        <Fragment key={index}>
-                          {index > 0 &&
-                            /^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(
-                              part,
-                            ) && <wbr />}
-                          {part}
-                        </Fragment>
-                      ))}
-                      {item.suburbName && ` · ${suburbDisplayName(item.suburbName)}`}
+                      <span className="itemTitle">
+                        {item.titleParts.map((part, index) => (
+                          <Fragment key={index}>
+                            {index > 0 &&
+                              /^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(
+                                part,
+                              ) && <wbr />}
+                            {part}
+                          </Fragment>
+                        ))}
+                      </span>
+                      <div className="itemMeta">
+                        <b>{item.priceLabel}</b>
+                        {item.suburbName && <span>{suburbDisplayName(item.suburbName)}</span>}
+                      </div>
                     </div>
                   </Link>
                 </li>
@@ -133,7 +137,7 @@ export function HomePageContent({
                     <div className="tx">
                       <b>
                         {room.price}
-                        {h.week}
+                        <small>{h.week}</small>
                       </b>
                       {suburbDisplayName(room.suburb)}
                     </div>
