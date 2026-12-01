@@ -1,0 +1,86 @@
+import { useId } from "react";
+import quokka from "./home-quokka.json";
+
+// Port of app-v2 TrustArtwork and TrustChip at the app's base font scale.
+const thresholds = [200, 300, 377, 462, 587, 700];
+function mix(from: string, to: string, fraction: number) {
+  const channel = (offset: number) => {
+    const a = parseInt(from.slice(offset, offset + 2), 16);
+    const b = parseInt(to.slice(offset, offset + 2), 16);
+    return Math.round(a + (b - a) * fraction);
+  };
+  return `rgb(${[1, 3, 5].map(channel).join(",")})`;
+}
+
+export function HomeTrustChip({ score }: { score: number }) {
+  const id = useId();
+  const low = score < 300;
+  const index = thresholds.findIndex((threshold) => score < threshold);
+  const level = quokka.levels[String(index < 0 ? 7 : index + 1) as keyof typeof quokka.levels];
+  const line = low ? "#8E949C" : "#F08A24";
+  const ink = low ? "#53565D" : "#5A3518";
+  const fills: Record<string, string> = {
+    line,
+    lineSoft: line,
+    ink,
+    inkSoft: ink,
+    paw: "#FFF6EA",
+    tongue: "#F6978E",
+    spark: "#F5B800",
+  };
+  const color = low
+    ? mix("#5C6672", "#9AA1AA", score / 299)
+    : mix("#EF9132", "#E65C00", Math.min(1, (score - 300) / 500));
+  function artwork(side: "back" | "front") {
+    const gradient = `${id}-${side}`;
+    return (
+      <svg
+        className={`q ${side}`}
+        aria-hidden="true"
+        width={quokka.viewBox[2] / quokka.unitsPerPoint}
+        height={quokka.viewBox[3] / quokka.unitsPerPoint}
+        viewBox={quokka.viewBox.join(" ")}
+        style={{ top: -quokka.pillTopY / quokka.unitsPerPoint }}
+      >
+        <defs>
+          <linearGradient
+            id={gradient}
+            gradientUnits="userSpaceOnUse"
+            x1="0"
+            x2="0"
+            y1={quokka.furGradient.y1}
+            y2={quokka.furGradient.y2}
+          >
+            <stop offset="0" stopColor={low ? "#FBFBFC" : "#FFFAF3"} />
+            <stop offset="1" stopColor={low ? "#ECEEF1" : "#FDEBD8"} />
+          </linearGradient>
+        </defs>
+        {level[side].map(({ role, p }, i) => (
+          <path
+            key={i}
+            d={quokka.paths[p as keyof typeof quokka.paths]}
+            fill={role === "fur" ? `url(#${gradient})` : fills[role]}
+            fillOpacity={role === "inkSoft" ? 0.35 : role === "lineSoft" ? 0.55 : 1}
+            fillRule="evenodd"
+          />
+        ))}
+      </svg>
+    );
+  }
+  return (
+    <span className="tc">
+      {artwork("back")}
+      <span className="tp" style={{ backgroundColor: low ? "#ECEEF1" : "#FDEBD8" }}>
+        <span className="tl">
+          Trust
+          <br />
+          Meter
+        </span>
+        <b className="ts" style={{ color }}>
+          {score}
+        </b>
+      </span>
+      {artwork("front")}
+    </span>
+  );
+}

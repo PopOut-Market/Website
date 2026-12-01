@@ -4,9 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Marketing + market-browsing website for **PopOut Market**, the neighbourhood app for Melbourne. Next.js (App Router) on React 19, TypeScript (strict), Tailwind CSS v4, Supabase. Deployed on Netlify. SEO/GEO-focused (category, suburb and comparison landing pages) and fully multilingual (8 locales).
+Marketing and market-browsing website for **PopOut**. Next.js (App Router), React 19, strict TypeScript, Tailwind CSS v4 and Supabase, deployed on Netlify in eight locales.
 
-**Positioning (matches the live App Store listing — keep them in sync).** Subtitle _"Your Neighbourhood Life Guide"_; four pillars: Local Deals & Tips, Secondhand Market, Neighbourhood Life, 100% Real Neighbours. Second-hand is one pillar, not the whole product — but it is the pillar the site actually ranks for, so it stays first and largest on the homepage and keeps the "second-hand / 二手 / 중고 / 中古" vocabulary in every URL and `<title>` that already carries it.
+**Positioning.** PopOut brings neighbours together for secondhand trading, room share and rent in Melbourne, Sydney and Brisbane. Trust Meter reflects how people follow through on meetups. The homepage leads with secondhand and room share. Preserve existing secondhand vocabulary in indexed URLs, titles and structured data.
 
 **Two rules that are not negotiable.**
 

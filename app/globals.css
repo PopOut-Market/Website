@@ -168,3 +168,110 @@ body {
 .animate-caret-blink {
   animation: caret-blink 1.06s steps(1, end) infinite;
 }
+
+@theme static {
+  --color-pop-brand: #ff8c00;
+  --color-pop-tag: #ad5600;
+  --color-pop-tint: #fff1e0;
+  --color-pop-ink: #222;
+  --color-pop-selected: #333;
+  --color-pop-canvas: #f3f3f3;
+  --color-pop-surface: #fff;
+  --color-pop-secondary: rgba(0, 0, 0, 0.6);
+  --color-pop-hairline: rgba(0, 0, 0, 0.1);
+  --radius-pop-card: 20px;
+  --radius-pop-control: 16px;
+  --radius-pop-media: 12px;
+  --radius-pop-sheet: 24px;
+  --radius-pop-small: 8px;
+  --shadow-pop-floating: 0 4px 12px rgba(0, 0, 0, 0.12);
+  --spacing-pop-xs: 4px;
+  --spacing-pop-sm: 8px;
+  --spacing-pop-md: 12px;
+  --spacing-pop-base: 16px;
+  --spacing-pop-lg: 24px;
+  --spacing-pop-xl: 32px;
+  --spacing-pop-xxl: 48px;
+  --text-pop-xs: 12px;
+  --text-pop-xs--line-height: 16px;
+  --text-pop-sm: 14px;
+  --text-pop-sm--line-height: 20px;
+  --text-pop-base: 16px;
+  --text-pop-base--line-height: 24px;
+  --text-pop-lg: 18px;
+  --text-pop-lg--line-height: 26px;
+  --text-pop-xl: 20px;
+  --text-pop-xl--line-height: 28px;
+  --text-pop-2xl: 24px;
+  --text-pop-2xl--line-height: 32px;
+  --text-pop-3xl: 44px;
+  --text-pop-3xl--line-height: 56px;
+}
+.pop-header {
+  background: var(--color-pop-surface);
+  color: var(--color-pop-ink);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+.pop-header-inner {
+  max-width: 1056px;
+  width: calc(100% - 64px);
+  margin: auto;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--color-pop-hairline);
+}
+.pop-brand,
+.pop-header nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pop-brand {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+}
+.pop-brand img {
+  border-radius: 8px;
+}
+.pop-header nav {
+  gap: clamp(8px, 2vw, 32px);
+  color: var(--color-pop-secondary);
+  font-size: 16px;
+  line-height: 24px;
+}
+.pop-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-pop-brand);
+  color: white;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  height: 48px;
+  border-radius: var(--radius-pop-control);
+  padding: 0 16px;
+  text-align: center;
+}
+.pop-download.medium {
+  height: 40px;
+  font-size: 14px;
+  line-height: 20px;
+  border-radius: var(--radius-pop-media);
+}
+@media (max-width: 600px) {
+  .pop-header-inner {
+    width: calc(100% - 32px);
+    height: 56px;
+    border: 0;
+  }
+  .pop-header nav {
+    display: none;
+  }
+}

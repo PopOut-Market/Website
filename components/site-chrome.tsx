@@ -1,5 +1,6 @@
 "use client";
 
+import { FreeDownloadLink } from "./free-download-link";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -20,7 +21,7 @@ import {
   footerSocialUrlLinkedIn,
   footerSocialUrlRednote,
 } from "@/lib/site-config";
-import { COPY, LANGUAGE_LIBRARY, LOCALES, type Locale } from "@/lib/site-i18n";
+import { COPY, LANGUAGE_LIBRARY, type Locale } from "@/lib/site-i18n";
 import { LOCALE_FONT_CLASS, fontLatinRounded } from "@/lib/site-fonts";
 import { localeFromPathname, stripLocalePrefix, toLocalePath } from "@/lib/site-locale-routing";
 import { localizedTitle } from "@/lib/site-seo-copy";
@@ -186,9 +187,8 @@ export function SiteChrome({
   const pathname = usePathname();
   const router = useRouter();
   const [locale, setLocale] = useState<Locale>(initialLocale);
-  const [langOpen, setLangOpen] = useState(false);
   const [languageModalOpen, setLanguageModalOpen] = useState(false);
-  const langMenuRef = useRef<HTMLDivElement | null>(null);
+  const languageButtonRef = useRef<HTMLButtonElement | null>(null);
   const languageModalRef = useRef<HTMLDivElement | null>(null);
   const t = COPY[locale];
   const localeFontClass = LOCALE_FONT_CLASS[locale] ?? fontLatinRounded.className;
@@ -200,7 +200,6 @@ export function SiteChrome({
 
   function switchLocale(nextLocale: Locale) {
     setLocale(nextLocale);
-    setLangOpen(false);
     setLanguageModalOpen(false);
     const currentPath = typeof window !== "undefined" ? window.location.pathname : pathname;
     const nextPath = toLocalePath(currentPath, nextLocale);
@@ -211,13 +210,10 @@ export function SiteChrome({
   useEffect(() => {
     function onPointerDown(event: MouseEvent) {
       const target = event.target as Node;
-      if (langMenuRef.current && !langMenuRef.current.contains(target)) {
-        setLangOpen(false);
-      }
       if (
         languageModalRef.current &&
         !languageModalRef.current.contains(target) &&
-        !(langMenuRef.current && langMenuRef.current.contains(target))
+        !(languageButtonRef.current && languageButtonRef.current.contains(target))
       ) {
         setLanguageModalOpen(false);
       }
@@ -265,149 +261,31 @@ export function SiteChrome({
       }}
     >
       <main className={`flex min-h-screen flex-col bg-white ${localeFontClass}`}>
-        <header className="sticky top-0 z-40 border-b border-black/5 bg-surface-base">
-          <div className={`${INNER_MAX} flex h-16 items-center justify-between gap-4`}>
-            <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
-              <Link
-                href={withLocale("/")}
-                className="flex min-h-0 min-w-0 shrink-0 items-center py-1"
-                aria-label={t.homeAria}
+        <header className="pop-header">
+          <div className="pop-header-inner">
+            <div className="pop-brand">
+              <button
+                ref={languageButtonRef}
+                type="button"
+                aria-label={t.topLanguage}
+                title={t.topLanguage}
+                aria-haspopup="dialog"
+                aria-expanded={languageModalOpen}
+                onClick={() => setLanguageModalOpen((open) => !open)}
               >
-                <span className="font-latin-rounded inline-flex items-center text-sm font-black uppercase tracking-wide text-black sm:text-base">
-                  PopOut Market
-                </span>
+                <Image src="/images/popout-home-icon.png" alt="" width={36} height={36} />
+              </button>
+              <Link href={withLocale("/")} aria-label={t.homeAria}>
+                PopOut
               </Link>
             </div>
-
-            <div className="flex shrink-0 items-center gap-2">
-              <div className="relative" ref={langMenuRef}>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setLanguageModalOpen((prev) => !prev);
-                    setLangOpen(false);
-                  }}
-                  className={`inline-flex h-11 w-11 items-center justify-center gap-2 rounded-full border px-0 text-sm font-medium transition-colors sm:hidden ${
-                    languageModalOpen
-                      ? "border-gray-300 bg-gray-200 text-gray-900"
-                      : "border-black/10 bg-white text-black/70 hover:border-brand-500"
-                  }`}
-                  aria-haspopup="dialog"
-                  aria-expanded={languageModalOpen}
-                  aria-label={t.topLanguage}
-                >
-                  <svg
-                    className="h-5 w-5"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden
-                  >
-                    <circle cx="12" cy="12" r="8.5" />
-                    <path d="M3.5 12h17" />
-                    <path d="M12 3.5c2.5 2.2 4 5.3 4 8.5s-1.5 6.3-4 8.5" />
-                    <path d="M12 3.5c-2.5 2.2-4 5.3-4 8.5s1.5 6.3 4 8.5" />
-                  </svg>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setLangOpen((prev) => !prev)}
-                  className={`hidden h-11 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors sm:inline-flex ${
-                    langOpen
-                      ? "border-gray-300 bg-gray-200 text-gray-900"
-                      : "border-black/10 bg-white text-black/70 hover:border-brand-500"
-                  }`}
-                  aria-haspopup="menu"
-                  aria-expanded={langOpen}
-                  aria-label={t.topLanguage}
-                >
-                  <svg
-                    className="h-5 w-5"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden
-                  >
-                    <circle cx="12" cy="12" r="8.5" />
-                    <path d="M3.5 12h17" />
-                    <path d="M12 3.5c2.5 2.2 4 5.3 4 8.5s-1.5 6.3-4 8.5" />
-                    <path d="M12 3.5c-2.5 2.2-4 5.3-4 8.5s1.5 6.3 4 8.5" />
-                  </svg>
-                  <span>{LOCALES.find((l) => l.code === locale)?.label ?? t.topLanguage}</span>
-                  <svg
-                    className={`h-4 w-4 transition ${langOpen ? "rotate-180" : ""}`}
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.12l3.71-3.89a.75.75 0 1 1 1.08 1.04l-4.25 4.45a.75.75 0 0 1-1.08 0L5.21 8.27a.75.75 0 0 1 .02-1.06Z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
-                </button>
-
-                {langOpen ? (
-                  <div
-                    role="menu"
-                    className="absolute right-0 z-20 mt-2 min-w-[11rem] overflow-hidden rounded-2xl border border-black/10 bg-white p-2 shadow-card"
-                  >
-                    {LOCALES.map((item) => {
-                      const selected = item.code === locale;
-                      return (
-                        <button
-                          key={item.code}
-                          type="button"
-                          role="menuitemradio"
-                          aria-checked={selected}
-                          onClick={() => {
-                            switchLocale(item.code);
-                          }}
-                          className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-sm transition-colors ${
-                            selected
-                              ? "bg-brand-500 text-white"
-                              : "text-black/70 hover:bg-brand-tint"
-                          }`}
-                        >
-                          <span>{item.label}</span>
-                          {selected ? <span className="text-xs">✓</span> : null}
-                        </button>
-                      );
-                    })}
-                  </div>
-                ) : null}
-              </div>
-
-              <a
-                href="#download"
-                aria-label={t.topDownload}
-                className="inline-flex h-11 w-11 items-center justify-center gap-2 rounded-full bg-brand-500 px-0 text-sm font-semibold text-white transition-colors hover:bg-brand-600 active:bg-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 sm:w-auto sm:px-4"
-              >
-                <svg
-                  className="h-4 w-4"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden
-                >
-                  <path d="M12 4v11" />
-                  <path d="m7.5 11 4.5 4.5 4.5-4.5" />
-                  <path d="M5 20h14" />
-                </svg>
-                <span className="hidden sm:inline">{t.topDownload}</span>
-              </a>
-            </div>
+            <nav>
+              <Link href={withLocale("/") + "#second-hand"}>{t.home.secondhand}</Link>
+              <Link href={withLocale("/") + "#room-share"}>{t.home.roomNav}</Link>
+              <Link href={withLocale("/") + "#trust-meter"}>Trust Meter</Link>
+              <Link href={withLocale("/faq")}>FAQ</Link>
+            </nav>
+            <FreeDownloadLink className="pop-download medium" />
           </div>
         </header>
 

@@ -231,6 +231,36 @@ export type SiteCopy = {
   comparisonFbCard2Body: string;
   comparisonFbCard3Title: string;
   comparisonFbCard3Body: string;
+  home: {
+    heroStart: string;
+    heroMiddle: string;
+    heroAccent: string;
+    secondhand: string;
+    roomNav: string;
+    roomTitle: string;
+    download: string;
+    cities: string;
+    secondPoints: string[];
+    roomPoints: string[];
+    trustStart: string;
+    trustAccent: string;
+    trustBody: string;
+    nick: string;
+    captions: string[];
+    close: string;
+    closeSub: string;
+    explore: string;
+    phoneTabs: string[];
+    items: string[];
+    free: string;
+    justListed: string;
+    privateRoom: string;
+    roomDates: string[];
+    week: string;
+    meetup: string;
+    meetupTime: string;
+    nearby: string;
+  };
   heroTitle: string;
   heroLead: string;
   heroTrustLine: string;
@@ -519,6 +549,45 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonFbCard2Body: "Smoother cross-language posts and chat",
     comparisonFbCard3Title: "Verified neighbours",
     comparisonFbCard3Body: "Australian mobile number plus a one-time location check",
+    home: {
+      heroStart: "Secondhand &",
+      heroMiddle: "room share",
+      heroAccent: "near you",
+      secondhand: "Secondhand",
+      roomNav: "Room share",
+      roomTitle: "Room share & rent",
+      download: "Free download",
+      cities: "Melbourne · Sydney · Brisbane",
+      secondPoints: [
+        "Everyone here actually lives here",
+        "Know they'll show up before you leave the house",
+        "See what your neighbours are letting go of",
+      ],
+      roomPoints: [
+        "Never pay just to say hi",
+        "Skip the endless scroll. Find your room in seconds",
+        "Real locals only. Your bond stays yours",
+      ],
+      trustStart: "Know who you're dealing with,",
+      trustAccent: "before you meet",
+      trustBody:
+        "Everyone on PopOut has a Trust Meter. Keep your word and it climbs. Ghost someone and everyone can see it.",
+      nick: "No-show Nick",
+      captions: ["Stood people up", "Turns up, trades smoothly", "Never missed a meetup"],
+      close: "Designed for people who show up.",
+      closeSub: "Free on iPhone and Android.",
+      explore: "Explore",
+      phoneTabs: ["Housing", "Share", "Community"],
+      items: ["IKEA desk chair", '43" 4K TV', "Monstera", "City bike"],
+      free: "Free",
+      justListed: "Just listed",
+      privateRoom: "Private room",
+      roomDates: ["From 15 Dec", "Available now"],
+      week: "/wk",
+      meetup: "Meetup set",
+      meetupTime: "Sat 2:00pm · Carlton",
+      nearby: "New room nearby",
+    },
     heroTitle: "Everything happening in {suburb}",
     heroLead:
       "PopOut is the neighbourhood app for Melbourne, made by PopOut Market. Buy and sell second-hand with verified neighbours nearby, find local shops and deals, and ask your neighbours anything — each of you writing in your own language.",
@@ -797,6 +866,44 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonFbCard2Body: "多语言帖子与聊天更顺畅",
     comparisonFbCard3Title: "认证过的邻居",
     comparisonFbCard3Body: "澳洲手机号 + 一次性定位核验",
+    home: {
+      heroStart: "淘二手，",
+      heroMiddle: "找合租，",
+      heroAccent: "就在你附近",
+      secondhand: "二手交易",
+      roomNav: "找合租",
+      roomTitle: "合租和整租",
+      download: "免费下载",
+      cities: "墨尔本 · 悉尼 · 布里斯班",
+      secondPoints: [
+        "这里的人，真的都住在附近",
+        "出门前，先看看对方守不守约",
+        "逛逛邻居最近在转让什么",
+      ],
+      roomPoints: [
+        "打个招呼，不花一分钱",
+        "不用刷个没完，几秒就能找到合适的房间",
+        "只和本地人聊，押金自己掌握",
+      ],
+      trustStart: "先了解对方，",
+      trustAccent: "再约见面",
+      trustBody: "在 PopOut，每个人都有 Trust Meter。守约就涨分，放人鸽子，大家也都看得见。",
+      nick: "爱放鸽子的 Nick",
+      captions: ["放过别人鸽子", "准时赴约，交易顺利", "一次都没爽过约"],
+      close: "为说到做到的人而设计。",
+      closeSub: "iPhone 和安卓都能免费用。",
+      explore: "逛一逛",
+      phoneTabs: ["找房", "合租", "社区"],
+      items: ["宜家书桌椅", "43 英寸 4K 电视", "龟背竹", "城市自行车"],
+      free: "免费",
+      justListed: "刚刚发布",
+      privateRoom: "独立卧室",
+      roomDates: ["12月15日起", "可立即入住"],
+      week: "/周",
+      meetup: "见面约好了",
+      meetupTime: "周六下午 2 点 · Carlton",
+      nearby: "附近有新房间",
+    },
     heroTitle: "{suburb} 的大小事",
     heroLead:
       "PopOut 是 PopOut Market 为墨尔本打造的邻里生活 App：和身边通过认证的邻居买卖二手好物，找到附近的店铺和优惠，还能随时向邻居提问——你用你的语言写，对方用他的语言读。",
@@ -1070,6 +1177,44 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonFbCard2Body: "多語貼文與聊天更順暢",
     comparisonFbCard3Title: "經驗證的鄰居",
     comparisonFbCard3Body: "澳洲手機號碼加上一次性位置確認",
+    home: {
+      heroStart: "逛二手、",
+      heroMiddle: "找合租，",
+      heroAccent: "就在你附近",
+      secondhand: "二手交易",
+      roomNav: "找合租",
+      roomTitle: "合租與整租",
+      download: "免費下載",
+      cities: "墨爾本 · 雪梨 · 布里斯本",
+      secondPoints: [
+        "這裡的人，真的都住在附近",
+        "出門前，先看看對方守不守約",
+        "逛逛鄰居最近想轉手什麼",
+      ],
+      roomPoints: [
+        "打聲招呼，不用花錢",
+        "別再一直滑，幾秒就能找到適合的房間",
+        "只跟在地人聊，押金自己掌握",
+      ],
+      trustStart: "先認識對方，",
+      trustAccent: "再約見面",
+      trustBody: "在 PopOut，每個人都有 Trust Meter。守約就加分，放人鴿子，大家也都看得到。",
+      nick: "愛放鴿子的 Nick",
+      captions: ["曾經放人鴿子", "準時赴約，交易順利", "從沒爽約過"],
+      close: "為說到做到的人而設計。",
+      closeSub: "iPhone 和 Android 都能免費用。",
+      explore: "逛一逛",
+      phoneTabs: ["找房", "合租", "社區"],
+      items: ["IKEA 書桌椅", "43 吋 4K 電視", "龜背芋", "城市單車"],
+      free: "免費",
+      justListed: "剛剛刊登",
+      privateRoom: "獨立房間",
+      roomDates: ["12 月 15 日起", "可立即入住"],
+      week: "/週",
+      meetup: "見面約好了",
+      meetupTime: "週六下午 2 點 · Carlton",
+      nearby: "附近有新房間",
+    },
     heroTitle: "{suburb} 正在發生的事",
     heroLead:
       "PopOut 是 PopOut Market 專為墨爾本打造的社區生活 App。和附近經過驗證的鄰居買賣二手好物，找到附近的店家和優惠，還能向鄰居打聽任何事——各自用自己的語言就好。",
@@ -1352,6 +1497,49 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonFbCard2Body: "언어 간 게시물과 채팅이 더 매끄럽게",
     comparisonFbCard3Title: "인증된 이웃",
     comparisonFbCard3Body: "호주 휴대폰 번호와 한 번의 위치 확인",
+    home: {
+      heroStart: "중고거래도",
+      heroMiddle: "방 구하기도",
+      heroAccent: "우리 동네에서",
+      secondhand: "중고거래",
+      roomNav: "쉐어하우스",
+      roomTitle: "쉐어룸과 집 구하기",
+      download: "무료 다운로드",
+      cities: "멜버른 · 시드니 · 브리즈번",
+      secondPoints: [
+        "여기 있는 사람들, 다 진짜 동네 이웃이에요",
+        "집을 나서기 전에 약속을 잘 지키는 이웃인지 확인해요",
+        "이웃들이 어떤 물건을 내놨는지 구경해요",
+      ],
+      roomPoints: [
+        "인사 한마디에 돈 낼 필요 없어요",
+        "끝없이 스크롤하지 말고 내 방을 금방 찾아요",
+        "진짜 동네 이웃끼리, 보증금은 내 손에",
+      ],
+      trustStart: "어떤 이웃인지 알아봐요,",
+      trustAccent: "만나기 전에",
+      trustBody:
+        "PopOut에선 누구나 Trust Meter가 있어요. 약속을 지키면 점수가 올라가고, 잠수 타면 다른 이웃들도 알 수 있어요.",
+      nick: "노쇼하는 닉",
+      captions: [
+        "약속에 안 나왔어요",
+        "제시간에 만나고 기분 좋게 거래해요",
+        "약속을 한 번도 어긴 적 없어요",
+      ],
+      close: "약속을 지키는 사람들을 위해 만들었어요.",
+      closeSub: "아이폰과 안드로이드에서 무료예요.",
+      explore: "둘러보기",
+      phoneTabs: ["집 구하기", "쉐어룸", "동네생활"],
+      items: ["이케아 책상 의자", "43인치 4K TV", "몬스테라", "시티 자전거"],
+      free: "무료",
+      justListed: "방금 올라옴",
+      privateRoom: "개인실",
+      roomDates: ["12월 15일부터", "바로 입주 가능"],
+      week: "/주",
+      meetup: "약속 확정",
+      meetupTime: "토요일 오후 2시 · Carlton",
+      nearby: "근처에 새 방이 나왔어요",
+    },
     heroTitle: "{suburb}에서 지금 일어나는 일",
     heroLead:
       "PopOut은 PopOut Market이 만든 멜버른 동네 생활 앱입니다. 가까이 사는 인증된 이웃과 중고를 사고팔고, 동네 가게와 할인 정보를 찾고, 이웃에게 무엇이든 물어보세요 — 각자 자기 언어로 쓰면 됩니다.",
@@ -1642,6 +1830,45 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonFbCard2Body: "言語をまたぐ投稿やチャットがよりスムーズに",
     comparisonFbCard3Title: "認証済みのご近所さん",
     comparisonFbCard3Body: "オーストラリアの携帯電話番号と一度きりの位置情報チェック",
+    home: {
+      heroStart: "中古品も",
+      heroMiddle: "シェアする部屋も",
+      heroAccent: "ご近所で",
+      secondhand: "中古品",
+      roomNav: "ルームシェア",
+      roomTitle: "シェア・賃貸物件",
+      download: "無料ダウンロード",
+      cities: "メルボルン · シドニー · ブリスベン",
+      secondPoints: [
+        "ここにいるのは本当に近くに住む人たち",
+        "出かける前に、相手が約束を守る人かチェック",
+        "ご近所さんが手放すものを見てみよう",
+      ],
+      roomPoints: [
+        "最初のひと言に料金は不要",
+        "延々とスクロールせず、部屋がすぐ見つかる",
+        "地元の人だけ。保証金は自分の手元に",
+      ],
+      trustStart: "相手のことを知ろう、",
+      trustAccent: "会う前に",
+      trustBody:
+        "PopOut では誰にでも Trust Meter があります。約束を守ればスコアが上がり、すっぽかせばみんなに伝わります。",
+      nick: "すっぽかし屋のニック",
+      captions: ["待ち合わせに来なかった", "時間を守ってスムーズに取引", "待ち合わせは皆勤賞"],
+      close: "約束を守る人のために。",
+      closeSub: "iPhone と Android で無料。",
+      explore: "もっと見る",
+      phoneTabs: ["住まい", "シェア", "コミュニティ"],
+      items: ["イケアのデスクチェア", "43型4Kテレビ", "モンステラ", "シティサイクル"],
+      free: "無料",
+      justListed: "新着",
+      privateRoom: "個室",
+      roomDates: ["12月15日から", "即入居可"],
+      week: "/週",
+      meetup: "待ち合わせ決定",
+      meetupTime: "土曜午後2時 · Carlton",
+      nearby: "近所に新しい部屋",
+    },
     heroTitle: "{suburb}で、いま起きていること",
     heroLead:
       "PopOut は、PopOut Market がつくったメルボルンのご近所アプリです。認証済みの近所の人と中古品を売り買いしたり、近くのお店やお得な情報を見つけたり、ご近所さんに何でも聞いてみたり——しかも、それぞれが自分の言語で書けば伝わります。",
@@ -1936,6 +2163,49 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonFbCard2Body: "Bài đăng và trò chuyện khác ngôn ngữ mượt mà hơn",
     comparisonFbCard3Title: "Hàng xóm đã xác minh",
     comparisonFbCard3Body: "Số điện thoại di động Úc cùng một lần kiểm tra vị trí duy nhất",
+    home: {
+      heroStart: "Đồ cũ và",
+      heroMiddle: "phòng ở ghép",
+      heroAccent: "ngay gần bạn",
+      secondhand: "Đồ cũ",
+      roomNav: "Ở ghép",
+      roomTitle: "Ở ghép và thuê nhà",
+      download: "Tải miễn phí",
+      cities: "Melbourne · Sydney · Brisbane",
+      secondPoints: [
+        "Ai ở đây cũng thực sự sống gần bạn",
+        "Biết người ta có giữ hẹn trước khi ra khỏi nhà",
+        "Xem hàng xóm đang muốn nhượng lại món gì",
+      ],
+      roomPoints: [
+        "Nhắn lời chào chẳng tốn đồng nào",
+        "Khỏi cuộn mãi. Tìm phòng trong vài giây",
+        "Chỉ có người địa phương. Bạn tự giữ tiền cọc",
+      ],
+      trustStart: "Biết mình đang giao dịch với ai",
+      trustAccent: "trước khi gặp",
+      trustBody:
+        "Ai trên PopOut cũng có Trust Meter. Giữ lời thì điểm tăng. Bặt vô âm tín thì ai cũng thấy.",
+      nick: "Nick hay lỡ hẹn",
+      captions: [
+        "Đã cho người khác leo cây",
+        "Đến đúng hẹn, giao dịch suôn sẻ",
+        "Chưa từng lỡ hẹn",
+      ],
+      close: "Dành cho những người giữ hẹn.",
+      closeSub: "Miễn phí trên iPhone và Android.",
+      explore: "Khám phá",
+      phoneTabs: ["Nhà ở", "Ở ghép", "Cộng đồng"],
+      items: ["Ghế bàn làm việc IKEA", "TV 4K 43 inch", "Cây trầu bà lá xẻ", "Xe đạp phố"],
+      free: "Miễn phí",
+      justListed: "Vừa đăng",
+      privateRoom: "Phòng riêng",
+      roomDates: ["Từ 15/12", "Vào ở ngay"],
+      week: "/tuần",
+      meetup: "Đã chốt lịch gặp",
+      meetupTime: "14:00 thứ Bảy · Carlton",
+      nearby: "Phòng mới gần bạn",
+    },
     heroTitle: "Mọi chuyện ở {suburb}",
     heroLead:
       "PopOut là ứng dụng khu phố dành cho Melbourne do PopOut Market phát triển. Mua bán đồ cũ với hàng xóm đã xác minh quanh đây, tìm cửa hàng và ưu đãi quanh đây, và hỏi hàng xóm bất cứ điều gì — mỗi người cứ viết bằng ngôn ngữ của mình.",
@@ -2239,6 +2509,49 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonFbCard2Body: "Annonces et conversations entre langues plus fluides",
     comparisonFbCard3Title: "Voisins vérifiés",
     comparisonFbCard3Body: "Numéro de mobile australien et contrôle de localisation ponctuel",
+    home: {
+      heroStart: "Occasions et",
+      heroMiddle: "colocations",
+      heroAccent: "près de chez vous",
+      secondhand: "Occasions",
+      roomNav: "Colocation",
+      roomTitle: "Colocation et location",
+      download: "Télécharger gratuitement",
+      cities: "Melbourne · Sydney · Brisbane",
+      secondPoints: [
+        "Ici, tout le monde habite vraiment le quartier",
+        "Avant de partir, voyez si la personne tient ses rendez-vous",
+        "Découvrez ce que vos voisins mettent en vente",
+      ],
+      roomPoints: [
+        "Dire bonjour ne coûte rien",
+        "Fini le défilement sans fin. Trouvez votre chambre en quelques secondes",
+        "Uniquement des gens du coin. Gardez la main sur votre caution",
+      ],
+      trustStart: "Sachez à qui vous avez affaire",
+      trustAccent: "avant le rendez-vous",
+      trustBody:
+        "Sur PopOut, tout le monde a un Trust Meter. Tenez parole et votre score monte. Posez un lapin et tout le monde le voit.",
+      nick: "Nick, roi des lapins",
+      captions: [
+        "A posé des lapins",
+        "Ponctuelle, échanges sans accroc",
+        "Jamais manqué un rendez-vous",
+      ],
+      close: "Pour celles et ceux qui tiennent parole.",
+      closeSub: "Gratuit sur iPhone et Android.",
+      explore: "Explorer",
+      phoneTabs: ["Logement", "Colocation", "Quartier"],
+      items: ["Chaise de bureau IKEA", "TV 4K 43 pouces", "Monstera", "Vélo de ville"],
+      free: "Gratuit",
+      justListed: "Nouveau",
+      privateRoom: "Chambre privée",
+      roomDates: ["Dès le 15 déc.", "Disponible de suite"],
+      week: "/sem.",
+      meetup: "Rendez-vous fixé",
+      meetupTime: "Samedi 14 h · Carlton",
+      nearby: "Nouvelle chambre à proximité",
+    },
     heroTitle: "Tout ce qui se passe à {suburb}",
     heroLead:
       "PopOut, c'est l'appli de quartier de Melbourne, créée par PopOut Market. Achetez et vendez d'occasion avec des voisins vérifiés près de chez vous, trouvez les commerces et les bons plans du coin, et posez toutes vos questions à vos voisins — chacun écrivant dans sa propre langue.",
@@ -2542,6 +2855,49 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonFbCard2Body: "Publicaciones y chats entre idiomas más fluidos",
     comparisonFbCard3Title: "Vecinos verificados",
     comparisonFbCard3Body: "Número de móvil australiano y una única comprobación de ubicación",
+    home: {
+      heroStart: "Segunda mano y",
+      heroMiddle: "pisos compartidos",
+      heroAccent: "cerca de ti",
+      secondhand: "Segunda mano",
+      roomNav: "Compartir piso",
+      roomTitle: "Habitaciones y alquileres",
+      download: "Descarga gratis",
+      cities: "Melbourne · Sídney · Brisbane",
+      secondPoints: [
+        "Aquí la gente vive de verdad en el barrio",
+        "Antes de salir, mira si la otra persona cumple sus citas",
+        "Descubre de qué se desprenden tus vecinos",
+      ],
+      roomPoints: [
+        "Saludar no cuesta nada",
+        "Deja de deslizar sin fin. Encuentra habitación en segundos",
+        "Solo gente del barrio. Tu fianza sigue en tus manos",
+      ],
+      trustStart: "Conoce a la otra persona",
+      trustAccent: "antes de quedar",
+      trustBody:
+        "En PopOut todos tienen un Trust Meter. Si cumples tu palabra, sube. Si desapareces, todos lo ven.",
+      nick: "Nick, el que planta",
+      captions: [
+        "Ha dejado a gente plantada",
+        "Llega a tiempo y todo va bien",
+        "Nunca ha faltado a una cita",
+      ],
+      close: "Para quienes cumplen su palabra.",
+      closeSub: "Gratis en iPhone y Android.",
+      explore: "Explorar",
+      phoneTabs: ["Vivienda", "Compartir", "Comunidad"],
+      items: ["Silla de escritorio IKEA", "Televisor 4K de 43 pulgadas", "Monstera", "Bici urbana"],
+      free: "Gratis",
+      justListed: "Recién publicado",
+      privateRoom: "Habitación privada",
+      roomDates: ["Desde el 15 dic.", "Disponible ya"],
+      week: "/sem.",
+      meetup: "Cita confirmada",
+      meetupTime: "Sábado 14:00 · Carlton",
+      nearby: "Nueva habitación cerca",
+    },
     heroTitle: "Todo lo que pasa en {suburb}",
     heroLead:
       "PopOut es la app de barrio de Melbourne, creada por PopOut Market. Compra y vende de segunda mano con vecinos verificados cerca de ti, encuentra tiendas y ofertas del barrio y pregunta a tus vecinos lo que quieras — cada uno escribiendo en su propio idioma.",
