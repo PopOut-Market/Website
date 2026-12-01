@@ -86,11 +86,11 @@
     height: 560px;
     border-radius: 48px;
     background: var(--color-pop-ink);
-    padding: 10px;
+    padding: 16px;
   }
   & .sc {
     background: var(--color-pop-canvas);
-    border-radius: 38px;
+    border-radius: 32px;
     height: 100%;
     overflow: hidden;
   }
@@ -382,8 +382,7 @@
     line-height: 24px;
     color: var(--color-pop-ink);
   }
-  & .marketLink,
-  & .explore a {
+  & .marketLink {
     text-decoration: underline;
     text-underline-offset: 2px;
   }
@@ -443,16 +442,6 @@
   }
   & .band p {
     color: var(--color-pop-secondary);
-  }
-  & .explore {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 12px;
-    align-items: baseline;
-    padding-block: 12px;
-    color: var(--color-pop-secondary);
-    font-size: 12px;
-    line-height: 16px;
   }
 }
 @media (min-width: 961px) {
@@ -521,7 +510,7 @@
     & .dots {
       position: static;
     }
-    & .stores {
+    & .hero .stores {
       display: none;
     }
     & .mobile-download {
@@ -550,6 +539,10 @@
     }
     & .closing {
       padding-block: 32px;
+    }
+    & .band .stores a {
+      flex: 1 1 0;
+      justify-content: center;
     }
     & .band {
       flex-direction: column;

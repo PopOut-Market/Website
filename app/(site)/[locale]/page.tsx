@@ -5,11 +5,7 @@ import { COPY } from "@/lib/site-i18n";
 import { SITE_ORIGIN } from "@/lib/seo";
 import { organizationNode, webSiteNode, mobileAppNode } from "@/lib/jsonld";
 import { toLocalePath } from "@/lib/site-locale-routing";
-import {
-  fetchActiveSuburbNames,
-  fetchMelbourneHomeListings,
-  formatPriceLabel,
-} from "@/lib/supabase/server-feed";
+import { fetchMelbourneHomeListings, formatPriceLabel } from "@/lib/supabase/server-feed";
 import type { Metadata } from "next";
 import { dateModifiedFor } from "@/lib/content-dates";
 
@@ -26,10 +22,7 @@ export default async function HomePage({ params }: LocaleParams) {
 
   // Server-rendered so the listings exist in the HTML for crawlers that never
   // run JavaScript — which is all of them except Googlebot's renderer.
-  const [{ listings, rooms }, suburbNames] = await Promise.all([
-    fetchMelbourneHomeListings(locale, HOME_LISTING_COUNT),
-    fetchActiveSuburbNames(),
-  ]);
+  const { listings, rooms } = await fetchMelbourneHomeListings(locale, HOME_LISTING_COUNT);
 
   // Segment unspaced listing titles once on the server so hydration uses the
   // same word boundaries, regardless of the browser's ICU version.
@@ -101,7 +94,7 @@ export default async function HomePage({ params }: LocaleParams) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <HomePageContent listings={tiles} rooms={rooms} suburbNames={suburbNames} />
+      <HomePageContent listings={tiles} rooms={rooms} />
     </>
   );
 }

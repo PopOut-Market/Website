@@ -26,6 +26,10 @@ import { LOCALE_FONT_CLASS, fontLatinRounded } from "@/lib/site-fonts";
 import { localeFromPathname, stripLocalePrefix, toLocalePath } from "@/lib/site-locale-routing";
 import { localizedTitle } from "@/lib/site-seo-copy";
 import { MELBOURNE_REGIONS } from "@/lib/melbourne-regions";
+import { isGuideLocale } from "@/lib/grocery-guide-copy";
+import { MARKET_SUBURBS } from "@/lib/site-suburbs";
+import { suburbSeoPath } from "@/lib/suburb-seo-pages";
+import { suburbDisplayName } from "@/lib/suburb-display";
 import { MARKET_CATEGORIES } from "@/lib/market-categories";
 
 function FooterSocialLink({
@@ -153,6 +157,17 @@ function regionsLabel(locale: Locale): string {
   }
 }
 
+const suburbsLabel: Record<Locale, string> = {
+  en: "Melbourne suburbs",
+  ko: "멜버른 동네별 중고거래",
+  "zh-Hans": "墨尔本各街区二手",
+  "zh-Hant": "墨爾本各街區二手",
+  ja: "メルボルンの街別中古",
+  vi: "Đồ cũ theo vùng ngoại ô Melbourne",
+  fr: "Banlieues de Melbourne",
+  es: "Barrios de Melbourne",
+};
+
 function categoriesLabel(locale: Locale): string {
   switch (locale) {
     case "zh-Hans":
@@ -185,6 +200,7 @@ export function SiteChrome({
   initialLocale?: Locale;
 }) {
   const pathname = usePathname();
+  const isHomepage = stripLocalePrefix(pathname) === "/";
   const router = useRouter();
   const [locale, setLocale] = useState<Locale>(initialLocale);
   const [languageModalOpen, setLanguageModalOpen] = useState(false);
@@ -365,68 +381,69 @@ export function SiteChrome({
 
         <footer id="download" className={`${SHELL_X} border-t border-black/5 bg-surface-base py-8`}>
           <div className={INNER_MAX}>
-            <div className="py-4 sm:py-6">
-              <div className="flex w-full flex-col items-center gap-3 min-[760px]:flex-row min-[760px]:items-center min-[760px]:justify-between min-[760px]:gap-5">
-                <div className="flex min-w-0 flex-col items-center gap-3 text-center min-[760px]:flex-1 min-[760px]:flex-row min-[760px]:gap-4 min-[760px]:text-left">
-                  <Image
-                    src={LOGO_MARK_SRC}
-                    alt=""
-                    width={112}
-                    height={112}
-                    className="h-12 w-12 shrink-0 rounded-2xl border border-black/10 bg-white object-cover shadow-card sm:h-14 sm:w-14"
-                  />
-                  <div className="min-w-0">
-                    <p className="text-balance text-sm font-semibold leading-snug text-gray-800 sm:text-base">
-                      {t.downloadLine}
-                    </p>
-                    <p className="mt-1 text-xs leading-snug text-gray-600 sm:text-sm">
-                      {[t.home.heroStart, t.home.heroMiddle, t.home.heroAccent].join(
-                        locale.startsWith("zh") || locale === "ja" ? "" : " ",
-                      )}
-                    </p>
-                    {/* No star rating here. It showed the Apple 5.0 (from 18 ratings) site-wide
+            {!isHomepage && (
+              <div className="py-4 sm:py-6">
+                <div className="flex w-full flex-col items-center gap-3 min-[760px]:flex-row min-[760px]:items-center min-[760px]:justify-between min-[760px]:gap-5">
+                  <div className="flex min-w-0 flex-col items-center gap-3 text-center min-[760px]:flex-1 min-[760px]:flex-row min-[760px]:gap-4 min-[760px]:text-left">
+                    <Image
+                      src={LOGO_MARK_SRC}
+                      alt=""
+                      width={112}
+                      height={112}
+                      className="h-12 w-12 shrink-0 rounded-2xl border border-black/10 bg-white object-cover shadow-card sm:h-14 sm:w-14"
+                    />
+                    <div className="min-w-0">
+                      <p className="text-balance text-sm font-semibold leading-snug text-gray-800 sm:text-base">
+                        {t.downloadLine}
+                      </p>
+                      <p className="mt-1 text-xs leading-snug text-gray-600 sm:text-sm">
+                        {[t.home.heroStart, t.home.heroMiddle, t.home.heroAccent].join(
+                          locale.startsWith("zh") || locale === "ja" ? "" : " ",
+                        )}
+                      </p>
+                      {/* No star rating here. It showed the Apple 5.0 (from 18 ratings) site-wide
                         while Google Play sits at 4.6 — selective disclosure over a combined base
                         of 28. The honest version, naming both figures with an as-of date, lives
                         in prose on /about. Do not reinstate it, and never promote it into an
                         aggregateRating: first-party rating markup on your own product is a
                         known manual-action trigger. */}
+                    </div>
+                  </div>
+
+                  <div className="flex w-full shrink-0 flex-row flex-wrap items-center justify-center gap-1 self-stretch leading-none min-[760px]:w-auto min-[760px]:flex-nowrap min-[760px]:justify-end min-[760px]:gap-3 min-[760px]:self-auto">
+                    <Link
+                      href={APP_STORE_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex w-fit justify-center leading-none min-[760px]:justify-end"
+                    >
+                      <Image
+                        src={APP_STORE_BADGE_SRC}
+                        alt={t.appStoreAlt}
+                        width={300}
+                        height={100}
+                        className="-my-4 block h-[108px] w-auto object-contain sm:h-[126px] min-[760px]:my-0"
+                      />
+                    </Link>
+                    <Link
+                      href={GOOGLE_PLAY_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex w-fit justify-center leading-none min-[760px]:justify-end"
+                    >
+                      <Image
+                        src={GOOGLE_PLAY_BADGE_SRC}
+                        alt={t.googlePlayAlt}
+                        width={320}
+                        height={100}
+                        className="-my-4 block h-[108px] w-auto object-contain sm:h-[126px] min-[760px]:my-0"
+                      />
+                    </Link>
                   </div>
                 </div>
-
-                <div className="flex w-full shrink-0 flex-row flex-wrap items-center justify-center gap-1 self-stretch leading-none min-[760px]:w-auto min-[760px]:flex-nowrap min-[760px]:justify-end min-[760px]:gap-3 min-[760px]:self-auto">
-                  <Link
-                    href={APP_STORE_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex w-fit justify-center leading-none min-[760px]:justify-end"
-                  >
-                    <Image
-                      src={APP_STORE_BADGE_SRC}
-                      alt={t.appStoreAlt}
-                      width={300}
-                      height={100}
-                      className="-my-4 block h-[108px] w-auto object-contain sm:h-[126px] min-[760px]:my-0"
-                    />
-                  </Link>
-                  <Link
-                    href={GOOGLE_PLAY_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex w-fit justify-center leading-none min-[760px]:justify-end"
-                  >
-                    <Image
-                      src={GOOGLE_PLAY_BADGE_SRC}
-                      alt={t.googlePlayAlt}
-                      width={320}
-                      height={100}
-                      className="-my-4 block h-[108px] w-auto object-contain sm:h-[126px] min-[760px]:my-0"
-                    />
-                  </Link>
-                </div>
               </div>
-            </div>
-
-            <div className="border-t border-black/5 pt-6 sm:pt-8">
+            )}
+            <div className={isHomepage ? undefined : "border-t border-black/5 pt-6 sm:pt-8"}>
               <div className="flex flex-wrap items-center justify-center gap-4 min-[760px]:justify-start">
                 <FooterSocialLink
                   href={footerSocialUrlRednote()}
@@ -479,60 +496,34 @@ export function SiteChrome({
               </div>
 
               <div className="mt-5 flex flex-wrap items-center gap-2">
-                <Link
-                  href={withLocale("/melbourne-suburbs")}
-                  className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-semibold text-black transition-colors hover:border-brand-500"
-                >
-                  {suburbHubLabel(locale)}
-                  <svg
-                    className="h-4 w-4 text-black/40"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden
+                {[
+                  ["/melbourne-suburbs", suburbHubLabel(locale)],
+                  ["/comparison", comparisonHubLabel(locale)],
+                  ["/melbourne-graduation-move-out-guide-2026", graduationGuideLabel(locale)],
+                  ...(isGuideLocale(locale)
+                    ? [["/melbourne-cbd-asian-grocery-guide", t.homeShopsCta]]
+                    : []),
+                ].map(([path, label]) => (
+                  <Link
+                    key={path}
+                    href={withLocale(path)}
+                    className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-semibold text-black transition-colors hover:border-brand-500"
                   >
-                    <path
-                      fillRule="evenodd"
-                      d="M7.21 14.77a.75.75 0 0 1 .02-1.06L10.94 10 7.23 6.29a.75.75 0 1 1 1.06-1.06l4.24 4.24a.75.75 0 0 1 0 1.06l-4.24 4.24a.75.75 0 0 1-1.08 0Z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
-                </Link>
-                <Link
-                  href={withLocale("/comparison")}
-                  className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-semibold text-black transition-colors hover:border-brand-500"
-                >
-                  {comparisonHubLabel(locale)}
-                  <svg
-                    className="h-4 w-4 text-black/40"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M7.21 14.77a.75.75 0 0 1 .02-1.06L10.94 10 7.23 6.29a.75.75 0 1 1 1.06-1.06l4.24 4.24a.75.75 0 0 1 0 1.06l-4.24 4.24a.75.75 0 0 1-1.08 0Z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
-                </Link>
-                <Link
-                  href={withLocale("/melbourne-graduation-move-out-guide-2026")}
-                  className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-semibold text-black transition-colors hover:border-brand-500"
-                >
-                  {graduationGuideLabel(locale)}
-                  <svg
-                    className="h-4 w-4 text-black/40"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M7.21 14.77a.75.75 0 0 1 .02-1.06L10.94 10 7.23 6.29a.75.75 0 1 1 1.06-1.06l4.24 4.24a.75.75 0 0 1 0 1.06l-4.24 4.24a.75.75 0 0 1-1.08 0Z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
-                </Link>
+                    {label}
+                    <svg
+                      className="h-4 w-4 text-black/40"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                      aria-hidden
+                    >
+                      <path
+                        fillRule="evenodd"
+                        d="M7.21 14.77a.75.75 0 0 1 .02-1.06L10.94 10 7.23 6.29a.75.75 0 1 1 1.06-1.06l4.24 4.24a.75.75 0 0 1 0 1.06l-4.24 4.24a.75.75 0 0 1-1.08 0Z"
+                        clipRule="evenodd"
+                      />
+                    </svg>
+                  </Link>
+                ))}
               </div>
 
               <div className="mt-5">
@@ -552,22 +543,39 @@ export function SiteChrome({
                 </div>
               </div>
 
-              <div className="mt-5">
-                <p className="mb-2 text-center text-xs font-semibold uppercase tracking-wide text-gray-600 min-[760px]:text-left">
-                  {regionsLabel(locale)}
-                </p>
-                <div className="flex flex-wrap items-center justify-center gap-2 min-[760px]:justify-start">
-                  {MELBOURNE_REGIONS.map((region) => (
-                    <Link
-                      key={region.slug}
-                      href={withLocale(`/melbourne-suburbs/${region.slug}`)}
-                      className="inline-flex items-center rounded-full border border-black/10 bg-white px-3 py-1.5 text-xs font-medium text-black/70 transition-colors hover:border-brand-500 hover:text-brand-700"
-                    >
-                      {region.names[locale]}
-                    </Link>
-                  ))}
+              {[
+                {
+                  heading: regionsLabel(locale),
+                  links: MELBOURNE_REGIONS.map((region) => ({
+                    path: `/melbourne-suburbs/${region.slug}`,
+                    label: region.names[locale],
+                  })),
+                },
+                {
+                  heading: suburbsLabel[locale],
+                  links: MARKET_SUBURBS.map((suburb) => ({
+                    path: suburbSeoPath(suburb),
+                    label: suburbDisplayName(suburb),
+                  })),
+                },
+              ].map(({ heading, links }) => (
+                <div className="mt-5" key={heading}>
+                  <p className="mb-2 text-center text-xs font-semibold uppercase tracking-wide text-gray-600 min-[760px]:text-left">
+                    {heading}
+                  </p>
+                  <div className="flex flex-wrap items-center justify-center gap-2 min-[760px]:justify-start">
+                    {links.map(({ path, label }) => (
+                      <Link
+                        key={path}
+                        href={withLocale(path)}
+                        className="inline-flex items-center rounded-full border border-black/10 bg-white px-3 py-1.5 text-xs font-medium text-black/70 transition-colors hover:border-brand-500 hover:text-brand-700"
+                      >
+                        {label}
+                      </Link>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              ))}
 
               <nav
                 className="mt-6 flex flex-wrap items-center justify-center gap-x-2 gap-y-2 text-xs text-black sm:text-sm min-[760px]:justify-start"

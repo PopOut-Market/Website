@@ -3,9 +3,6 @@ import { Fragment, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { APP_STORE_URL, GOOGLE_PLAY_URL } from "@/lib/site-config";
-import { isGuideLocale } from "@/lib/grocery-guide-copy";
-import { MARKET_SUBURBS } from "@/lib/site-suburbs";
-import { suburbSeoPath } from "@/lib/suburb-seo-pages";
 import { suburbDisplayName } from "@/lib/suburb-display";
 import type { FeedListing } from "@/lib/supabase/server-feed";
 import { useSiteShell } from "./site-chrome-context";
@@ -15,18 +12,15 @@ import { FreeDownloadLink } from "./free-download-link";
 import "./home-page.css";
 
 // PopOut's secondhand, room share and Trust Meter homepage. Only the phone and
-// example profiles use demo people. Market inventory and Explore come from SSR.
+// example profiles use demo people. Market and housing inventory are server-rendered.
 function StoreLinks() {
   return (
-    <>
-      <FreeDownloadLink className="pop-download mobile-download" />
-      <div className="stores">
-        <a href={APP_STORE_URL}>App Store</a>
-        <a href={GOOGLE_PLAY_URL}>
-          <span aria-hidden="true">▶ </span>Google Play
-        </a>
-      </div>
-    </>
+    <div className="stores">
+      <a href={APP_STORE_URL}>App Store</a>
+      <a href={GOOGLE_PLAY_URL}>
+        <span aria-hidden="true">▶ </span>Google Play
+      </a>
+    </div>
   );
 }
 function ListingPhoto({ src }: { src: string | null }) {
@@ -72,17 +66,12 @@ function Points({ items }: { items: string[] }) {
 export function HomePageContent({
   listings,
   rooms,
-  suburbNames,
 }: {
   rooms: { id: string; suburb: string; price: string }[];
   listings: (FeedListing & { priceLabel: string; titleParts: string[] })[];
-  suburbNames: string[];
 }) {
   const { t, locale, localizePath } = useSiteShell();
   const h = t.home;
-  const linkedSuburbs = MARKET_SUBURBS.filter((suburb) =>
-    suburbNames.some((name) => name.toLowerCase() === suburbDisplayName(suburb).toLowerCase()),
-  );
   return (
     <div className="pop-home" lang={locale}>
       <section className="w">
@@ -93,6 +82,7 @@ export function HomePageContent({
               {h.heroStart} <br />
               {h.heroMiddle} <em>{h.heroAccent}</em>
             </h1>
+            <FreeDownloadLink className="pop-download mobile-download" />
             <StoreLinks />
             <p className="cities">{h.cities}</p>
           </div>
@@ -185,18 +175,6 @@ export function HomePageContent({
           <StoreLinks />
         </div>
       </section>
-      <nav className="w explore" aria-label={h.explore}>
-        <b>{h.explore}</b>
-        {linkedSuburbs.map((s) => (
-          <Link key={s} href={localizePath(suburbSeoPath(s))}>
-            {suburbDisplayName(s)}
-          </Link>
-        ))}
-        <Link href={localizePath("/melbourne-suburbs")}>{t.homeCoverageCta}</Link>
-        {isGuideLocale(locale) && (
-          <Link href={localizePath("/melbourne-cbd-asian-grocery-guide")}>{t.homeShopsCta}</Link>
-        )}
-      </nav>
     </div>
   );
 }
