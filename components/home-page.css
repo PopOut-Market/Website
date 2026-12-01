@@ -54,7 +54,6 @@
     max-width: 100%;
     height: auto;
   }
-  & .cities,
   & .meta,
   & small {
     color: var(--color-pop-secondary);
@@ -62,7 +61,19 @@
     line-height: 20px;
   }
   & .cities {
-    margin-top: 16px;
+    display: flex;
+    width: max-content;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px 6px 10px;
+    border-radius: 999px;
+    background: var(--color-pop-tint);
+    color: var(--color-pop-tag);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 600;
+    white-space: nowrap;
+    margin-bottom: 20px;
   }
   & .mobile-download {
     display: none;
@@ -530,7 +541,7 @@
     & h1 {
       font-size: 32px;
       line-height: 40px;
-      margin: 16px 0;
+      margin: 0 0 16px;
     }
     &:lang(en) h1,
     &:lang(fr) h1,
@@ -573,8 +584,11 @@
       width: 100%;
     }
     & .cities {
-      text-align: center;
-      margin-top: 8px;
+      margin: 12px 0;
+    }
+    &:lang(fr) .cities {
+      font-size: 12px;
+      line-height: 16px;
     }
     & .two,
     & .levels {

@@ -98,13 +98,28 @@ export function HomePageContent({
         <div className="hero">
           <HomePhone />
           <div className="heroCopy">
+            <p className="cities">
+              <svg
+                aria-hidden="true"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinejoin="round"
+              >
+                <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </svg>
+              {h.cities}
+            </p>
             <h1>
               {h.heroStart} <br />
               {h.heroMiddle} <em>{h.heroAccent}</em>
             </h1>
             <FreeDownloadLink className="pop-download mobile-download" />
             <StoreLinks />
-            <p className="cities">{h.cities}</p>
           </div>
         </div>
       </section>

@@ -555,7 +555,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       roomNav: "Room share",
       roomTitle: "Room share & rent",
       download: "Free download",
-      cities: "Melbourne · Sydney · Brisbane",
+      cities: "Now in Melbourne · Sydney · Brisbane",
       secondPoints: [
         "Everyone here actually lives here",
         "Know they'll show up before you leave the house",
@@ -871,7 +871,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       roomNav: "合租",
       roomTitle: "合租和整租",
       download: "免费下载",
-      cities: "墨尔本 · 悉尼 · 布里斯班",
+      cities: "现已开通 墨尔本 · 悉尼 · 布里斯班",
       secondPoints: [
         "这里的人，真的都住在附近",
         "出门前，先看看对方守不守约",
@@ -1181,7 +1181,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       roomNav: "合租",
       roomTitle: "合租與整租",
       download: "免費下載",
-      cities: "墨爾本 · 雪梨 · 布里斯本",
+      cities: "現已開通 墨爾本 · 雪梨 · 布里斯本",
       secondPoints: [
         "這裡的人，真的都住在附近",
         "出門前，先看看對方守不守約",
@@ -1500,16 +1500,16 @@ export const COPY: Record<Locale, SiteCopy> = {
       roomNav: "쉐어",
       roomTitle: "쉐어 & 렌트",
       download: "무료 다운로드",
-      cities: "멜버른 · 시드니 · 브리즈번",
+      cities: "지금 멜버른 · 시드니 · 브리즈번",
       secondPoints: [
-        "여기 있는 사람들, 다 진짜 동네 이웃이에요",
-        "집을 나서기 전에 약속을 잘 지키는 이웃인지 확인해요",
-        "이웃들이 어떤 물건을 내놨는지 구경해요",
+        "동네 인증을 마친 진짜 이웃들만 모여있어요",
+        "노쇼하거나 매너없는 이웃은 신뢰도가 낮아져요",
+        "내 근처 가까운 거리의 물건들부터 구경해요",
       ],
       roomPoints: [
-        "인사 한마디에 돈 낼 필요 없어요",
-        "끝없이 스크롤하지 말고 내 방을 금방 찾아요",
-        "진짜 동네 이웃끼리, 보증금은 내 손에",
+        "복잡한 글 대신 정리된 포스트로 방 정보가 한눈에 보여요",
+        "아무런 비용도 수수료도 없어요",
+        "보증금 노리는 사기꾼은 걸러져요",
       ],
       trustStart: "어떤 이웃인지 알아봐요,",
       trustAccent: "만나기 전에",
@@ -1832,7 +1832,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       roomNav: "シェア",
       roomTitle: "シェア・賃貸",
       download: "無料ダウンロード",
-      cities: "メルボルン · シドニー · ブリスベン",
+      cities: "メルボルン · シドニー · ブリスベンで展開中",
       secondPoints: [
         "ここにいるのは\u200b本当に近くに住む人たち",
         "出かける前に、相手が約束を守る人か\u200bチェック",
@@ -2164,7 +2164,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       roomNav: "Ở ghép",
       roomTitle: "Ở ghép và thuê nhà",
       download: "Tải miễn phí",
-      cities: "Melbourne · Sydney · Brisbane",
+      cities: "Đã có tại Melbourne · Sydney · Brisbane",
       secondPoints: [
         "Ai ở đây cũng thực sự sống gần bạn",
         "Biết người ta có giữ hẹn trước khi ra khỏi nhà",
@@ -2509,7 +2509,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       roomNav: "Colocation",
       roomTitle: "Colocation et location",
       download: "Télécharger gratuitement",
-      cities: "Melbourne · Sydney · Brisbane",
+      cities: "Désormais à Melbourne · Sydney · Brisbane",
       secondPoints: [
         "Ici, tout le monde habite vraiment le quartier",
         "Avant de partir, voyez si la personne tient ses rendez-vous",
@@ -2854,7 +2854,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       roomNav: "Compartir",
       roomTitle: "Compartir y alquilar",
       download: "Descarga gratis",
-      cities: "Melbourne · Sídney · Brisbane",
+      cities: "Ya en Melbourne · Sídney · Brisbane",
       secondPoints: [
         "Aquí la gente vive de verdad en el barrio",
         "Antes de salir, mira si la otra persona cumple sus citas",
