@@ -7,7 +7,7 @@ import { organizationNode, webSiteNode, mobileAppNode } from "@/lib/jsonld";
 import { toLocalePath } from "@/lib/site-locale-routing";
 import {
   fetchActiveSuburbNames,
-  fetchFeedListings,
+  fetchMelbourneHomeListings,
   formatPriceLabel,
 } from "@/lib/supabase/server-feed";
 import type { Metadata } from "next";
@@ -26,8 +26,8 @@ export default async function HomePage({ params }: LocaleParams) {
 
   // Server-rendered so the listings exist in the HTML for crawlers that never
   // run JavaScript — which is all of them except Googlebot's renderer.
-  const [listings, suburbNames] = await Promise.all([
-    fetchFeedListings({ locale, limit: HOME_LISTING_COUNT }),
+  const [{ listings, rooms }, suburbNames] = await Promise.all([
+    fetchMelbourneHomeListings(locale, HOME_LISTING_COUNT),
     fetchActiveSuburbNames(),
   ]);
 
@@ -101,7 +101,7 @@ export default async function HomePage({ params }: LocaleParams) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <HomePageContent listings={tiles} suburbNames={suburbNames} />
+      <HomePageContent listings={tiles} rooms={rooms} suburbNames={suburbNames} />
     </>
   );
 }

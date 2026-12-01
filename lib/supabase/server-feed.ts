@@ -93,11 +93,11 @@ export function isServerSupabaseConfigured(): boolean {
  * break because Supabase was slow or an env var is missing in a preview deploy.
  * The page degrades to its static copy, which is still a complete page.
  */
-async function getRpc<T>(
+async function getRpcValue<T>(
   fn: string,
   args: Record<string, string | number>,
   revalidate: number,
-): Promise<T[] | null> {
+): Promise<T | null> {
   if (!isServerSupabaseConfigured()) return null;
 
   const qs = new URLSearchParams(Object.entries(args).map(([k, v]) => [k, String(v)])).toString();
@@ -111,11 +111,19 @@ async function getRpc<T>(
       next: { revalidate },
     });
     if (!res.ok) return null;
-    const json: unknown = await res.json();
-    return Array.isArray(json) ? (json as T[]) : null;
+    return (await res.json()) as T;
   } catch {
     return null;
   }
+}
+
+async function getRpc<T>(
+  fn: string,
+  args: Record<string, string | number>,
+  revalidate: number,
+): Promise<T[] | null> {
+  const rows = await getRpcValue<T[]>(fn, args, revalidate);
+  return Array.isArray(rows) ? rows : null;
 }
 
 function toListing(raw: HomeFeedRow): FeedListing | null {
@@ -185,6 +193,89 @@ export async function fetchFeedListings(query: FeedQuery): Promise<FeedListing[]
     .map(toListing)
     .filter((l): l is FeedListing => l !== null)
     .slice(0, limit);
+}
+
+type HousingFeedRow = {
+  id: string;
+  kind: "rooms" | "entire";
+  suburb_id: number;
+  availability: string;
+  photos: { path: string }[];
+  rooms: {
+    taken: boolean;
+    available_until?: string;
+    rent_cents: number;
+    two_people_ok?: boolean;
+    couple_rent_cents?: number;
+  }[];
+};
+
+async function fetchHousingRows() {
+  if ((await getRpcValue<boolean>("housing_enabled", {}, 300)) !== true) return [];
+  const data = await getRpcValue<{ items: HousingFeedRow[] }>(
+    "get_ranked_housing_feed",
+    {
+      p_suburb_id: DEFAULT_ANCHOR_SUBURB_ID,
+      p_jitter_seed: 0,
+    },
+    300,
+  );
+  return Array.isArray(data?.items) ? data.items : [];
+}
+
+export async function fetchMelbourneHomeListings(locale: Locale, limit: number) {
+  const [suburbs, market, housing] = await Promise.all([
+    getRpc<{ id: number; name: string }>("get_city_suburbs", { p_city: "melbourne" }, 86400),
+    getRpc<HomeFeedRow>(
+      "get_home_feed",
+      {
+        p_suburb_id: DEFAULT_ANCHOR_SUBURB_ID,
+        p_filter: HOME_FEED_FILTER,
+        p_locale: locale,
+        p_offset: 0,
+        p_limit: 50,
+        p_state_code: "VIC",
+      },
+      300,
+    ),
+    fetchHousingRows(),
+  ]);
+  const suburbById = new Map(suburbs?.map(({ id, name }) => [id, name]));
+  const names = new Set(suburbById.values());
+  const listings = (market ?? [])
+    .filter(
+      (row) =>
+        row.status === "available" &&
+        row.suburb_name &&
+        names.has(row.suburb_name) &&
+        row.price_cents !== null &&
+        row.price_cents >= 0,
+    )
+    .map(toListing)
+    .filter((item): item is FeedListing => !!item?.imageUrl)
+    .slice(0, limit);
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Australia/Melbourne" }).format(
+    new Date(),
+  );
+  const rooms = housing
+    .flatMap((row) => {
+      const suburb = suburbById.get(row.suburb_id);
+      if (!suburb || row.availability !== "available" || !row.photos?.[0]?.path) return [];
+      const rents = (row.rooms ?? [])
+        .filter((room) => !room.taken && (!room.available_until || room.available_until >= today))
+        .flatMap((room) =>
+          row.kind === "rooms" && room.two_people_ok && room.couple_rent_cents != null
+            ? [room.rent_cents, room.couple_rent_cents]
+            : [room.rent_cents],
+        )
+        .filter((amount) => Number.isSafeInteger(amount) && amount > 0);
+      if (!rents.length) return [];
+      const low = formatPriceLabel("en", Math.min(...rents), "");
+      const high = formatPriceLabel("en", Math.max(...rents), "");
+      return [{ id: row.id, suburb, price: low === high ? low : `${low}–${high}` }];
+    })
+    .slice(0, limit);
+  return { listings, rooms };
 }
 
 /**

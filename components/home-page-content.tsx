@@ -9,7 +9,7 @@ import { suburbSeoPath } from "@/lib/suburb-seo-pages";
 import { suburbDisplayName } from "@/lib/suburb-display";
 import type { FeedListing } from "@/lib/supabase/server-feed";
 import { useSiteShell } from "./site-chrome-context";
-import { HomePhone, demoRooms } from "./home-phone";
+import { HomePhone } from "./home-phone";
 import { HomeTrustChip } from "./home-trust-chip";
 import { FreeDownloadLink } from "./free-download-link";
 import "./home-page.css";
@@ -36,6 +36,7 @@ function ListingPhoto({ src }: { src: string | null }) {
       {src && src !== failedSrc ? (
         <Image
           src={src}
+          unoptimized={src.startsWith("/l/")}
           fill
           alt=""
           sizes="(max-width:600px) 28vw, 150px"
@@ -70,8 +71,10 @@ function Points({ items }: { items: string[] }) {
 }
 export function HomePageContent({
   listings,
+  rooms,
   suburbNames,
 }: {
+  rooms: { id: string; suburb: string; price: string }[];
   listings: (FeedListing & { priceLabel: string; titleParts: string[] })[];
   suburbNames: string[];
 }) {
@@ -133,18 +136,18 @@ export function HomePageContent({
             <h2>{h.roomTitle}</h2>
             <Points items={h.roomPoints} />
             <ul className="mini">
-              {demoRooms.map((room) => (
-                <li key={room.suburb}>
-                  <div className="im" aria-hidden="true" style={{ background: room.background }}>
-                    {room.icon}
-                  </div>
-                  <div className="tx">
-                    <b>
-                      ${room.price}
-                      {h.week}
-                    </b>
-                    {room.suburb}
-                  </div>
+              {rooms.map((room) => (
+                <li key={room.id}>
+                  <a href={`/l/h-${room.id}`} rel="nofollow">
+                    <ListingPhoto src={`/l/h-${room.id}/photo`} />
+                    <div className="tx">
+                      <b>
+                        {room.price}
+                        {h.week}
+                      </b>
+                      {suburbDisplayName(room.suburb)}
+                    </div>
+                  </a>
                 </li>
               ))}
             </ul>
