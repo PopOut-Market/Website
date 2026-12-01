@@ -19,6 +19,7 @@ const items = [
 export function HomePhone() {
   const { t, locale } = useSiteShell();
   const h = t.home;
+  const shareLabel = locale === "en" ? "Share" : h.roomNav;
   const [share, setShare] = useState(false);
   const [manual, setManual] = useState(false);
   const reduced = useReducedMotion();
@@ -39,9 +40,10 @@ export function HomePhone() {
               <div className="tabs">
                 <span className={!share ? "on" : ""}>{h.secondhand}</span>
                 <span className={share ? "on" : ""}>
-                  {share ? h.phoneTabs[1] + " ⌄" : h.phoneTabs[0]}
+                  {locale === "en" && !share ? "Housing" : shareLabel}
+                  {share && " ⌄"}
                 </span>
-                <span>{h.phoneTabs[2]}</span>
+                <span>{h.phoneCommunity}</span>
               </div>
             </div>
             <div className="feed">
@@ -98,7 +100,7 @@ export function HomePhone() {
         {[false, true].map((state, i) => (
           <button
             key={i}
-            aria-label={state ? h.phoneTabs[1] : h.secondhand}
+            aria-label={state ? shareLabel : h.secondhand}
             aria-pressed={state === share}
             onClick={() => {
               setManual(true);

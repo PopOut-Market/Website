@@ -11,7 +11,7 @@ The baseline and redesign were built locally against the same public staging fee
 | `components/home-page.css` | Scope the responsive layout, demo phone, cards and chip layers to the homepage. |
 | `components/home-phone.tsx` | Render both demo feeds and floating cards. Switch every four seconds unless reduced motion or a manual selection is active. |
 | `components/home-trust-chip.tsx`, `components/home-quokka.json` | Port the app’s thresholds, interpolated score colours, gradients and layered mascot artwork. |
-| `components/site-chrome.tsx` | Update shared navigation. The icon opens the language picker and the wordmark returns home. |
+| `components/site-chrome.tsx` | Update shared navigation. The icon and wordmark link home together. A separate globe opens the language picker. |
 | `components/free-download-link.tsx` | Route iPhone, iPad and Android taps to the existing stores. Desktop opens the existing localized two-store download page. |
 | `public/images/popout-home-icon.png` | Use the icon supplied with the mockup. |
 | `app/globals.css` | Add Tailwind theme names and styles for the shared header and download button. |
@@ -26,6 +26,39 @@ The baseline and redesign were built locally against the same public staging fee
 | en | [secondhand](en-1440-secondhand.png) · [share](en-1440-share.png) | [secondhand](en-390-secondhand.png) · [share](en-390-share.png) |
 | ko | [secondhand](ko-1440-secondhand.png) · [share](ko-1440-share.png) | [secondhand](ko-390-secondhand.png) · [share](ko-390-share.png) |
 | zh-cn | [secondhand](zh-cn-1440-secondhand.png) · [share](zh-cn-1440-share.png) | [secondhand](zh-cn-390-secondhand.png) · [share](zh-cn-390-share.png) |
+| zh-tw | [secondhand](zh-tw-1440-secondhand.png) · [share](zh-tw-1440-share.png) | [secondhand](zh-tw-390-secondhand.png) · [share](zh-tw-390-share.png) |
+
+## Typography, terminology and header follow-up
+
+| File | Change since 08f734f |
+|---|---|
+| `app/(site)/[locale]/page.tsx` | Format visible listing prices with the plain dollar prefix. Segment Chinese and Japanese listing titles on the server. |
+| `components/home-page-content.tsx` | Mark the homepage language and add optional breaks at listing word boundaries. Give the hero accent its own line. |
+| `components/home-page.css` | Keep the accent whole, balance mobile headlines and CJK text, preserve Korean word boundaries and adjust narrow tile captions. |
+| `lib/site-i18n.ts` | Align localized Share and Rent terms with the app. Add Japanese phrase boundaries. |
+| `components/home-phone.tsx` | Reuse the localized Share label in both states and preserve the original English phone copy. |
+| `components/site-chrome.tsx` | Make the icon and wordmark one localized home link. Give the language picker a dedicated globe button. |
+| `app/globals.css` | Group the globe with the download button and style its hit area. |
+| Capture directory | Refresh the 16 requested full-page captures, raw SEO diff and review. Include the Spanish wrapping example. |
+
+Chrome measured the following H1 lines at a 390 px viewport. The last line in each cell is the orange accent. App terms come from `housing_mode_share` and `housing_mode_rent` in each corresponding `app-v2/src/i18n/locales/*.ts` file.
+
+| Locale | H1, line by line | Header | Card | Phone Share tab | App Share / Rent |
+|---|---|---|---|---|---|
+| en | Secondhand & room share<br>near you | Room share | Room share & rent | Share | Share / Rent |
+| ko | 중고거래도 방 구하기도<br>우리 동네에서 | 쉐어 | 쉐어 & 렌트 | 쉐어 | 쉐어 / 렌트 |
+| zh-cn | 淘二手， 找合租，<br>就在你附近 | 合租 | 合租和整租 | 合租 | 合租 / 整租 |
+| zh-tw | 逛二手、 找合租，<br>就在你附近 | 合租 | 合租與整租 | 合租 | 合租 / 整租 |
+| ja | 中古品も シェアする部屋も<br>ご近所で | シェア | シェア・賃貸 | シェア | シェア / 賃貸 |
+| vi | Đồ cũ và phòng ở ghép<br>ngay gần bạn | Ở ghép | Ở ghép và thuê nhà | Ở ghép | Ở ghép / Thuê nhà |
+| fr | Occasions et colocations<br>près de chez vous | Colocation | Colocation et location | Colocation | Colocation / Location |
+| es | Segunda mano y<br>pisos compartidos<br>cerca de ti | Compartir | Compartir y alquilar | Compartir | Compartir / Alquilar |
+
+English retains “Housing” in the Secondhand demo state and “Share” in the Share state. The Spanish lead takes two lines, followed by its intact accent. [Spanish at 390 px](es-390-secondhand.png)
+
+All eight desktop titles occupied three lines at 1440 px. The globe opened the language picker at both widths, and clicking the icon on the Korean FAQ returned to the Korean homepage.
+
+The Korean, Chinese and Japanese page text was checked at 390 and 1440 px in both states. The Korean Trust Meter paragraph keeps 다른 together. Chinese listing captions can break between words, and Japanese labels have phrase breaks for narrow cards. All eight locales displayed $12, $25 and $35 for the three staging listings. The formatter used by the market pages is unchanged.
 
 ## Built HTML comparisons
 
@@ -1056,8 +1089,8 @@ The suburb in the former H1 also rotated through Melbourne CBD, Southbank, Dockl
 | heroMiddle | 방 구하기도 |
 | heroAccent | 우리 동네에서 |
 | secondhand | 중고거래 |
-| roomNav | 쉐어하우스 |
-| roomTitle | 쉐어룸과 집 구하기 |
+| roomNav | 쉐어 |
+| roomTitle | 쉐어 & 렌트 |
 | download | 무료 다운로드 |
 | cities | 멜버른 · 시드니 · 브리즈번 |
 | secondPoints | 여기 있는 사람들, 다 진짜 동네 이웃이에요<br>집을 나서기 전에 약속을 잘 지키는 이웃인지 확인해요<br>이웃들이 어떤 물건을 내놨는지 구경해요 |
@@ -1070,7 +1103,7 @@ The suburb in the former H1 also rotated through Melbourne CBD, Southbank, Dockl
 | close | 약속을 지키는 사람들을 위해 만들었어요. |
 | closeSub | 아이폰과 안드로이드에서 무료예요. |
 | explore | 둘러보기 |
-| phoneTabs | 집 구하기<br>쉐어룸<br>동네생활 |
+| phoneTabs | 중고거래<br>쉐어<br>동네생활 |
 | items | 이케아 책상 의자<br>43인치 4K TV<br>몬스테라<br>시티 자전거 |
 | justListed | 방금 올라옴 |
 | privateRoom | 개인실 |
@@ -1089,7 +1122,7 @@ The suburb in the former H1 also rotated through Melbourne CBD, Southbank, Dockl
 | heroMiddle | 找合租， |
 | heroAccent | 就在你附近 |
 | secondhand | 二手交易 |
-| roomNav | 找合租 |
+| roomNav | 合租 |
 | roomTitle | 合租和整租 |
 | download | 免费下载 |
 | cities | 墨尔本 · 悉尼 · 布里斯班 |
@@ -1103,7 +1136,7 @@ The suburb in the former H1 also rotated through Melbourne CBD, Southbank, Dockl
 | close | 为说到做到的人而设计。 |
 | closeSub | iPhone 和安卓都能免费用。 |
 | explore | 逛一逛 |
-| phoneTabs | 找房<br>合租<br>社区 |
+| phoneTabs | 二手交易<br>合租<br>社区 |
 | items | 宜家书桌椅<br>43 英寸 4K 电视<br>龟背竹<br>城市自行车 |
 | justListed | 刚刚发布 |
 | privateRoom | 独立卧室 |
@@ -1122,7 +1155,7 @@ The suburb in the former H1 also rotated through Melbourne CBD, Southbank, Dockl
 | heroMiddle | 找合租， |
 | heroAccent | 就在你附近 |
 | secondhand | 二手交易 |
-| roomNav | 找合租 |
+| roomNav | 合租 |
 | roomTitle | 合租與整租 |
 | download | 免費下載 |
 | cities | 墨爾本 · 雪梨 · 布里斯本 |
@@ -1136,7 +1169,7 @@ The suburb in the former H1 also rotated through Melbourne CBD, Southbank, Dockl
 | close | 為說到做到的人而設計。 |
 | closeSub | iPhone 和 Android 都能免費用。 |
 | explore | 逛一逛 |
-| phoneTabs | 找房<br>合租<br>社區 |
+| phoneTabs | 二手交易<br>合租<br>社區 |
 | items | IKEA 書桌椅<br>43 吋 4K 電視<br>龜背芋<br>城市單車 |
 | justListed | 剛剛刊登 |
 | privateRoom | 獨立房間 |

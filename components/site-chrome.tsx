@@ -263,8 +263,19 @@ export function SiteChrome({
       <main className={`flex min-h-screen flex-col bg-white ${localeFontClass}`}>
         <header className="pop-header">
           <div className="pop-header-inner">
-            <div className="pop-brand">
+            <Link className="pop-brand" href={withLocale("/")} aria-label={t.homeAria}>
+              <Image src="/images/popout-home-icon.png" alt="" width={36} height={36} />
+              PopOut
+            </Link>
+            <nav>
+              <Link href={withLocale("/") + "#second-hand"}>{t.home.secondhand}</Link>
+              <Link href={withLocale("/") + "#room-share"}>{t.home.roomNav}</Link>
+              <Link href={withLocale("/") + "#trust-meter"}>Trust Meter</Link>
+              <Link href={withLocale("/faq")}>FAQ</Link>
+            </nav>
+            <div className="pop-header-actions">
               <button
+                className="pop-language"
                 ref={languageButtonRef}
                 type="button"
                 aria-label={t.topLanguage}
@@ -273,19 +284,24 @@ export function SiteChrome({
                 aria-expanded={languageModalOpen}
                 onClick={() => setLanguageModalOpen((open) => !open)}
               >
-                <Image src="/images/popout-home-icon.png" alt="" width={36} height={36} />
+                <svg
+                  className="h-5 w-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden
+                >
+                  <circle cx="12" cy="12" r="8.5" />
+                  <path d="M3.5 12h17" />
+                  <path d="M12 3.5c2.5 2.2 4 5.3 4 8.5s-1.5 6.3-4 8.5" />
+                  <path d="M12 3.5c-2.5 2.2-4 5.3-4 8.5s1.5 6.3 4 8.5" />
+                </svg>
               </button>
-              <Link href={withLocale("/")} aria-label={t.homeAria}>
-                PopOut
-              </Link>
+              <FreeDownloadLink className="pop-download medium" />
             </div>
-            <nav>
-              <Link href={withLocale("/") + "#second-hand"}>{t.home.secondhand}</Link>
-              <Link href={withLocale("/") + "#room-share"}>{t.home.roomNav}</Link>
-              <Link href={withLocale("/") + "#trust-meter"}>Trust Meter</Link>
-              <Link href={withLocale("/faq")}>FAQ</Link>
-            </nav>
-            <FreeDownloadLink className="pop-download medium" />
           </div>
         </header>
 

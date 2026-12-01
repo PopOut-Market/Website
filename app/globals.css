@@ -225,6 +225,7 @@ body {
   gap: 16px;
   border-bottom: 1px solid var(--color-pop-hairline);
 }
+.pop-header-actions,
 .pop-brand,
 .pop-header nav {
   display: flex;
@@ -235,6 +236,15 @@ body {
   font-size: 20px;
   line-height: 28px;
   font-weight: 700;
+}
+.pop-language {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--color-pop-hairline);
+  cursor: pointer;
 }
 .pop-brand img {
   border-radius: 8px;

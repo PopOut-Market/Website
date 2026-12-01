@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { APP_STORE_URL, GOOGLE_PLAY_URL } from "@/lib/site-config";
@@ -70,11 +70,9 @@ function Points({ items }: { items: string[] }) {
 }
 export function HomePageContent({
   listings,
-  priceLabels,
   suburbNames,
 }: {
-  listings: FeedListing[];
-  priceLabels: string[];
+  listings: (FeedListing & { priceLabel: string; titleParts: string[] })[];
   suburbNames: string[];
 }) {
   const { t, locale, localizePath } = useSiteShell();
@@ -83,15 +81,14 @@ export function HomePageContent({
     suburbNames.some((name) => name.toLowerCase() === suburbDisplayName(suburb).toLowerCase()),
   );
   return (
-    <div className="pop-home">
+    <div className="pop-home" lang={locale}>
       <section className="w">
         <div className="hero">
           <HomePhone />
           <div className="heroCopy">
             <h1>
               {h.heroStart} <br />
-              {h.heroMiddle} <br />
-              <em>{h.heroAccent}</em>
+              {h.heroMiddle} <em>{h.heroAccent}</em>
             </h1>
             <StoreLinks />
             <p className="cities">{h.cities}</p>
@@ -104,7 +101,7 @@ export function HomePageContent({
             <h2>{h.secondhand}</h2>
             <Points items={h.secondPoints} />
             <ul className="mini">
-              {listings.map((item, i) => (
+              {listings.map((item) => (
                 <li key={item.id}>
                   <Link
                     href={localizePath(`/market/p/${encodeURIComponent(item.id)}`)}
@@ -112,8 +109,16 @@ export function HomePageContent({
                   >
                     <ListingPhoto src={item.imageUrl} />
                     <div className="tx">
-                      <b>{priceLabels[i]}</b>
-                      {item.title}
+                      <b>{item.priceLabel}</b>
+                      {item.titleParts.map((part, index) => (
+                        <Fragment key={index}>
+                          {index > 0 &&
+                            /^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(
+                              part,
+                            ) && <wbr />}
+                          {part}
+                        </Fragment>
+                      ))}
                       {item.suburbName && ` · ${suburbDisplayName(item.suburbName)}`}
                     </div>
                   </Link>

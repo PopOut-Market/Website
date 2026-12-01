@@ -31,9 +31,19 @@ export default async function HomePage({ params }: LocaleParams) {
     fetchActiveSuburbNames(),
   ]);
 
-  const priceLabels = listings.map((l) =>
-    formatPriceLabel(locale, l.priceCents, t.homeMarketFilterGiveaway),
-  );
+  // Segment unspaced listing titles once on the server so hydration uses the
+  // same word boundaries, regardless of the browser's ICU version.
+  const segmenter =
+    locale.startsWith("zh") || locale === "ja"
+      ? new Intl.Segmenter(locale, { granularity: "word" })
+      : null;
+  const tiles = listings.map((listing) => ({
+    ...listing,
+    priceLabel: formatPriceLabel("en", listing.priceCents, t.homeMarketFilterGiveaway),
+    titleParts: segmenter
+      ? Array.from(segmenter.segment(listing.title), (part) => part.segment)
+      : [listing.title],
+  }));
 
   const canonical = `${SITE_ORIGIN}${toLocalePath("/", locale)}`;
 
@@ -91,7 +101,7 @@ export default async function HomePage({ params }: LocaleParams) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <HomePageContent listings={listings} priceLabels={priceLabels} suburbNames={suburbNames} />
+      <HomePageContent listings={tiles} suburbNames={suburbNames} />
     </>
   );
 }
