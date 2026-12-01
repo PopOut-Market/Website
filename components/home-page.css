@@ -280,10 +280,16 @@
     padding: 0 12px;
   }
   & .tl {
-    font-size: 10px;
-    line-height: 11px;
+    white-space: pre;
+    font-size: 12px;
+    line-height: 16px;
+    text-align: start;
     font-weight: 600;
     color: var(--color-pop-secondary);
+  }
+  & .tl.twoLine {
+    font-size: 10px;
+    line-height: 11px;
     text-align: center;
   }
   & .tc .ts {
@@ -462,6 +468,10 @@
   }
   & .trust {
     text-align: center;
+  }
+  & .trust h2,
+  & .trust p {
+    text-wrap: balance;
   }
   & .trust h2 {
     font-size: 32px;

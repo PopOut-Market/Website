@@ -189,9 +189,20 @@ export function HomePageContent({
         <div className="w">
           <div className="big trust">
             <h2>
-              {h.trustStart} <em>{h.trustAccent}</em>
+              {h.trustStart}
+              <em>{h.trustAccent}</em>
+              {h.trustEnd}
             </h2>
-            <p>{h.trustBody}</p>
+            <p>
+              {Array.isArray(h.trustBody)
+                ? h.trustBody.map((phrase, i) => (
+                    <Fragment key={phrase}>
+                      {i > 0 && <wbr />}
+                      {phrase}
+                    </Fragment>
+                  ))
+                : h.trustBody}
+            </p>
             <div className="levels">
               {[180, 426, 780].map((score, i) => (
                 <div className="level" key={score}>

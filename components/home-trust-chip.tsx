@@ -1,4 +1,5 @@
 import { useId } from "react";
+import { useSiteShell } from "./site-chrome-context";
 import quokka from "./home-quokka.json";
 
 // Port of app-v2 TrustArtwork and TrustChip at the app's base font scale.
@@ -14,6 +15,7 @@ function mix(from: string, to: string, fraction: number) {
 
 export function HomeTrustChip({ score }: { score: number }) {
   const id = useId();
+  const label = useSiteShell().t.home.trustLabel;
   const low = score < 300;
   const index = thresholds.findIndex((threshold) => score < threshold);
   const level = quokka.levels[String(index < 0 ? 7 : index + 1) as keyof typeof quokka.levels];
@@ -71,11 +73,7 @@ export function HomeTrustChip({ score }: { score: number }) {
     <span className="tc">
       {artwork("back")}
       <span className="tp" style={{ backgroundColor: low ? "#ECEEF1" : "#FDEBD8" }}>
-        <span className="tl">
-          Trust
-          <br />
-          Meter
-        </span>
+        <span className={label.includes("\n") ? "tl twoLine" : "tl"}>{label}</span>
         <b className="ts" style={{ color }}>
           {score}
         </b>

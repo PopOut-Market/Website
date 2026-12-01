@@ -286,7 +286,9 @@ export function SiteChrome({
             <nav>
               <Link href={withLocale("/") + "#second-hand"}>{t.home.secondhand}</Link>
               <Link href={withLocale("/") + "#room-share"}>{t.home.roomNav}</Link>
-              <Link href={withLocale("/") + "#trust-meter"}>Trust Meter</Link>
+              <Link href={withLocale("/") + "#trust-meter"}>
+                {t.home.trustLabel.replace("\n", " ")}
+              </Link>
               <Link href={withLocale("/faq")}>FAQ</Link>
             </nav>
             <div className="pop-header-actions">
