@@ -37,7 +37,7 @@ export const SECONDARY_PILL_CLASS =
   "inline-flex items-center justify-center rounded-xl border border-gray-400 bg-gray-50 font-semibold text-gray-900 transition-colors hover:border-brand-500 active:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700";
 
 export const LOGO_TEXT_SRC = "/images/Logo_text.png";
-export const LOGO_MARK_SRC = "/images/app-icon.png";
+export const LOGO_MARK_SRC = "/images/popout-home-icon.png";
 export const APP_STORE_BADGE_SRC = "/images/app_store_ios_black.svg";
 export const GOOGLE_PLAY_BADGE_SRC = "/images/Google_Play-black.svg";
 

@@ -33,7 +33,6 @@ export type SiteCopy = {
   languageModalTitle: string;
   languageModalHint: string;
   downloadLine: string;
-  slogan: string;
   homeAria: string;
   appStoreAlt: string;
   googlePlayAlt: string;
@@ -306,7 +305,6 @@ export const COPY: Record<Locale, SiteCopy> = {
     languageModalTitle: "Choose your language",
     languageModalHint: "PopOut supports local communities in multiple languages.",
     downloadLine: "Download the PopOut app for iOS or Android",
-    slogan: "buy and sell with neighbours nearby",
     homeAria: "PopOut home",
     appStoreAlt: "Download on the App Store",
     googlePlayAlt: "Get it on Google Play",
@@ -638,7 +636,6 @@ export const COPY: Record<Locale, SiteCopy> = {
     languageModalTitle: "选择你的语言",
     languageModalHint: "PopOut 以多语言连接本地社区。",
     downloadLine: "下载 PopOut 应用，支持 iOS 和 Android",
-    slogan: "与身边的邻居轻松买卖",
     homeAria: "PopOut 首页",
     appStoreAlt: "在 App Store 下载",
     googlePlayAlt: "在 Google Play 获取",
@@ -952,7 +949,6 @@ export const COPY: Record<Locale, SiteCopy> = {
     languageModalTitle: "選擇你的語言",
     languageModalHint: "PopOut 以多語言連結在地社群。",
     downloadLine: "下載 PopOut 應用，支援 iOS 與 Android",
-    slogan: "與附近的鄰居輕鬆買賣二手",
     homeAria: "PopOut 首頁",
     appStoreAlt: "在 App Store 下載",
     googlePlayAlt: "在 Google Play 取得",
@@ -1263,7 +1259,6 @@ export const COPY: Record<Locale, SiteCopy> = {
     languageModalTitle: "언어 선택",
     languageModalHint: "PopOut은 다양한 언어로 지역 커뮤니티를 연결합니다.",
     downloadLine: "iOS 및 Android용 PopOut 앱을 다운로드하세요",
-    slogan: "가까운 동네 이웃과 사고파세요",
     homeAria: "PopOut 홈",
     appStoreAlt: "App Store에서 다운로드",
     googlePlayAlt: "Google Play에서 다운로드",
@@ -1590,7 +1585,6 @@ export const COPY: Record<Locale, SiteCopy> = {
     languageModalTitle: "言語を選択",
     languageModalHint: "PopOut は多言語で地域コミュニティをつなぎます。",
     downloadLine: "iOS / Android 向け PopOut アプリをダウンロード",
-    slogan: "ご近所さんと手軽に売り買いしよう",
     homeAria: "PopOut ホーム",
     appStoreAlt: "App Storeでダウンロード",
     googlePlayAlt: "Google Playで手に入れよう",
@@ -1919,7 +1913,6 @@ export const COPY: Record<Locale, SiteCopy> = {
     languageModalTitle: "Chọn ngôn ngữ của bạn",
     languageModalHint: "PopOut hỗ trợ cộng đồng địa phương với nhiều ngôn ngữ.",
     downloadLine: "Tải ứng dụng PopOut cho iOS và Android",
-    slogan: "mua bán cùng hàng xóm quanh đây",
     homeAria: "Trang chủ PopOut",
     appStoreAlt: "Tải trên App Store",
     googlePlayAlt: "Tải trên Google Play",
@@ -2257,7 +2250,6 @@ export const COPY: Record<Locale, SiteCopy> = {
     languageModalTitle: "Choisissez votre langue",
     languageModalHint: "PopOut soutient les communautés locales en plusieurs langues.",
     downloadLine: "Téléchargez l'application PopOut pour iOS et Android",
-    slogan: "achetez et vendez entre voisins, près de chez vous",
     homeAria: "Accueil PopOut",
     appStoreAlt: "Télécharger sur l'App Store",
     googlePlayAlt: "Obtenir sur Google Play",
@@ -2602,7 +2594,6 @@ export const COPY: Record<Locale, SiteCopy> = {
     languageModalTitle: "Elige tu idioma",
     languageModalHint: "PopOut conecta comunidades locales en varios idiomas.",
     downloadLine: "Descarga la app PopOut para iOS y Android",
-    slogan: "compra y vende con vecinos cerca de ti",
     homeAria: "Inicio de PopOut",
     appStoreAlt: "Descargar en App Store",
     googlePlayAlt: "Consíguelo en Google Play",

@@ -264,7 +264,7 @@ export function SiteChrome({
         <header className="pop-header">
           <div className="pop-header-inner">
             <Link className="pop-brand" href={withLocale("/")} aria-label={t.homeAria}>
-              <Image src="/images/popout-home-icon.png" alt="" width={36} height={36} />
+              <Image src={LOGO_MARK_SRC} alt="" width={36} height={36} />
               PopOut
             </Link>
             <nav>
@@ -379,7 +379,11 @@ export function SiteChrome({
                     <p className="text-balance text-sm font-semibold leading-snug text-gray-800 sm:text-base">
                       {t.downloadLine}
                     </p>
-                    <p className="mt-1 text-xs leading-snug text-gray-600 sm:text-sm">{t.slogan}</p>
+                    <p className="mt-1 text-xs leading-snug text-gray-600 sm:text-sm">
+                      {[t.home.heroStart, t.home.heroMiddle, t.home.heroAccent].join(
+                        locale.startsWith("zh") || locale === "ja" ? "" : " ",
+                      )}
+                    </p>
                     {/* No star rating here. It showed the Apple 5.0 (from 18 ratings) site-wide
                         while Google Play sits at 4.6 — selective disclosure over a combined base
                         of 28. The honest version, naming both figures with an as-of date, lives
