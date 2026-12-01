@@ -328,7 +328,7 @@
     width: 16px;
   }
   & .cv {
-    background: var(--color-pop-canvas);
+    background: var(--color-pop-surface);
   }
   & .cv,
   & .wh {
@@ -373,7 +373,7 @@
     display: grid;
     grid-auto-flow: column;
     grid-auto-columns: 45%;
-    gap: 8px;
+    gap: 12px;
     overflow-x: auto;
     scroll-snap-type: x proximity;
     padding-bottom: 6px;
@@ -385,10 +385,6 @@
   & .mini li {
     min-width: 0;
     scroll-snap-align: start;
-    border: 1px solid var(--color-pop-hairline);
-    border-radius: var(--radius-pop-control);
-    background: white;
-    overflow: hidden;
   }
   & .mini a {
     display: block;
@@ -398,6 +394,8 @@
   }
   & .im {
     aspect-ratio: 1;
+    border-radius: var(--radius-pop-media);
+    overflow: hidden;
     background: var(--color-pop-canvas);
   }
   & #room-share .im {
@@ -407,7 +405,7 @@
     object-fit: cover;
   }
   & .tx {
-    padding: 8px;
+    padding-top: 8px;
   }
   & .itemTitle {
     display: -webkit-box;
@@ -433,9 +431,6 @@
     font-size: 16px;
     line-height: 24px;
     color: var(--color-pop-ink);
-  }
-  & #room-share .tx {
-    padding: 12px 16px;
   }
   & #room-share .tx b {
     display: block;
