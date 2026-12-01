@@ -1545,7 +1545,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     homeMarketTitle: "*가까운 이웃*과 중고를 사고파세요",
     homeMarketSubtitle:
       "모든 상품은 가까이 사는 이웃이 올린 것이고, 물건은 직접 만나서 건넵니다. 무료 나눔이나 $20 이하로 걸러 보거나 카테고리별로 둘러보세요.",
-    homeMarketBrowseAll: "전체 상품 둘러보기",
+    homeMarketBrowseAll: "전체 보기",
     homeMarketFilterAll: "전체",
     homeMarketFilterGiveaway: "무료 나눔",
     homeMarketFilterUnder20: "$20 이하",

@@ -126,7 +126,12 @@ export function HomePageContent({
       <section className="cv">
         <div className="w two">
           <article id="second-hand" className="big">
-            <h2>{h.secondhand}</h2>
+            <div className="marketHeading">
+              <h2>{h.secondhand}</h2>
+              <Link className="marketLink" href={localizePath("/market")}>
+                {t.homeMarketBrowseAll}
+              </Link>
+            </div>
             <Points items={h.secondPoints} />
             <ul className="mini">
               {listings.map((item) => (
@@ -157,9 +162,6 @@ export function HomePageContent({
                 </li>
               ))}
             </ul>
-            <Link className="marketLink" href={localizePath("/market")}>
-              {t.homeMarketBrowseAll}
-            </Link>
           </article>
           <article id="room-share" className="big">
             <h2>{h.roomTitle}</h2>

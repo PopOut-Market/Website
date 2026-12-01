@@ -445,13 +445,17 @@
   & #room-share .tx small {
     font-weight: 400;
   }
-  & .marketLink {
-    text-decoration: underline;
-    text-underline-offset: 2px;
+  & .marketHeading {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
   }
   & .marketLink {
-    display: inline-block;
-    margin-top: 12px;
+    justify-self: end;
+    text-align: right;
+    text-decoration: underline;
+    text-underline-offset: 2px;
     color: var(--color-pop-secondary);
     font-size: 14px;
     line-height: 20px;
