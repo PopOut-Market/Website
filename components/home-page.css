@@ -328,7 +328,7 @@
     width: 16px;
   }
   & .cv {
-    background: var(--color-pop-surface);
+    background: var(--color-pop-canvas);
   }
   & .cv,
   & .wh {
