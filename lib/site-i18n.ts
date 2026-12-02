@@ -258,7 +258,10 @@ export type SiteCopy = {
     roomNav: string;
     roomTitle: string;
     download: string;
-    cities: string;
+    /** Words before the typed city in the hero accent line: "就在", "in ". */
+    heroCityLead: string;
+    /** Typed one after another after heroCityLead. Korean and Japanese carry their particle. */
+    heroCityNames: string[];
     secondPoints: string[];
     roomPoints: string[];
     trustLabel: string;
@@ -596,7 +599,8 @@ export const COPY: Record<Locale, SiteCopy> = {
       roomNav: "Room share",
       roomTitle: "Room share & rent",
       download: "Free download",
-      cities: "Now in Melbourne · Sydney · Brisbane",
+      heroCityLead: "in ",
+      heroCityNames: ["Melbourne", "Sydney", "Brisbane", "Perth"],
       secondPoints: [
         "Everyone here actually lives here",
         "Know they'll show up before you leave the house",
@@ -931,7 +935,8 @@ export const COPY: Record<Locale, SiteCopy> = {
       roomNav: "合租",
       roomTitle: "合租和整租",
       download: "免费下载",
-      cities: "墨尔本 · 悉尼 · 布里斯班 已开通！",
+      heroCityLead: "就在",
+      heroCityNames: ["墨尔本", "悉尼", "布里斯班", "珀斯"],
       secondPoints: [
         "这里都是完成街区认证的真实邻居",
         "放鸽子、没礼貌的邻居，靠谱值会下降",
@@ -1267,7 +1272,8 @@ export const COPY: Record<Locale, SiteCopy> = {
       roomNav: "合租",
       roomTitle: "合租與整租",
       download: "免費下載",
-      cities: "墨爾本 · 雪梨 · 布里斯本 開放囉！",
+      heroCityLead: "就在",
+      heroCityNames: ["墨爾本", "雪梨", "布里斯本", "珀斯"],
       secondPoints: [
         "這裡都是通過社區驗證的鄰居",
         "放鴿子、沒禮貌，靠譜值就會下降",
@@ -1612,7 +1618,8 @@ export const COPY: Record<Locale, SiteCopy> = {
       roomNav: "쉐어",
       roomTitle: "쉐어 & 렌트",
       download: "무료 다운로드",
-      cities: "멜버른 · 시드니 · 브리즈번 오픈!",
+      heroCityLead: "",
+      heroCityNames: ["멜버른에서", "시드니에서", "브리즈번에서", "퍼스에서"],
       secondPoints: [
         "동네 인증을 마친 진짜 이웃들만 모여있어요",
         "노쇼하거나 매너없는 이웃은 신뢰도가 낮아져요",
@@ -1964,7 +1971,8 @@ export const COPY: Record<Locale, SiteCopy> = {
       roomNav: "シェア",
       roomTitle: "シェア・賃貸",
       download: "無料ダウンロード",
-      cities: "メルボルン · シドニー · ブリスベンで開始！",
+      heroCityLead: "",
+      heroCityNames: ["メルボルンで", "シドニーで", "ブリスベンで", "パースで"],
       secondPoints: [
         "地域認証を済ませた\u200bご近所さんだけ",
         "すっぽかしたり\u200b失礼な態度を取ったりすると、\u200b信頼度が下がります",
@@ -2329,7 +2337,8 @@ export const COPY: Record<Locale, SiteCopy> = {
       roomNav: "Ở ghép",
       roomTitle: "Ở ghép và thuê nhà",
       download: "Tải miễn phí",
-      cities: "Melbourne · Sydney · Brisbane: đã mở!",
+      heroCityLead: "ngay tại ",
+      heroCityNames: ["Melbourne", "Sydney", "Brisbane", "Perth"],
       secondPoints: [
         "Ai ở đây cũng là hàng xóm đã xác minh khu vực sinh sống",
         "Ai cho người khác leo cây hoặc cư xử bất lịch sự sẽ bị giảm độ uy tín",
@@ -2692,7 +2701,8 @@ export const COPY: Record<Locale, SiteCopy> = {
       roomNav: "Colocation",
       roomTitle: "Colocation et location",
       download: "Télécharger gratuitement",
-      cities: "Melbourne · Sydney · Brisbane : c’est ouvert !",
+      heroCityLead: "à ",
+      heroCityNames: ["Melbourne", "Sydney", "Brisbane", "Perth"],
       secondPoints: [
         "Tous les voisins ont fait vérifier qu’ils habitent le quartier",
         "Poser un lapin ou se montrer impoli fait baisser le niveau de confiance",
@@ -3055,7 +3065,8 @@ export const COPY: Record<Locale, SiteCopy> = {
       roomNav: "Compartir",
       roomTitle: "Compartir y alquilar",
       download: "Descarga gratis",
-      cities: "Melbourne · Sídney · Brisbane: ¡ya disponible!",
+      heroCityLead: "en ",
+      heroCityNames: ["Melbourne", "Sídney", "Brisbane", "Perth"],
       secondPoints: [
         "Todos los vecinos han verificado que viven en el barrio",
         "Dar plantón o tratar mal a alguien baja el nivel de confianza",
