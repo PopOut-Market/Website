@@ -7,10 +7,36 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const load = createJiti(import.meta.url, { alias: { "@": root } });
 const { GET: landing } = load("../app/l/[token]/route.ts");
 const { GET: photo } = load("../app/l/[token]/photo/route.ts");
+const { getPublicHousingListing } = load("../lib/supabase/public-housing.ts");
+const { availableHousingRentRange } = load("../lib/housing-rent.ts");
 const share = "h-00000000-0000-4000-8000-000000000001";
 const rent = "h-00000000-0000-4000-8000-000000000002";
 const item = "a".repeat(24);
 const community = "b".repeat(24);
+
+test("weekly rent quotes use available rooms and applicable two-person pricing", () => {
+  const rooms = [
+    { taken: true, rent_cents: 1000 },
+    { available_until: "2026-11-30", rent_cents: 2000 },
+    {
+      available_until: "2026-12-01",
+      rent_cents: 32000,
+      two_people_ok: true,
+      couple_rent_cents: 48000,
+    },
+    { rent_cents: 38000, two_people_ok: false, couple_rent_cents: 62000 },
+    { rent_cents: null },
+  ];
+  assert.deepEqual(availableHousingRentRange("rooms", rooms, "2026-12-01"), {
+    min: 32000,
+    max: 48000,
+  });
+  assert.deepEqual(availableHousingRentRange("entire", rooms, "2026-12-01"), {
+    min: 32000,
+    max: 38000,
+  });
+  assert.equal(availableHousingRentRange("rooms", rooms.slice(0, 2), "2026-12-01"), null);
+});
 
 test("share handler HTML, native targets and anonymous photo access", async (t) => {
   process.env.EXPO_PUBLIC_SUPABASE_URL = "https://storage.example";
@@ -26,6 +52,9 @@ test("share handler HTML, native targets and anonymous photo access", async (t) 
         bathrooms: 1,
         availability: "available",
         photos: [{ path: token + "/cover.jpg" }],
+        description: "Public description",
+        description_locale: "en",
+        description_translations: { "zh-Hans": "房源说明" },
         lister: { nickname: "PRIVATE_SENTINEL" },
       },
     ]),
@@ -42,7 +71,11 @@ test("share handler HTML, native targets and anonymous photo access", async (t) 
     else if (path.includes("/storage/v1/object/sign/housing_upload_images/")) {
       data = { signedURL: path.replace("/storage/v1", "") + "?token=test" };
     } else if (path.endsWith("/resolve_share_link")) {
-      data = [{ kind: args.p_share_token === item ? "listing" : "community_post" }];
+      data = [
+        args.p_share_token === item
+          ? { kind: "listing", target_id: 3624 }
+          : { kind: "community_post", target_id: 77 },
+      ];
     } else if (
       path.endsWith("/get_share_preview") ||
       path.endsWith("/get_community_share_preview")
@@ -58,6 +91,15 @@ test("share handler HTML, native targets and anonymous photo access", async (t) 
     } else throw Error(path);
     return Response.json(data);
   });
+  const detail = await getPublicHousingListing(share.slice(2), "zh-Hans");
+  assert.equal(detail.description, "房源说明");
+  assert.equal(detail.descriptionLocale, "zh-Hans");
+  assert.equal(detail.rent, null);
+  assert.ok(!JSON.stringify(detail).includes("PRIVATE_SENTINEL"));
+  assert.equal(
+    (await getPublicHousingListing(share.slice(2), "ja")).description,
+    "Public description",
+  );
   async function request(token, ua = "Twitterbot", handler = landing, query = "") {
     const result = await handler(
       new Request("https://example.test/l/" + token + query, {
@@ -68,9 +110,42 @@ test("share handler HTML, native targets and anonymous photo access", async (t) 
     assert.match(result.headers.get("cache-control"), /no-store/);
     return result;
   }
-  const canonical = "https://www.popoutmarket.com.au/l/" + share;
+  // A person without the app gets the listing's own page on this site: a redirect,
+  // or, in chat browsers whose preview fetcher shares their user agent, the card
+  // with a Refresh so the chat keeps its preview (in-app browsers are checked below).
+  for (const [token, page] of [
+    [share, "/housing/" + share.slice(2)],
+    [rent, "/housing/" + rent.slice(2)],
+    [item, "/market/p/3624"],
+  ]) {
+    for (const ua of [
+      "iPhone Version/18.0 Mobile Safari/605",
+      "Android Chrome/132",
+      "Mozilla/5.0 Macintosh",
+    ]) {
+      const response = await request(token, ua);
+      assert.equal(response.status, 302);
+      assert.equal(response.headers.get("location"), page);
+    }
+    // `?open=1` (the hand-off button, a computer's QR code) reaches the site only
+    // when the phone has no app to take it: its store.
+    for (const [ua, store] of [
+      [
+        "iPhone Version/18.0 Mobile Safari/605",
+        "https://apps.apple.com/au/app/popout/id6761421626",
+      ],
+      ["Android Chrome/132", "https://play.google.com/store/apps/details?id=au.com.popoutmarket"],
+    ]) {
+      const response = await request(token, ua, landing, "?open=1");
+      assert.equal(response.status, 302);
+      assert.equal(response.headers.get("location"), store);
+    }
+  }
+
+  // Community posts have no page on this site, so they keep the app hand-off.
+  const canonical = "https://www.popoutmarket.com.au/l/" + community;
   const messenger = { headers: { "user-agent": "iPhone FBAN/MessengerForiOS" } };
-  const ctx = { params: Promise.resolve({ token: share }) };
+  const ctx = { params: Promise.resolve({ token: community }) };
   const entry = await landing(new Request(canonical, messenger), ctx);
   assert.equal(entry.status, 307);
   const landingUrl = entry.headers.get("location");
@@ -120,21 +195,15 @@ test("share handler HTML, native targets and anonymous photo access", async (t) 
       assert.match(html, /property="og:description" content="2 bedrooms · 1 bathroom"/);
       assert.ok(html.includes(`/l/${token}/photo"`));
       assert.ok(!html.includes("PRIVATE_SENTINEL"));
-      if (ua.startsWith("MicroMessenger")) {
-        assert.match(html, /Tap ··· and open in your browser/);
-        assert.ok(!html.includes("intent://") && !html.includes("popout-market://"));
-      } else if (ua.startsWith("KakaoTalk")) {
-        assert.ok(
-          html.includes(
-            ua.endsWith("iPhone") ? `/l/${token}?open=1"` : `href="intent://l/${token}#Intent;`,
-          ),
-        );
-        assert.doesNotMatch(html, /Download on the App Store/);
-        assert.doesNotMatch(html, /Get it on Google Play/);
-      }
+      // The chat browsers move on to the listing page; the crawler stays on the card.
+      assert.equal(
+        response.headers.get("refresh"),
+        ua === "Twitterbot" ? null : "0; url=/housing/" + token.slice(2),
+      );
     }
   }
-  for (const token of [share, rent, item, community]) {
+  {
+    const token = community;
     for (const ua of [
       "KakaoTalk Android",
       "Android FB_IAB/FB4A",
@@ -142,11 +211,7 @@ test("share handler HTML, native targets and anonymous photo access", async (t) 
       "iPhone Safari/605",
     ]) {
       const html = await (await request(token, ua)).text();
-      assert.ok(
-        html.includes(
-          token === community ? "View post in PopOut</a>" : "View listing in PopOut</a>",
-        ),
-      );
+      assert.ok(html.includes("View post in PopOut</a>"));
       assert.ok(html.includes(`/l/${token}`) || html.includes(`://l/${token}`));
       assert.doesNotMatch(html, /<script\b|http-equiv=["']refresh/i);
     }
@@ -184,18 +249,11 @@ test("share handler HTML, native targets and anonymous photo access", async (t) 
     safariFallback.headers.get("location"),
     "https://apps.apple.com/au/app/popout/id6761421626",
   );
-  const desktop = await (await request(item, "Mozilla/5.0 Macintosh")).text();
+  const desktop = await (await request(community, "Mozilla/5.0 Macintosh")).text();
   assert.ok(desktop.includes('href="/download">Get PopOut</a>'));
   assert.ok(
     !desktop.includes("Download on the App Store") && !desktop.includes("Get it on Google Play"),
   );
-  for (const [ua, scheme] of [["Android Chrome/132", "intent"]]) {
-    assert.ok(
-      (await (await request(share, ua, landing, "?open=1")).text()).includes(
-        `href="${scheme}://l/${share}`,
-      ),
-    );
-  }
   for (const token of [share, rent]) {
     const signed = await request(token, "Twitterbot", photo);
     assert.equal(signed.status, 302);
@@ -243,9 +301,14 @@ test("share handler HTML, native targets and anonymous photo access", async (t) 
     [item, "post_images", "get_share_preview"],
     [community, "community_post_images", "get_community_share_preview"],
   ]) {
-    const html = await (await request(token, "KakaoTalk iPhone")).text();
+    const response = await request(token, "KakaoTalk iPhone");
+    const html = await response.text();
     assert.match(html, /property="og:title" content="Legacy title"/);
-    assert.ok(html.includes(`/public/${bucket}/cover.webp`) && html.includes(`/l/${token}?open=1`));
+    assert.ok(html.includes(`/public/${bucket}/cover.webp`));
+    // A marketplace listing has a page here to move on to; a community post keeps
+    // the hand-off to the app.
+    if (token === item) assert.equal(response.headers.get("refresh"), "0; url=/market/p/3624");
+    else assert.ok(html.includes(`/l/${token}?open=1`));
     assert.deepEqual(calls.slice(-2), ["/rest/v1/rpc/resolve_share_link", "/rest/v1/rpc/" + rpc]);
   }
 });

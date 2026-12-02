@@ -1,9 +1,16 @@
 import { classifyShareAudience, shareBrowserGuide, shareDevice } from "@/lib/share-link/user-agent";
 import { shareAppLaunch } from "@/lib/share-link/app-link";
-import { fetchSharePreview, isValidShareToken, shareCanonicalUrl } from "@/lib/share-link/preview";
+import {
+  fetchSharePreview,
+  isHousingShareToken,
+  isValidShareToken,
+  resolveSharedListingId,
+  shareCanonicalUrl,
+} from "@/lib/share-link/preview";
 import { renderShareCrawlerHtml, renderShareInAppBrowserHtml } from "@/lib/share-link/html";
-import { APP_STORE_URL } from "@/lib/site-config";
+import { APP_STORE_URL, GOOGLE_PLAY_URL } from "@/lib/site-config";
 import { NextResponse, type NextRequest } from "next/server";
+
 
 /**
  * `/l/<token>` — listing-share landing route.
@@ -56,12 +63,47 @@ export async function GET(
   const url = new URL(request.url);
   const attempted = url.searchParams.get("open") === "1";
   const device = shareDevice(ua);
-  // An installed app can intercept the HTTPS tap before this request arrives.
-  if (attempted && device === "ios" && audience !== "crawler" && isValidShareToken(token)) {
+  // `?open=1` means "open this in the app": the in-app hand-off button and the QR a
+  // computer shows on a listing page (./qr). An installed app intercepts the link
+  // before this request is made, so a phone that gets here has no app: its store.
+  if (attempted && device !== "none" && audience !== "crawler" && isValidShareToken(token)) {
     return new NextResponse(null, {
       status: 302,
-      headers: { ...SHARED_HEADERS, Location: APP_STORE_URL },
+      headers: { ...SHARED_HEADERS, Location: device === "ios" ? APP_STORE_URL : GOOGLE_PLAY_URL },
     });
+  }
+  // A person who reaches this request for a marketplace or housing listing does not
+  // have the app (with it, the OS opens the app and never asks the site) or is in a
+  // browser that would not hand the link over. They get the listing's own page on
+  // this site, which works without the app and offers the download. The middleware
+  // adds their language. Crawlers keep the card below, so chat previews still work.
+  if (audience !== "crawler" && !attempted) {
+    const listingId = isHousingShareToken(token) ? null : await resolveSharedListingId(token);
+    const listingPage = isHousingShareToken(token)
+      ? `/housing/${token.slice(2)}`
+      : listingId
+        ? `/market/p/${listingId}`
+        : null;
+    if (listingPage) {
+      if (audience !== "in-app-browser") {
+        return new NextResponse(null, {
+          status: 302,
+          headers: { ...SHARED_HEADERS, Location: listingPage },
+        });
+      }
+      // WeChat, KakaoTalk, LINE and Pinterest fetch the preview with the same user
+      // agent as their browser, so a redirect would cost the chat its card. Answer
+      // with the card and move the browser on with Refresh, which previews ignore.
+      const preview = await fetchSharePreview(token);
+      return new NextResponse(renderShareCrawlerHtml(preview, shareCanonicalUrl(token)), {
+        status: 200,
+        headers: {
+          ...SHARED_HEADERS,
+          "Content-Type": "text/html; charset=utf-8",
+          Refresh: `0; url=${listingPage}`,
+        },
+      });
+    }
   }
   // iOS normally treats a link to the current host as another web navigation.
   // Serve the landing document on our production Netlify host so a real tap
