@@ -4,6 +4,7 @@ import {
   sharePreviewSupabaseUrl,
 } from "@/lib/supabase/share-preview-client";
 import { siteUrl } from "@/lib/seo";
+import { getPublicHousingListing, isHousingId } from "@/lib/supabase/public-housing";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 /**
@@ -41,8 +42,6 @@ import type { SupabaseClient } from "@supabase/supabase-js";
  */
 
 /** Legacy opaque tokens and the separate mobile Housing namespace. */
-const HOUSING_TOKEN_PATTERN =
-  /^h-[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const SHARE_TOKEN_PATTERN = /^[0-9a-f]{24}$/;
 
 /**
@@ -113,7 +112,7 @@ const PHOTO_BUCKETS: Record<ShareKind, string> = {
 };
 
 export function isHousingShareToken(token: string): boolean {
-  return HOUSING_TOKEN_PATTERN.test(token);
+  return token.startsWith("h-") && isHousingId(token.slice(2));
 }
 
 export function isValidShareToken(token: string): boolean {
@@ -222,23 +221,10 @@ async function fetchCommunityPreview(
   };
 }
 
-async function fetchHousingPreview(
-  supabase: SupabaseClient,
-  token: string,
-  deadline: AbortSignal,
-): Promise<HousingSharePreview | null> {
-  // HousingDetailScreen also gates direct links on the remote Housing switch.
-  const enabled = await supabase.rpc("housing_enabled").abortSignal(deadline);
-  if (enabled.error || enabled.data !== true) return null;
-
-  const id = token.slice(2);
-  const { data, error } = await supabase
-    .rpc("get_housing_detail_v13", { p_id: id })
-    .abortSignal(deadline);
-  if (error || data?.id !== id || (data.kind !== "rooms" && data.kind !== "entire")) return null;
-
-  const suburb = data.suburb_name?.trim();
-  if (!suburb) return null;
+async function fetchHousingPreview(token: string): Promise<HousingSharePreview | null> {
+  const data = await getPublicHousingListing(token.slice(2));
+  if (!data) return null;
+  const suburb = data.suburb;
   const title = data.kind === "rooms" ? `Share in ${suburb}` : `Entire home for rent in ${suburb}`;
   const facts: string[] = [];
   if (data.availability === "taken") facts.push("Taken");
@@ -246,16 +232,38 @@ async function fetchHousingPreview(
     [data.bedrooms, "bedroom"],
     [data.bathrooms, "bathroom"],
   ] as const) {
-    if (Number.isSafeInteger(count) && count >= 0)
-      facts.push(`${count} ${label}${count === 1 ? "" : "s"}`);
+    if (count !== null) facts.push(`${count} ${label}${count === 1 ? "" : "s"}`);
   }
   return {
     kind: "housing",
     token,
     title,
     summary: facts.join(" · ") || suburb,
-    photoPath: data.photos?.[0]?.path?.trim() || null,
+    photoPath: data.coverPath,
   };
+}
+
+/**
+ * The marketplace listing a share token points at, or null for anything else:
+ * community posts, housing, unknown or malformed tokens, an unconfigured
+ * environment, a timeout. Used to send a visitor without the app to the
+ * listing's page on this site.
+ */
+export async function resolveSharedListingId(token: string): Promise<number | null> {
+  if (!isValidShareToken(token) || isHousingShareToken(token)) return null;
+  if (!isSharePreviewSupabaseConfigured()) return null;
+  try {
+    const { data, error } = await getSharePreviewSupabaseClient()
+      .rpc("resolve_share_link", { p_share_token: token })
+      .abortSignal(AbortSignal.timeout(RPC_TIMEOUT_MS));
+    if (error) return null;
+    const row = firstRow(data) as { kind?: string | null; target_id?: number | string | null };
+    if (row?.kind?.trim() !== "listing") return null;
+    const id = Number(row.target_id);
+    return Number.isSafeInteger(id) && id > 0 ? id : null;
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -269,12 +277,11 @@ export async function fetchSharePreview(token: string): Promise<SharePreview | n
   if (!isSharePreviewSupabaseConfigured()) return null;
 
   try {
+    if (isHousingShareToken(token)) return await fetchHousingPreview(token);
     const supabase = getSharePreviewSupabaseClient();
     // One deadline for the pair, so adding the resolver did not double the time
     // a crawler can be made to wait.
     const deadline = AbortSignal.timeout(RPC_TIMEOUT_MS);
-
-    if (isHousingShareToken(token)) return await fetchHousingPreview(supabase, token, deadline);
 
     const kind = await resolveShareKind(supabase, token, deadline);
     if (!kind) return null;
