@@ -1,7 +1,13 @@
 import { MarketPageContent } from "@/components/market-page-content";
 import { MarketServerListings } from "@/components/market-server-listings";
 import { localeFromParams, type LocaleParams } from "@/lib/server-locale";
-import { localizedMetadata, localizedTitle, localizedDescription } from "@/lib/site-seo-copy";
+import {
+  hasOwnSeoCopy,
+  localizedMetadata,
+  localizedTitle,
+  localizedDescription,
+} from "@/lib/site-seo-copy";
+import { CITY_HEADING_TEMPLATE, CITY_NAMES } from "@/lib/market-cities";
 import { COPY } from "@/lib/site-i18n";
 import { SITE_ORIGIN } from "@/lib/seo";
 import { toLocalePath } from "@/lib/site-locale-routing";
@@ -42,8 +48,14 @@ export default async function MarketPage({ params }: LocaleParams) {
   }));
 
   const canonical = `${SITE_ORIGIN}${toLocalePath(PATH, locale)}`;
-  const heading = localizedTitle(PATH, locale)?.split("|")[0]?.trim() || t.marketPageTitle;
-  const intro = localizedDescription(PATH, locale) ?? t.homeMarketSubtitle;
+  // Only this locale's own SEO copy: the English fallback put an English heading
+  // and intro on the French, Vietnamese and Spanish pages. Without it the heading
+  // comes from the locale's city template (lib/market-cities.ts).
+  const ownCopy = hasOwnSeoCopy(PATH, locale);
+  const seoHeading = ownCopy ? localizedTitle(PATH, locale)?.split("|")[0]?.trim() : undefined;
+  const heading =
+    seoHeading || CITY_HEADING_TEMPLATE[locale].replace("{city}", CITY_NAMES[locale].melbourne);
+  const intro = (ownCopy && localizedDescription(PATH, locale)) || t.homeMarketSubtitle;
 
   const jsonLd = {
     "@context": "https://schema.org",

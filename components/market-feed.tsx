@@ -16,6 +16,8 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 type MarketFeedProps = {
   suburbId: number;
   suburbName: string;
+  /** The browsed city's state, which keeps the feed inside that city. */
+  stateCode?: string;
   locale: Locale;
   t: SiteCopy;
   /**
@@ -74,7 +76,14 @@ function dedupe(products: MarketProduct[], seen: Set<string>): MarketProduct[] {
   return out;
 }
 
-export function MarketFeed({ suburbId, suburbName, locale, t, initialItems }: MarketFeedProps) {
+export function MarketFeed({
+  suburbId,
+  suburbName,
+  stateCode,
+  locale,
+  t,
+  initialItems,
+}: MarketFeedProps) {
   const mockProducts = useMemo(
     () => createMockMarketProducts(locale, t.marketDemoSeller, t.marketKmShort),
     [locale, t.marketDemoSeller, t.marketKmShort],
@@ -151,6 +160,7 @@ export function MarketFeed({ suburbId, suburbName, locale, t, initialItems }: Ma
           // One extra row, purely to answer "is there a next page".
           limit: PROBE_SIZE,
           jitterSeed: seedRef.current!,
+          stateCode,
         });
         if (gen !== genRef.current) {
           return;
@@ -189,7 +199,7 @@ export function MarketFeed({ suburbId, suburbName, locale, t, initialItems }: Ma
         }
       }
     },
-    [suburbId, locale, t.marketDemoSeller, t.marketKmShort],
+    [suburbId, stateCode, locale, t.marketDemoSeller, t.marketKmShort],
   );
 
   const goToPage = useCallback(

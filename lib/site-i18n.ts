@@ -38,7 +38,15 @@ export type SiteCopy = {
   googlePlayAlt: string;
   marketPageTitle: string;
   marketAreaModalTitle: string;
-  marketAreaModalHint: string;
+  /** "{city} · {count} suburbs" under the area picker's title. */
+  marketAreaCount: string;
+  marketAreaSearchPlaceholder: string;
+  marketAreaViewAll: string;
+  marketAreaCollapse: string;
+  /** No suburb matches the search; {query} is what was typed. */
+  marketAreaNoResults: string;
+  /** Marks the area currently shown. */
+  marketAreaCurrent: string;
   marketAreaPickerAria: string;
   marketAreaCloseAria: string;
   marketPostNoImageAria: string;
@@ -312,7 +320,12 @@ export const COPY: Record<Locale, SiteCopy> = {
     googlePlayAlt: "Get it on Google Play",
     marketPageTitle: "Market",
     marketAreaModalTitle: "Choose your area",
-    marketAreaModalHint: "Tap a suburb to update the area shown above.",
+    marketAreaCount: "{city} · {count} suburbs",
+    marketAreaSearchPlaceholder: "Search suburbs",
+    marketAreaViewAll: "View all suburbs",
+    marketAreaCollapse: "Show less",
+    marketAreaNoResults: "No suburb matches “{query}”",
+    marketAreaCurrent: "Current",
     marketAreaPickerAria: "Change area",
     marketAreaCloseAria: "Close",
     marketPostNoImageAria: "No photo yet",
@@ -644,7 +657,12 @@ export const COPY: Record<Locale, SiteCopy> = {
     googlePlayAlt: "在 Google Play 获取",
     marketPageTitle: "市集",
     marketAreaModalTitle: "选择区域",
-    marketAreaModalHint: "点选郊区名称即可更新左上角显示的区域。",
+    marketAreaCount: "{city} · {count} 个区域",
+    marketAreaSearchPlaceholder: "搜索区域（输入英文区名）",
+    marketAreaViewAll: "查看所有区域",
+    marketAreaCollapse: "收起",
+    marketAreaNoResults: "没有找到“{query}”",
+    marketAreaCurrent: "当前",
     marketAreaPickerAria: "更改区域",
     marketAreaCloseAria: "关闭",
     marketPostNoImageAria: "暂无照片",
@@ -965,7 +983,12 @@ export const COPY: Record<Locale, SiteCopy> = {
     googlePlayAlt: "在 Google Play 取得",
     marketPageTitle: "市集",
     marketAreaModalTitle: "選擇區域",
-    marketAreaModalHint: "點選郊區名稱即可更新左上角顯示的區域。",
+    marketAreaCount: "{city} · {count} 個區域",
+    marketAreaSearchPlaceholder: "搜尋區域（輸入英文區名）",
+    marketAreaViewAll: "查看所有區域",
+    marketAreaCollapse: "收起",
+    marketAreaNoResults: "找不到「{query}」",
+    marketAreaCurrent: "目前",
     marketAreaPickerAria: "變更區域",
     marketAreaCloseAria: "關閉",
     marketPostNoImageAria: "暫無照片",
@@ -1283,7 +1306,12 @@ export const COPY: Record<Locale, SiteCopy> = {
     googlePlayAlt: "Google Play에서 다운로드",
     marketPageTitle: "마켓",
     marketAreaModalTitle: "지역 선택",
-    marketAreaModalHint: "교외 이름을 누르면 왼쪽 위에 표시되는 지역이 바뀝니다.",
+    marketAreaCount: "{city} · 지역 {count}곳",
+    marketAreaSearchPlaceholder: "지역 검색 (영문 이름)",
+    marketAreaViewAll: "모든 지역 보기",
+    marketAreaCollapse: "접기",
+    marketAreaNoResults: "“{query}”와 일치하는 지역이 없어요",
+    marketAreaCurrent: "현재",
     marketAreaPickerAria: "지역 변경",
     marketAreaCloseAria: "닫기",
     marketPostNoImageAria: "사진 없음",
@@ -1611,7 +1639,12 @@ export const COPY: Record<Locale, SiteCopy> = {
     googlePlayAlt: "Google Playで手に入れよう",
     marketPageTitle: "マーケット",
     marketAreaModalTitle: "エリアを選ぶ",
-    marketAreaModalHint: "郊外の名前をタップすると、左上に表示されるエリアが切り替わります。",
+    marketAreaCount: "{city}・{count}地区",
+    marketAreaSearchPlaceholder: "地区を検索（英語名）",
+    marketAreaViewAll: "すべての地区を見る",
+    marketAreaCollapse: "閉じる",
+    marketAreaNoResults: "「{query}」に一致する地区はありません",
+    marketAreaCurrent: "現在",
     marketAreaPickerAria: "エリアを変更",
     marketAreaCloseAria: "閉じる",
     marketPostNoImageAria: "写真なし",
@@ -1954,7 +1987,12 @@ export const COPY: Record<Locale, SiteCopy> = {
     googlePlayAlt: "Tải trên Google Play",
     marketPageTitle: "Chợ",
     marketAreaModalTitle: "Chọn khu vực",
-    marketAreaModalHint: "Chạm vào tên vùng ngoại ô để đổi khu vực hiển thị ở góc trên bên trái.",
+    marketAreaCount: "{city} · {count} khu vực",
+    marketAreaSearchPlaceholder: "Tìm khu vực",
+    marketAreaViewAll: "Xem tất cả khu vực",
+    marketAreaCollapse: "Thu gọn",
+    marketAreaNoResults: "Không tìm thấy “{query}”",
+    marketAreaCurrent: "Hiện tại",
     marketAreaPickerAria: "Đổi khu vực",
     marketAreaCloseAria: "Đóng",
     marketPostNoImageAria: "Chưa có ảnh",
@@ -2292,8 +2330,12 @@ export const COPY: Record<Locale, SiteCopy> = {
     googlePlayAlt: "Obtenir sur Google Play",
     marketPageTitle: "Marché",
     marketAreaModalTitle: "Choisir votre zone",
-    marketAreaModalHint:
-      "Appuyez sur une banlieue pour mettre à jour la zone affichée en haut à gauche.",
+    marketAreaCount: "{city} · {count} quartiers",
+    marketAreaSearchPlaceholder: "Rechercher un quartier",
+    marketAreaViewAll: "Voir tous les quartiers",
+    marketAreaCollapse: "Réduire",
+    marketAreaNoResults: "Aucun quartier ne correspond à « {query} »",
+    marketAreaCurrent: "Actuel",
     marketAreaPickerAria: "Changer de zone",
     marketAreaCloseAria: "Fermer",
     marketPostNoImageAria: "Pas encore de photo",
@@ -2637,8 +2679,12 @@ export const COPY: Record<Locale, SiteCopy> = {
     googlePlayAlt: "Consíguelo en Google Play",
     marketPageTitle: "Mercado",
     marketAreaModalTitle: "Elige tu zona",
-    marketAreaModalHint:
-      "Toca un suburbio para actualizar la zona que se muestra arriba a la izquierda.",
+    marketAreaCount: "{city} · {count} barrios",
+    marketAreaSearchPlaceholder: "Buscar barrio",
+    marketAreaViewAll: "Ver todos los barrios",
+    marketAreaCollapse: "Ver menos",
+    marketAreaNoResults: "Ningún barrio coincide con «{query}»",
+    marketAreaCurrent: "Actual",
     marketAreaPickerAria: "Cambiar zona",
     marketAreaCloseAria: "Cerrar",
     marketPostNoImageAria: "Sin foto por ahora",

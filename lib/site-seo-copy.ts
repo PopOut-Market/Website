@@ -288,6 +288,11 @@ function seoEntry(path: string, locale: Locale): SeoEntry | null {
  * on a fresh request). Returns null for untranslated pages so their own
  * server-rendered title is left untouched.
  */
+/** Whether a path has SEO copy written in this locale, rather than the English fallback. */
+export function hasOwnSeoCopy(path: string, locale: Locale): boolean {
+  return Boolean(SEO_COPY[path]?.[locale]);
+}
+
 export function localizedTitle(path: string, locale: Locale): string | null {
   return seoEntry(path, locale)?.title ?? null;
 }
