@@ -169,6 +169,13 @@ body {
   animation: caret-blink 1.06s steps(1, end) infinite;
 }
 
+/* Dialogs take focus themselves when they open (lib/show-modal.ts), so a mouse
+   user sees no ring; the controls inside keep theirs for the keyboard. Safari
+   would otherwise draw one around the whole dialog. */
+dialog:focus {
+  outline: none;
+}
+
 @theme static {
   --color-pop-brand: #ff8c00;
   --color-pop-tag: #ad5600;

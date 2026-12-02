@@ -1,0 +1,103 @@
+/* The store-code sheet a computer's download buttons open (store-qr-dialog.tsx).
+   Rendered once by SiteChrome, so it lives outside any page's scope. */
+.store-qr {
+  width: min(560px, calc(100vw - 32px));
+  max-width: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pop-sheet);
+  background: transparent;
+  color: var(--color-pop-ink);
+  overflow: visible;
+}
+.store-qr[data-count="1"] {
+  width: min(360px, calc(100vw - 32px));
+}
+.store-qr::backdrop {
+  background: rgb(0 0 0 / 0.45);
+}
+.store-qr-card {
+  position: relative;
+  padding: 40px 32px 32px;
+  border-radius: var(--radius-pop-sheet);
+  background: var(--color-pop-surface);
+  text-align: center;
+}
+.store-qr-card h2 {
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 700;
+  text-wrap: balance;
+}
+.store-qr-card p {
+  margin-top: 8px;
+  color: var(--color-pop-secondary);
+  font-size: 16px;
+  line-height: 24px;
+  text-wrap: balance;
+}
+.store-qr-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  color: var(--color-pop-secondary);
+}
+.store-qr-close:hover {
+  background: var(--color-pop-canvas);
+  color: var(--color-pop-ink);
+}
+.store-qr-close:focus-visible {
+  outline: 2px solid var(--color-pop-tag);
+  outline-offset: 2px;
+}
+.store-qr-codes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+}
+.store-qr[data-count="1"] .store-qr-codes {
+  grid-template-columns: minmax(0, 1fr);
+}
+.store-qr-codes figure {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding: 20px;
+  border-radius: var(--radius-pop-card);
+  background: var(--color-pop-canvas);
+}
+.store-qr-code {
+  display: block;
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+  border-radius: var(--radius-pop-control);
+}
+.store-qr-codes figcaption img {
+  display: block;
+  width: auto;
+  height: 40px;
+}
+.store-qr-label {
+  display: block;
+  min-width: 0;
+}
+
+.store-qr-codes .listing-qr-stores img {
+  height: 32px;
+}
+
+@media (width <= 600px) {
+  .store-qr-codes .store-qr-label img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+  }
+}

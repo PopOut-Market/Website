@@ -1,6 +1,8 @@
 "use client";
 
+import { showModalQuietly } from "@/lib/show-modal";
 import { FreeDownloadLink } from "./free-download-link";
+import { StoreQrDialog, canInstallHere, type StoreCodes } from "./store-qr-dialog";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -200,12 +202,14 @@ export function SiteChrome({
   initialLocale?: Locale;
 }) {
   const pathname = usePathname();
-  const isHomepage = stripLocalePrefix(pathname) === "/";
+  const pagePath = stripLocalePrefix(pathname);
+  const isHomepage = pagePath === "/";
   const router = useRouter();
   const [locale, setLocale] = useState<Locale>(initialLocale);
   const [languageModalOpen, setLanguageModalOpen] = useState(false);
+  const [storeCodes, setStoreCodes] = useState<StoreCodes | null>(null);
   const languageButtonRef = useRef<HTMLButtonElement | null>(null);
-  const languageModalRef = useRef<HTMLDivElement | null>(null);
+  const languageDialogRef = useRef<HTMLDialogElement | null>(null);
   const t = COPY[locale];
   const localeFontClass = LOCALE_FONT_CLASS[locale] ?? fontLatinRounded.className;
 
@@ -220,34 +224,19 @@ export function SiteChrome({
     const currentPath = typeof window !== "undefined" ? window.location.pathname : pathname;
     const nextPath = toLocalePath(currentPath, nextLocale);
     const search = typeof window !== "undefined" ? window.location.search : "";
-    router.push(`${nextPath}${search}`);
+    const hash = typeof window !== "undefined" ? window.location.hash : "";
+    router.push(`${nextPath}${search}${hash}`);
   }
 
+  // A native modal dialog: centred, above the sticky header, with Escape and focus
+  // return built in. It used to be a sheet pinned to the bottom of the screen on a
+  // phone, where Safari's bottom bar covered its last rows.
   useEffect(() => {
-    function onPointerDown(event: MouseEvent) {
-      const target = event.target as Node;
-      if (
-        languageModalRef.current &&
-        !languageModalRef.current.contains(target) &&
-        !(languageButtonRef.current && languageButtonRef.current.contains(target))
-      ) {
-        setLanguageModalOpen(false);
-      }
-    }
-
-    window.addEventListener("mousedown", onPointerDown);
-    return () => window.removeEventListener("mousedown", onPointerDown);
-  }, []);
-
-  useEffect(() => {
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        setLanguageModalOpen(false);
-      }
-    }
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+    const dialog = languageDialogRef.current;
+    if (!dialog) return;
+    if (languageModalOpen && !dialog.open) showModalQuietly(dialog);
+    if (!languageModalOpen && dialog.open) dialog.close();
+  }, [languageModalOpen]);
 
   useEffect(() => {
     const pathLocale =
@@ -273,6 +262,7 @@ export function SiteChrome({
         locale,
         t,
         openLanguageModal: () => setLanguageModalOpen(true),
+        openStoreCodes: setStoreCodes,
         localizePath: withLocale,
       }}
     >
@@ -325,61 +315,69 @@ export function SiteChrome({
 
         <div className={SITE_MAIN_SLOT_CLASS}>{children}</div>
 
-        {languageModalOpen ? (
-          <div className="fixed inset-x-0 bottom-0 top-16 z-30 flex items-end justify-center bg-black/40 px-4 sm:items-center sm:p-6">
-            <div
-              ref={languageModalRef}
-              className="flex max-h-[75vh] w-full flex-col overflow-hidden rounded-t-3xl border border-black/10 bg-white shadow-card sm:max-h-[84vh] sm:max-w-xl sm:rounded-3xl"
-            >
-              <div className="flex items-start justify-between gap-4 border-b border-black/5 p-4 sm:p-6">
-                <div>
-                  <h2 className="text-lg font-semibold text-black sm:text-xl">
-                    {t.languageModalTitle}
-                  </h2>
-                  <p className="mt-1 text-xs text-black/55 sm:text-sm">{t.languageModalHint}</p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setLanguageModalOpen(false)}
-                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-black/10 bg-surface-base text-black/55 transition-colors hover:border-brand-500 hover:text-black"
-                  aria-label={t.languageModalCloseAria}
+        <dialog
+          tabIndex={-1}
+          ref={languageDialogRef}
+          aria-labelledby="language-dialog-title"
+          onClose={() => setLanguageModalOpen(false)}
+          onClick={(event) => {
+            // The panel fills the dialog, so a click on the dialog itself is the backdrop.
+            if (event.target === event.currentTarget) setLanguageModalOpen(false);
+          }}
+          className="m-auto w-[min(576px,calc(100vw-32px))] max-w-none max-h-[min(84vh,calc(100dvh-32px))] overflow-hidden rounded-3xl bg-white p-0 shadow-card backdrop:bg-black/40"
+        >
+          <div className="flex max-h-[min(84vh,calc(100dvh-32px))] w-full flex-col overflow-hidden">
+            <div className="flex items-start justify-between gap-4 border-b border-black/5 p-4 sm:p-6">
+              <div>
+                <h2
+                  id="language-dialog-title"
+                  className="text-lg font-semibold text-black sm:text-xl"
                 >
-                  ×
-                </button>
+                  {t.languageModalTitle}
+                </h2>
+                <p className="mt-1 text-xs text-black/55 sm:text-sm">{t.languageModalHint}</p>
               </div>
+              <button
+                type="button"
+                onClick={() => setLanguageModalOpen(false)}
+                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-black/10 bg-surface-base text-black/55 transition-colors hover:border-brand-500 hover:text-black"
+                aria-label={t.languageModalCloseAria}
+              >
+                ×
+              </button>
+            </div>
 
-              <div className="overflow-y-auto p-4 sm:p-6">
-                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                  {LANGUAGE_LIBRARY.map((item) => {
-                    const selected = item.code === locale;
-                    return (
-                      <button
-                        key={item.code}
-                        type="button"
-                        onClick={() => {
-                          switchLocale(item.code);
-                        }}
-                        className={`group rounded-2xl border px-4 py-3 text-left transition-colors ${
-                          selected
-                            ? "border-brand-500 bg-brand-tint"
-                            : "border-black/10 bg-surface-base hover:border-brand-500"
-                        }`}
-                      >
-                        <div className="flex items-start justify-between">
-                          <span className="text-base font-semibold text-black">{item.display}</span>
-                          <span className="align-super text-[10px] font-semibold tracking-wide text-black/40">
-                            {item.short}
-                          </span>
-                        </div>
-                        <div className="mt-1 text-xs text-black/55">{item.native}</div>
-                      </button>
-                    );
-                  })}
-                </div>
+            <div className="overflow-y-auto p-4 sm:p-6">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {LANGUAGE_LIBRARY.map((item) => {
+                  const selected = item.code === locale;
+                  return (
+                    <button
+                      key={item.code}
+                      type="button"
+                      onClick={() => {
+                        switchLocale(item.code);
+                      }}
+                      className={`group rounded-2xl border px-4 py-3 text-left transition-colors ${
+                        selected
+                          ? "border-brand-500 bg-brand-tint"
+                          : "border-black/10 bg-surface-base hover:border-brand-500"
+                      }`}
+                    >
+                      <div className="flex items-start justify-between">
+                        <span className="text-base font-semibold text-black">{item.display}</span>
+                        <span className="align-super text-[10px] font-semibold tracking-wide text-black/40">
+                          {item.short}
+                        </span>
+                      </div>
+                      <div className="mt-1 text-xs text-black/55">{item.native}</div>
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </div>
-        ) : null}
+        </dialog>
 
         <footer id="download" className={`${SHELL_X} border-t border-black/5 bg-surface-base py-8`}>
           <div className={INNER_MAX}>
@@ -417,6 +415,11 @@ export function SiteChrome({
                       href={APP_STORE_URL}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={(event) => {
+                        if (canInstallHere()) return;
+                        event.preventDefault();
+                        setStoreCodes("ios");
+                      }}
                       className="flex w-fit justify-center leading-none min-[760px]:justify-end"
                     >
                       <Image
@@ -431,6 +434,11 @@ export function SiteChrome({
                       href={GOOGLE_PLAY_URL}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={(event) => {
+                        if (canInstallHere()) return;
+                        event.preventDefault();
+                        setStoreCodes("android");
+                      }}
                       className="flex w-fit justify-center leading-none min-[760px]:justify-end"
                     >
                       <Image
@@ -638,6 +646,7 @@ export function SiteChrome({
             </div>
           </div>
         </footer>
+        <StoreQrDialog codes={storeCodes} onClose={() => setStoreCodes(null)} />
       </main>
     </SiteShellProvider>
   );
