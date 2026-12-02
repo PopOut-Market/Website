@@ -1,0 +1,181 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useSiteShell } from "@/components/site-chrome-context";
+import { STORES, StoreQrLabel } from "@/components/store-qr-dialog";
+import { openInApp, phonePlatform } from "@/lib/open-in-app";
+import { showModalQuietly } from "@/lib/show-modal";
+import type { Locale } from "@/lib/site-i18n";
+import "./store-qr-dialog.css";
+
+/**
+ * The listing pages' main button (/market/p/<id>, /housing/<id>). On a phone it opens
+ * this listing in the app, or the store when the app is not installed. A computer
+ * cannot install the app, so it shows this listing's own QR code: scanned, it opens
+ * the listing in the app, or takes a phone without it to the store (/l/<token>/qr).
+ */
+
+const SCAN_COPY: Record<Locale, { title: string; hint: string }> = {
+  en: {
+    title: "Scan to view on your phone",
+    hint: "It opens in PopOut, or takes you to the app store if you don’t have it yet.",
+  },
+  "zh-Hans": {
+    title: "用手机扫码查看",
+    hint: "已安装 PopOut 会直接打开，没安装会带你去应用商店。",
+  },
+  "zh-Hant": {
+    title: "用手機掃碼查看",
+    hint: "已安裝 PopOut 會直接開啟，沒安裝會帶你到應用程式商店。",
+  },
+  ko: {
+    title: "휴대폰으로 스캔해서 보기",
+    hint: "PopOut이 있으면 바로 열리고, 없으면 앱 스토어로 이동해요.",
+  },
+  ja: {
+    title: "スマホでスキャンして見る",
+    hint: "PopOut があればそのまま開き、なければアプリストアに移動します。",
+  },
+  vi: {
+    title: "Quét mã để xem trên điện thoại",
+    hint: "Mở ngay trong PopOut, hoặc đưa bạn tới kho ứng dụng nếu bạn chưa cài.",
+  },
+  fr: {
+    title: "Scannez pour l’ouvrir sur votre téléphone",
+    hint: "L’annonce s’ouvre dans PopOut, ou vous mène à la boutique d’applications si vous ne l’avez pas encore.",
+  },
+  es: {
+    title: "Escanea para verlo en tu móvil",
+    hint: "Se abre en PopOut o, si aún no la tienes, te lleva a la tienda de apps.",
+  },
+};
+
+export function ListingAppButton({
+  token,
+  className,
+  label,
+  children,
+}: {
+  /** The share token (`/l/<token>`): a listing's 24-hex token, or `h-<uuid>` for housing. */
+  token: string | null;
+  className: string;
+  /** Accessible name, when the content is only an icon. */
+  label?: string;
+  children: ReactNode;
+}) {
+  const { locale, t, openStoreCodes } = useSiteShell();
+  const copy = SCAN_COPY[locale];
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
+  const [qrFailed, setQrFailed] = useState(false);
+
+  useEffect(() => {
+    const node = dialog.current;
+    if (!node) return;
+    if (open && !node.open) showModalQuietly(node);
+    if (!open && node.open) node.close();
+  }, [open]);
+
+  const onClick = () => {
+    const phone = phonePlatform();
+    if (phone && token) openInApp(token, phone);
+    else if (phone) window.location.href = phone === "ios" ? STORES[0].href : STORES[1].href;
+    else if (token) setOpen(true);
+    else openStoreCodes("both");
+  };
+
+  return (
+    <>
+      <button type="button" className={className} aria-label={label} onClick={onClick}>
+        {children}
+      </button>
+      {token && (
+        <dialog
+          tabIndex={-1}
+          ref={dialog}
+          className="store-qr"
+          // One code (the listing's), or both store codes side by side when it fails.
+          data-count={qrFailed ? 2 : 1}
+          aria-labelledby="listing-qr-title"
+          onClose={() => setOpen(false)}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) setOpen(false);
+          }}
+        >
+          <div className="store-qr-card">
+            <button
+              type="button"
+              className="store-qr-close"
+              aria-label={t.marketAreaCloseAria}
+              onClick={() => setOpen(false)}
+            >
+              <svg
+                aria-hidden="true"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+              >
+                <path d="M6 6l12 12M18 6 6 18" />
+              </svg>
+            </button>
+            <h2 id="listing-qr-title">{copy.title}</h2>
+            <p>{copy.hint}</p>
+            <div className="store-qr-codes">
+              {qrFailed ? (
+                STORES.map((store) => (
+                  <figure key={store.id}>
+                    <Image
+                      className="store-qr-code"
+                      src={store.qr}
+                      alt=""
+                      width={200}
+                      height={200}
+                      unoptimized
+                    />
+                    <figcaption>
+                      <StoreQrLabel store={store} />
+                    </figcaption>
+                  </figure>
+                ))
+              ) : (
+                <figure>
+                  {open && (
+                    // A route-generated SVG; nothing for the image optimizer to do.
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      className="store-qr-code"
+                      src={`/l/${token}/qr`}
+                      alt={copy.title}
+                      width={200}
+                      height={200}
+                      onError={() => setQrFailed(true)}
+                    />
+                  )}
+                  <figcaption
+                    className="listing-qr-stores"
+                    style={{
+                      display: "flex",
+                      flexFlow: "row nowrap",
+                      justifyContent: "center",
+                      alignItems: "center",
+                      gap: 8,
+                    }}
+                  >
+                    {STORES.map((store) => (
+                      <StoreQrLabel key={store.id} store={store} />
+                    ))}
+                  </figcaption>
+                </figure>
+              )}
+            </div>
+          </div>
+        </dialog>
+      )}
+    </>
+  );
+}

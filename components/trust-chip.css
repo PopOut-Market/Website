@@ -1,0 +1,51 @@
+/* Trust Meter chip (home-trust-chip.tsx), used on the homepage and the listing page.
+   A port of the app's TrustChip at its base font scale. */
+.tc {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  margin-top: 22px;
+}
+.tc .tp {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 34px;
+  border-radius: 12px;
+  padding: 0 12px;
+}
+/* No record yet: "New user" alone, with a little more room either side. */
+.tc .tp.newUser {
+  padding: 0 16px;
+}
+.tc .tl {
+  white-space: pre;
+  font-size: 12px;
+  line-height: 16px;
+  text-align: start;
+  font-weight: 600;
+  color: var(--color-pop-secondary);
+}
+.tc .tl.twoLine {
+  font-size: 10px;
+  line-height: 11px;
+  text-align: center;
+}
+.tc .newUser .tl {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-pop-ink);
+}
+.tc .ts {
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.tc .q {
+  position: absolute;
+  right: 0;
+  pointer-events: none;
+}
