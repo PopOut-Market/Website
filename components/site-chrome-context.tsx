@@ -2,11 +2,14 @@
 
 import { createContext, useContext, type ReactNode } from "react";
 import type { Locale, SiteCopy } from "@/lib/site-i18n";
+import type { StoreCodes } from "./store-qr-dialog";
 
 export type SiteShellValue = {
   locale: Locale;
   t: SiteCopy;
   openLanguageModal: () => void;
+  /** On a computer, show the store code(s) to scan instead of opening a store. */
+  openStoreCodes: (codes: StoreCodes) => void;
   localizePath: (href: string) => string;
 };
 
