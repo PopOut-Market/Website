@@ -20,32 +20,6 @@ const NUMBER_LOCALE: Record<Locale, string> = {
   es: "es-ES",
 };
 
-/**
- * Prices are always AUD on this marketplace (the backend dropped the currency column).
- *
- * `freeLabel` carries the reader's own word for a $0 listing. It is optional and
- * falls back to "FREE" so a caller that has no copy to hand still renders
- * something sane — but every caller in the app passes it, because the server
- * render (see server-feed.ts formatPriceLabel) already localises this and a
- * client refetch that did not would flip the label back to English.
- */
-function formatMoney(locale: Locale, cents: number, freeLabel = "FREE"): string {
-  if (!cents || cents <= 0) {
-    return freeLabel;
-  }
-  try {
-    return new Intl.NumberFormat(NUMBER_LOCALE[locale], {
-      style: "currency",
-      currency: "AUD",
-      maximumFractionDigits: 0,
-    }).format(cents / 100);
-  } catch {
-    return new Intl.NumberFormat(NUMBER_LOCALE[locale], {
-      maximumFractionDigits: 0,
-    }).format(cents / 100);
-  }
-}
-
 /** English ordinal suffix: 1→st, 2→nd, 3→rd, 11–13→th, else th. */
 function ordinalSuffix(day: number): string {
   const tens = day % 100;
@@ -104,6 +78,41 @@ function isRecent(createdAt: string | null | undefined): boolean {
 }
 
 /**
+ * The app's price format (formatPrice.ts): `$1,234` for whole dollars, `$12.50`
+ * otherwise, the reader's word for free at zero. Always AUD.
+ */
+function formatAppPrice(cents: number, freeLabel: string): string {
+  if (!cents || cents <= 0) return freeLabel;
+  const whole = cents % 100 === 0;
+  return `$${(cents / 100).toLocaleString("en-AU", {
+    minimumFractionDigits: whole ? 0 : 2,
+    maximumFractionDigits: whole ? 0 : 2,
+  })}`;
+}
+
+function categoryText(raw: PostDetailRow): string | null {
+  const top = raw.category_v2_top_name?.trim();
+  const leaf = raw.category_v2_leaf_name?.trim();
+  if (top) return leaf ? `${top} · ${leaf}` : top;
+  return raw.category_name?.trim() || null;
+}
+
+/** The translated row's original wording, or null when the reader sees the seller's own. */
+function originalWords(raw: PostDetailRow, locale: Locale): MarketPostDetail["original"] {
+  const source = raw.translation_source_locale?.trim();
+  const title = raw.original_title?.trim();
+  if (!source || source === locale || !title) return null;
+  const description = raw.original_description?.trim() || null;
+  if (title === raw.title?.trim() && description === (raw.description?.trim() || null)) return null;
+  return { title, description };
+}
+
+/** The app falls back the same way: v3 adds Trust Meter, v2 the original wording. */
+const DETAIL_RPCS = ["get_post_detail_v3", "get_post_detail_v2", "get_post_detail"] as const;
+/** PostgREST's "no such function", so an environment without the newer RPC still works. */
+const MISSING_FUNCTION = "PGRST202";
+
+/**
  * The website reads post details the same way the mobile app does: via the
  * `get_post_detail` + `get_seller_other_posts` SECURITY DEFINER RPCs (granted
  * to anon). They return localized, public-safe rows; for an anonymous caller
@@ -141,6 +150,17 @@ type PostDetailRow = {
   listing_suburb_name?: string | null;
   listing_suburb_centroid_lat?: number | null;
   listing_suburb_centroid_lng?: number | null;
+  seller_photo_path?: string | null;
+  category_v2_top_name?: string | null;
+  category_v2_leaf_name?: string | null;
+  share_token?: string | null;
+  // v2: the seller's own words when the row was translated for p_locale.
+  original_title?: string | null;
+  original_description?: string | null;
+  translation_source_locale?: string | null;
+  // v3: Trust Meter.
+  trust_score?: number | null;
+  has_record?: boolean | null;
 };
 
 function isPostDetailRow(v: unknown): v is PostDetailRow {
@@ -193,6 +213,7 @@ function photoUrlsFrom(paths: string[] | null | undefined): string[] {
 function mapPostRowToDetail(
   raw: PostDetailRow,
   options: { locale: Locale; sellerFallback: string; kmSuffix: string; freeLabel?: string },
+  profilePhotoUrl: (path: string) => string,
 ): MarketPostDetail {
   const seller = raw.seller_nickname?.trim();
   const photoUrls = photoUrlsFrom(raw.photo_paths);
@@ -209,10 +230,27 @@ function mapPostRowToDetail(
       : null);
   const statusRaw = (raw.status ?? "").toString().trim();
 
+  const photoPath = raw.seller_photo_path?.trim();
+
   return {
     id: String(raw.id),
+    status: statusRaw || "available",
+    priceCents: raw.price_cents,
+    createdAt: raw.created_at ?? null,
+    categoryText: categoryText(raw),
+    seller: {
+      nickname: seller && seller.length > 0 ? seller : options.sellerFallback,
+      photoUrl: photoPath ? profilePhotoUrl(photoPath) : null,
+      defaultAvatar: raw.seller_default_avatar?.trim() || null,
+      suburb: raw.seller_verified_suburb_name?.trim() || null,
+      trustScore: typeof raw.trust_score === "number" ? raw.trust_score : null,
+      hasRecord: typeof raw.has_record === "boolean" ? raw.has_record : null,
+    },
+    shareToken: raw.share_token?.trim() || null,
+    original: originalWords(raw, options.locale),
+    viewCount: null,
     title: (raw.title ?? "").toString(),
-    priceLabel: formatMoney(options.locale, raw.price_cents, options.freeLabel),
+    priceLabel: formatAppPrice(raw.price_cents, options.freeLabel ?? "FREE"),
     sellerLabel: seller && seller.length > 0 ? seller : options.sellerFallback,
     // The backend exposes only a default-avatar key (not a URL), so no image here.
     sellerAvatarUrl: null,
@@ -263,22 +301,35 @@ export async function fetchMarketPostDetail(
       return { detail: null, errorMessage: null };
     }
 
-    const { data, error } = await client.rpc("get_post_detail", {
-      p_post_id: postIdArg(postId),
-      p_locale: options.locale,
-    });
-
-    if (error) {
-      return { detail: null, errorMessage: error.message };
+    const args = { p_post_id: postIdArg(postId), p_locale: options.locale };
+    let data: unknown = null;
+    for (const rpc of DETAIL_RPCS) {
+      const result = await client.rpc(rpc, args);
+      if (result.error?.code === MISSING_FUNCTION) continue;
+      if (result.error) {
+        return { detail: null, errorMessage: result.error.message };
+      }
+      data = result.data;
+      break;
     }
 
     const row = Array.isArray(data) ? data[0] : data;
-    // Empty = not found / not available / blocked — treat as a clean 404.
+    // Empty = not found / removed / blocked — treat as a clean 404.
     if (!row || !isPostDetailRow(row)) {
       return { detail: null, errorMessage: null };
     }
 
-    const detail = mapPostRowToDetail(row, options);
+    const detail = mapPostRowToDetail(
+      row,
+      options,
+      (path) => client.storage.from("profile_photos").getPublicUrl(path).data.publicUrl,
+    );
+
+    // Everyone sees the view count in the app; a failure just leaves it out.
+    const views = await client.rpc("get_post_view_count", { p_post_id: postIdArg(postId) });
+    if (!views.error && typeof views.data === "number") {
+      detail.viewCount = views.data;
+    }
 
     const sellerId = row.seller_id?.toString().trim();
     if (sellerId) {
@@ -293,7 +344,7 @@ export async function fetchMarketPostDetail(
         (r): SellerOtherItem => ({
           id: String(r.id),
           title: (r.title ?? "").toString(),
-          priceLabel: formatMoney(options.locale, r.price_cents, options.freeLabel),
+          priceLabel: formatAppPrice(r.price_cents, options.freeLabel ?? "FREE"),
           imageUrl: getPostImageUrl(r.thumbnail_path, r.updated_at),
         }),
       );

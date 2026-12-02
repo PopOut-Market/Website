@@ -1,6 +1,7 @@
 import { useId } from "react";
 import { useSiteShell } from "./site-chrome-context";
 import quokka from "./home-quokka.json";
+import "./trust-chip.css";
 
 // Port of app-v2 TrustArtwork and TrustChip at the app's base font scale.
 const thresholds = [200, 300, 377, 462, 587, 700];
@@ -13,9 +14,19 @@ function mix(from: string, to: string, fraction: number) {
   return `rgb(${[1, 3, 5].map(channel).join(",")})`;
 }
 
-export function HomeTrustChip({ score }: { score: number }) {
+export function HomeTrustChip({
+  score: rawScore,
+  newUserLabel,
+}: {
+  score: number;
+  /** Set when the person has no record yet: the chip reads this instead of a score,
+   * drawn with a 300 score's colours, as the app does. */
+  newUserLabel?: string;
+}) {
   const id = useId();
-  const label = useSiteShell().t.home.trustLabel;
+  const score = newUserLabel ? 300 : rawScore;
+  const trustLabel = useSiteShell().t.home.trustLabel;
+  const label = newUserLabel ?? trustLabel;
   const low = score < 300;
   const index = thresholds.findIndex((threshold) => score < threshold);
   const level = quokka.levels[String(index < 0 ? 7 : index + 1) as keyof typeof quokka.levels];
@@ -72,11 +83,16 @@ export function HomeTrustChip({ score }: { score: number }) {
   return (
     <span className="tc">
       {artwork("back")}
-      <span className="tp" style={{ backgroundColor: low ? "#ECEEF1" : "#FDEBD8" }}>
+      <span
+        className={newUserLabel ? "tp newUser" : "tp"}
+        style={{ backgroundColor: low ? "#ECEEF1" : "#FDEBD8" }}
+      >
         <span className={label.includes("\n") ? "tl twoLine" : "tl"}>{label}</span>
-        <b className="ts" style={{ color }}>
-          {score}
-        </b>
+        {!newUserLabel && (
+          <b className="ts" style={{ color }}>
+            {score}
+          </b>
+        )}
       </span>
       {artwork("front")}
     </span>

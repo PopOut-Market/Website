@@ -1,7 +1,8 @@
 "use client";
 
-import { MarketPostDetailView } from "@/components/market-post-detail-view";
+import { MarketListingView } from "@/components/market-listing-view";
 import { useSiteShell } from "@/components/site-chrome-context";
+import { listingDetailCopy } from "@/lib/listing-detail-copy";
 import { createMockMarketProducts } from "@/lib/market-mock";
 import type { MarketPostDetail } from "@/lib/market-post-detail";
 import { INNER_MAX, SHELL_X } from "@/lib/site-config";
@@ -14,7 +15,7 @@ import {
 } from "@/lib/supabase/browser-client";
 import { useParams, useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 function demoDetailFromPostId(
   postId: string,
@@ -29,6 +30,21 @@ function demoDetailFromPostId(
   if (!p) return null;
   return {
     id: p.id,
+    status: "available",
+    priceCents: 0,
+    createdAt: null,
+    categoryText: null,
+    seller: {
+      nickname: p.sellerLabel,
+      photoUrl: null,
+      defaultAvatar: null,
+      suburb: DEFAULT_MARKET_SUBURB,
+      trustScore: null,
+      hasRecord: null,
+    },
+    shareToken: null,
+    original: null,
+    viewCount: null,
     title: p.title,
     priceLabel: p.priceLabel,
     sellerLabel: p.sellerLabel,
@@ -64,6 +80,7 @@ export function MarketPostPageContent() {
   const areaParam = searchParams.get("area")?.trim() ?? "";
 
   const { locale, t, localizePath } = useSiteShell();
+  const listingCopy = listingDetailCopy[locale];
   // Localised: an unprefixed href costs a 308 and lets middleware re-pick the
   // locale from a cookie, which can drop a reader out of the language they
   // arrived in from a shared link.
@@ -99,7 +116,8 @@ export function MarketPostPageContent() {
         locale,
         sellerFallback: t.marketDemoSeller,
         kmSuffix: t.marketKmShort,
-        freeLabel: t.homeMarketFilterGiveaway,
+        // The app's own word for a free listing.
+        freeLabel: listingCopy.free,
       });
       if (err) {
         console.error("[PopOut Market] Post detail failed:", err);
@@ -116,28 +134,11 @@ export function MarketPostPageContent() {
     } finally {
       setLoading(false);
     }
-  }, [configured, locale, safePostId, t]);
+  }, [configured, locale, safePostId, t, listingCopy.free]);
 
   useEffect(() => {
     void load();
   }, [load]);
-
-  const detailCopy = useMemo(
-    () => ({
-      marketPostDescriptionHeading: t.marketPostDescriptionHeading,
-      marketPostPreferredMeetupLabel: t.marketPostPreferredMeetupLabel,
-      marketPostOtherItemsHeading: t.marketPostOtherItemsHeading,
-      marketPostContactSellerCta: t.marketPostContactSellerCta,
-      marketPostListedInOn: t.marketPostListedInOn,
-      marketPostListedIn: t.marketPostListedIn,
-      marketPostListedOn: t.marketPostListedOn,
-      marketUnknown: t.marketUnknown,
-      marketPostNoImageAria: t.marketPostNoImageAria,
-      marketBadgeNew: t.marketBadgeNew,
-      marketPostMeetupMapAlt: t.marketPostMeetupMapAlt,
-    }),
-    [t],
-  );
 
   if (!safePostId) {
     return (
@@ -210,10 +211,11 @@ export function MarketPostPageContent() {
   }
 
   return (
-    <section className={`${SHELL_X} flex min-h-0 flex-1 flex-col bg-gray-50`}>
-      <div className={`${INNER_MAX} flex min-h-0 flex-1 flex-col`}>
-        <MarketPostDetailView detail={detail} copy={detailCopy} localizePath={localizePath} />
-      </div>
-    </section>
+    <MarketListingView
+      detail={detail}
+      copy={listingCopy}
+      backHref={backHref}
+      listingHref={(id) => localizePath(`/market/p/${encodeURIComponent(id)}`)}
+    />
   );
 }

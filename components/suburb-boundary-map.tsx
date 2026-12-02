@@ -33,6 +33,11 @@ const MELBOURNE_FALLBACK: [number, number] = [-37.8136, 144.9631];
 const INITIAL_ZOOM = 13;
 const MARKER_ZOOM = 16; // street-level framing when a pin is shown
 
+// The app's meet-up pin (app-v2 src/ui/meetupPinGeometry.ts): a 35.4 x 48 teardrop,
+// brand fill, white outline, a light inner dot, a soft shadow. Its tip is the anchor.
+const APP_PIN_HTML = `<svg width="35.4" height="48" viewBox="-2 -2 48 65" xmlns="http://www.w3.org/2000/svg" style="overflow:visible;filter:drop-shadow(0 1px 1px rgb(0 0 0/.2)) drop-shadow(0 3px 6px rgb(0 0 0/.18))"><path d="M22,58 C22,46 2,35 2,20 A20,20 0 1 1 42,20 C42,35 22,46 22,58z" fill="${MARKER_COLOR}" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round"/><circle cx="22" cy="20" r="7.5" fill="#F9F9F9"/></svg>`;
+const APP_PIN_ANCHOR: [number, number] = [17.7, 44.3];
+
 type SuburbBoundaryMapProps = {
   /** `public.suburbs.id` — drives the boundary RPC. */
   suburbId: number;
@@ -42,6 +47,11 @@ type SuburbBoundaryMapProps = {
   marker?: [number, number] | null;
   /** Full pan/zoom (modal). Default is a static framed preview (banner). */
   interactive?: boolean;
+  /**
+   * "app" draws the listing screen's map as the app does: its own pin and no suburb
+   * outline when there is a meet-up point, otherwise only a dashed outline, no fill.
+   */
+  variant?: "app";
   className?: string;
   title?: string;
 };
@@ -51,6 +61,7 @@ export function SuburbBoundaryMap({
   center,
   marker,
   interactive = false,
+  variant,
   className,
   title,
 }: SuburbBoundaryMapProps) {
@@ -107,12 +118,21 @@ export function SuburbBoundaryMap({
 
       // Meet-up pin (brand teardrop drawn as a divIcon so we need no image assets).
       if (hasMarker) {
-        const icon = L.divIcon({
-          className: "",
-          html: `<svg width="30" height="30" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="${MARKER_COLOR}" stroke="#ffffff" stroke-width="1.5"/><circle cx="12" cy="9" r="2.6" fill="#ffffff"/></svg>`,
-          iconSize: [30, 30],
-          iconAnchor: [15, 28],
-        });
+        const icon = L.divIcon(
+          variant === "app"
+            ? {
+                className: "",
+                html: APP_PIN_HTML,
+                iconSize: [35.4, 48],
+                iconAnchor: APP_PIN_ANCHOR,
+              }
+            : {
+                className: "",
+                html: `<svg width="30" height="30" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="${MARKER_COLOR}" stroke="#ffffff" stroke-width="1.5"/><circle cx="12" cy="9" r="2.6" fill="#ffffff"/></svg>`,
+                iconSize: [30, 30],
+                iconAnchor: [15, 28],
+              },
+        );
         markerRef.current = L.marker([markerLat, markerLng], {
           icon,
           interactive: false,
@@ -121,7 +141,9 @@ export function SuburbBoundaryMap({
       }
 
       let boundary: SuburbBoundary | null = null;
-      if (suburbId > 0 && isSupabaseBrowserConfigured()) {
+      // The app shows the suburb only when there is no meet-up point to show.
+      const wantsBoundary = !(variant === "app" && hasMarker);
+      if (wantsBoundary && suburbId > 0 && isSupabaseBrowserConfigured()) {
         try {
           boundary = await fetchSuburbBoundary(getSupabaseBrowserClient(), suburbId);
         } catch {
@@ -136,15 +158,19 @@ export function SuburbBoundaryMap({
       // [lng,lat] -> LatLng for us. dashArray + round caps = a dotted outline.
       const layer = L.geoJSON(boundary as unknown as GeoJSON.GeoJsonObject, {
         interactive: false,
-        style: {
-          color: OUTLINE_COLOR,
-          weight: 3,
-          opacity: 1,
-          dashArray: "1 9",
-          lineCap: "round",
-          fillColor: FILL_COLOR,
-          fillOpacity: 0.15,
-        },
+        style:
+          variant === "app"
+            ? // The app's outline: #333333, 3pt, dashes of 6 with gaps of 3, no fill.
+              { color: "#333333", weight: 3, opacity: 1, dashArray: "6 3", fillOpacity: 0 }
+            : {
+                color: OUTLINE_COLOR,
+                weight: 3,
+                opacity: 1,
+                dashArray: "1 9",
+                lineCap: "round",
+                fillColor: FILL_COLOR,
+                fillOpacity: 0.15,
+              },
       }).addTo(map);
       boundaryRef.current = layer;
 
@@ -152,7 +178,8 @@ export function SuburbBoundaryMap({
       if (!hasMarker) {
         const bounds = layer.getBounds();
         if (bounds.isValid()) {
-          map.fitBounds(bounds, { padding: interactive ? [28, 28] : [12, 12] });
+          const pad = variant === "app" ? 40 : interactive ? 28 : 12;
+          map.fitBounds(bounds, { padding: [pad, pad] });
         }
       }
     })();
@@ -163,7 +190,7 @@ export function SuburbBoundaryMap({
     // `center` is intentionally omitted: it only seeds initial framing, and the
     // boundary's fitBounds overrides it — re-running on centroid changes for the
     // same suburb would refetch the same boundary needlessly.
-  }, [suburbId, interactive, markerLat, markerLng]);
+  }, [suburbId, interactive, markerLat, markerLng, variant]);
 
   // Tear the map down only on real unmount (survives suburb changes above).
   useEffect(() => {
