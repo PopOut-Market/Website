@@ -183,11 +183,6 @@ export function MarketFeed({
         setHasLocalListing(hll);
         setPage(target);
         setPhase(visible.length ? "list" : "empty");
-
-        // Land at the top of the grid, not halfway down the page the reader just left.
-        if (target !== 1) {
-          scrollRef.current?.scrollTo({ top: 0, behavior: "smooth" });
-        }
       } catch {
         if (gen === genRef.current) {
           setPhase("error");
@@ -207,6 +202,12 @@ export function MarketFeed({
       if (target < 1 || loadingRef.current) {
         return;
       }
+      // Another page starts at the top of the page, as opening a new page would,
+      // including a step back to page 1. The window is what scrolls here; the feed
+      // is only its own scroll area if a layout ever gives it a fixed height. The
+      // old grid stays up under the loading bar until the new rows land.
+      window.scrollTo({ top: 0, behavior: "instant" });
+      scrollRef.current?.scrollTo({ top: 0 });
       void loadPage(target, false);
     },
     [loadPage],
