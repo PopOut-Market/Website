@@ -238,6 +238,18 @@ export type SiteCopy = {
   comparisonFbCard2Body: string;
   comparisonFbCard3Title: string;
   comparisonFbCard3Body: string;
+  housing: {
+    rooms: string;
+    entire: string;
+    empty: string;
+    bedrooms: string;
+    bathrooms: string;
+    weeklyRent: string;
+    noRent: string;
+    openInApp: string;
+    unavailable: string;
+    loadError: string;
+  };
   home: {
     heroStart: string;
     heroMiddle: string;
@@ -278,6 +290,8 @@ export type SiteCopy = {
   homeMarketTitle: string;
   homeMarketSubtitle: string;
   homeMarketBrowseAll: string;
+  /** The homepage room-share panel's link to the rent listings page, /housing. */
+  homeHousingBrowseAll: string;
   homeMarketFilterAll: string;
   homeMarketFilterGiveaway: string;
   homeMarketFilterUnder20: string;
@@ -562,6 +576,18 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonFbCard2Body: "Smoother cross-language posts and chat",
     comparisonFbCard3Title: "Verified neighbours",
     comparisonFbCard3Body: "Australian mobile number plus a one-time location check",
+    housing: {
+      rooms: "Room share",
+      entire: "Entire home",
+      empty: "There are no housing listings to show right now.",
+      bedrooms: "Bedrooms",
+      bathrooms: "Bathrooms",
+      weeklyRent: "Weekly rent",
+      noRent: "Rent not listed",
+      openInApp: "View in the PopOut app",
+      unavailable: "This housing listing is unavailable.",
+      loadError: "We couldn’t load this housing listing.",
+    },
     home: {
       heroStart: "Secondhand &",
       heroMiddle: "room share",
@@ -613,6 +639,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     homeMarketSubtitle:
       "Every listing comes from someone who lives near you, and you hand it over in person. Filter by Giveaway or Under $20, or browse by category.",
     homeMarketBrowseAll: "Browse all listings",
+    homeHousingBrowseAll: "Browse all rentals",
     homeMarketFilterAll: "All",
     homeMarketFilterGiveaway: "Giveaway",
     homeMarketFilterUnder20: "Under $20",
@@ -884,6 +911,18 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonFbCard2Body: "多语言帖子与聊天更顺畅",
     comparisonFbCard3Title: "认证过的邻居",
     comparisonFbCard3Body: "澳洲手机号 + 一次性定位核验",
+    housing: {
+      rooms: "合租",
+      entire: "整租",
+      empty: "目前没有可展示的房源。",
+      bedrooms: "卧室",
+      bathrooms: "卫生间",
+      weeklyRent: "每周租金",
+      noRent: "暂未提供租金",
+      openInApp: "在 PopOut App 查看房源",
+      unavailable: "这条房源暂时无法查看。",
+      loadError: "房源加载失败，请再试一次。",
+    },
     home: {
       heroStart: "淘二手，",
       heroMiddle: "找合租，",
@@ -941,6 +980,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     homeMarketSubtitle:
       "每一件商品都来自住在你附近的人，交易全部当面完成。可以按「免费送」或「$20 以内」筛选，也可以按分类慢慢逛。",
     homeMarketBrowseAll: "浏览全部商品",
+    homeHousingBrowseAll: "浏览全部房源",
     homeMarketFilterAll: "全部",
     homeMarketFilterGiveaway: "免费送",
     homeMarketFilterUnder20: "$20 以内",
@@ -1207,6 +1247,18 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonFbCard2Body: "多語貼文與聊天更順暢",
     comparisonFbCard3Title: "經驗證的鄰居",
     comparisonFbCard3Body: "澳洲手機號碼加上一次性位置確認",
+    housing: {
+      rooms: "合租",
+      entire: "整租",
+      empty: "目前沒有可顯示的房源。",
+      bedrooms: "臥室",
+      bathrooms: "衛浴",
+      weeklyRent: "每週租金",
+      noRent: "尚未提供租金",
+      openInApp: "在 PopOut App 查看房源",
+      unavailable: "這筆房源暫時無法查看。",
+      loadError: "房源載入失敗，請再試一次。",
+    },
     home: {
       heroStart: "逛二手、",
       heroMiddle: "找合租，",
@@ -1264,6 +1316,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     homeMarketSubtitle:
       "每一則刊登都來自住在你附近的人，物品由雙方親手面交。可以用「免費贈送」或「$20 以下」快速篩選，也可以依分類瀏覽。",
     homeMarketBrowseAll: "瀏覽全部刊登",
+    homeHousingBrowseAll: "瀏覽全部房源",
     homeMarketFilterAll: "全部",
     homeMarketFilterGiveaway: "免費贈送",
     homeMarketFilterUnder20: "$20 以下",
@@ -1539,6 +1592,18 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonFbCard2Body: "언어 간 게시물과 채팅이 더 매끄럽게",
     comparisonFbCard3Title: "인증된 이웃",
     comparisonFbCard3Body: "호주 휴대폰 번호와 한 번의 위치 확인",
+    housing: {
+      rooms: "쉐어",
+      entire: "집 전체",
+      empty: "지금은 표시할 매물이 없어요.",
+      bedrooms: "침실",
+      bathrooms: "욕실",
+      weeklyRent: "주당 임대료",
+      noRent: "임대료 미등록",
+      openInApp: "PopOut 앱에서 매물 보기",
+      unavailable: "지금은 이 매물을 볼 수 없어요.",
+      loadError: "매물을 불러오지 못했어요. 다시 시도해 주세요.",
+    },
     home: {
       heroStart: "중고거래도",
       heroMiddle: "쉐어 구하기도",
@@ -1595,6 +1660,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     homeMarketSubtitle:
       "모든 상품은 가까이 사는 이웃이 올린 것이고, 물건은 직접 만나서 건넵니다. 무료 나눔이나 $20 이하로 걸러 보거나 카테고리별로 둘러보세요.",
     homeMarketBrowseAll: "전체 보기",
+    homeHousingBrowseAll: "전체 매물 보기",
     homeMarketFilterAll: "전체",
     homeMarketFilterGiveaway: "무료 나눔",
     homeMarketFilterUnder20: "$20 이하",
@@ -1878,6 +1944,18 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonFbCard2Body: "言語をまたぐ投稿やチャットがよりスムーズに",
     comparisonFbCard3Title: "認証済みのご近所さん",
     comparisonFbCard3Body: "オーストラリアの携帯電話番号と一度きりの位置情報チェック",
+    housing: {
+      rooms: "シェア",
+      entire: "住まい全体",
+      empty: "現在、表示できる物件はありません。",
+      bedrooms: "寝室",
+      bathrooms: "バスルーム",
+      weeklyRent: "週あたりの家賃",
+      noRent: "家賃の記載なし",
+      openInApp: "PopOut アプリで物件を見る",
+      unavailable: "この物件は現在表示できません。",
+      loadError: "物件を読み込めませんでした。",
+    },
     home: {
       heroStart: "中古品も",
       heroMiddle: "シェアする部屋も",
@@ -1943,6 +2021,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     homeMarketSubtitle:
       "出品しているのは、みんな近所に住んでいる人。受け渡しは直接手渡しです。「あげます」や「$20以下」で絞り込んだり、カテゴリから探したりできます。",
     homeMarketBrowseAll: "すべての出品を見る",
+    homeHousingBrowseAll: "すべての物件を見る",
     homeMarketFilterAll: "すべて",
     homeMarketFilterGiveaway: "あげます",
     homeMarketFilterUnder20: "$20以下",
@@ -2230,6 +2309,18 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonFbCard2Body: "Bài đăng và trò chuyện khác ngôn ngữ mượt mà hơn",
     comparisonFbCard3Title: "Hàng xóm đã xác minh",
     comparisonFbCard3Body: "Số điện thoại di động Úc cùng một lần kiểm tra vị trí duy nhất",
+    housing: {
+      rooms: "Ở ghép",
+      entire: "Thuê nguyên căn",
+      empty: "Hiện chưa có tin cho thuê nào để hiển thị.",
+      bedrooms: "Phòng ngủ",
+      bathrooms: "Phòng tắm",
+      weeklyRent: "Tiền thuê mỗi tuần",
+      noRent: "Chưa có giá thuê",
+      openInApp: "Xem tin trong ứng dụng PopOut",
+      unavailable: "Hiện không xem được tin cho thuê này.",
+      loadError: "Không tải được tin cho thuê này.",
+    },
     home: {
       heroStart: "Đồ cũ và",
       heroMiddle: "phòng ở ghép",
@@ -2285,6 +2376,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     homeMarketSubtitle:
       "Mỗi tin đăng đều đến từ một người sống gần bạn, và món đồ được trao tận tay. Lọc theo Cho tặng hoặc Dưới $20, hoặc xem theo danh mục.",
     homeMarketBrowseAll: "Xem tất cả tin đăng",
+    homeHousingBrowseAll: "Xem tất cả nhà cho thuê",
     homeMarketFilterAll: "Tất cả",
     homeMarketFilterGiveaway: "Cho tặng",
     homeMarketFilterUnder20: "Dưới $20",
@@ -2580,6 +2672,18 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonFbCard2Body: "Annonces et conversations entre langues plus fluides",
     comparisonFbCard3Title: "Voisins vérifiés",
     comparisonFbCard3Body: "Numéro de mobile australien et contrôle de localisation ponctuel",
+    housing: {
+      rooms: "Colocation",
+      entire: "Logement entier",
+      empty: "Aucune annonce de logement à afficher pour le moment.",
+      bedrooms: "Chambres",
+      bathrooms: "Salles de bains",
+      weeklyRent: "Loyer par semaine",
+      noRent: "Loyer non indiqué",
+      openInApp: "Voir l’annonce dans l’appli PopOut",
+      unavailable: "Cette annonce de logement est indisponible.",
+      loadError: "Impossible de charger cette annonce.",
+    },
     home: {
       heroStart: "Occasions et",
       heroMiddle: "colocations",
@@ -2635,6 +2739,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     homeMarketSubtitle:
       "Chaque annonce vient de quelqu'un qui habite près de chez vous, et la remise se fait en main propre. Filtrez par « À donner » ou « Moins de 20 $ », ou parcourez par catégorie.",
     homeMarketBrowseAll: "Voir toutes les annonces",
+    homeHousingBrowseAll: "Voir toutes les locations",
     homeMarketFilterAll: "Tout",
     homeMarketFilterGiveaway: "À donner",
     homeMarketFilterUnder20: "Moins de 20 $",
@@ -2930,6 +3035,18 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonFbCard2Body: "Publicaciones y chats entre idiomas más fluidos",
     comparisonFbCard3Title: "Vecinos verificados",
     comparisonFbCard3Body: "Número de móvil australiano y una única comprobación de ubicación",
+    housing: {
+      rooms: "Piso compartido",
+      entire: "Vivienda entera",
+      empty: "No hay anuncios de vivienda para mostrar por ahora.",
+      bedrooms: "Dormitorios",
+      bathrooms: "Baños",
+      weeklyRent: "Alquiler semanal",
+      noRent: "Precio no indicado",
+      openInApp: "Ver el anuncio en la app PopOut",
+      unavailable: "Este anuncio de vivienda no está disponible.",
+      loadError: "No se ha podido cargar este anuncio.",
+    },
     home: {
       heroStart: "Segunda mano y",
       heroMiddle: "pisos compartidos",
@@ -2985,6 +3102,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     homeMarketSubtitle:
       "Cada anuncio es de alguien que vive cerca y la entrega es siempre en persona. Filtra por Regalo o Menos de $20, o explora por categoría.",
     homeMarketBrowseAll: "Ver todos los anuncios",
+    homeHousingBrowseAll: "Ver todos los alquileres",
     homeMarketFilterAll: "Todos",
     homeMarketFilterGiveaway: "Regalo",
     homeMarketFilterUnder20: "Menos de $20",
