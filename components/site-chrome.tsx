@@ -2,6 +2,7 @@
 
 import { showModalQuietly } from "@/lib/show-modal";
 import { FreeDownloadLink } from "./free-download-link";
+import { SiteHeaderNav } from "./site-header-nav";
 import { StoreQrDialog, canInstallHere, type StoreCodes } from "./store-qr-dialog";
 import Image from "next/image";
 import Link from "next/link";
@@ -273,14 +274,7 @@ export function SiteChrome({
               <Image src={LOGO_MARK_SRC} alt="" width={36} height={36} />
               PopOut
             </Link>
-            <nav>
-              <Link href={withLocale("/") + "#second-hand"}>{t.home.secondhand}</Link>
-              <Link href={withLocale("/") + "#room-share"}>{t.home.roomNav}</Link>
-              <Link href={withLocale("/") + "#trust-meter"}>
-                {t.home.trustLabel.replace("\n", " ")}
-              </Link>
-              <Link href={withLocale("/faq")}>FAQ</Link>
-            </nav>
+            <SiteHeaderNav key={pathname} path={pagePath} />
             <div className="pop-header-actions">
               <button
                 className="pop-language"
@@ -313,7 +307,9 @@ export function SiteChrome({
           </div>
         </header>
 
-        <div className={SITE_MAIN_SLOT_CLASS}>{children}</div>
+        <div className={`${SITE_MAIN_SLOT_CLASS}${pagePath === "/faq" ? " pop-faq-entry" : ""}`}>
+          {children}
+        </div>
 
         <dialog
           tabIndex={-1}
