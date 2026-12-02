@@ -63,6 +63,8 @@
 }
 
 :root {
+  --pop-header-height: 72px;
+
   color-scheme: light;
 }
 
@@ -214,6 +216,7 @@ dialog:focus {
   --text-pop-3xl: 44px;
   --text-pop-3xl--line-height: 56px;
 }
+
 .pop-header {
   background: var(--color-pop-surface);
   color: var(--color-pop-ink);
@@ -221,29 +224,33 @@ dialog:focus {
   top: 0;
   z-index: 40;
 }
+
 .pop-header-inner {
   max-width: 1056px;
   width: calc(100% - 64px);
   margin: auto;
-  height: 72px;
+  height: var(--pop-header-height);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
   border-bottom: 1px solid var(--color-pop-hairline);
 }
+
 .pop-header-actions,
 .pop-brand,
-.pop-header nav {
+.pop-site-nav {
   display: flex;
   align-items: center;
   gap: 8px;
 }
+
 .pop-brand {
   font-size: 20px;
   line-height: 28px;
   font-weight: 700;
 }
+
 .pop-language {
   display: grid;
   place-items: center;
@@ -253,15 +260,92 @@ dialog:focus {
   border: 1px solid var(--color-pop-hairline);
   cursor: pointer;
 }
+
 .pop-brand img {
   border-radius: 8px;
 }
-.pop-header nav {
-  gap: clamp(8px, 2vw, 32px);
+
+.pop-site-nav {
+  gap: clamp(4px, 1.2vw, 18px);
   color: var(--color-pop-secondary);
-  font-size: 16px;
+  font-size: 15px;
   line-height: 24px;
+  font-weight: 600;
 }
+
+.pop-site-nav a {
+  display: inline-flex;
+  min-height: 44px;
+  padding-inline: 8px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pop-small);
+  white-space: nowrap;
+}
+
+.pop-site-nav a > span {
+  position: relative;
+  display: grid;
+  align-self: stretch;
+  align-items: center;
+  transition: transform 140ms ease-out;
+}
+
+.pop-site-nav a:active > span {
+  transform: translateY(1px);
+}
+
+.pop-site-nav a > span::after {
+  position: absolute;
+  inset: auto 0 5px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--color-pop-brand);
+  content: "";
+  opacity: 0;
+  transform: scaleX(0.35);
+  transition:
+    transform 180ms ease-out,
+    opacity 150ms ease-out;
+}
+
+.pop-site-nav a[aria-current],
+.pop-site-nav a:is(:hover, :focus-visible, :active) {
+  color: var(--color-pop-ink);
+}
+
+.pop-site-nav a[aria-current] > span::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.pop-site-nav a:focus-visible {
+  outline: 2px solid var(--color-pop-tag);
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.pop-home) {
+    scroll-behavior: smooth;
+  }
+
+  .pop-faq-entry {
+    animation: pop-faq-enter 200ms ease-out;
+  }
+}
+
+@keyframes pop-faq-enter {
+  from {
+    opacity: 0.6;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .pop-download {
   display: inline-flex;
   align-items: center;
@@ -276,19 +360,72 @@ dialog:focus {
   padding: 0 16px;
   text-align: center;
 }
+
 .pop-download.medium {
   height: 40px;
   font-size: 14px;
   line-height: 20px;
   border-radius: var(--radius-pop-media);
 }
-@media (max-width: 600px) {
+
+@media (width <= 820px) {
+  :root {
+    --pop-header-height: 96px;
+  }
+
+  .pop-header-inner {
+    display: grid;
+    grid-template: 51px 44px / auto 1fr;
+    gap: 0 8px;
+  }
+
+  .pop-header-actions {
+    grid-area: 1 / 2;
+    justify-self: end;
+  }
+
+  .pop-site-nav {
+    grid-area: 2 / 1 / 3 / -1;
+    justify-content: space-between;
+    gap: 4px;
+    font-size: clamp(12px, 3.4vw, 14px);
+    line-height: 20px;
+  }
+
+  .pop-site-nav a {
+    flex: 1 1 auto;
+    min-width: 44px;
+    padding-inline: 0;
+  }
+}
+
+@media (width <= 600px) {
   .pop-header-inner {
     width: calc(100% - 32px);
-    height: 56px;
-    border: 0;
   }
-  .pop-header nav {
-    display: none;
+}
+
+@media (width <= 379px) {
+  .pop-site-nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) 44px;
+  }
+
+  .pop-site-nav a {
+    white-space: normal;
+    text-align: center;
+    text-wrap: balance;
+    line-height: 15px;
+  }
+}
+
+@media (width <= 359px) {
+  .pop-header-inner {
+    width: calc(100% - 24px);
+  }
+
+  .pop-header .pop-download.medium {
+    padding-inline: 10px;
+    font-size: 12px;
   }
 }

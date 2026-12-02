@@ -6,6 +6,8 @@ import { OG_IMAGE } from "@/lib/seo";
 import { localeFromParams, type LocaleParams } from "@/lib/server-locale";
 import { LOCALE_SEGMENT_TO_CODE, htmlLang } from "@/lib/site-locale-routing";
 import type { Metadata } from "next";
+import Script from "next/script";
+import { RELOAD_AT_TOP } from "@/lib/reload-at-top";
 import type { ReactNode } from "react";
 
 // Root layout for the localized public site. Because this owns <html>, the
@@ -53,8 +55,11 @@ export default async function SiteLocaleLayout({
 }: LocaleParams & { children: ReactNode }) {
   const locale = await localeFromParams(params);
   return (
-    <html lang={htmlLang(locale)}>
+    <html lang={htmlLang(locale)} data-scroll-behavior="smooth">
       <body>
+        <Script id="reload-at-top" strategy="beforeInteractive">
+          {RELOAD_AT_TOP}
+        </Script>
         <SiteChrome initialLocale={locale}>{children}</SiteChrome>
         <Analytics />
       </body>
