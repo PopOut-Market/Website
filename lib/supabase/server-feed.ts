@@ -1,3 +1,5 @@
+import { availableHousingRentRange, type HousingKind } from "@/lib/housing-rent";
+import { parseHousingFeed, type HousingFeedPage } from "@/lib/housing-feed";
 import { getPostImageUrl } from "@/lib/supabase/post-image-url";
 import type { Locale } from "@/lib/site-i18n";
 
@@ -195,9 +197,16 @@ export async function fetchFeedListings(query: FeedQuery): Promise<FeedListing[]
     .slice(0, limit);
 }
 
+export type HomeHousingListing = {
+  id: string;
+  kind: HousingKind;
+  suburb: string;
+  price: string;
+};
+
 type HousingFeedRow = {
   id: string;
-  kind: "rooms" | "entire";
+  kind: HousingKind;
   suburb_id: number;
   availability: string;
   photos: { path: string }[];
@@ -221,6 +230,23 @@ async function fetchHousingRows() {
     300,
   );
   return Array.isArray(data?.items) ? data.items : [];
+}
+
+/**
+ * The first page of the rent listings page (/housing), for Melbourne's default
+ * area: the same RPC and arguments the app sends, over GET like every read here.
+ * Other cities and areas are fetched in the browser.
+ */
+export async function fetchHousingFeedFirstPage(): Promise<HousingFeedPage> {
+  if ((await getRpcValue<boolean>("housing_enabled", {}, 300)) !== true) {
+    return { items: [], next: null };
+  }
+  const data = await getRpcValue<unknown>(
+    "get_ranked_housing_feed",
+    { p_suburb_id: DEFAULT_ANCHOR_SUBURB_ID, p_jitter_seed: 0, p_state_code: "VIC" },
+    300,
+  );
+  return parseHousingFeed(data);
 }
 
 export async function fetchMelbourneHomeListings(locale: Locale, limit: number) {
@@ -258,21 +284,20 @@ export async function fetchMelbourneHomeListings(locale: Locale, limit: number) 
     new Date(),
   );
   const rooms = housing
-    .flatMap((row) => {
+    .flatMap<HomeHousingListing>((row) => {
       const suburb = suburbById.get(row.suburb_id);
-      if (!suburb || row.availability !== "available" || !row.photos?.[0]?.path) return [];
-      const rents = (row.rooms ?? [])
-        .filter((room) => !room.taken && (!room.available_until || room.available_until >= today))
-        .flatMap((room) =>
-          row.kind === "rooms" && room.two_people_ok && room.couple_rent_cents != null
-            ? [room.rent_cents, room.couple_rent_cents]
-            : [room.rent_cents],
-        )
-        .filter((amount) => Number.isSafeInteger(amount) && amount > 0);
-      if (!rents.length) return [];
-      const low = formatPriceLabel("en", Math.min(...rents), "");
-      const high = formatPriceLabel("en", Math.max(...rents), "");
-      return [{ id: row.id, suburb, price: low === high ? low : `${low}–${high}` }];
+      if (
+        !suburb ||
+        row.availability !== "available" ||
+        !row.photos?.[0]?.path ||
+        (row.kind !== "rooms" && row.kind !== "entire")
+      )
+        return [];
+      const rent = availableHousingRentRange(row.kind, row.rooms ?? [], today);
+      if (!rent) return [];
+      const low = formatPriceLabel("en", rent.min, "");
+      const high = formatPriceLabel("en", rent.max, "");
+      return [{ id: row.id, kind: row.kind, suburb, price: low === high ? low : `${low}–${high}` }];
     })
     .slice(0, limit);
   return { listings, rooms };

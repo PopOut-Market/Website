@@ -151,6 +151,52 @@ const SEO_COPY: Record<string, Partial<Record<Locale, SeoEntry>>> = {
       ],
     },
   },
+  // The rent listings page. Its heading is the title before "|", split at the
+  // city's name for the city switch (market-city-heading.tsx), and the intro is
+  // the description with the chosen city in Melbourne's place: keep "Melbourne"
+  // (in the locale's spelling) in both. Claims stay to what every card shows.
+  "/housing": {
+    en: {
+      title: "Room Share & Rentals in Melbourne, Australia | PopOut Market",
+      description:
+        "Browse room shares and whole homes for rent in Melbourne, Australia, by suburb, with the weekly rent on every listing. Message the lister in the PopOut app.",
+    },
+    "zh-Hans": {
+      title: "澳洲墨尔本合租和整租 | PopOut Market",
+      description:
+        "按区浏览澳大利亚墨尔本的合租和整租房源，每条都写明每周租金和所在区。在 PopOut App 里联系发布人。",
+    },
+    "zh-Hant": {
+      title: "澳洲墨爾本合租與整租 | PopOut Market",
+      description:
+        "依區瀏覽澳洲墨爾本的合租與整租房源，每則都寫明每週租金和所在區。在 PopOut App 裡聯絡刊登者。",
+    },
+    ko: {
+      title: "호주 멜버른 쉐어 & 렌트 | PopOut Market",
+      description:
+        "호주 멜버른의 쉐어와 렌트 매물을 동네별로 둘러보세요. 매물마다 주당 렌트비와 동네가 나와 있어요. 게시자에게는 PopOut 앱에서 연락하세요.",
+    },
+    ja: {
+      title: "オーストラリア・メルボルンのシェア・賃貸 | PopOut Market",
+      description:
+        "オーストラリア・メルボルンのシェアハウスと賃貸物件を地区ごとに探せます。どの物件にも週ごとの家賃と地区を掲載。掲載者への連絡は PopOut アプリから。",
+    },
+    vi: {
+      title: "Ở ghép và thuê nhà tại Melbourne, Úc | PopOut Market",
+      description:
+        "Xem phòng ở ghép và nhà cho thuê tại Melbourne, Úc theo khu vực, mỗi tin đều ghi tiền thuê theo tuần và khu vực. Liên hệ người đăng trong ứng dụng PopOut.",
+    },
+    fr: {
+      title: "Colocation et location à Melbourne, Australie | PopOut Market",
+      description:
+        "Parcourez les colocations et les logements à louer à Melbourne, en Australie, par quartier, avec le loyer hebdomadaire sur chaque annonce. Contactez l’annonceur dans l’app PopOut.",
+    },
+    es: {
+      title: "Compartir y alquilar en Melbourne, Australia | PopOut Market",
+      description:
+        "Explora habitaciones compartidas y viviendas en alquiler en Melbourne, Australia, por barrio, con el alquiler semanal en cada anuncio. Contacta con quien publica en la app PopOut.",
+    },
+  },
   "/about": {
     es: {
       title: "Sobre PopOut Market | Segunda mano en Melbourne, Australia",

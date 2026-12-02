@@ -52,9 +52,14 @@ export const CLAIM_CORRECTION_EDIT = "2026-09-06";
  */
 export const OCTOBER_REFRESH_EDIT = "2026-10-24";
 
+/** The rent listings page (/housing) and its copy. */
+export const HOUSING_PAGE_EDIT = "2026-12-02";
+
 export const INDEXABLE_PATHS: IndexablePath[] = [
   { path: "/", freshness: "live", contentUpdated: REPOSITIONING_EDIT, priority: 1 },
   { path: "/market", freshness: "live", contentUpdated: REPOSITIONING_EDIT, priority: 0.9 },
+  // Rent listings, a live feed like /market; its copy was written on this date.
+  { path: "/housing", freshness: "live", contentUpdated: HOUSING_PAGE_EDIT, priority: 0.8 },
 
   // Category pages — each renders a live, category-scoped feed.
   ...MARKET_CATEGORIES.map((c) => ({
