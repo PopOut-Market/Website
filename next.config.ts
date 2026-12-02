@@ -19,7 +19,15 @@ const nextConfig: NextConfig = {
   },
   // Allow phone/tablet access to Next dev resources over LAN.
   // Add your machine's current LAN IP when Next blocks /_next/* from that host (HMR, fonts).
-  allowedDevOrigins: ["localhost", "127.0.0.1", "192.168.0.2", "192.168.0.75"],
+  // `cloudflared tunnel --url http://127.0.0.1:3000` gives a random *.trycloudflare.com
+  // host for phones on networks that keep devices apart; without it the page never hydrates.
+  allowedDevOrigins: [
+    "localhost",
+    "127.0.0.1",
+    "192.168.0.2",
+    "192.168.0.75",
+    "*.trycloudflare.com",
+  ],
   images: {
     remotePatterns: [
       {
