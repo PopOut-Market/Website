@@ -23,7 +23,9 @@ export default async function DownloadLayout({
   const view = downloadView((await params).view);
   if (!view) notFound();
   return (
-    <html lang={view.locale}>
+    // download-language-menu.js marks the device on <html> (data-download-device)
+    // before React hydrates, so the attribute is never in the server HTML.
+    <html lang={view.locale} suppressHydrationWarning>
       <body>
         {children}
         <script src="/download-language-menu.js" defer />
