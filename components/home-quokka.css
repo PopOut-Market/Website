@@ -1,0 +1,82 @@
+/* A tab opened before this update can still contain the earlier in-flow images. */
+.pop-home img.home-quokka {
+  display: none;
+}
+
+/* The illustrations sit in the existing padding and gutters of the homepage. */
+.pop-home .inventory-panel,
+.pop-home .band {
+  position: relative;
+}
+
+.pop-home .visual::after,
+.pop-home .inventory-panel::after,
+.pop-home .band::after {
+  content: "";
+  position: absolute;
+  width: var(--quokka-size);
+  height: var(--quokka-size);
+  background: center / contain no-repeat;
+  pointer-events: none;
+}
+
+.pop-home .visual::after {
+  --quokka-size: clamp(56px, 8.5vw, 96px);
+
+  /* Follow the lower-left bezel of the 284px desktop phone. */
+  inset-inline-end: calc(50% + min(50%, 142px) - 5px);
+  inset-block-end: 6px;
+  background-image: url("/images/home-quokka/welcome.webp");
+}
+
+.pop-home .inventory-panel::after {
+  --quokka-size: clamp(60px, 8.5vw, 96px);
+
+  inset-inline-end: 24px;
+
+  /* Anchor the top of the sticker within the panel's 24px bottom padding. */
+  inset-block-start: calc(100% - 22px);
+}
+
+.pop-home #second-hand::after {
+  background-image: url("/images/home-quokka/second-hand.webp");
+}
+
+.pop-home #room-share::after {
+  background-image: url("/images/home-quokka/room-share.webp");
+}
+
+.pop-home .band::after {
+  --quokka-size: 64px;
+
+  inset-inline-end: 32px;
+  inset-block-start: 0;
+  transform: translateY(-55%);
+  background-image: url("/images/home-quokka/download.webp");
+}
+
+@media (width <= 600px) {
+  .pop-home .visual::after {
+    --quokka-size: clamp(48px, 14vw, 56px);
+
+    inset-inline: 8px auto;
+    inset-block-end: 0;
+  }
+
+  .pop-home .inventory-panel::after {
+    --quokka-size: clamp(52px, 16vw, 60px);
+
+    inset-inline-end: 16px;
+  }
+
+  .pop-home #second-hand::after {
+    /* The lamp has a transparent top edge and must fit before the next panel. */
+    inset-block-start: calc(100% - 28px);
+  }
+
+  .pop-home .band::after {
+    --quokka-size: 42px;
+
+    inset-inline-end: 16px;
+  }
+}

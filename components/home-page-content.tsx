@@ -1,59 +1,32 @@
 "use client";
-import { Fragment, useState } from "react";
+import { Fragment, useState, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  APP_STORE_BADGE_SRC,
-  APP_STORE_URL,
-  GOOGLE_PLAY_BADGE_SRC,
-  GOOGLE_PLAY_URL,
-} from "@/lib/site-config";
 import { suburbDisplayName } from "@/lib/suburb-display";
-import type { FeedListing } from "@/lib/supabase/server-feed";
+import type { FeedListing, HomeHousingListing } from "@/lib/supabase/server-feed";
 import { useSiteShell } from "./site-chrome-context";
 import { HomePhone } from "./home-phone";
 import { HomeTrustChip } from "./home-trust-chip";
+import { HomeCityTyper } from "./home-city-typer";
 import { FreeDownloadLink } from "./free-download-link";
+import { StoreLinks } from "./home-store-links";
 import "./home-page.css";
+import "./home-inventory.css";
+import "./home-quokka.css";
 
 // PopOut's secondhand, room share and Trust Meter homepage. Only the phone and
 // example profiles use demo people. Market and housing inventory are server-rendered.
-function StoreLinks() {
-  const { t } = useSiteShell();
-  return (
-    <div className="stores">
-      <a href={APP_STORE_URL}>
-        <Image
-          src={APP_STORE_BADGE_SRC + "#svgView(viewBox(0,0,119.664,40))"}
-          alt={t.appStoreAlt}
-          width={120}
-          height={40}
-          unoptimized
-        />
-      </a>
-      <a href={GOOGLE_PLAY_URL}>
-        <Image
-          src={GOOGLE_PLAY_BADGE_SRC + "#svgView(viewBox(0,0,2999,890))"}
-          alt={t.googlePlayAlt}
-          width={135}
-          height={40}
-          unoptimized
-        />
-      </a>
-    </div>
-  );
-}
 function ListingPhoto({ src }: { src: string | null }) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   return (
-    <div className="im">
+    <div className="inventory-photo">
       {src && src !== failedSrc ? (
         <Image
           src={src}
           unoptimized={src.startsWith("/l/")}
           fill
           alt=""
-          sizes="(max-width:600px) 65vw, 300px"
+          sizes="(max-width: 600px) 34vw, (max-width: 900px) 31vw, 250px"
           onError={() => setFailedSrc(src)}
         />
       ) : (
@@ -74,20 +47,40 @@ function ListingPhoto({ src }: { src: string | null }) {
     </div>
   );
 }
-function Points({ items }: { items: string[] }) {
+function InventorySection({
+  id,
+  title,
+  points,
+  action,
+  children,
+}: {
+  id: "second-hand" | "room-share";
+  title: string;
+  points: string[];
+  action?: ReactNode;
+  children: ReactNode;
+}) {
+  // Each category keeps the rounded feed-coloured panel shared with Trust Meter.
   return (
-    <ul className="pts">
-      {items.map((line) => (
-        <li key={line}>{line}</li>
-      ))}
-    </ul>
+    <section id={id} aria-labelledby={`${id}-title`} tabIndex={-1} className="big inventory-panel">
+      <div className="inventory-head">
+        <h2 id={`${id}-title`}>{title}</h2>
+        {action}
+      </div>
+      {children}
+      <ul className="inventory-notes">
+        {points.map((point) => (
+          <li key={point}>{point}</li>
+        ))}
+      </ul>
+    </section>
   );
 }
 export function HomePageContent({
   listings,
   rooms,
 }: {
-  rooms: { id: string; suburb: string; price: string }[];
+  rooms: HomeHousingListing[];
   listings: (FeedListing & { priceLabel: string; titleParts: string[] })[];
 }) {
   const { t, locale, localizePath } = useSiteShell();
@@ -98,98 +91,138 @@ export function HomePageContent({
         <div className="hero">
           <HomePhone />
           <div className="heroCopy">
-            <p className="cities">
-              <svg
-                aria-hidden="true"
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinejoin="round"
-              >
-                <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" />
-                <circle cx="12" cy="10" r="2.5" />
-              </svg>
-              {h.cities}
-            </p>
             <h1>
               {h.heroStart} <br />
-              {h.heroMiddle} <em>{h.heroAccent}</em>
+              {h.heroMiddle}{" "}
+              <em>
+                {h.heroCityLead}
+                <HomeCityTyper names={h.heroCityNames} />
+              </em>
             </h1>
             <FreeDownloadLink className="pop-download mobile-download" />
             <StoreLinks />
           </div>
         </div>
       </section>
-      <section className="cv">
+      <div className="cv">
         <div className="w two">
-          <article id="second-hand" className="big">
-            <div className="marketHeading">
-              <h2>{h.secondhand}</h2>
-              <Link className="marketLink" href={localizePath("/market")}>
+          <InventorySection
+            id="second-hand"
+            title={h.secondhand}
+            points={h.secondPoints}
+            action={
+              <Link className="market-link" href={localizePath("/market")}>
                 {t.homeMarketBrowseAll}
+                <svg
+                  aria-hidden="true"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M4 12h15m-6-6 6 6-6 6" />
+                </svg>
               </Link>
-            </div>
-            <Points items={h.secondPoints} />
-            <ul className="mini">
-              {listings.map((item) => (
-                <li key={item.id}>
-                  <Link
-                    href={localizePath(`/market/p/${encodeURIComponent(item.id)}`)}
-                    rel="nofollow"
-                  >
-                    <ListingPhoto src={item.imageUrl} />
-                    <div className="tx">
-                      <span className="itemTitle">
-                        {item.titleParts.map((part, index) => (
-                          <Fragment key={index}>
-                            {index > 0 &&
-                              /^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(
-                                part,
-                              ) && <wbr />}
-                            {part}
-                          </Fragment>
-                        ))}
-                      </span>
-                      <div className="itemMeta">
-                        <b>{item.priceLabel}</b>
-                        {item.suburbName && <span>{suburbDisplayName(item.suburbName)}</span>}
+            }
+          >
+            {listings.length ? (
+              <ul className="inventory-grid">
+                {listings.map((item) => (
+                  <li key={item.id}>
+                    <Link
+                      className="inventory-card"
+                      href={localizePath(`/market/p/${encodeURIComponent(item.id)}`)}
+                      rel="nofollow"
+                    >
+                      <ListingPhoto src={item.imageUrl} />
+                      <div className="inventory-info">
+                        <span className="item-title">
+                          {item.titleParts.map((part, index) => (
+                            <Fragment key={index}>
+                              {index > 0 &&
+                                /^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(
+                                  part,
+                                ) && <wbr />}
+                              {part}
+                            </Fragment>
+                          ))}
+                        </span>
+                        <div className="item-meta">
+                          <strong className="inventory-price">{item.priceLabel}</strong>
+                          {item.suburbName && <span>{suburbDisplayName(item.suburbName)}</span>}
+                        </div>
                       </div>
-                    </div>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </article>
-          <article id="room-share" className="big">
-            <h2>{h.roomTitle}</h2>
-            <Points items={h.roomPoints} />
-            <ul className="mini">
-              {rooms.map((room) => (
-                <li key={room.id}>
-                  <a href={`/l/h-${room.id}`} rel="nofollow">
-                    <ListingPhoto src={`/l/h-${room.id}/photo`} />
-                    <div className="tx">
-                      <b>
-                        {room.price}
-                        <small>{h.week}</small>
-                      </b>
-                      {suburbDisplayName(room.suburb)}
-                    </div>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </article>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="inventory-empty">{t.marketSupabaseEmpty}</p>
+            )}
+          </InventorySection>
+          <InventorySection
+            id="room-share"
+            title={h.roomTitle}
+            points={h.roomPoints}
+            action={
+              <Link className="market-link" href={localizePath("/housing")}>
+                {t.homeHousingBrowseAll}
+                <svg
+                  aria-hidden="true"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M4 12h15m-6-6 6 6-6 6" />
+                </svg>
+              </Link>
+            }
+          >
+            {rooms.length ? (
+              <ul className="inventory-grid">
+                {rooms.map((room) => (
+                  <li key={room.id}>
+                    <Link
+                      className="inventory-card"
+                      href={localizePath(`/housing/${encodeURIComponent(room.id)}`)}
+                      rel="nofollow"
+                    >
+                      <ListingPhoto src={`/l/h-${encodeURIComponent(room.id)}/photo`} />
+                      <div className="inventory-info">
+                        <div className="weekly-rent">
+                          <strong className="inventory-price">{room.price}</strong>
+                          <small>{h.week}</small>
+                        </div>
+                        <div className="room-meta">
+                          <span>{t.housing[room.kind]}</span>
+                          <span>{suburbDisplayName(room.suburb)}</span>
+                        </div>
+                      </div>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="inventory-empty">{t.housing.empty}</p>
+            )}
+          </InventorySection>
         </div>
-      </section>
-      <section id="trust-meter" className="wh">
+      </div>
+      <section id="trust-meter" tabIndex={-1} aria-labelledby="trust-meter-title" className="wh">
         <div className="w">
           <div className="big trust">
-            <h2>
+            <h2 id="trust-meter-title">
               {h.trustStart}
+              {locale === "ja" && <wbr />}
               <em>{h.trustAccent}</em>
               {h.trustEnd}
             </h2>
