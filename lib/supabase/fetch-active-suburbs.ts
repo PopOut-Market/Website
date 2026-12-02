@@ -56,6 +56,31 @@ export async function fetchActiveSuburbs(client: SupabaseClient): Promise<Active
 }
 
 /**
+ * One city's suburbs, through the app's own `get_city_suburbs(p_city)` (granted to
+ * anon), ordered by name. Melbourne has about 340, Sydney over 900.
+ */
+export async function fetchCitySuburbs(
+  client: SupabaseClient,
+  city: string,
+): Promise<ActiveSuburb[]> {
+  const { data, error } = await client.rpc("get_city_suburbs", { p_city: city });
+  if (error) {
+    throw new Error(error.message);
+  }
+  const out: ActiveSuburb[] = [];
+  for (const row of Array.isArray(data) ? data : []) {
+    const r = row as { id?: unknown; name?: unknown; center?: unknown };
+    const id = typeof r.id === "number" ? r.id : Number(r.id);
+    const name = typeof r.name === "string" ? r.name.trim() : "";
+    if (!Number.isFinite(id) || id <= 0 || !name) {
+      continue;
+    }
+    out.push({ id, name, center: parseCenter(r.center) });
+  }
+  return out.sort((a, b) => a.name.localeCompare(b.name, "en"));
+}
+
+/**
  * Resolves a stored / `?area=` name against the live list. Tolerates the frozen
  * UI misspelling "Fitzory" -> DB "Fitzroy" so older links still restore.
  */

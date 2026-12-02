@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MarketCityHeading } from "@/components/market-city-heading";
 import { INNER_MAX, SHELL_X } from "@/lib/site-config";
 import { MARKET_CATEGORIES, CATEGORY_COPY } from "@/lib/market-categories";
 import { toLocalePath } from "@/lib/site-locale-routing";
@@ -38,10 +39,7 @@ export function MarketServerListings({
   return (
     <section className={`${SHELL_X} w-full bg-surface-base pt-8`}>
       <div className={INNER_MAX}>
-        <h1 className="text-balance text-2xl font-bold tracking-tight text-black sm:text-3xl">
-          {heading}
-        </h1>
-        <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-black/60">{intro}</p>
+        <MarketCityHeading locale={locale} heading={heading} intro={intro} />
 
         <nav aria-label={categoriesHeading} className="mt-6">
           <h2 className="text-sm font-semibold uppercase tracking-wide text-black/50">

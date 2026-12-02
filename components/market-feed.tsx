@@ -16,6 +16,8 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 type MarketFeedProps = {
   suburbId: number;
   suburbName: string;
+  /** The browsed city's state, which keeps the feed inside that city. */
+  stateCode?: string;
   locale: Locale;
   t: SiteCopy;
   /**
@@ -74,7 +76,14 @@ function dedupe(products: MarketProduct[], seen: Set<string>): MarketProduct[] {
   return out;
 }
 
-export function MarketFeed({ suburbId, suburbName, locale, t, initialItems }: MarketFeedProps) {
+export function MarketFeed({
+  suburbId,
+  suburbName,
+  stateCode,
+  locale,
+  t,
+  initialItems,
+}: MarketFeedProps) {
   const mockProducts = useMemo(
     () => createMockMarketProducts(locale, t.marketDemoSeller, t.marketKmShort),
     [locale, t.marketDemoSeller, t.marketKmShort],
@@ -151,6 +160,7 @@ export function MarketFeed({ suburbId, suburbName, locale, t, initialItems }: Ma
           // One extra row, purely to answer "is there a next page".
           limit: PROBE_SIZE,
           jitterSeed: seedRef.current!,
+          stateCode,
         });
         if (gen !== genRef.current) {
           return;
@@ -173,11 +183,6 @@ export function MarketFeed({ suburbId, suburbName, locale, t, initialItems }: Ma
         setHasLocalListing(hll);
         setPage(target);
         setPhase(visible.length ? "list" : "empty");
-
-        // Land at the top of the grid, not halfway down the page the reader just left.
-        if (target !== 1) {
-          scrollRef.current?.scrollTo({ top: 0, behavior: "smooth" });
-        }
       } catch {
         if (gen === genRef.current) {
           setPhase("error");
@@ -189,7 +194,7 @@ export function MarketFeed({ suburbId, suburbName, locale, t, initialItems }: Ma
         }
       }
     },
-    [suburbId, locale, t.marketDemoSeller, t.marketKmShort],
+    [suburbId, stateCode, locale, t.marketDemoSeller, t.marketKmShort],
   );
 
   const goToPage = useCallback(
@@ -197,6 +202,12 @@ export function MarketFeed({ suburbId, suburbName, locale, t, initialItems }: Ma
       if (target < 1 || loadingRef.current) {
         return;
       }
+      // Another page starts at the top of the page, as opening a new page would,
+      // including a step back to page 1. The window is what scrolls here; the feed
+      // is only its own scroll area if a layout ever gives it a fixed height. The
+      // old grid stays up under the loading bar until the new rows land.
+      window.scrollTo({ top: 0, behavior: "instant" });
+      scrollRef.current?.scrollTo({ top: 0 });
       void loadPage(target, false);
     },
     [loadPage],

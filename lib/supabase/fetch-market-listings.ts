@@ -149,6 +149,11 @@ export async function fetchMarketListings(
     limit: number;
     /** Stable shuffle seed — constant across a session's pages, rotated on refresh. */
     jitterSeed: number;
+    /**
+     * The browsed city's state (VIC, NSW, QLD, WA). The feed otherwise fills a
+     * suburb outside Melbourne with Melbourne listings. Sent as the app does.
+     */
+    stateCode?: string;
   },
 ): Promise<{
   products: MarketProduct[];
@@ -170,6 +175,12 @@ export async function fetchMarketListings(
       p_offset: Math.max(0, options.offset),
       p_limit: limit,
       p_jitter_seed: options.jitterSeed,
+      // app-v2 feedStateScope.ts: the state on every page, and on pages after the
+      // first also as the continuation state.
+      ...(options.stateCode ? { p_state_code: options.stateCode } : {}),
+      ...(options.stateCode && options.offset > 0
+        ? { p_continuation_state: options.stateCode }
+        : {}),
     });
 
     if (error) {
