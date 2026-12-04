@@ -70,13 +70,16 @@ app directly.
 
 ## Route behaviour
 
-One URL, three audiences, branched on `User-Agent`:
+The ordinary shared link preserves the post preview and opens its web detail page
+for marketplace and housing posts. Community posts use the hand-off page.
+Pure crawlers always receive Open Graph HTML without redirects. Chat browsers
+whose preview fetchers share their user agent receive OG HTML with a Refresh to
+the detail page, preserving their preview.
 
-| Audience                   | Response                                                                 |
-| -------------------------- | ------------------------------------------------------------------------ |
-| Pure link-preview fetchers | `200` HTML, Open Graph tags, **no redirect**                             |
-| Messenger in-app browsers  | `200` HTML, Open Graph tags **plus** an app hand-off and install buttons |
-| Everyone else (humans)     | `302` → App Store / Google Play / `/download`                            |
+`?open=1` is the native-associated target used by the app link and QR codes.
+If a normal mobile browser or iOS Facebook/Messenger requests `?open=1`, it
+redirects to its store. Other embedded browsers get recovery HTML instead: reaching the server can mean the
+browser blocked the installed app, and store redirects can be blocked too.
 
 Pure fetchers are `facebookexternalhit`, `Twitterbot`, `WhatsApp`,
 `TelegramBot`, `Slackbot`, `Discordbot`, `LinkedInBot`, `Applebot`,
@@ -86,10 +89,9 @@ normal UA, so no human ever sees what they render.
 The in-app-browser bucket is matched **two ways**, because either alone leaves a
 hole.
 
-**1. Structural (the general rule).** An embedded webview cannot follow a
-redirect to `apps.apple.com` or `play.google.com` — the navigation hangs and the
-user watches a spinner forever. That is a whole class of client, not a list of
-apps, so it is detected by shape:
+**1. Structural (the general rule).** Some embedded browsers reject native
+navigation, including a store website redirecting to a native store scheme.
+Detection therefore covers browser shapes as well as named apps:
 
 - Android: the `wv` product token (`...; wv) AppleWebKit...`) that Android
   WebView adds.
@@ -136,33 +138,47 @@ preview).
 
 ## Opening the app from an in-app browser
 
-**Universal Links and App Links are not handed to a native app when the link is
-tapped inside another app's embedded webview.** That is OS behaviour, not a
-misconfiguration — it applies to Messenger, Instagram, LINE, KakaoTalk,
-WhatsApp-on-iOS and every other in-app browser, and no change to
-`apple-app-site-association` or `assetlinks.json` affects it. Both files were
-verified live (200, `application/json`, no redirect, correct team ID and Play
-signing fingerprint) while this was still happening.
+Browser support for native hand-offs varies. A shared page opening successfully
+does not prove that its browser can open the app or store. iOS Messenger was
+observed rejecting the custom scheme with URL error -1002, then rejecting the
+App Store’s redirect to a non-HTTP(S) scheme.
 
-So a visitor who **already has the app** fell through to `/l/<token>`, and that
-page could only offer the two stores. They tapped "Open" on the store listing,
-the app launched on the home feed, and the listing they were sent was lost.
+On iOS Facebook/Messenger, localized marketplace and housing detail requests to
+`www.popoutmarket.com.au` redirect to the **same detail path** on the existing
+production Netlify host. Content, locale and query parameters are preserved.
+The visible Chat/download control is a real anchor directly to
+`https://www.popoutmarket.com.au/l/<token>?open=1&lang=<locale>`.
+The detail document must be on a different host from this associated URL: iOS
+otherwise treats the tap as continued web browsing. There is no intermediate
+hand-off page after tapping Chat. The browser header displays the existing
+Netlify hostname on these detail pages; canonical metadata and shared post URLs
+remain on www. Community posts already use that host for their preview page.
 
-The fix is the app's **custom scheme**, which an in-app browser will still hand
-off. It is registered by the shipped binary (`popout-market`, live since 2.0.2 on
-both stores) and the app already parses this path form, so nothing changed
-app-side. Builders live in `lib/share-link/app-link.ts`:
+The redirect is limited to iOS Facebook/Messenger detail pages. Instagram,
+WhatsApp, LINE, KakaoTalk, WeChat, Android, crawlers, APIs and association files
+retain their existing entry paths. Other iOS clients keep their custom-scheme
+attempt and Android keeps its package-pinned intent. Recovery for in-app Android
+intents points to the preserved post URL, while normal Android retains its Play
+Store fallback.
 
-- iOS: `popout-market://l/<token>`
-- Android:
-  `intent://l/<token>#Intent;scheme=popout-market;package=au.com.popoutmarket;S.browser_fallback_url=<url-encoded Play URL>;end`
+A stalled native anchor reveals the shared recovery dialog after 1.5 seconds;
+backgrounding, navigation, closing or unmounting cancels pending work. The timer
+does not claim to detect installation. If the Facebook HTTPS app link reaches
+the server, its response redirects directly to the App Store while retaining
+the initiating gesture. USB XCTest confirmed this redirect opens the native
+store; a delayed JavaScript navigation is not equivalent. Direct HTTPS store
+anchors remain available for the other recovery paths. Store actions and a
+selectable post URL remain available when a host browser declines the hand-off.
+Clipboard rejection selects the visible link. Recovery copy supports eight
+locales. The public `/l/` recovery response also works without JavaScript.
 
-The sharing page loads its preview without navigating away. On a recognized
-platform, a tap on the app button requests the hand-off. Embedded browsers
-can decline it, so the page includes instructions for opening the same URL
-externally and a device-specific install link. WeChat displays the external
-browser instruction in place of the app button. Native targets are only built
-from validated share tokens, independently of whether the listing resolved.
+USB XCTest on iPhone 14 Pro / iOS 27.2.1 / Messenger 579 confirmed that both
+same-window and new-window custom-scheme anchors fail, while the cross-host HTTPS
+Universal Link opens PopOut and a directly tapped HTTPS App Store link opens the
+native App Store. This does not establish support in every Facebook version or
+Android browser. The production deployment still needs an end-to-end check of
+its own middleware redirect and button; testing a diagnostic host is not evidence
+that a production deployment has shipped.
 
 ## Two kinds behind one address
 
@@ -258,10 +274,10 @@ curl -sA "$UA" https://www.popoutmarket.com.au/l/<real-token>   | grep 'og:title
 curl -sA "$UA" https://www.popoutmarket.com.au/l/a1b2c3d4e5f60718293a4b5c | grep 'og:title'
 ```
 
-For the app hand-off, swap the UA for an in-app browser one (`...iPhone...
-[FBAN/MessengerForiOS...]`) and check for `popout-market://l/<token>`. The only
-real proof, though, is a device: send a link to a phone that has the app and tap
-it from Messenger.
+For the app hand-off, use an iOS Messenger UA and verify the detail-page host
+redirect followed by the real HTTPS app anchor. Also verify the explicit store
+action when the native hand-off is unavailable. Native execution requires a real
+device check; response HTML alone does not prove it.
 
 ## og:image and WebP
 

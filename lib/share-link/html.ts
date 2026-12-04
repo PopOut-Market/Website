@@ -1,3 +1,5 @@
+import { HANDOFF_COPY } from "@/lib/app-handoff-copy";
+import type { Locale } from "@/lib/site-i18n";
 import {
   fallbackShareImageUrl,
   formatShareDescription,
@@ -151,6 +153,7 @@ export function renderShareInAppBrowserHtml(
   launch: ShareAppLaunch | null,
   client: {
     device: ShareLaunchPlatform;
+    locale?: Locale;
     guide: BrowserGuide;
     attempted: boolean;
     safari: boolean;
@@ -158,6 +161,8 @@ export function renderShareInAppBrowserHtml(
   },
 ): string {
   const fields = cardFields(preview);
+  const locale = client.locale ?? "en";
+  const copy = HANDOFF_COPY[locale];
 
   const photo = preview?.photoPath
     ? `<img class="cover" src="${escapeHtml(fields.imageUrl)}" alt="" />`
@@ -171,30 +176,24 @@ export function renderShareInAppBrowserHtml(
         : "Open in PopOut";
   const install =
     client.device === "ios"
-      ? `<a href="${escapeHtml(APP_STORE_URL)}"><img width="156" height="60" src="${APP_STORE_BADGE_SRC}" alt="Download on the App Store" /></a>`
+      ? `<a target="_blank" rel="noopener noreferrer" href="${escapeHtml(APP_STORE_URL)}"><img width="156" height="60" src="${APP_STORE_BADGE_SRC}" alt="Download on the App Store" /></a>`
       : client.device === "android"
-        ? `<a href="${escapeHtml(GOOGLE_PLAY_URL)}"><img width="175" height="60" src="${GOOGLE_PLAY_BADGE_SRC}" alt="Get it on Google Play" /></a>`
+        ? `<a target="_blank" rel="noopener noreferrer" href="${escapeHtml(GOOGLE_PLAY_URL)}"><img width="175" height="60" src="${GOOGLE_PLAY_BADGE_SRC}" alt="Get it on Google Play" /></a>`
         : '<a href="/download">Get PopOut</a>';
   const banner =
     client.safari && launch
       ? `<meta name="apple-itunes-app" content="app-id=6761421626, app-argument=${escapeHtml(canonicalUrl)}" />`
       : "";
   const action = launch
-    ? `<a class="action" href="${escapeHtml(launch.buttonUrl)}">${label}</a>`
+    ? `<a class="action" href="${escapeHtml(launch.buttonUrl)}">${escapeHtml(locale === "en" ? label : copy.open)}</a>`
     : "";
-  const guidance =
-    client.guide === "wechat"
-      ? "Tap ··· and open in your browser"
-      : "Use the menu (···) to open this page in Safari, then tap the PopOut button. You can also copy the link and paste it into Safari.";
   const help =
-    client.guide || (client.device === "none" && client.attempted)
-      ? launch
-        ? `<details><summary>App didn’t open?</summary><p>${guidance}</p></details>`
-        : `<p class="action guide">${guidance}</p>`
+    client.device !== "none"
+      ? `<section class="recovery"><p>${escapeHtml(copy.hint)}</p><label>${escapeHtml(copy.link)}<input readonly value="${escapeHtml(canonicalUrl)}" /></label><p>${escapeHtml(copy.manual)}</p></section>`
       : "";
 
   return `<!doctype html>
-<html lang="en">
+<html lang="${locale}">
   <head>
     ${metaTags(fields, canonicalUrl)}
     ${banner}
@@ -219,6 +218,9 @@ export function renderShareInAppBrowserHtml(
       footer {margin-top:8px;text-align:center}
       footer a {display:inline-flex;align-items:center;justify-content:center;min-height:48px;color:inherit}
       footer img {display:block}
+      .recovery {margin-top:16px}
+      .recovery input {display:block;width:100%;font:inherit;color:inherit;padding:8px;border:0;border-radius:8px}
+      .recovery input:focus-visible {outline:2px solid #333;outline-offset:2px}
     </style>
   </head>
   <body>
@@ -230,8 +232,7 @@ export function renderShareInAppBrowserHtml(
       </div></article>
       ${action}
       ${help}
-      ${client.inApp && !client.guide && launch ? '<p class="guide">If the app doesn’t open, use the browser menu to open this page in Safari or Chrome.</p>' : ""}
-      ${launch && client.device !== "none" ? "" : `<footer>${install}</footer>`}
+      <footer>${install}</footer>
     </main>
   </body>
 </html>`;

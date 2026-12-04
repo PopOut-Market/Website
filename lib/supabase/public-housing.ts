@@ -5,11 +5,8 @@ import {
   isSharePreviewSupabaseConfigured,
 } from "@/lib/supabase/share-preview-client";
 
-const HOUSING_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
-
-export function isHousingId(id: string): boolean {
-  return HOUSING_ID.test(id);
-}
+import { isHousingId } from "@/lib/housing-id";
+export { isHousingId } from "@/lib/housing-id";
 
 export type PublicHousingListing = {
   kind: HousingKind;

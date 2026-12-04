@@ -1,50 +1,99 @@
+import { isIosFacebookBrowser } from "@/lib/share-link/facebook-handoff";
 import { APP_STORE_URL, GOOGLE_PLAY_URL } from "@/lib/site-config";
+import { androidIntentUrl, appSchemeUrl } from "@/lib/share-link/app-link";
+import { classifyShareAudience, shareDevice } from "@/lib/share-link/user-agent";
+import type { Locale } from "@/lib/site-i18n";
 
-/**
- * Open a shared thing (`/l/<token>` form, e.g. `h-<uuid>` for housing) in the app
- * from a phone browser, or send the reader to their store when the app is not there.
- *
- * This page is on the same host as the app's universal link, so iOS would treat a
- * link to it as ordinary navigation; the app's own scheme is the hand-off that
- * works here. The scheme and package match lib/share-link/app-link.ts (kept
- * separate because that module pulls in server code) and the app's app.config.ts.
- */
-const APP_SCHEME = "popout-market";
-const ANDROID_PACKAGE = "au.com.popoutmarket";
-/** How long the page waits for the app to take over before trying the store. */
 const HANDOFF_MS = 1500;
-
 export type PhonePlatform = "ios" | "android" | null;
 
-/** iPhone, iPad (which reports itself as a Mac) or Android; null for a computer. */
 export function phonePlatform(): PhonePlatform {
   const ua = navigator.userAgent;
-  if (/iPhone|iPod|iPad/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1))
+  if (
+    shareDevice(ua) === "ios" ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
+  )
     return "ios";
   if (/Android/i.test(ua)) return "android";
   return null;
 }
 
-export function openInApp(token: string, platform: Exclude<PhonePlatform, null>) {
-  if (platform === "android") {
-    // Android's intent link opens the app, or Google Play when it is missing.
-    const fallback = encodeURIComponent(GOOGLE_PLAY_URL);
-    window.location.href = `intent://l/${token}#Intent;scheme=${APP_SCHEME};package=${ANDROID_PACKAGE};S.browser_fallback_url=${fallback};end`;
-    return;
+export function postWebUrl(token: string): string {
+  return `https://www.popoutmarket.com.au/l/${encodeURIComponent(token)}`;
+}
+
+/** An explicit HTTPS app link; its web response retains install/recovery actions. */
+export function appUniversalUrl(token: string, locale: Locale): string {
+  return `${postWebUrl(token)}?open=1&lang=${locale}`;
+}
+
+/** The caller keeps recovery controls visible throughout; a timeout cannot detect installation. */
+export function openInApp(
+  token: string,
+  platform: Exclude<PhonePlatform, null>,
+  locale: Locale = "en",
+) {
+  const ua = navigator.userAgent;
+  const inApp = classifyShareAudience(ua) === "in-app-browser";
+  const recovery = `${postWebUrl(token)}?open=1&lang=${locale}`;
+  const target =
+    platform === "android"
+      ? androidIntentUrl(token, inApp ? recovery : GOOGLE_PLAY_URL)
+      : isIosFacebookBrowser(ua)
+        ? appUniversalUrl(token, locale)
+        : appSchemeUrl(token);
+  let timer: number | undefined;
+  const cleanup = () => {
+    window.clearTimeout(timer);
+    document.removeEventListener("visibilitychange", onVisibility);
+    window.removeEventListener("pagehide", cleanup);
+  };
+  const onVisibility = () => {
+    if (document.visibilityState === "hidden") cleanup();
+  };
+  if (!target) return cleanup;
+  document.addEventListener("visibilitychange", onVisibility);
+  window.addEventListener("pagehide", cleanup);
+  // Embedded browsers can reject even store URLs. Keep their recovery screen
+  // instead of sending them into another automatic, unsupported navigation.
+  if (platform === "ios" && !inApp)
+    timer = window.setTimeout(() => {
+      cleanup();
+      if (document.visibilityState === "visible") {
+        try {
+          window.location.href = APP_STORE_URL;
+        } catch {
+          /* Recovery stays visible. */
+        }
+      }
+    }, HANDOFF_MS);
+  try {
+    window.location.href = target;
+  } catch {
+    cleanup();
   }
-  // iOS: if the app opens, this page goes to the background and the timer finds it
-  // hidden; if it is still in front, there is no app, so go to the App Store.
+  return cleanup;
+}
+
+/** A visible timeout means the hand-off may have failed, never that the app is absent. */
+export function watchAppHandoff(onStillVisible: () => void, onLeave: () => void = () => {}) {
+  const cleanup = () => {
+    window.clearTimeout(timer);
+    document.removeEventListener("visibilitychange", onVisibility);
+    window.removeEventListener("pagehide", onPageHide);
+  };
+  const onPageHide = () => {
+    cleanup();
+    onLeave();
+  };
+  const onVisibility = () => {
+    if (document.visibilityState === "hidden") onPageHide();
+  };
   const timer = window.setTimeout(() => {
-    if (document.visibilityState === "visible") window.location.href = APP_STORE_URL;
+    // Keep observing: a slow successful launch must dismiss recovery as well.
+    if (document.visibilityState === "visible") onStillVisible();
   }, HANDOFF_MS);
-  document.addEventListener(
-    "visibilitychange",
-    () => {
-      if (document.visibilityState === "hidden") window.clearTimeout(timer);
-    },
-    { once: true },
-  );
-  // The app's own scheme, not a page of this site, so the router has nothing to do here.
-  // eslint-disable-next-line @next/next/no-location-assign-relative-destination
-  window.location.href = `${APP_SCHEME}://l/${token}`;
+  document.addEventListener("visibilitychange", onVisibility);
+  window.addEventListener("pagehide", onPageHide);
+  return cleanup;
 }

@@ -1,10 +1,19 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { isIosFacebookBrowser } from "@/lib/share-link/facebook-handoff";
+import { AppHandoffRecovery } from "@/components/app-handoff-recovery";
+import { HANDOFF_COPY } from "@/lib/app-handoff-copy";
+import { useEffect, useId, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { useSiteShell } from "@/components/site-chrome-context";
 import { STORES, StoreQrLabel } from "@/components/store-qr-dialog";
-import { openInApp, phonePlatform } from "@/lib/open-in-app";
+import {
+  appUniversalUrl,
+  openInApp,
+  phonePlatform,
+  watchAppHandoff,
+  type PhonePlatform,
+} from "@/lib/open-in-app";
 import { showModalQuietly } from "@/lib/show-modal";
 import type { Locale } from "@/lib/site-i18n";
 import "./store-qr-dialog.css";
@@ -66,6 +75,16 @@ export function ListingAppButton({
 }) {
   const { locale, t, openStoreCodes } = useSiteShell();
   const copy = SCAN_COPY[locale];
+  const titleId = useId();
+  const [facebook, setFacebook] = useState(false);
+  useEffect(() => setFacebook(isIosFacebookBrowser(navigator.userAgent)), []);
+  const [phone, setPhone] = useState<PhonePlatform>(null);
+  const cancelHandoff = useRef<(() => void) | null>(null);
+  useEffect(() => () => cancelHandoff.current?.(), []);
+  const close = () => {
+    cancelHandoff.current?.();
+    setOpen(false);
+  };
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   const [qrFailed, setQrFailed] = useState(false);
@@ -77,30 +96,63 @@ export function ListingAppButton({
     if (!open && node.open) node.close();
   }, [open]);
 
-  const onClick = () => {
+  const onClick = (event: MouseEvent<HTMLButtonElement | HTMLAnchorElement>) => {
     const phone = phonePlatform();
-    if (phone && token) openInApp(token, phone);
-    else if (phone) window.location.href = phone === "ios" ? STORES[0].href : STORES[1].href;
-    else if (token) setOpen(true);
+    cancelHandoff.current?.();
+    setPhone(phone);
+    if (facebook) {
+      // Preserve the real anchor tap: WKWebView accepts this HTTPS app link.
+      cancelHandoff.current = watchAppHandoff(
+        () => setOpen(true),
+        () => setOpen(false),
+      );
+      return;
+    }
+    event.preventDefault();
+    if (phone) {
+      const cancelRecovery = watchAppHandoff(
+        () => setOpen(true),
+        () => setOpen(false),
+      );
+      const cancelLaunch = token ? openInApp(token, phone, locale) : undefined;
+      cancelHandoff.current = () => {
+        cancelRecovery();
+        cancelLaunch?.();
+      };
+      if (!token) window.location.href = phone === "ios" ? STORES[0].href : STORES[1].href;
+    } else if (token) setOpen(true);
     else openStoreCodes("both");
   };
 
   return (
     <>
-      <button type="button" className={className} aria-label={label} onClick={onClick}>
-        {children}
-      </button>
-      {token && (
+      {facebook ? (
+        <a
+          href={token ? appUniversalUrl(token, locale) : STORES[0].href}
+          target={token ? undefined : "_blank"}
+          rel={token ? undefined : "noopener noreferrer"}
+          className={className}
+          aria-label={label}
+          onClick={onClick}
+        >
+          {children}
+        </a>
+      ) : (
+        <button type="button" className={className} aria-label={label} onClick={onClick}>
+          {children}
+        </button>
+      )}
+      {(token || phone) && (
         <dialog
           tabIndex={-1}
           ref={dialog}
           className="store-qr"
           // One code (the listing's), or both store codes side by side when it fails.
-          data-count={qrFailed ? 2 : 1}
-          aria-labelledby="listing-qr-title"
-          onClose={() => setOpen(false)}
+          data-count={!phone && qrFailed ? 2 : 1}
+          aria-labelledby={titleId}
+          onClose={close}
           onClick={(event) => {
-            if (event.target === event.currentTarget) setOpen(false);
+            if (event.target === event.currentTarget) close();
           }}
         >
           <div className="store-qr-card">
@@ -108,7 +160,7 @@ export function ListingAppButton({
               type="button"
               className="store-qr-close"
               aria-label={t.marketAreaCloseAria}
-              onClick={() => setOpen(false)}
+              onClick={close}
             >
               <svg
                 aria-hidden="true"
@@ -123,56 +175,62 @@ export function ListingAppButton({
                 <path d="M6 6l12 12M18 6 6 18" />
               </svg>
             </button>
-            <h2 id="listing-qr-title">{copy.title}</h2>
-            <p>{copy.hint}</p>
-            <div className="store-qr-codes">
-              {qrFailed ? (
-                STORES.map((store) => (
-                  <figure key={store.id}>
-                    <Image
-                      className="store-qr-code"
-                      src={store.qr}
-                      alt=""
-                      width={200}
-                      height={200}
-                      unoptimized
-                    />
-                    <figcaption>
-                      <StoreQrLabel store={store} />
-                    </figcaption>
-                  </figure>
-                ))
-              ) : (
-                <figure>
-                  {open && (
-                    // A route-generated SVG; nothing for the image optimizer to do.
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      className="store-qr-code"
-                      src={`/l/${token}/qr`}
-                      alt={copy.title}
-                      width={200}
-                      height={200}
-                      onError={() => setQrFailed(true)}
-                    />
+            <h2 id={titleId}>{phone ? HANDOFF_COPY[locale].title : copy.title}</h2>
+            {phone ? (
+              <AppHandoffRecovery token={token} platform={phone} locale={locale} />
+            ) : (
+              <>
+                <p>{copy.hint}</p>
+                <div className="store-qr-codes">
+                  {qrFailed ? (
+                    STORES.map((store) => (
+                      <figure key={store.id}>
+                        <Image
+                          className="store-qr-code"
+                          src={store.qr}
+                          alt=""
+                          width={200}
+                          height={200}
+                          unoptimized
+                        />
+                        <figcaption>
+                          <StoreQrLabel store={store} />
+                        </figcaption>
+                      </figure>
+                    ))
+                  ) : (
+                    <figure>
+                      {open && (
+                        // A route-generated SVG; nothing for the image optimizer to do.
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          className="store-qr-code"
+                          src={`/l/${token}/qr`}
+                          alt={copy.title}
+                          width={200}
+                          height={200}
+                          onError={() => setQrFailed(true)}
+                        />
+                      )}
+                      <figcaption
+                        className="listing-qr-stores"
+                        style={{
+                          display: "flex",
+                          flexFlow: "row nowrap",
+                          justifyContent: "center",
+                          alignItems: "center",
+                          gap: 8,
+                        }}
+                      >
+                        {STORES.map((store) => (
+                          <StoreQrLabel key={store.id} store={store} />
+                        ))}
+                      </figcaption>
+                    </figure>
                   )}
-                  <figcaption
-                    className="listing-qr-stores"
-                    style={{
-                      display: "flex",
-                      flexFlow: "row nowrap",
-                      justifyContent: "center",
-                      alignItems: "center",
-                      gap: 8,
-                    }}
-                  >
-                    {STORES.map((store) => (
-                      <StoreQrLabel key={store.id} store={store} />
-                    ))}
-                  </figcaption>
-                </figure>
-              )}
-            </div>
+                </div>
+              </>
+            )}
           </div>
         </dialog>
       )}

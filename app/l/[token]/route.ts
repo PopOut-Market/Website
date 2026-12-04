@@ -1,5 +1,7 @@
+import { isIosFacebookBrowser } from "@/lib/share-link/facebook-handoff";
+import { handoffLocale } from "@/lib/app-handoff-copy";
 import { classifyShareAudience, shareBrowserGuide, shareDevice } from "@/lib/share-link/user-agent";
-import { shareAppLaunch } from "@/lib/share-link/app-link";
+import { androidIntentUrl, shareAppLaunch } from "@/lib/share-link/app-link";
 import {
   fetchSharePreview,
   isHousingShareToken,
@@ -10,7 +12,6 @@ import {
 import { renderShareCrawlerHtml, renderShareInAppBrowserHtml } from "@/lib/share-link/html";
 import { APP_STORE_URL, GOOGLE_PLAY_URL } from "@/lib/site-config";
 import { NextResponse, type NextRequest } from "next/server";
-
 
 /**
  * `/l/<token>` — listing-share landing route.
@@ -61,20 +62,26 @@ export async function GET(
   const audience = classifyShareAudience(ua);
   const guide = shareBrowserGuide(ua);
   const url = new URL(request.url);
+  const locale = handoffLocale(url.searchParams.get("lang"));
   const attempted = url.searchParams.get("open") === "1";
   const device = shareDevice(ua);
-  // `?open=1` means "open this in the app": the in-app hand-off button and the QR a
-  // computer shows on a listing page (./qr). An installed app intercepts the link
-  // before this request is made, so a phone that gets here has no app: its store.
-  if (attempted && device !== "none" && audience !== "crawler" && isValidShareToken(token)) {
+  // Reaching this route can mean a blocked hand-off, not an absent app.
+  // Facebook iOS preserves the explicit HTTPS link gesture through this redirect.
+  // Other embedded clients retain recovery because their redirect handling varies.
+  if (
+    attempted &&
+    device !== "none" &&
+    audience !== "crawler" &&
+    (audience !== "in-app-browser" || isIosFacebookBrowser(ua)) &&
+    isValidShareToken(token)
+  ) {
     return new NextResponse(null, {
       status: 302,
       headers: { ...SHARED_HEADERS, Location: device === "ios" ? APP_STORE_URL : GOOGLE_PLAY_URL },
     });
   }
-  // A person who reaches this request for a marketplace or housing listing does not
-  // have the app (with it, the OS opens the app and never asks the site) or is in a
-  // browser that would not hand the link over. They get the listing's own page on
+  // A web request does not tell us whether the app is installed: the browser may
+  // have declined the hand-off. They get the listing's own page on
   // this site, which works without the app and offers the download. The middleware
   // adds their language. Crawlers keep the card below, so chat previews still work.
   if (audience !== "crawler" && !attempted) {
@@ -114,7 +121,7 @@ export async function GET(
     !attempted &&
     isValidShareToken(token) &&
     (request.headers.get("host") ?? url.host) === "www.popoutmarket.com.au"
-      ? `https://glittery-queijadas-6dd48c.netlify.app/l/${token}`
+      ? `https://glittery-queijadas-6dd48c.netlify.app/l/${token}${url.searchParams.has("lang") ? `?lang=${locale}` : ""}`
       : null;
   if (landingUrl && (audience === "ios" || guide === "ios-browser")) {
     return new NextResponse(null, {
@@ -132,14 +139,20 @@ export async function GET(
 
   const useHttps = device !== "android" && !attempted && isValidShareToken(token);
   const launch = useHttps
-    ? { buttonUrl: canonicalUrl + "?open=1" }
-    : guide
+    ? {
+        buttonUrl:
+          canonicalUrl + "?open=1" + (url.searchParams.has("lang") ? `&lang=${locale}` : ""),
+      }
+    : guide || attempted
       ? null
-      : shareAppLaunch(token, device);
+      : device === "android" && isValidShareToken(token)
+        ? { buttonUrl: androidIntentUrl(token, `${canonicalUrl}?open=1&lang=${locale}`)! }
+        : shareAppLaunch(token, device);
   const html =
     audience !== "crawler"
       ? renderShareInAppBrowserHtml(preview, canonicalUrl, launch, {
           device,
+          locale,
           guide,
           attempted,
           safari: audience === "ios" && /Version\/[\d.]+.*Safari\//i.test(ua ?? ""),

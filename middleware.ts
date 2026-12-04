@@ -1,3 +1,4 @@
+import { facebookListingUrl } from "@/lib/share-link/facebook-handoff";
 import {
   DEFAULT_LOCALE,
   LOCALE_SEGMENT_TO_CODE,
@@ -164,6 +165,15 @@ function resolveLocaleRouting(request: NextRequest): NextResponse {
       path: "/",
       maxAge: 60 * 60 * 24 * 365,
     });
+    return response;
+  }
+
+  const handoffPage = facebookListingUrl(new URL(request.url), request.headers.get("user-agent"));
+  if (handoffPage) {
+    const response = NextResponse.redirect(handoffPage, 307);
+    response.headers.set("Cache-Control", "private, no-store");
+    response.headers.set("Netlify-CDN-Cache-Control", "no-store");
+    response.headers.set("Vary", "User-Agent");
     return response;
   }
 

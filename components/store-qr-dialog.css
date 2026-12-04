@@ -11,12 +11,15 @@
   color: var(--color-pop-ink);
   overflow: visible;
 }
+
 .store-qr[data-count="1"] {
   width: min(360px, calc(100vw - 32px));
 }
+
 .store-qr::backdrop {
-  background: rgb(0 0 0 / 0.45);
+  background: rgb(0 0 0 / 45%);
 }
+
 .store-qr-card {
   position: relative;
   padding: 40px 32px 32px;
@@ -24,12 +27,14 @@
   background: var(--color-pop-surface);
   text-align: center;
 }
+
 .store-qr-card h2 {
   font-size: 28px;
   line-height: 36px;
   font-weight: 700;
   text-wrap: balance;
 }
+
 .store-qr-card p {
   margin-top: 8px;
   color: var(--color-pop-secondary);
@@ -37,6 +42,7 @@
   line-height: 24px;
   text-wrap: balance;
 }
+
 .store-qr-close {
   position: absolute;
   top: 12px;
@@ -48,23 +54,28 @@
   border-radius: 999px;
   color: var(--color-pop-secondary);
 }
+
 .store-qr-close:hover {
   background: var(--color-pop-canvas);
   color: var(--color-pop-ink);
 }
+
 .store-qr-close:focus-visible {
   outline: 2px solid var(--color-pop-tag);
   outline-offset: 2px;
 }
+
 .store-qr-codes {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
   margin-top: 28px;
 }
+
 .store-qr[data-count="1"] .store-qr-codes {
   grid-template-columns: minmax(0, 1fr);
 }
+
 .store-qr-codes figure {
   display: grid;
   justify-items: center;
@@ -73,6 +84,7 @@
   border-radius: var(--radius-pop-card);
   background: var(--color-pop-canvas);
 }
+
 .store-qr-code {
   display: block;
   width: 100%;
@@ -80,11 +92,13 @@
   height: auto;
   border-radius: var(--radius-pop-control);
 }
+
 .store-qr-codes figcaption img {
   display: block;
   width: auto;
   height: 40px;
 }
+
 .store-qr-label {
   display: block;
   min-width: 0;
@@ -100,4 +114,48 @@
     height: 24px;
     object-fit: contain;
   }
+}
+
+/* Phone recovery shares the desktop QR sheet frame and typography. */
+.app-handoff {
+  display: grid;
+  gap: 16px;
+  max-height: 65svh;
+  overflow-y: auto;
+}
+
+.app-handoff-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 8px 16px;
+  border-radius: var(--radius-pop-control);
+  background: var(--color-pop-canvas);
+  color: var(--color-pop-ink);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.app-handoff label {
+  display: grid;
+  gap: 8px;
+  text-align: left;
+}
+
+.app-handoff input {
+  width: 100%;
+  min-width: 0;
+  padding: 8px;
+  border: 0;
+  border-radius: var(--radius-pop-control);
+  background: var(--color-pop-canvas);
+  color: var(--color-pop-ink);
+  font: inherit;
+}
+
+.app-handoff :focus-visible {
+  outline: 2px solid var(--color-pop-ink);
+  outline-offset: 2px;
 }

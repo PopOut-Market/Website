@@ -4,7 +4,7 @@ import {
   sharePreviewSupabaseUrl,
 } from "@/lib/supabase/share-preview-client";
 import { siteUrl } from "@/lib/seo";
-import { getPublicHousingListing, isHousingId } from "@/lib/supabase/public-housing";
+import { getPublicHousingListing } from "@/lib/supabase/public-housing";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 /**
@@ -41,8 +41,8 @@ import type { SupabaseClient } from "@supabase/supabase-js";
  * something existed or why it went away.
  */
 
-/** Legacy opaque tokens and the separate mobile Housing namespace. */
-const SHARE_TOKEN_PATTERN = /^[0-9a-f]{24}$/;
+import { isHousingShareToken, isValidShareToken } from "@/lib/share-link/token";
+export { isHousingShareToken, isValidShareToken } from "@/lib/share-link/token";
 
 /**
  * Crawlers abandon slow pages, and a share link must never hang on the database.
@@ -110,14 +110,6 @@ const PHOTO_BUCKETS: Record<ShareKind, string> = {
   listing: "post_images",
   community_post: "community_post_images",
 };
-
-export function isHousingShareToken(token: string): boolean {
-  return token.startsWith("h-") && isHousingId(token.slice(2));
-}
-
-export function isValidShareToken(token: string): boolean {
-  return SHARE_TOKEN_PATTERN.test(token) || isHousingShareToken(token);
-}
 
 type SharePreviewRow = {
   title: string | null;

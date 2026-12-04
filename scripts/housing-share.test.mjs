@@ -144,7 +144,12 @@ test("share handler HTML, native targets and anonymous photo access", async (t) 
 
   // Community posts have no page on this site, so they keep the app hand-off.
   const canonical = "https://www.popoutmarket.com.au/l/" + community;
-  const messenger = { headers: { "user-agent": "iPhone FBAN/MessengerForiOS" } };
+  const messenger = {
+    headers: {
+      "user-agent":
+        "Mozilla/5.0 (iPhone; CPU iPhone OS 27_2_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/24B156 [FBAN/FBIOS;FBAV/579.0.0.23.106;FBBV/1068430635;FBDV/iPhone15,2;FBMD/iPhone;FBSN/iOS;FBSV/27.2.1;FBSS/3;FBCR/;FBID/phone;FBLC/en_AU;FBOP/80]",
+    },
+  };
   const ctx = { params: Promise.resolve({ token: community }) };
   const entry = await landing(new Request(canonical, messenger), ctx);
   assert.equal(entry.status, 307);
@@ -163,10 +168,9 @@ test("share handler HTML, native targets and anonymous photo access", async (t) 
     assert.equal(moved.headers.get("refresh"), null);
     assert.ok((await moved.text()).includes(`href="${canonical}?open=1"`));
     const store = await landing(new Request(canonical + "?open=1", options), ctx);
-    assert.equal(
-      store.headers.get("location"),
-      "https://apps.apple.com/au/app/popout/id6761421626",
-    );
+    assert.equal(store.status, 200);
+    assert.equal(store.headers.get("location"), null);
+    assert.match(await store.text(), /<footer>.*apps.apple.com/);
   }
   const recovery = await landing(new Request(canonical + "?open=1", messenger), ctx);
   assert.equal(recovery.status, 302);
@@ -174,6 +178,33 @@ test("share handler HTML, native targets and anonymous photo access", async (t) 
     recovery.headers.get("location"),
     "https://apps.apple.com/au/app/popout/id6761421626",
   );
+  // Failed native targets retain explicit store actions and the exact post URL.
+  for (const token of [share, rent, item, community]) {
+    for (const ua of [
+      "iPhone FBAN/MessengerForiOS",
+      "iPhone Instagram",
+      "Android; wv) Chrome/132",
+      "Android FB_IAB/FB4A",
+    ]) {
+      const blocked = await request(token, ua, landing, "?open=1&lang=ko");
+      if (ua.includes("FBAN/MessengerForiOS")) {
+        assert.equal(blocked.status, 302);
+        assert.equal(
+          blocked.headers.get("location"),
+          "https://apps.apple.com/au/app/popout/id6761421626",
+        );
+        continue;
+      }
+      assert.equal(blocked.status, 200);
+      assert.equal(blocked.headers.get("location"), null);
+      const html = await blocked.text();
+      assert.match(html, /<html lang="ko">/);
+      assert.match(html, /readonly value=/);
+      assert.doesNotMatch(html, /class="action" href=/);
+      assert.ok(html.includes(`/l/${token}`));
+      assert.ok(html.includes(ua.includes("Android") ? "play.google.com" : "apps.apple.com"));
+    }
+  }
   const crawler = await landing(
     new Request(canonical, { headers: { "user-agent": "facebookexternalhit" } }),
     ctx,
@@ -224,17 +255,23 @@ test("share handler HTML, native targets and anonymous photo access", async (t) 
       const html = await (await request(token, ua)).text();
       assert.ok(html.includes(`/l/${token}?open=1"`));
       const fallback = await request(token, ua, landing, "?open=1");
-      assert.equal(fallback.status, 302);
-      assert.equal(
-        fallback.headers.get("location"),
-        "https://apps.apple.com/au/app/popout/id6761421626",
-      );
-      assert.doesNotMatch(html, /<footer>|Download on the App Store/);
+      if (/FBAN|FB_IAB/.test(ua)) {
+        assert.equal(fallback.status, 302);
+        assert.equal(
+          fallback.headers.get("location"),
+          "https://apps.apple.com/au/app/popout/id6761421626",
+        );
+      } else {
+        assert.equal(fallback.status, 200);
+        assert.equal(fallback.headers.get("location"), null);
+        assert.match(await fallback.text(), /readonly value=.*popoutmarket/);
+      }
+      assert.match(html, /<footer>.*apps.apple.com/);
       assert.doesNotMatch(html, /popout-market:\/\/|intent:\/\/|apple-itunes-app|<script\b/);
       assert.ok(html.includes(`/l/${token}`));
     }
     const wechat = await (await request(token, "iPhone MicroMessenger")).text();
-    assert.ok(wechat.includes("Tap ··· and open in your browser"));
+    assert.ok(wechat.includes("Safari or Chrome"));
     assert.ok(wechat.includes(`/l/${token}?open=1"`));
   }
   const safari = await (await request(community, "iPhone Version/18.0 Mobile Safari/605")).text();
