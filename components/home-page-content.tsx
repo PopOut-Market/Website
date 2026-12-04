@@ -90,7 +90,7 @@ export function HomePageContent({
       <section className="w">
         <div className="hero">
           <HomePhone />
-          <div className="heroCopy">
+          <div className="hero-copy">
             <h1>
               {h.heroStart} <br />
               {h.heroMiddle}{" "}

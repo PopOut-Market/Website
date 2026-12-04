@@ -84,10 +84,10 @@ export function HomeTrustChip({
     <span className="tc">
       {artwork("back")}
       <span
-        className={newUserLabel ? "tp newUser" : "tp"}
+        className={newUserLabel ? "tp new-user" : "tp"}
         style={{ backgroundColor: low ? "#ECEEF1" : "#FDEBD8" }}
       >
-        <span className={label.includes("\n") ? "tl twoLine" : "tl"}>{label}</span>
+        <span className={label.includes("\n") ? "tl two-line" : "tl"}>{label}</span>
         {!newUserLabel && (
           <b className="ts" style={{ color }}>
             {score}

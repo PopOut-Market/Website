@@ -23,7 +23,7 @@ export function HomePhone() {
     <div className="visual">
       <div className="stage" aria-hidden="true">
         <div className="phone">
-          <div className={share ? "sc housingScreen" : "sc"}>
+          <div className={share ? "sc housing-screen" : "sc"}>
             <Image
               src={`/images/home-phone/${screenLocale}-${share ? "housing" : "market"}.webp`}
               alt=""

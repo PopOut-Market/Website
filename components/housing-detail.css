@@ -14,14 +14,15 @@
   min-height: 28px;
   padding: 4px 12px;
   border-radius: 999px;
-  background: rgba(0, 0, 0, 0.55);
+  background: rgb(0 0 0 / 55%);
   color: #fff;
   font-size: 14px;
   line-height: 20px;
   font-weight: 600;
-  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
+  text-shadow: 0 1px 1px rgb(0 0 0 / 25%);
   white-space: nowrap;
 }
+
 .hd-no-photos {
   display: grid;
   place-items: center;
@@ -31,7 +32,7 @@
 .hd-meta {
   font-size: 14px;
   line-height: 20px;
-  color: rgba(0, 0, 0, 0.6);
+  color: rgb(0 0 0 / 60%);
 }
 
 /* Summary */
@@ -39,14 +40,17 @@
   display: grid;
   gap: 16px;
 }
+
 .hd-prices {
   display: grid;
   gap: 4px;
 }
+
 .hd-price {
   font-size: 14px;
   line-height: 20px;
 }
+
 .hd-price b {
   font-size: 24px;
   line-height: 32px;
@@ -54,14 +58,17 @@
   color: #222;
   font-variant-numeric: tabular-nums;
 }
+
 .hd-where {
   display: flex;
   align-items: center;
   gap: 4px;
 }
+
 .hd-where svg {
   flex: none;
 }
+
 .hd-taken {
   justify-self: start;
   display: inline-flex;
@@ -83,6 +90,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
 }
+
 .hd-fact {
   display: flex;
   align-items: center;
@@ -92,9 +100,11 @@
   line-height: 24px;
   color: #222;
 }
+
 .hd-fact.full {
   grid-column: 1 / -1;
 }
+
 .hd-fact-icon {
   position: relative;
   flex: none;
@@ -103,6 +113,7 @@
   height: 20px;
   color: #333;
 }
+
 .hd-slash {
   position: absolute;
   inset: 0;
@@ -115,14 +126,17 @@
   display: grid;
   gap: 12px;
 }
+
 .hd-group.divided {
   margin-top: 16px;
   padding-top: 16px;
-  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  border-top: 1px solid rgb(0 0 0 / 10%);
 }
+
 .listing-heading + .hd-group.divided {
   margin-top: 0;
 }
+
 .hd-group-title {
   font-size: 16px;
   line-height: 20px;
@@ -135,18 +149,22 @@
   display: grid;
   gap: 16px;
   padding: 16px 0;
-  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  border-top: 1px solid rgb(0 0 0 / 10%);
 }
+
 .hd-rooms .listing-heading {
   margin-bottom: 4px;
 }
+
 /* The summary is a grid with its own 16px gaps; a divided group adds only the rule. */
 .hd-summary > .hd-group.divided {
   margin-top: 0;
 }
+
 .hd-room:last-child {
   padding-bottom: 0;
 }
+
 .hd-room.collapsed {
   gap: 4px;
   min-height: 64px;
@@ -154,43 +172,52 @@
   text-align: left;
   cursor: pointer;
 }
+
 .hd-room-line {
   display: flex;
   align-items: center;
   gap: 12px;
 }
+
 .hd-room-name {
   font-size: 16px;
   line-height: 20px;
   font-weight: 600;
   color: #222;
 }
+
 .hd-room-price {
   margin-left: auto;
 }
+
 .hd-room-price b {
   font-size: 16px;
   line-height: 24px;
   font-weight: 700;
   color: #222;
 }
+
 .hd-caret {
   display: grid;
-  color: rgba(0, 0, 0, 0.6);
+  color: rgb(0 0 0 / 60%);
   transition: transform 160ms ease;
 }
+
 .hd-room-line .hd-caret.open {
   margin-left: auto;
   transform: rotate(180deg);
 }
+
 .hd-room.collapsed .hd-room-line > .hd-taken {
   margin-left: auto;
 }
+
 .hd-couple {
   display: grid;
   gap: 4px;
   margin-top: 8px;
 }
+
 .hd-room-photos {
   display: flex;
   gap: 8px;
@@ -198,9 +225,11 @@
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
 }
+
 .hd-room-photos::-webkit-scrollbar {
   display: none;
 }
+
 .hd-room-photo {
   position: relative;
   flex: 0 0 85%;
@@ -210,6 +239,7 @@
   background: #eee;
   scroll-snap-align: start;
 }
+
 .hd-room-photo img {
   position: absolute;
   inset: 0;
@@ -223,17 +253,20 @@
   display: grid;
   gap: 4px;
 }
+
 .hd-availability-ends {
   display: flex;
   justify-content: space-between;
   gap: 12px;
 }
+
 .hd-timeline {
   display: flex;
   align-items: center;
   gap: 4px;
   margin-bottom: 8px;
 }
+
 .hd-timeline-dot {
   flex: none;
   width: 10px;
@@ -241,15 +274,18 @@
   border-radius: 999px;
   background: #ff8c00;
 }
+
 .hd-timeline-track {
   flex: 1;
   height: 3px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #ff8c00, rgba(255, 140, 0, 0));
+  background: linear-gradient(90deg, #ff8c00, rgb(255 140 0 / 0%));
 }
+
 .hd-timeline.ends .hd-timeline-track {
   background: #ff8c00;
 }
+
 .hd-timeline-ring {
   flex: none;
   width: 10px;

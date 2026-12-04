@@ -20,7 +20,8 @@
           "reference"
         ]
       }
-    ]
+    ],
+    "custom-property-pattern": "^(?:[a-z][a-z0-9]*(?:-[a-z0-9]+)*|text-[a-z0-9]+(?:-[a-z0-9]+)*--line-height)$"
   },
   "ignoreFiles": ["**/node_modules/**", ".next/**", "out/**"]
 }

@@ -6,6 +6,7 @@
   height: 100%;
   overflow: hidden;
   border-radius: 20px;
+
   /* The app sets white cards on its grey canvas; on the site's white page a
      hairline gives the card its edge. */
   border: 1px solid var(--color-pop-hairline);
@@ -13,12 +14,15 @@
   color: #222;
   transition: background-color 120ms ease;
 }
+
 .rent-card:hover {
   background: #fafafa;
 }
+
 .rent-card:active {
   background: #e8e8e8;
 }
+
 .rent-card:focus-visible {
   outline: 2px solid #ad5600;
   outline-offset: 2px;
@@ -29,6 +33,7 @@
   aspect-ratio: 1.618;
   background: #ddd;
 }
+
 .rent-photo img {
   position: absolute;
   inset: 0;
@@ -36,15 +41,17 @@
   height: 100%;
   object-fit: cover;
 }
+
 .rent-photo.empty {
   display: grid;
   place-items: center;
   background: #f3f3f3;
 }
+
 .rent-no-photo {
   font-size: 14px;
   line-height: 20px;
-  color: rgba(0, 0, 0, 0.6);
+  color: rgb(0 0 0 / 60%);
 }
 
 /* Move-in date over the photo. */
@@ -59,19 +66,21 @@
   min-height: 24px;
   padding: 4px 8px;
   border-radius: 999px;
-  background: rgba(0, 0, 0, 0.55);
+  background: rgb(0 0 0 / 55%);
   color: #fff;
   font-size: 12px;
   line-height: 16px;
   font-weight: 600;
-  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
+  text-shadow: 0 1px 1px rgb(0 0 0 / 25%);
   white-space: nowrap;
 }
+
 .rent-photo.empty .rent-badge {
   background: #f3f3f3;
-  color: rgba(0, 0, 0, 0.6);
+  color: rgb(0 0 0 / 60%);
   text-shadow: none;
 }
+
 .rent-badge svg {
   flex: none;
 }
@@ -81,21 +90,25 @@
   gap: 4px;
   padding: 16px;
 }
+
 .rent-price {
   font-size: 14px;
   line-height: 20px;
 }
+
 .rent-price b {
   font-size: 24px;
   line-height: 32px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
+
 .rent-week.muted,
 .rent-bills,
 .rent-meta {
-  color: rgba(0, 0, 0, 0.6);
+  color: rgb(0 0 0 / 60%);
 }
+
 .rent-bills {
   font-size: 14px;
   line-height: 20px;
@@ -109,26 +122,31 @@
   font-size: 14px;
   line-height: 20px;
 }
+
 .rent-meta > span + span::before {
   content: "·";
   margin: 0 6px;
 }
+
 .rent-counts {
   display: inline-flex;
   align-items: center;
   gap: 8px;
 }
+
 .rent-count {
   display: inline-flex;
   align-items: center;
   gap: 4px;
 }
+
 .rent-type {
   max-width: 75%;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
+
 .rent-suburb {
   overflow: hidden;
   white-space: nowrap;

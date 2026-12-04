@@ -16,6 +16,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 4px 12px;
+
     /* Same height with or without the browse link, so side-by-side titles line up. */
     min-height: 40px;
   }
@@ -248,10 +249,11 @@
 /* Side by side, the two panels share one height. The notes sit at the bottom of
    both so they line up, and the listings centre in the room between the title and
    the notes. Stacked on a phone, each panel is only as tall as its content. */
-@media (min-width: 601px) {
+@media (width >= 601px) {
   .pop-home .inventory-panel {
     grid-template-rows: auto 1fr auto;
   }
+
   .pop-home .inventory-panel > .inventory-grid,
   .pop-home .inventory-panel > .inventory-empty {
     align-self: center;

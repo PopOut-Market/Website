@@ -186,14 +186,14 @@ dialog:focus {
   --color-pop-selected: #333;
   --color-pop-canvas: #f3f3f3;
   --color-pop-surface: #fff;
-  --color-pop-secondary: rgba(0, 0, 0, 0.6);
-  --color-pop-hairline: rgba(0, 0, 0, 0.1);
+  --color-pop-secondary: rgb(0 0 0 / 60%);
+  --color-pop-hairline: rgb(0 0 0 / 10%);
   --radius-pop-card: 20px;
   --radius-pop-control: 16px;
   --radius-pop-media: 12px;
   --radius-pop-sheet: 24px;
   --radius-pop-small: 8px;
-  --shadow-pop-floating: 0 4px 12px rgba(0, 0, 0, 0.12);
+  --shadow-pop-floating: 0 4px 12px rgb(0 0 0 / 12%);
   --spacing-pop-xs: 4px;
   --spacing-pop-sm: 8px;
   --spacing-pop-md: 12px;
