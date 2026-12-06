@@ -860,8 +860,8 @@ export function HousingDetailView({
             <ListingAppButton token={token} className="listing-heart" label={t.housing.openInApp}>
               <ListingIcon name="Heart" size={24} />
             </ListingAppButton>
-            <ListingAppButton token={token} className="listing-download">
-              {t.housing.openInApp}
+            <ListingAppButton token={token} className="listing-download" chat>
+              {listing.startChat}
             </ListingAppButton>
           </div>
         </div>

@@ -386,8 +386,8 @@ export function MarketListingView({
             >
               <ListingIcon name="Heart" size={24} />
             </ListingAppButton>
-            <ListingAppButton token={detail.shareToken} className="listing-download">
-              {copy.download}
+            <ListingAppButton token={detail.shareToken} className="listing-download" chat>
+              {copy.startChat}
             </ListingAppButton>
           </div>
         </div>
