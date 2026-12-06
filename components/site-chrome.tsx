@@ -28,12 +28,8 @@ import { COPY, LANGUAGE_LIBRARY, type Locale } from "@/lib/site-i18n";
 import { LOCALE_FONT_CLASS, fontLatinRounded } from "@/lib/site-fonts";
 import { localeFromPathname, stripLocalePrefix, toLocalePath } from "@/lib/site-locale-routing";
 import { localizedTitle } from "@/lib/site-seo-copy";
-import { MELBOURNE_REGIONS } from "@/lib/melbourne-regions";
-import { isGuideLocale } from "@/lib/grocery-guide-copy";
-import { MARKET_SUBURBS } from "@/lib/site-suburbs";
-import { suburbSeoPath } from "@/lib/suburb-seo-pages";
-import { suburbDisplayName } from "@/lib/suburb-display";
-import { MARKET_CATEGORIES } from "@/lib/market-categories";
+import { DOWNLOAD_PATH } from "@/lib/download-metadata";
+import { EXPLORE_LINK_LABEL, FOOTER_HEADINGS } from "@/lib/site-directory";
 
 function FooterSocialLink({
   href,
@@ -64,132 +60,6 @@ function FooterSocialLink({
       {children}
     </span>
   );
-}
-
-function suburbHubLabel(locale: Locale): string {
-  switch (locale) {
-    case "zh-Hans":
-      return "了解更多墨尔本区域";
-    case "zh-Hant":
-      return "了解更多墨爾本區域";
-    case "ko":
-      return "멜버른 지역 더 알아보기";
-    case "ja":
-      return "メルボルンのエリアを詳しく見る";
-    case "vi":
-      return "Tìm hiểu thêm về các khu vực Melbourne";
-    case "fr":
-      return "En savoir plus sur les quartiers de Melbourne";
-    case "es":
-      return "Conoce más zonas de Melbourne";
-    default:
-      return "Learn More Melbourne Suburbs";
-  }
-}
-
-function comparisonHubLabel(locale: Locale): string {
-  switch (locale) {
-    case "zh-Hans":
-      return "对比其他二手平台";
-    case "zh-Hant":
-      return "比較其他二手平台";
-    case "ko":
-      return "다른 중고 마켓과 비교";
-    case "ja":
-      return "他の中古マーケットと比較";
-    case "vi":
-      return "So sánh với chợ đồ cũ khác";
-    case "fr":
-      return "Comparer avec d'autres marchés d'occasion";
-    case "es":
-      return "Comparar con otros mercados de segunda mano";
-    default:
-      return "Comparison with other second-hand markets";
-  }
-}
-
-function graduationGuideLabel(locale: Locale): string {
-  switch (locale) {
-    case "zh-Hans":
-      return "毕业季卖闲置指南";
-    case "zh-Hant":
-      return "畢業季賣閒置指南";
-    case "ko":
-      return "졸업 시즌 중고 판매 가이드";
-    case "ja":
-      return "卒業シーズン売却ガイド";
-    case "vi":
-      return "Hướng dẫn bán đồ mùa tốt nghiệp";
-    case "fr":
-      return "Guide vente de fin d'études";
-    case "es":
-      return "Guía de venta en graduación";
-    default:
-      return "Graduation move-out selling guide";
-  }
-}
-
-function footerFaqLabel(locale: Locale): string {
-  switch (locale) {
-    case "zh-Hans":
-    case "zh-Hant":
-      return "FAQ";
-    default:
-      return "FAQ";
-  }
-}
-
-function regionsLabel(locale: Locale): string {
-  switch (locale) {
-    case "zh-Hans":
-      return "墨尔本各区二手";
-    case "zh-Hant":
-      return "墨爾本各區二手";
-    case "ko":
-      return "멜버른 지역별 중고거래";
-    case "ja":
-      return "メルボルンのエリア別中古";
-    case "vi":
-      return "Đồ cũ theo khu vực Melbourne";
-    case "fr":
-      return "Quartiers de Melbourne";
-    case "es":
-      return "Zonas de Melbourne";
-    default:
-      return "Melbourne regions";
-  }
-}
-
-const suburbsLabel: Record<Locale, string> = {
-  en: "Melbourne suburbs",
-  ko: "멜버른 동네별 중고거래",
-  "zh-Hans": "墨尔本各街区二手",
-  "zh-Hant": "墨爾本各街區二手",
-  ja: "メルボルンの街別中古",
-  vi: "Đồ cũ theo vùng ngoại ô Melbourne",
-  fr: "Banlieues de Melbourne",
-  es: "Barrios de Melbourne",
-};
-
-function categoriesLabel(locale: Locale): string {
-  switch (locale) {
-    case "zh-Hans":
-      return "按分类逛二手";
-    case "zh-Hant":
-      return "依分類逛二手";
-    case "ko":
-      return "카테고리별 중고";
-    case "ja":
-      return "カテゴリー別の中古";
-    case "vi":
-      return "Đồ cũ theo danh mục";
-    case "fr":
-      return "Occasion par catégorie";
-    case "es":
-      return "Segunda mano por categoría";
-    default:
-      return "Second-hand by category";
-  }
 }
 
 const FOOTER_ACN_EN = "ACN 696 464 945";
@@ -256,6 +126,37 @@ export function SiteChrome({
     const title = localizedTitle(stripLocalePrefix(window.location.pathname), locale);
     if (title) document.title = title;
   }, [locale, pathname]);
+
+  // The footer's three columns (lib/site-directory.ts). Every landing page the footer
+  // used to list is on /explore, which the third column links to.
+  const footerHeadings = FOOTER_HEADINGS[locale];
+  const footerColumns = [
+    {
+      heading: footerHeadings.product,
+      links: [
+        { href: withLocale("/market"), label: t.home.secondhand },
+        { href: withLocale("/housing"), label: t.home.roomNav },
+        { href: DOWNLOAD_PATH, label: t.heroGetAppCta },
+      ],
+    },
+    {
+      heading: footerHeadings.company,
+      links: [
+        { href: withLocale("/about"), label: t.footerNavAbout },
+        { href: withLocale("/faq"), label: "FAQ" },
+        { href: withLocale("/contact"), label: t.footerNavContact },
+      ],
+    },
+    {
+      heading: footerHeadings.explore,
+      links: [{ href: withLocale("/explore"), label: EXPLORE_LINK_LABEL[locale] }],
+    },
+  ];
+  const legalLinks: [string, string][] = [
+    ["/terms", t.footerNavTerms],
+    ["/privacy", t.footerNavPrivacy],
+    ["/child-safety", t.footerNavChildSafety],
+  ];
 
   return (
     <SiteShellProvider
@@ -450,195 +351,108 @@ export function SiteChrome({
               </div>
             )}
             <div className={isHomepage ? undefined : "border-t border-black/5 pt-6 sm:pt-8"}>
-              <div className="flex flex-wrap items-center justify-center gap-4 min-[760px]:justify-start">
-                <FooterSocialLink
-                  href={footerSocialUrlRednote()}
-                  ariaLabel={t.footerSocialRednoteAria}
-                >
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center">
-                    <Image
-                      src={FOOTER_SOCIAL_IMG_REDNOTE}
-                      alt=""
-                      width={32}
-                      height={32}
-                      className="h-full w-auto max-w-full object-contain"
-                    />
-                  </div>
-                </FooterSocialLink>
-                {/* Instagram is deliberately absent. The link pointed at
-                    https://www.instagram.com/?hl=en — Instagram's generic homepage — on every
-                    page in eight languages, labelled "PopOut Market on Instagram". A dead social
-                    link is a weak entity signal and it must never enter Organization.sameAs.
-                    Restore it only once @popoutmarket has content and confirmed ownership; set
-                    NEXT_PUBLIC_FOOTER_SOCIAL_INSTAGRAM_URL and re-add this block. */}
-                <FooterSocialLink
-                  href={footerSocialUrlLinkedIn()}
-                  ariaLabel={t.footerSocialLinkedInAria}
-                >
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center">
-                    <Image
-                      src={FOOTER_SOCIAL_IMG_LINKEDIN}
-                      alt=""
-                      width={32}
-                      height={32}
-                      className="h-full w-auto max-w-full object-contain"
-                    />
-                  </div>
-                </FooterSocialLink>
-              </div>
-
-              <div className="mt-6 space-y-1 text-center text-xs leading-relaxed text-gray-600 sm:text-sm min-[760px]:text-left">
-                <p>{t.footerCopyright}</p>
-                <p>{FOOTER_ACN_EN}</p>
-                <p>{FOOTER_ABN_EN}</p>
-                <p>
-                  <a
-                    href={`mailto:${FOOTER_CONTACT_EMAIL}`}
-                    className="font-medium text-black/70 underline decoration-black/10 underline-offset-2 hover:text-brand-700 hover:decoration-brand-500"
-                  >
-                    {FOOTER_CONTACT_EMAIL}
-                  </a>
-                </p>
-              </div>
-
-              <div className="mt-5 flex flex-wrap items-center gap-2">
-                {[
-                  ["/melbourne-suburbs", suburbHubLabel(locale)],
-                  ["/comparison", comparisonHubLabel(locale)],
-                  ["/melbourne-graduation-move-out-guide-2026", graduationGuideLabel(locale)],
-                  ...(isGuideLocale(locale)
-                    ? [["/melbourne-cbd-asian-grocery-guide", t.homeShopsCta]]
-                    : []),
-                ].map(([path, label]) => (
-                  <Link
-                    key={path}
-                    href={withLocale(path)}
-                    className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-semibold text-black transition-colors hover:border-brand-500"
-                  >
-                    {label}
-                    <svg
-                      className="h-4 w-4 text-black/40"
-                      viewBox="0 0 20 20"
-                      fill="currentColor"
-                      aria-hidden
-                    >
-                      <path
-                        fillRule="evenodd"
-                        d="M7.21 14.77a.75.75 0 0 1 .02-1.06L10.94 10 7.23 6.29a.75.75 0 1 1 1.06-1.06l4.24 4.24a.75.75 0 0 1 0 1.06l-4.24 4.24a.75.75 0 0 1-1.08 0Z"
-                        clipRule="evenodd"
-                      />
-                    </svg>
-                  </Link>
-                ))}
-              </div>
-
-              <div className="mt-5">
-                <p className="mb-2 text-center text-xs font-semibold uppercase tracking-wide text-gray-600 min-[760px]:text-left">
-                  {categoriesLabel(locale)}
-                </p>
-                <div className="flex flex-wrap items-center justify-center gap-2 min-[760px]:justify-start">
-                  {MARKET_CATEGORIES.map((category) => (
-                    <Link
-                      key={category.path}
-                      href={withLocale(category.path)}
-                      className="inline-flex items-center rounded-full border border-black/10 bg-white px-3 py-1.5 text-xs font-medium text-black/70 transition-colors hover:border-brand-500 hover:text-brand-700"
-                    >
-                      {category.name[locale]}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-
-              {[
-                {
-                  heading: regionsLabel(locale),
-                  links: MELBOURNE_REGIONS.map((region) => ({
-                    path: `/melbourne-suburbs/${region.slug}`,
-                    label: region.names[locale],
-                  })),
-                },
-                {
-                  heading: suburbsLabel[locale],
-                  links: MARKET_SUBURBS.map((suburb) => ({
-                    path: suburbSeoPath(suburb),
-                    label: suburbDisplayName(suburb),
-                  })),
-                },
-              ].map(({ heading, links }) => (
-                <div className="mt-5" key={heading}>
-                  <p className="mb-2 text-center text-xs font-semibold uppercase tracking-wide text-gray-600 min-[760px]:text-left">
-                    {heading}
-                  </p>
-                  <div className="flex flex-wrap items-center justify-center gap-2 min-[760px]:justify-start">
-                    {links.map(({ path, label }) => (
-                      <Link
-                        key={path}
-                        href={withLocale(path)}
-                        className="inline-flex items-center rounded-full border border-black/10 bg-white px-3 py-1.5 text-xs font-medium text-black/70 transition-colors hover:border-brand-500 hover:text-brand-700"
-                      >
-                        {label}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              ))}
-
+              {/* Three short columns, then one row of small print. The landing pages this
+                  footer used to list one by one (31 pills: hubs and guides, categories,
+                  regions, suburbs) are all on /explore, linked from the third column.
+                  Nothing was deleted; see lib/site-directory.ts. */}
               <nav
-                className="mt-6 flex flex-wrap items-center justify-center gap-x-2 gap-y-2 text-xs text-black sm:text-sm min-[760px]:justify-start"
-                aria-label={t.footerLegalNavAria}
+                aria-label={footerHeadings.nav}
+                className="grid grid-cols-3 gap-x-4 gap-y-6 sm:gap-x-8"
               >
-                <Link
-                  href={withLocale("/about")}
-                  className="font-medium text-black/70 underline-offset-2 decoration-black/10 hover:text-brand-700 hover:underline hover:decoration-brand-500"
-                >
-                  {t.footerNavAbout}
-                </Link>
-                <span className="select-none text-black/15" aria-hidden>
-                  |
-                </span>
-                <Link
-                  href={withLocale("/faq")}
-                  className="font-medium text-black/70 underline-offset-2 decoration-black/10 hover:text-brand-700 hover:underline hover:decoration-brand-500"
-                >
-                  {footerFaqLabel(locale)}
-                </Link>
-                <span className="select-none text-black/15" aria-hidden>
-                  |
-                </span>
-                <Link
-                  href={withLocale("/terms")}
-                  className="font-medium text-black/70 underline-offset-2 decoration-black/10 hover:text-brand-700 hover:underline hover:decoration-brand-500"
-                >
-                  {t.footerNavTerms}
-                </Link>
-                <span className="select-none text-black/15" aria-hidden>
-                  |
-                </span>
-                <Link
-                  href={withLocale("/privacy")}
-                  className="font-medium text-black/70 underline-offset-2 decoration-black/10 hover:text-brand-700 hover:underline hover:decoration-brand-500"
-                >
-                  {t.footerNavPrivacy}
-                </Link>
-                <span className="select-none text-black/15" aria-hidden>
-                  |
-                </span>
-                <Link
-                  href={withLocale("/child-safety")}
-                  className="font-medium text-black/70 underline-offset-2 decoration-black/10 hover:text-brand-700 hover:underline hover:decoration-brand-500"
-                >
-                  {t.footerNavChildSafety}
-                </Link>
-                <span className="select-none text-black/15" aria-hidden>
-                  |
-                </span>
-                <Link
-                  href={withLocale("/contact")}
-                  className="font-medium text-black/70 underline-offset-2 decoration-black/10 hover:text-brand-700 hover:underline hover:decoration-brand-500"
-                >
-                  {t.footerNavContact}
-                </Link>
+                {footerColumns.map((column) => (
+                  <div key={column.heading} className="min-w-0">
+                    <p className="text-sm font-semibold text-gray-900 sm:text-base">
+                      {column.heading}
+                    </p>
+                    <ul className="mt-3 space-y-2">
+                      {column.links.map((link) => (
+                        <li key={link.href}>
+                          <Link
+                            href={link.href}
+                            className="text-sm leading-snug text-black/70 decoration-black/10 underline-offset-2 hover:text-brand-700 hover:underline hover:decoration-brand-500 sm:text-base"
+                          >
+                            {link.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
               </nav>
+
+              <div className="mt-8 flex flex-col items-center gap-4 border-t border-black/5 pt-6 min-[760px]:flex-row min-[760px]:items-center min-[760px]:justify-between">
+                <div className="flex items-center gap-3">
+                  <FooterSocialLink
+                    href={footerSocialUrlRednote()}
+                    ariaLabel={t.footerSocialRednoteAria}
+                  >
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center">
+                      <Image
+                        src={FOOTER_SOCIAL_IMG_REDNOTE}
+                        alt=""
+                        width={32}
+                        height={32}
+                        className="h-full w-auto max-w-full object-contain"
+                      />
+                    </div>
+                  </FooterSocialLink>
+                  {/* Instagram is deliberately absent. The link pointed at
+                      https://www.instagram.com/?hl=en — Instagram's generic homepage — on every
+                      page in eight languages, labelled "PopOut Market on Instagram". A dead social
+                      link is a weak entity signal and it must never enter Organization.sameAs.
+                      Restore it only once @popoutmarket has content and confirmed ownership; set
+                      NEXT_PUBLIC_FOOTER_SOCIAL_INSTAGRAM_URL and re-add this block. */}
+                  <FooterSocialLink
+                    href={footerSocialUrlLinkedIn()}
+                    ariaLabel={t.footerSocialLinkedInAria}
+                  >
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center">
+                      <Image
+                        src={FOOTER_SOCIAL_IMG_LINKEDIN}
+                        alt=""
+                        width={32}
+                        height={32}
+                        className="h-full w-auto max-w-full object-contain"
+                      />
+                    </div>
+                  </FooterSocialLink>
+                </div>
+
+                <div className="space-y-1 text-center text-xs leading-relaxed text-gray-600 sm:text-sm min-[760px]:text-right">
+                  <p>{t.footerCopyright}</p>
+                  <p>
+                    {FOOTER_ACN_EN} · {FOOTER_ABN_EN}
+                  </p>
+                  <p>
+                    <a
+                      href={`mailto:${FOOTER_CONTACT_EMAIL}`}
+                      className="font-medium text-black/70 decoration-black/10 underline-offset-2 hover:text-brand-700 hover:underline hover:decoration-brand-500"
+                    >
+                      {FOOTER_CONTACT_EMAIL}
+                    </a>
+                  </p>
+                  <nav
+                    aria-label={t.footerLegalNavAria}
+                    className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 min-[760px]:justify-end"
+                  >
+                    {legalLinks.map(([path, label], i) => (
+                      <span key={path} className="inline-flex items-center gap-x-2">
+                        {i > 0 && (
+                          <span className="select-none text-black/15" aria-hidden>
+                            ·
+                          </span>
+                        )}
+                        <Link
+                          href={withLocale(path)}
+                          className="font-medium text-black/70 decoration-black/10 underline-offset-2 hover:text-brand-700 hover:underline hover:decoration-brand-500"
+                        >
+                          {label}
+                        </Link>
+                      </span>
+                    ))}
+                  </nav>
+                </div>
+              </div>
             </div>
           </div>
         </footer>

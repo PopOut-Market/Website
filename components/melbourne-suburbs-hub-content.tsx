@@ -10,6 +10,7 @@ import Link from "next/link";
 import { useMemo } from "react";
 import { dateModifiedFor } from "@/lib/content-dates";
 import { UpdatedOn } from "@/components/updated-on";
+import { SiteFacts } from "@/components/site-facts";
 
 type HubCopy = {
   title: string;
@@ -281,6 +282,7 @@ export function MelbourneSuburbsHubContent() {
         </h1>
         <UpdatedOn iso={dateModifiedFor("/melbourne-suburbs")} locale={locale} />
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-gray-700">{copy.intro}</p>
+        <SiteFacts locale={locale} />
 
         <div className="mt-6 rounded-2xl border border-black/5 bg-white p-5 shadow-soft">
           <h2 className="text-sm font-semibold uppercase tracking-wide text-gray-600">

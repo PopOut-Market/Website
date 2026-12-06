@@ -1,4 +1,4 @@
-import { availableHousingRentRange, type HousingKind } from "@/lib/housing-rent";
+import { availableHousingRents, rentList, type HousingKind } from "@/lib/housing-rent";
 import { parseHousingFeed, type HousingFeedPage } from "@/lib/housing-feed";
 import { getPostImageUrl } from "@/lib/supabase/post-image-url";
 import type { Locale } from "@/lib/site-i18n";
@@ -293,11 +293,12 @@ export async function fetchMelbourneHomeListings(locale: Locale, limit: number) 
         (row.kind !== "rooms" && row.kind !== "entire")
       )
         return [];
-      const rent = availableHousingRentRange(row.kind, row.rooms ?? [], today);
-      if (!rent) return [];
-      const low = formatPriceLabel("en", rent.min, "");
-      const high = formatPriceLabel("en", rent.max, "");
-      return [{ id: row.id, kind: row.kind, suburb, price: low === high ? low : `${low}–${high}` }];
+      // Each room's single rent as its own fixed figure, never a range (lib/housing-rent.ts).
+      // The couple's rent is on the listing's page, labelled.
+      const rent = availableHousingRents(row.kind, row.rooms ?? [], today);
+      if (!rent?.single.length) return [];
+      const price = rentList(rent.single, (cents) => formatPriceLabel("en", cents, ""), 2);
+      return [{ id: row.id, kind: row.kind, suburb, price }];
     })
     .slice(0, limit);
   return { listings, rooms };

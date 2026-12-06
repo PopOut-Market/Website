@@ -44,6 +44,28 @@ const SAME_AS = [
   FOOTER_SOCIAL_REDNOTE_DEFAULT,
 ];
 
+/**
+ * The four cities the app is open in (app-v2 src/shared/config/cities.ts). On
+ * 2026-12-03 every suburb in Sydney, Brisbane and Perth was active, and 336 in
+ * Melbourne: 2,324 in all. Name a city here only once its suburbs are active.
+ */
+const AREA_SERVED = (
+  [
+    ["Melbourne", "Victoria"],
+    ["Sydney", "New South Wales"],
+    ["Brisbane", "Queensland"],
+    ["Perth", "Western Australia"],
+  ] as const
+).map(([city, state]) => ({
+  "@type": "City",
+  name: city,
+  containedInPlace: {
+    "@type": "State",
+    name: state,
+    containedInPlace: { "@type": "Country", name: "Australia" },
+  },
+}));
+
 export function webSiteNode(locale: Locale) {
   return {
     "@type": "WebSite",
@@ -79,11 +101,7 @@ export function organizationNode() {
       postalCode: "3006",
       addressCountry: "AU",
     },
-    areaServed: {
-      "@type": "City",
-      name: "Melbourne",
-      containedInPlace: { "@type": "State", name: "Victoria" },
-    },
+    areaServed: AREA_SERVED,
     contactPoint: {
       "@type": "ContactPoint",
       email: FOOTER_CONTACT_EMAIL,
@@ -113,15 +131,12 @@ export function mobileAppNode() {
     inLanguage: LANGUAGES,
     availableLanguage: LANGUAGES,
     publisher: { "@id": `${SITE_ORIGIN}/#organization` },
-    areaServed: {
-      "@type": "City",
-      name: "Melbourne",
-      containedInPlace: { "@type": "State", name: "Victoria" },
-    },
+    areaServed: AREA_SERVED,
     offers: { "@type": "Offer", price: "0", priceCurrency: "AUD" },
     // Shipped features only — every line here is verifiable in the app today.
     featureList: [
-      "Second-hand listings ranked by how close they are to your Melbourne suburb",
+      "Second-hand listings ranked by how close they are to your suburb in Melbourne, Sydney, Brisbane or Perth",
+      "Room shares and whole places for rent, each listing showing the weekly rent and the suburb",
       "Listing, chat and community-post translation across eight languages",
       "AI-drafted listings from photos, including bulk drafts from a whole room",
       "A public meetup spot chosen when a listing is created and shown to the buyer",

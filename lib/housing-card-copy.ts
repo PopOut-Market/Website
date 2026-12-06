@@ -8,6 +8,8 @@ import type { Locale } from "@/lib/site-i18n";
 export type HousingCardCopy = {
   /** app: housing_per_week */
   perWeek: string;
+  /** Site-only: labels a share room’s couple rent ("$400 / week · couple $500"). */
+  couple: string;
   /** app: housing_feed_available_now */
   availableNow: string;
   /** app: housing_feed_from */
@@ -69,6 +71,7 @@ export type HousingCardCopy = {
 export const housingCardCopy: Record<Locale, HousingCardCopy> = {
   en: {
     perWeek: "/ week",
+    couple: "couple",
     availableNow: "Available now",
     from: "From {date}",
     studio: "Studio",
@@ -100,6 +103,7 @@ export const housingCardCopy: Record<Locale, HousingCardCopy> = {
   },
   "zh-Hans": {
     perWeek: "/ 周",
+    couple: "情侣",
     availableNow: "可立即入住",
     from: "{date}起",
     studio: "单间",
@@ -131,6 +135,7 @@ export const housingCardCopy: Record<Locale, HousingCardCopy> = {
   },
   "zh-Hant": {
     perWeek: "/ 週",
+    couple: "情侶",
     availableNow: "可立即入住",
     from: "{date}起",
     studio: "套房",
@@ -162,6 +167,7 @@ export const housingCardCopy: Record<Locale, HousingCardCopy> = {
   },
   ko: {
     perWeek: "/ 주",
+    couple: "커플",
     availableNow: "바로 입주",
     from: "{date}부터",
     studio: "스튜디오",
@@ -193,6 +199,7 @@ export const housingCardCopy: Record<Locale, HousingCardCopy> = {
   },
   ja: {
     perWeek: "/ 週",
+    couple: "カップル",
     availableNow: "即入居可",
     from: "{date}から",
     studio: "スタジオ",
@@ -224,6 +231,7 @@ export const housingCardCopy: Record<Locale, HousingCardCopy> = {
   },
   vi: {
     perWeek: "/ tuần",
+    couple: "cặp đôi",
     availableNow: "Dọn vào ngay",
     from: "Từ {date}",
     studio: "Studio",
@@ -255,6 +263,7 @@ export const housingCardCopy: Record<Locale, HousingCardCopy> = {
   },
   fr: {
     perWeek: "/ semaine",
+    couple: "couple",
     availableNow: "Disponible",
     from: "Dès le {date}",
     studio: "Studio",
@@ -286,6 +295,7 @@ export const housingCardCopy: Record<Locale, HousingCardCopy> = {
   },
   es: {
     perWeek: "/ semana",
+    couple: "pareja",
     availableNow: "Disponible ya",
     from: "Desde el {date}",
     studio: "Estudio",

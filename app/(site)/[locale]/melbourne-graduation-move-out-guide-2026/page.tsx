@@ -7,6 +7,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { dateModifiedFor } from "@/lib/content-dates";
 import { UpdatedOn } from "@/components/updated-on";
+import { SiteFacts } from "@/components/site-facts";
 
 const PATH = "/melbourne-graduation-move-out-guide-2026";
 
@@ -129,6 +130,7 @@ export default async function GraduationMoveOutGuidePage({ params }: LocaleParam
         </h1>
         <UpdatedOn iso={dateModifiedFor(PATH)} locale={"zh-Hans"} />
         <p className="mt-4 text-base leading-relaxed text-gray-700">{description}</p>
+        <SiteFacts locale={"zh-Hans"} />
 
         <section className="mt-8 rounded-2xl border border-black/5 bg-white p-5 shadow-sm">
           <h2 className="text-lg font-semibold text-gray-900">1) 2026 关键卖货时间表</h2>

@@ -8,13 +8,13 @@ const load = createJiti(import.meta.url, { alias: { "@": root } });
 const { GET: landing } = load("../app/l/[token]/route.ts");
 const { GET: photo } = load("../app/l/[token]/photo/route.ts");
 const { getPublicHousingListing } = load("../lib/supabase/public-housing.ts");
-const { availableHousingRentRange } = load("../lib/housing-rent.ts");
+const { availableHousingRents, rentList } = load("../lib/housing-rent.ts");
 const share = "h-00000000-0000-4000-8000-000000000001";
 const rent = "h-00000000-0000-4000-8000-000000000002";
 const item = "a".repeat(24);
 const community = "b".repeat(24);
 
-test("weekly rent quotes use available rooms and applicable two-person pricing", () => {
+test("weekly rents are fixed figures from available rooms, couples' apart, never a range", () => {
   const rooms = [
     { taken: true, rent_cents: 1000 },
     { available_until: "2026-11-30", rent_cents: 2000 },
@@ -25,17 +25,23 @@ test("weekly rent quotes use available rooms and applicable two-person pricing",
       couple_rent_cents: 48000,
     },
     { rent_cents: 38000, two_people_ok: false, couple_rent_cents: 62000 },
+    { rent_cents: 38000 },
     { rent_cents: null },
   ];
-  assert.deepEqual(availableHousingRentRange("rooms", rooms, "2026-12-01"), {
-    min: 32000,
-    max: 48000,
+  assert.deepEqual(availableHousingRents("rooms", rooms, "2026-12-01"), {
+    single: [32000, 38000],
+    couple: [48000],
   });
-  assert.deepEqual(availableHousingRentRange("entire", rooms, "2026-12-01"), {
-    min: 32000,
-    max: 38000,
+  assert.deepEqual(availableHousingRents("entire", rooms, "2026-12-01"), {
+    single: [32000, 38000],
+    couple: [],
   });
-  assert.equal(availableHousingRentRange("rooms", rooms.slice(0, 2), "2026-12-01"), null);
+  assert.equal(availableHousingRents("rooms", rooms.slice(0, 2), "2026-12-01"), null);
+
+  const dollars = (cents) => `$${cents / 100}`;
+  assert.equal(rentList([32000, 38000], dollars), "$320 · $380");
+  assert.equal(rentList([30000, 32000, 38000, 45000], dollars), "$300 · $320 · $380 …");
+  assert.ok(!/–|-\s*\$/.test(rentList([30000, 45000], dollars)), "a list, not a range");
 });
 
 test("share handler HTML, native targets and anonymous photo access", async (t) => {

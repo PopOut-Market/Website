@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Marketing and market-browsing website for **PopOut**. Next.js (App Router), React 19, strict TypeScript, Tailwind CSS v4 and Supabase, deployed on Netlify in eight locales.
 
-**Positioning.** PopOut brings neighbours together for secondhand trading, room share and rent in Melbourne, Sydney and Brisbane. Trust Meter reflects how people follow through on meetups. The homepage leads with secondhand and room share. Preserve existing secondhand vocabulary in indexed URLs, titles and structured data.
+**Positioning.** PopOut brings neighbours together for secondhand trading, room share and rent in Melbourne, Sydney, Brisbane and Perth (all four open in the app; 2,324 active suburbs on 2026-12-03). Name no other city, and no "more cities coming": `npm run check:claims` fails on it. Trust Meter reflects how people follow through on meetups. The homepage leads with secondhand and room share. Preserve existing secondhand vocabulary in indexed URLs, titles and structured data.
 
 **Two rules that are not negotiable.**
 

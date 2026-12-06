@@ -1,4 +1,4 @@
-import { availableHousingRentRange, type HousingKind } from "@/lib/housing-rent";
+import { availableHousingRents, type HousingKind } from "@/lib/housing-rent";
 import type { Locale } from "@/lib/site-i18n";
 import {
   getSharePreviewSupabaseClient,
@@ -15,7 +15,7 @@ export type PublicHousingListing = {
   bedrooms: number | null;
   bathrooms: number | null;
   coverPath: string | null;
-  rent: ReturnType<typeof availableHousingRentRange>;
+  rent: ReturnType<typeof availableHousingRents>;
   description: string | null;
   descriptionLocale: string | undefined;
 };
@@ -260,7 +260,7 @@ export async function getPublicHousingListing(
     bedrooms: count(data.bedrooms),
     bathrooms: count(data.bathrooms),
     coverPath: cleanText(data.photos?.[0]?.path),
-    rent: availableHousingRentRange(data.kind, Array.isArray(data.rooms) ? data.rooms : []),
+    rent: availableHousingRents(data.kind, Array.isArray(data.rooms) ? data.rooms : []),
     description: translation ?? cleanText(data.description),
     descriptionLocale: translation ? locale : (cleanText(data.description_locale) ?? undefined),
   };

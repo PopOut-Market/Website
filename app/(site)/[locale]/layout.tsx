@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     template: "%s | PopOut Market",
   },
   description:
-    "PopOut Market is the neighbourhood app for Melbourne: buy and sell second-hand with verified neighbours nearby, find local shops and deals, and ask your neighbours anything, in eight languages.",
+    "PopOut Market is the neighbourhood app for Melbourne, Sydney, Brisbane and Perth: buy and sell second-hand with verified neighbours nearby, find a room or a whole place to rent, catch local deals, and ask your neighbours anything, in eight languages.",
   openGraph: {
     type: "website",
     siteName: "PopOut Market",
@@ -32,14 +32,14 @@ export const metadata: Metadata = {
     images: [OG_IMAGE],
     title: "PopOut Market",
     description:
-      "The neighbourhood app for Melbourne — second-hand from verified neighbours nearby, local shops and deals, and neighbourhood questions answered in eight languages.",
+      "The neighbourhood app for Melbourne, Sydney, Brisbane and Perth — second-hand and room shares from verified neighbours nearby, local deals, and neighbourhood questions answered in eight languages.",
   },
   twitter: {
     card: "summary_large_image",
     images: [OG_IMAGE.url],
     title: "PopOut Market",
     description:
-      "The neighbourhood app for Melbourne — second-hand from verified neighbours nearby, local shops and deals, and neighbourhood questions answered in eight languages.",
+      "The neighbourhood app for Melbourne, Sydney, Brisbane and Perth — second-hand and room shares from verified neighbours nearby, local deals, and neighbourhood questions answered in eight languages.",
   },
 };
 
