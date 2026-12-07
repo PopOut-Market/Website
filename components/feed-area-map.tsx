@@ -122,18 +122,25 @@ export function FeedAreaMap({
         }}
         className="m-auto w-[min(768px,calc(100vw-32px))] max-w-none overflow-hidden rounded-[20px] bg-transparent p-0 backdrop:bg-black/40"
       >
-        <div className="flex items-center justify-between gap-3 bg-white px-4 py-3">
-          <p className="truncate text-sm font-semibold">{label}</p>
+        <div className="browse-map-frame h-[min(60vh,calc(100dvh-120px))] w-full">
           <button
             type="button"
-            aria-label={t.marketAreaCloseAria}
+            aria-label={mapControlsCopy[locale].closeMap}
             onClick={() => setExpanded(false)}
-            className="size-11 rounded-full border border-black/10 text-black/60"
+            className="absolute right-3 top-3 z-[1] grid size-9 place-items-center rounded-full bg-white text-black shadow-card focus-visible:outline-2 focus-visible:outline-brand-700"
           >
-            ×
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              className="size-5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+            >
+              <path d="m6 6 12 12M18 6 6 18" />
+            </svg>
           </button>
-        </div>
-        <div className="browse-map-frame h-[min(60vh,calc(100dvh-120px))] w-full">
           <div ref={enlarged} className="absolute inset-0" />
         </div>
       </dialog>

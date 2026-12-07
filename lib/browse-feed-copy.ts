@@ -51,51 +51,59 @@ export const browseFeedCopy: Record<Locale, FeedCopy> = {
 
 export const mapControlsCopy: Record<
   Locale,
-  { zoomIn: string; zoomOut: string; attribution: string; mapboxHome: string }
+  { closeMap: string; zoomIn: string; zoomOut: string; attribution: string; mapboxHome: string }
 > = {
   en: {
+    closeMap: "Close map",
     zoomIn: "Zoom in",
     zoomOut: "Zoom out",
     attribution: "Show or hide map attribution",
     mapboxHome: "Mapbox homepage",
   },
   "zh-Hans": {
+    closeMap: "关闭地图",
     zoomIn: "放大",
     zoomOut: "缩小",
     attribution: "显示或隐藏地图来源",
     mapboxHome: "Mapbox 主页",
   },
   "zh-Hant": {
+    closeMap: "關閉地圖",
     zoomIn: "放大",
     zoomOut: "縮小",
     attribution: "顯示或隱藏地圖來源",
     mapboxHome: "Mapbox 首頁",
   },
   ko: {
+    closeMap: "지도 닫기",
     zoomIn: "확대",
     zoomOut: "축소",
     attribution: "지도 저작자 표시 전환",
     mapboxHome: "Mapbox 홈페이지",
   },
   ja: {
+    closeMap: "地図を閉じる",
     zoomIn: "拡大",
     zoomOut: "縮小",
     attribution: "地図の帰属表示を切り替える",
     mapboxHome: "Mapbox ホームページ",
   },
   vi: {
+    closeMap: "Đóng bản đồ",
     zoomIn: "Phóng to",
     zoomOut: "Thu nhỏ",
     attribution: "Hiện hoặc ẩn thông tin ghi công bản đồ",
     mapboxHome: "Trang chủ Mapbox",
   },
   fr: {
+    closeMap: "Fermer la carte",
     zoomIn: "Zoom avant",
     zoomOut: "Zoom arrière",
     attribution: "Afficher ou masquer les crédits de la carte",
     mapboxHome: "Accueil de Mapbox",
   },
   es: {
+    closeMap: "Cerrar el mapa",
     zoomIn: "Acercar",
     zoomOut: "Alejar",
     attribution: "Mostrar u ocultar los créditos del mapa",
