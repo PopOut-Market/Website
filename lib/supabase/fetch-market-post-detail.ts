@@ -1,4 +1,5 @@
 import { formatAppPrice } from "@/lib/market-product";
+import { profilePhotoUrl } from "./profile-photo";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { formatMarketDistanceKm } from "@/lib/market-distance";
 import {
@@ -111,6 +112,7 @@ const MISSING_FUNCTION = "PGRST202";
 /** Row shape returned by `get_post_detail` (28 columns). */
 type PostDetailRow = {
   id: number | string;
+  seller_public_id?: string | null;
   seller_id?: string | null;
   status?: string | null;
   price_cents: number;
@@ -204,7 +206,7 @@ function photoUrlsFrom(paths: string[] | null | undefined): string[] {
 function mapPostRowToDetail(
   raw: PostDetailRow,
   options: { locale: Locale; sellerFallback: string; kmSuffix: string; freeLabel?: string },
-  profilePhotoUrl: (path: string) => string,
+  client: SupabaseClient,
 ): MarketPostDetail {
   const seller = raw.seller_nickname?.trim();
   const photoUrls = photoUrlsFrom(raw.photo_paths);
@@ -230,8 +232,9 @@ function mapPostRowToDetail(
     createdAt: raw.created_at ?? null,
     categoryText: categoryText(raw),
     seller: {
+      publicId: raw.seller_public_id?.trim() || null,
       nickname: seller && seller.length > 0 ? seller : options.sellerFallback,
-      photoUrl: photoPath ? profilePhotoUrl(photoPath) : null,
+      photoUrl: profilePhotoUrl(client, photoPath),
       defaultAvatar: raw.seller_default_avatar?.trim() || null,
       suburb: raw.seller_verified_suburb_name?.trim() || null,
       trustScore: typeof raw.trust_score === "number" ? raw.trust_score : null,
@@ -313,11 +316,7 @@ export async function fetchMarketPostDetail(
       return { detail: null, errorMessage: null };
     }
 
-    const detail = mapPostRowToDetail(
-      row,
-      options,
-      (path) => client.storage.from("profile_photos").getPublicUrl(path).data.publicUrl,
-    );
+    const detail = mapPostRowToDetail(row, options, client);
 
     // Everyone sees the view count in the app; a failure just leaves it out.
     const views = await client.rpc("get_post_view_count", { p_post_id: postIdArg(postId) });

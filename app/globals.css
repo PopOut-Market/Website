@@ -348,6 +348,7 @@ dialog:focus {
       .bg-brand-500,
       .pop-download,
       .listing-download,
+      .seller-message,
       .area-confirm button
     ):is(:disabled, [aria-disabled="true"]),
   :where(a[aria-disabled="true"]) > :where(.bg-brand-500) {

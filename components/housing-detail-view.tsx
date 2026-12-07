@@ -1,9 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
-import { HomeTrustChip } from "@/components/home-trust-chip";
+import { ListingSellerCard } from "@/components/seller-identity";
 import { ListingIcon, type ListingIconName } from "@/components/listing-icons";
 import { ListingAppButton } from "@/components/listing-qr-dialog";
 import { Card, CardHeading, Hero } from "@/components/market-listing-view";
@@ -28,7 +27,6 @@ import "./housing-detail.css";
  */
 
 const SHARE_LINK_BASE = "https://www.popoutmarket.com.au/l/";
-const DEFAULT_AVATARS = new Set(["cockatoo", "kangaroo", "koala", "quokka", "wombat"]);
 const TIME_ZONE = "Australia/Melbourne";
 
 // The app's amenity groups (src/features/housing/model: types.ts, sharedFurniture.ts,
@@ -518,41 +516,6 @@ function homeGroups(
   ].filter((entry) => entry.facts.length);
 }
 
-function ListerCard({
-  lister,
-  copy,
-}: {
-  lister: NonNullable<PublicHousingDetail["lister"]>;
-  copy: ListingDetailCopy;
-}) {
-  const [photoFailed, setPhotoFailed] = useState(false);
-  const animal =
-    lister.defaultAvatar && DEFAULT_AVATARS.has(lister.defaultAvatar)
-      ? `/images/avatars/${lister.defaultAvatar}.webp`
-      : null;
-  const avatar = lister.photoUrl && !photoFailed ? lister.photoUrl : animal;
-  return (
-    <Card className="listing-seller">
-      <span className="listing-avatar">
-        {avatar ? (
-          <Image src={avatar} alt="" width={56} height={56} onError={() => setPhotoFailed(true)} />
-        ) : (
-          <span aria-hidden="true">?</span>
-        )}
-      </span>
-      <span className="listing-seller-text">
-        <b>{lister.nickname}</b>
-        {lister.suburb && <span>{lister.suburb}</span>}
-      </span>
-      {lister.hasRecord === false ? (
-        <HomeTrustChip score={300} newUserLabel={copy.newUser} />
-      ) : (
-        lister.trustScore !== null && <HomeTrustChip score={lister.trustScore} />
-      )}
-    </Card>
-  );
-}
-
 export function HousingDetailView({
   detail,
   backHref,
@@ -737,7 +700,9 @@ export function HousingDetailView({
 
         <div className="listing-body">
           <div className="listing-cards">
-            {detail.lister && <ListerCard lister={detail.lister} copy={listing} />}
+            {detail.lister && (
+              <ListingSellerCard seller={detail.lister} newUser={listing.newUser} />
+            )}
 
             <Card className="hd-summary">
               <div className="hd-prices">

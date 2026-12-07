@@ -11,6 +11,7 @@ export type SellerOtherItem = MarketCardProduct & {
 
 /** The person selling, as the app's seller card shows them. */
 export type ListingSeller = {
+  publicId?: string | null;
   nickname: string;
   /** Uploaded profile photo, when there is one. */
   photoUrl: string | null;
