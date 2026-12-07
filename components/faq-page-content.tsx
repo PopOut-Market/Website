@@ -2,7 +2,6 @@
 
 import { useSiteShell } from "@/components/site-chrome-context";
 import { INNER_MAX, SHELL_X } from "@/lib/site-config";
-import { BackNavLink } from "@/components/back-nav-link";
 import Link from "next/link";
 import { dateModifiedFor } from "@/lib/content-dates";
 import { UpdatedOn } from "@/components/updated-on";
@@ -13,20 +12,17 @@ type FaqItem = {
 };
 
 type FaqCopy = {
-  eyebrow: string;
   title: string;
   intro: string;
   disclaimerTitle: string;
   disclaimerBody: string;
   faqs: FaqItem[];
-  backHome: string;
   comparisonCta: string;
 };
 
 function getCopy(locale: string): FaqCopy {
   if (locale === "zh-Hans") {
     return {
-      eyebrow: "FAQ",
       title: "PopOut 常见问题",
       intro:
         "这里整理了用户最常问的 10 个问题，帮助你快速理解 PopOut 在发帖效率、多语言沟通、交易安全、毕业季出货，以及开放城市和找房上的情况。",
@@ -85,14 +81,12 @@ function getCopy(locale: string): FaqCopy {
             "可以。在 App 的「找房」里，大家会发布合租房间或整租房源，每条都写明每周租金和所在区，想租就直接在 App 里联系发布人。这个网站的租房页面也能浏览这些房源。",
         },
       ],
-      backHome: "返回首页",
       comparisonCta: "查看与其他平台对比",
     };
   }
 
   if (locale === "zh-Hant") {
     return {
-      eyebrow: "FAQ",
       title: "PopOut 常見問題",
       intro:
         "這裡整理了 10 個最常見問題，幫助你快速理解 PopOut 在發文效率、多語言溝通、交易安全、畢業季出貨，以及開放城市與找房上的情況。",
@@ -151,13 +145,11 @@ function getCopy(locale: string): FaqCopy {
             "可以。在 App 的「租屋」裡，大家會刊登合租房間或整層出租的房源，每則都寫明每週租金和所在區，想租就直接在 App 裡聯絡刊登者。這個網站的租屋頁面也能瀏覽這些房源。",
         },
       ],
-      backHome: "返回首頁",
       comparisonCta: "查看與其他平台比較",
     };
   }
 
   return {
-    eyebrow: "FAQ",
     title: "PopOut FAQ",
     intro:
       "These ten FAQs explain how PopOut supports faster posting, multilingual communication, safer transactions and graduation-season selling, which cities it is open in, and how to find a room or a place to rent.",
@@ -217,7 +209,6 @@ function getCopy(locale: string): FaqCopy {
           "Yes. In Housing, people list a room in a share house or a whole place for rent. Every listing shows the weekly rent and the suburb, and you message the person who listed it in the app. You can also browse the listings on this website's rentals page.",
       },
     ],
-    backHome: "Back to home",
     comparisonCta: "Compare with other markets",
   };
 }
@@ -233,20 +224,13 @@ export function FaqPageContent() {
   // them is gone.
 
   return (
-    <section className={`${SHELL_X} flex flex-1 flex-col py-10`}>
+    <section className={`${SHELL_X} flex flex-1 flex-col py-10 mobile:pt-6`}>
       <div className={`${INNER_MAX} max-w-4xl`}>
-        <div className="mb-4">
-          <BackNavLink href={localizePath("/")}>{t.footerBackHome}</BackNavLink>
-        </div>
-
-        <article className="overflow-hidden rounded-2xl border border-black/5 bg-white shadow-card">
-          <div className="px-5 py-8 sm:px-10 sm:py-12">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gray-400">
-              {copy.eyebrow}
-            </p>
-            <h1 className="mt-3 text-balance text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl md:text-[2rem] md:leading-snug">
-              {t.faqTitle}
-            </h1>
+        <article>
+          <h1 className="text-balance text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl md:text-[2rem] md:leading-snug">
+            {t.faqTitle}
+          </h1>
+          <div className="mt-4 overflow-hidden rounded-2xl border border-black/5 bg-white px-5 py-8 shadow-card sm:px-10 sm:py-12">
             <UpdatedOn iso={dateModifiedFor("/faq")} locale={locale} />
             <p className="mt-4 text-[15px] leading-relaxed text-gray-600 sm:text-base">
               {t.faqIntro}
