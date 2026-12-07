@@ -63,16 +63,26 @@ export function CityAreaPicker({
     }
   };
 
+  const heading = (
+    <MarketCityHeading
+      kind={kind}
+      area={label}
+      categoryHeading={categoryHeading}
+      open={!!draft}
+      onOpen={() => setDraft({ cityId: area.cityId, suburb: area.selected })}
+    />
+  );
+
   return (
     <>
-      <MarketCityHeading
-        kind={kind}
-        area={label}
-        categoryHeading={categoryHeading}
-        open={!!draft}
-        onOpen={() => setDraft({ cityId: area.cityId, suburb: area.selected })}
-      />
-      {children}
+      {children ? (
+        <div className="housing-heading-row">
+          {heading}
+          {children}
+        </div>
+      ) : (
+        heading
+      )}
       <FeedAreaMap
         suburb={draft?.suburb ?? area.selected}
         label={label}

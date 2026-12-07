@@ -45,7 +45,7 @@ export function HousingPageContent({ initial }: { initial?: HousingFeedPage }) {
   };
 
   const modes = [
-    { id: "rooms", label: copy.modeShare },
+    { id: "rooms", label: t.home.roomNav },
     { id: "entire", label: copy.modeRent },
   ] as const;
   // The server's page is Melbourne's centre; anywhere else the browser fetches its own.
@@ -59,20 +59,22 @@ export function HousingPageContent({ initial }: { initial?: HousingFeedPage }) {
       <div className={`${INNER_MAX} flex min-h-0 flex-1 flex-col`}>
         <CityAreaPicker area={area} kind={mode}>
           <div
-            role="group"
-            aria-label={`${copy.modeShare} / ${copy.modeRent}`}
-            className="mt-4 flex gap-2 mobile:mt-3"
+            role="radiogroup"
+            aria-label={`${t.home.roomNav} / ${copy.modeRent}`}
+            className="housing-mode-switch"
           >
             {modes.map((option) => (
-              <button
-                type="button"
-                key={option.id}
-                aria-pressed={option.id === mode}
-                onClick={() => choose(option.id)}
-                className="min-h-9 rounded-full bg-white px-4 text-sm font-semibold text-black/70 aria-pressed:bg-black aria-pressed:text-white"
-              >
-                {option.label}
-              </button>
+              <label key={option.id}>
+                <input
+                  className="sr-only"
+                  type="radio"
+                  name="housing-mode"
+                  value={option.id}
+                  checked={mode === option.id}
+                  onChange={() => choose(option.id)}
+                />
+                <span>{option.label}</span>
+              </label>
             ))}
           </div>
         </CityAreaPicker>
