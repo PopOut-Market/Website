@@ -138,7 +138,7 @@ export function SellerPage({ seller, locale }: { seller: PublicSeller; locale: L
         </div>
         <div className="seller-listings">
           {hasMarket && (
-            <div className="seller-block seller-market">
+            <div className="seller-market">
               {seller.available.length > 0 && (
                 <section>
                   <h2 className="sr-only">{t.available}</h2>
@@ -167,7 +167,7 @@ export function SellerPage({ seller, locale }: { seller: PublicSeller; locale: L
             </div>
           )}
           {seller.housing.length > 0 && (
-            <section className="seller-block seller-housing">
+            <section className="seller-housing">
               <h2 className="sr-only">{t.housing}</h2>
               {seller.housing.map((item) => (
                 <HousingCard

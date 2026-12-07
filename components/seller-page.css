@@ -143,25 +143,15 @@
   display: none;
 }
 
-.seller-tiles,
+.seller-market,
 .seller-housing {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
 }
 
-.seller-sold {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
 .seller-housing {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.seller-market section + section {
-  border-top: 1px solid rgb(0 0 0 / 10%);
-  margin-top: 16px;
-  padding-top: 16px;
 }
 
 .seller-see-all {
@@ -210,6 +200,25 @@
   text-decoration: underline;
 }
 
+@media (width >= 768px) {
+  .seller-listings {
+    gap: 24px;
+  }
+
+  /* Available and sold cards share tracks, including the last partial row. */
+  .seller-market section,
+  .seller-tiles {
+    display: contents;
+  }
+
+  .seller-see-all {
+    order: 1;
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin: 0;
+  }
+}
+
 @media (width < 768px) {
   .seller-layout {
     display: flex;
@@ -230,21 +239,18 @@
     display: none;
   }
 
-  .seller-market,
-  .seller-housing {
-    padding: 0;
-    background: transparent;
+  .seller-market {
+    display: block;
   }
 
   .seller-tiles {
+    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
   }
 
   .seller-market section + section {
     margin-top: 12px;
-    padding: 0;
-    border: 0;
   }
 
   .seller-sold > :nth-child(n + 3) {
