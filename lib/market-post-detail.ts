@@ -1,12 +1,12 @@
+import type { MarketCardProduct } from "./market-product";
+
 /** Max listings in “More from this seller”: the app shows up to 10 (the RPC default). */
 export const MARKET_POST_DETAIL_OTHER_ITEMS_MAX = 10;
 
 /** Single listing for the market detail route (`/market/p/[postId]`). */
-export type SellerOtherItem = {
+export type SellerOtherItem = MarketCardProduct & {
   id: string;
-  title: string;
-  priceLabel: string;
-  imageUrl: string | null;
+  suburbName: string | null;
 };
 
 /** The person selling, as the app's seller card shows them. */

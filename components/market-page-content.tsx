@@ -12,9 +12,11 @@ export function MarketPageContent({ initialItems }: { initialItems?: MarketProdu
   const area = useCityArea();
 
   return (
-    <section className={`${SHELL_X} flex min-h-0 flex-1 flex-col bg-surface-base`}>
+    <section
+      className={`${SHELL_X} flex min-h-0 flex-1 flex-col browse-feed bg-surface-raised pt-10 mobile:pt-6`}
+    >
       <div className={`${INNER_MAX} flex min-h-0 flex-1 flex-col`}>
-        <CityAreaPicker area={area} />
+        <CityAreaPicker area={area} kind="market" />
         <MarketFeed
           suburbId={area.selected.id}
           suburbName={area.selected.name}

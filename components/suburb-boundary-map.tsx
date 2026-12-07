@@ -47,6 +47,9 @@ type SuburbBoundaryMapProps = {
   marker?: [number, number] | null;
   /** Full pan/zoom (modal). Default is a static framed preview (banner). */
   interactive?: boolean;
+  showZoomControl?: boolean;
+  onPickPoint?: (lat: number, lng: number) => void;
+  zoomLabels?: { zoomIn: string; zoomOut: string };
   /**
    * "app" draws the listing screen's map as the app does: its own pin and no suburb
    * outline when there is a meet-up point, otherwise only a dashed outline, no fill.
@@ -61,10 +64,17 @@ export function SuburbBoundaryMap({
   center,
   marker,
   interactive = false,
+  showZoomControl = true,
+  onPickPoint,
+  zoomLabels,
   variant,
   className,
   title,
 }: SuburbBoundaryMapProps) {
+  const pickRef = useRef(onPickPoint);
+  useEffect(() => {
+    pickRef.current = onPickPoint;
+  }, [onPickPoint]);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<Leaflet.Map | null>(null);
   const boundaryRef = useRef<Leaflet.GeoJSON | null>(null);
@@ -92,7 +102,7 @@ export function SuburbBoundaryMap({
         mapRef.current = L.map(containerRef.current, {
           center: initialCenter,
           zoom: initialZoom,
-          zoomControl: interactive,
+          zoomControl: false,
           dragging: interactive,
           scrollWheelZoom: interactive,
           doubleClickZoom: interactive,
@@ -100,12 +110,38 @@ export function SuburbBoundaryMap({
           boxZoom: interactive,
           keyboard: interactive,
         });
+        mapRef.current.on("click", (event: Leaflet.LeafletMouseEvent) =>
+          pickRef.current?.(event.latlng.lat, event.latlng.lng),
+        );
         L.tileLayer(TILE_URL, {
           attribution: TILE_ATTRIBUTION,
           maxZoom: TILE_MAX_ZOOM,
         }).addTo(mapRef.current);
       }
       const map = mapRef.current;
+      // The feed moves this same map between the banner and the full-size dialog.
+      const handlers = [
+        map.dragging,
+        map.scrollWheelZoom,
+        map.doubleClickZoom,
+        map.touchZoom,
+        map.boxZoom,
+        map.keyboard,
+      ];
+      for (const handler of handlers) {
+        if (interactive) handler.enable();
+        else handler.disable();
+      }
+      if (interactive && showZoomControl) {
+        map.zoomControl ??= L.control.zoom(
+          zoomLabels ? { zoomInTitle: zoomLabels.zoomIn, zoomOutTitle: zoomLabels.zoomOut } : {},
+        );
+        if (!map.zoomControl.getContainer()?.isConnected) map.zoomControl.addTo(map);
+      } else {
+        map.zoomControl?.remove();
+      }
+      map.invalidateSize({ pan: false });
+
       // Fixed zoom (not getZoom()) so a suburb whose boundary is slow/missing isn't
       // framed at the previous suburb's fitted zoom; fitBounds overrides when it loads.
       map.setView(initialCenter, initialZoom);
@@ -190,7 +226,7 @@ export function SuburbBoundaryMap({
     // `center` is intentionally omitted: it only seeds initial framing, and the
     // boundary's fitBounds overrides it — re-running on centroid changes for the
     // same suburb would refetch the same boundary needlessly.
-  }, [suburbId, interactive, markerLat, markerLng, variant]);
+  }, [suburbId, interactive, showZoomControl, zoomLabels, markerLat, markerLng, variant]);
 
   // Tear the map down only on real unmount (survives suburb changes above).
   useEffect(() => {

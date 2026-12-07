@@ -50,7 +50,9 @@ export type SiteCopy = {
   marketAreaPickerAria: string;
   marketAreaCloseAria: string;
   marketPostNoImageAria: string;
+  homePriceFree: string;
   marketBadgeNew: string;
+  marketBadgeToday: string;
   marketKmShort: string;
   marketDemoSeller: string;
   marketFeedListAria: string;
@@ -149,6 +151,7 @@ export type SiteCopy = {
   contactSuccess: string;
   contactErrorRequired: string;
   contactErrorFallback: string;
+  faqNav: string;
   faqTitle: string;
   faqIntro: string;
   faqDisclaimerTitle: string;
@@ -346,7 +349,9 @@ export const COPY: Record<Locale, SiteCopy> = {
     marketAreaPickerAria: "Change area",
     marketAreaCloseAria: "Close",
     marketPostNoImageAria: "No photo yet",
+    homePriceFree: "FREE",
     marketBadgeNew: "Just listed",
+    marketBadgeToday: "Today",
     marketKmShort: "km",
     marketDemoSeller: "Seller",
     marketFeedListAria: "Listings in this area",
@@ -461,6 +466,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     contactSuccess: "Sent successfully. We will get back to you soon.",
     contactErrorRequired: "Please fill in both Title and Main.",
     contactErrorFallback: "Unable to send right now. Please try again.",
+    faqNav: "FAQ",
     faqTitle: "PopOut FAQ",
     faqIntro:
       "These eight FAQs explain how PopOut supports faster posting, multilingual communication, safer transactions, and graduation season selling in Melbourne.",
@@ -697,7 +703,9 @@ export const COPY: Record<Locale, SiteCopy> = {
     marketAreaPickerAria: "更改区域",
     marketAreaCloseAria: "关闭",
     marketPostNoImageAria: "暂无照片",
+    homePriceFree: "免费",
     marketBadgeNew: "刚发布",
+    marketBadgeToday: "今天",
     marketKmShort: "公里",
     marketDemoSeller: "卖家",
     marketFeedListAria: "本区域商品列表",
@@ -805,6 +813,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     contactSuccess: "已发送成功，我们会尽快回复你。",
     contactErrorRequired: "请先填写 Title 和 Main。",
     contactErrorFallback: "发送失败，请稍后重试。",
+    faqNav: "FAQ",
     faqTitle: "PopOut 常见问题",
     faqIntro:
       "这里整理了用户最常问的 8 个问题，帮助你快速理解 PopOut 在发帖效率、多语言沟通、交易安全与毕业季出货上的核心能力。",
@@ -1037,7 +1046,9 @@ export const COPY: Record<Locale, SiteCopy> = {
     marketAreaPickerAria: "變更區域",
     marketAreaCloseAria: "關閉",
     marketPostNoImageAria: "暫無照片",
+    homePriceFree: "免費",
     marketBadgeNew: "剛刊登",
+    marketBadgeToday: "今天",
     marketKmShort: "公里",
     marketDemoSeller: "賣家",
     marketFeedListAria: "本區商品列表",
@@ -1144,6 +1155,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     contactSuccess: "已成功送出，我們會盡快回覆你。",
     contactErrorRequired: "請先填寫 Title 與 Main。",
     contactErrorFallback: "送出失敗，請稍後再試。",
+    faqNav: "FAQ",
     faqTitle: "PopOut 常見問題",
     faqIntro:
       "這裡整理了 8 個最常見問題，幫助你快速理解 PopOut 在發文效率、多語言溝通、交易安全與畢業季出貨上的核心能力。",
@@ -1374,7 +1386,9 @@ export const COPY: Record<Locale, SiteCopy> = {
     marketAreaPickerAria: "지역 변경",
     marketAreaCloseAria: "닫기",
     marketPostNoImageAria: "사진 없음",
+    homePriceFree: "무료",
     marketBadgeNew: "방금 등록",
+    marketBadgeToday: "오늘",
     marketKmShort: "km",
     marketDemoSeller: "판매자",
     marketFeedListAria: "이 지역 상품 목록",
@@ -1487,6 +1501,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     contactSuccess: "전송되었습니다. 곧 답변드리겠습니다.",
     contactErrorRequired: "제목과 내용을 모두 입력해 주세요.",
     contactErrorFallback: "지금은 전송할 수 없습니다. 다시 시도해 주세요.",
+    faqNav: "FAQ",
     faqTitle: "PopOut 자주 묻는 질문",
     faqIntro:
       "이 여덟 가지 FAQ는 PopOut이 멜버른에서 더 빠른 게시, 다국어 소통, 더 안전한 거래, 졸업 시즌 판매를 어떻게 지원하는지 설명합니다.",
@@ -1721,7 +1736,9 @@ export const COPY: Record<Locale, SiteCopy> = {
     marketAreaPickerAria: "エリアを変更",
     marketAreaCloseAria: "閉じる",
     marketPostNoImageAria: "写真なし",
+    homePriceFree: "無料",
     marketBadgeNew: "新着",
+    marketBadgeToday: "今日",
     marketKmShort: "km",
     marketDemoSeller: "出品者",
     marketFeedListAria: "このエリアの商品一覧",
@@ -1837,6 +1854,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     contactSuccess: "送信が完了しました。追ってご連絡いたします。",
     contactErrorRequired: "タイトルと内容の両方を入力してください。",
     contactErrorFallback: "現在送信できません。もう一度お試しください。",
+    faqNav: "FAQ",
     faqTitle: "PopOut よくある質問",
     faqIntro:
       "この8つのFAQでは、PopOutがメルボルンでの素早い出品、多言語コミュニケーション、より安全な取引、卒業シーズンの販売をどのように支えるかを説明します。",
@@ -2084,7 +2102,9 @@ export const COPY: Record<Locale, SiteCopy> = {
     marketAreaPickerAria: "Đổi khu vực",
     marketAreaCloseAria: "Đóng",
     marketPostNoImageAria: "Chưa có ảnh",
+    homePriceFree: "MIỄN PHÍ",
     marketBadgeNew: "Mới đăng",
+    marketBadgeToday: "Hôm nay",
     marketKmShort: "km",
     marketDemoSeller: "Người bán",
     marketFeedListAria: "Danh sách trong khu vực",
@@ -2198,6 +2218,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     contactSuccess: "Đã gửi thành công. Chúng tôi sẽ phản hồi bạn sớm.",
     contactErrorRequired: "Vui lòng điền cả Tiêu đề và Nội dung.",
     contactErrorFallback: "Hiện không thể gửi. Vui lòng thử lại.",
+    faqNav: "FAQ",
     faqTitle: "Câu hỏi thường gặp về PopOut",
     faqIntro:
       "Tám câu hỏi thường gặp này giải thích cách PopOut hỗ trợ đăng tin nhanh hơn, giao tiếp đa ngôn ngữ, giao dịch an toàn hơn và bán đồ mùa tốt nghiệp tại Melbourne.",
@@ -2441,7 +2462,9 @@ export const COPY: Record<Locale, SiteCopy> = {
     marketAreaPickerAria: "Changer de zone",
     marketAreaCloseAria: "Fermer",
     marketPostNoImageAria: "Pas encore de photo",
+    homePriceFree: "GRATUIT",
     marketBadgeNew: "Nouveau",
+    marketBadgeToday: "Aujourd'hui",
     marketKmShort: "km",
     marketDemoSeller: "Vendeur",
     marketFeedListAria: "Annonces dans la zone",
@@ -2559,6 +2582,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     contactSuccess: "Envoyé avec succès. Nous vous répondrons bientôt.",
     contactErrorRequired: "Veuillez remplir le titre et le message.",
     contactErrorFallback: "Impossible d’envoyer pour le moment. Veuillez réessayer.",
+    faqNav: "FAQ",
     faqTitle: "FAQ PopOut",
     faqIntro:
       "Ces huit questions fréquentes expliquent comment PopOut facilite la publication rapide, la communication multilingue, des transactions plus sûres et les ventes de fin d’études à Melbourne.",
@@ -2805,7 +2829,9 @@ export const COPY: Record<Locale, SiteCopy> = {
     marketAreaPickerAria: "Cambiar zona",
     marketAreaCloseAria: "Cerrar",
     marketPostNoImageAria: "Sin foto por ahora",
+    homePriceFree: "GRATIS",
     marketBadgeNew: "Recién publicado",
+    marketBadgeToday: "Hoy",
     marketKmShort: "km",
     marketDemoSeller: "Vendedor",
     marketFeedListAria: "Anuncios en la zona",
@@ -2922,6 +2948,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     contactSuccess: "Enviado correctamente. Te responderemos pronto.",
     contactErrorRequired: "Completa el título y el mensaje.",
     contactErrorFallback: "No se pudo enviar ahora. Inténtalo de nuevo.",
+    faqNav: "FAQ",
     faqTitle: "Preguntas frecuentes de PopOut",
     faqIntro:
       "Estas ocho preguntas frecuentes explican cómo PopOut facilita publicar más rápido, la comunicación multilingüe, transacciones más seguras y las ventas de temporada de graduación en Melbourne.",

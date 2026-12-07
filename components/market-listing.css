@@ -360,44 +360,7 @@
 }
 
 .listing-more-row li {
-  flex: 0 0 120px;
-}
-
-.listing-more-row a {
-  display: grid;
-}
-
-.listing-more-photo {
-  position: relative;
-  width: 120px;
-  height: 120px;
-  overflow: hidden;
-  border-radius: 12px;
-  background: #f3f3f3;
-}
-
-.listing-more-photo img {
-  object-fit: cover;
-}
-
-.listing-more-title {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
-  min-height: 40px;
-  margin-top: 8px;
-  font-size: 16px;
-  line-height: 20px;
-  font-weight: 600;
-  overflow-wrap: anywhere;
-}
-
-.listing-more-price {
-  margin-top: 4px;
-  font-size: 16px;
-  line-height: 24px;
-  font-weight: 700;
+  flex: 0 0 160px;
 }
 
 /* ── Bottom bar: stays in view while the listing is on screen ────────────── */

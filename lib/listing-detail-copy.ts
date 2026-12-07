@@ -14,8 +14,6 @@ export type ListingDetailCopy = {
   reserved: string;
   /** app: post_status_sold */
   sold: string;
-  /** app: home_price_free */
-  free: string;
   /** app: post_created_just_now */
   justNow: string;
   /** app: post_created_minutes_ago */
@@ -71,7 +69,6 @@ export const listingDetailCopy: Record<Locale, ListingDetailCopy> = {
     available: "Available",
     reserved: "Reserved",
     sold: "Sold",
-    free: "FREE",
     justNow: "Just now",
     minutesAgo: "{minutes}m ago",
     hoursAgo: "{hours}h ago",
@@ -101,7 +98,6 @@ export const listingDetailCopy: Record<Locale, ListingDetailCopy> = {
     available: "可售",
     reserved: "已预留",
     sold: "已售出",
-    free: "免费",
     justNow: "刚刚",
     minutesAgo: "{minutes} 分钟前",
     hoursAgo: "{hours} 小时前",
@@ -131,7 +127,6 @@ export const listingDetailCopy: Record<Locale, ListingDetailCopy> = {
     available: "可售",
     reserved: "已預留",
     sold: "已售出",
-    free: "免費",
     justNow: "剛剛",
     minutesAgo: "{minutes} 分鐘前",
     hoursAgo: "{hours} 小時前",
@@ -161,7 +156,6 @@ export const listingDetailCopy: Record<Locale, ListingDetailCopy> = {
     available: "판매중",
     reserved: "예약중",
     sold: "판매 완료",
-    free: "무료",
     justNow: "방금 전",
     minutesAgo: "{minutes}분 전",
     hoursAgo: "{hours}시간 전",
@@ -191,7 +185,6 @@ export const listingDetailCopy: Record<Locale, ListingDetailCopy> = {
     available: "販売中",
     reserved: "予約済み",
     sold: "販売済み",
-    free: "無料",
     justNow: "たった今",
     minutesAgo: "{minutes}分前",
     hoursAgo: "{hours}時間前",
@@ -221,7 +214,6 @@ export const listingDetailCopy: Record<Locale, ListingDetailCopy> = {
     available: "Còn hàng",
     reserved: "Đã giữ",
     sold: "Đã bán",
-    free: "MIỄN PHÍ",
     justNow: "Vừa xong",
     minutesAgo: "{minutes} phút trước",
     hoursAgo: "{hours} giờ trước",
@@ -251,7 +243,6 @@ export const listingDetailCopy: Record<Locale, ListingDetailCopy> = {
     available: "Disponible",
     reserved: "Réservé",
     sold: "Vendu",
-    free: "GRATUIT",
     justNow: "À l’instant",
     minutesAgo: "Il y a {minutes} min",
     hoursAgo: "Il y a {hours} h",
@@ -281,7 +272,6 @@ export const listingDetailCopy: Record<Locale, ListingDetailCopy> = {
     available: "Disponible",
     reserved: "Reservado",
     sold: "Vendido",
-    free: "GRATIS",
     justNow: "Ahora mismo",
     minutesAgo: "Hace {minutes} min",
     hoursAgo: "Hace {hours} h",

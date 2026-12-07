@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import type { Locale } from "@/lib/site-i18n";
+import { COPY, type Locale } from "@/lib/site-i18n";
+import { CITY_HEADING_TEMPLATE, CITY_NAMES } from "@/lib/market-cities";
 import { localizedAlternates, siteUrl, OG_IMAGE } from "@/lib/seo";
 import { toLocalePath } from "@/lib/site-locale-routing";
 
@@ -115,6 +116,17 @@ const SEO_COPY: Record<string, Partial<Record<Locale, SeoEntry>>> = {
     },
   },
   "/market": {
+    ...Object.fromEntries(
+      (["zh-Hant", "ja", "vi", "fr", "es"] as const).map((locale) => [
+        locale,
+        {
+          title:
+            CITY_HEADING_TEMPLATE[locale].replace("{city}", CITY_NAMES[locale].melbourne) +
+            " | PopOut Market",
+          description: COPY[locale].homeMarketSubtitle,
+        },
+      ]),
+    ),
     en: {
       title: "Melbourne, Australia Second-Hand Market | PopOut Market",
       description:
@@ -158,10 +170,6 @@ const SEO_COPY: Record<string, Partial<Record<Locale, SeoEntry>>> = {
       ],
     },
   },
-  // The rent listings page. Its heading is the title before "|", split at the
-  // city's name for the city switch (market-city-heading.tsx), and the intro is
-  // the description with the chosen city in Melbourne's place: keep "Melbourne"
-  // (in the locale's spelling) in both. Claims stay to what every card shows.
   "/housing": {
     en: {
       title: "Room Share & Rentals in Melbourne, Australia | PopOut Market",

@@ -117,7 +117,7 @@ export function MarketPostPageContent() {
         sellerFallback: t.marketDemoSeller,
         kmSuffix: t.marketKmShort,
         // The app's own word for a free listing.
-        freeLabel: listingCopy.free,
+        freeLabel: t.homePriceFree,
       });
       if (err) {
         console.error("[PopOut Market] Post detail failed:", err);
@@ -134,7 +134,7 @@ export function MarketPostPageContent() {
     } finally {
       setLoading(false);
     }
-  }, [configured, locale, safePostId, t, listingCopy.free]);
+  }, [configured, locale, safePostId, t]);
 
   useEffect(() => {
     void load();

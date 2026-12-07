@@ -1,3 +1,5 @@
+import type { MarketCity } from "./market-cities";
+
 /**
  * Suburb keys that are misspelled in the frozen `MARKET_SUBURBS` list.
  *
@@ -19,6 +21,13 @@ const SUBURB_DISPLAY_OVERRIDES: Record<string, string> = {
 /** The correctly-spelled, human-facing name of a market suburb, with no city suffix. */
 export function suburbDisplayName(area: string): string {
   return SUBURB_DISPLAY_OVERRIDES[area] ?? area;
+}
+
+/** Use the same locality name in the picker, feed heading and map. */
+export function feedSuburbName(city: MarketCity, suburb: { id: number; name: string }): string {
+  return suburb.id === city.defaultSuburb.id
+    ? city.defaultSuburb.name
+    : suburbDisplayName(suburb.name);
 }
 
 /**

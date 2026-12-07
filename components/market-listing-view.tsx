@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import { MarketProductCard } from "./market-product-card";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { HomeTrustChip } from "@/components/home-trust-chip";
@@ -363,13 +363,12 @@ export function MarketListingView({
                 <ul className="listing-more-row">
                   {detail.otherItems.map((item) => (
                     <li key={item.id}>
-                      <Link href={listingHref(item.id)}>
-                        <span className="listing-more-photo">
-                          {item.imageUrl && <Image src={item.imageUrl} alt="" fill sizes="120px" />}
-                        </span>
-                        <span className="listing-more-title">{item.title}</span>
-                        <b className="listing-more-price">{item.priceLabel}</b>
-                      </Link>
+                      <MarketProductCard
+                        product={item}
+                        regionLabel={item.suburbName}
+                        href={listingHref(item.id)}
+                        sizes="160px"
+                      />
                     </li>
                   ))}
                 </ul>

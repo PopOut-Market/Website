@@ -1,7 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { formatMarketDistanceKm } from "@/lib/market-distance";
 import type { MarketProduct } from "@/lib/market-product";
-import type { Locale } from "@/lib/site-i18n";
+import { COPY, type Locale } from "@/lib/site-i18n";
 import { getPostImageUrl } from "@/lib/supabase/post-image-url";
 
 const NUMBER_LOCALE: Record<Locale, string> = {
@@ -15,16 +15,12 @@ const NUMBER_LOCALE: Record<Locale, string> = {
   es: "es-ES",
 };
 
-/**
- * Prices are always AUD on this marketplace (the backend dropped the currency column).
- *
- * `freeLabel` carries the reader's own word for a $0 listing. It is optional and
- * falls back to "FREE" so a caller that has no copy to hand still renders
- * something sane — but every caller in the app passes it, because the server
- * render (see server-feed.ts formatPriceLabel) already localises this and a
- * client refetch that did not would flip the label back to English.
- */
-function formatMoney(locale: Locale, cents: number, freeLabel = "FREE"): string {
+/** Marketplace prices are always AUD. */
+function formatMoney(
+  locale: Locale,
+  cents: number,
+  freeLabel = COPY[locale].homePriceFree,
+): string {
   if (!cents || cents <= 0) {
     return freeLabel;
   }
@@ -60,6 +56,7 @@ type HomeFeedRow = {
   id: number | string;
   seller_id?: string | null;
   price_cents: number;
+  status?: string | null;
   photo_count?: number | null;
   created_at?: string | null;
   updated_at?: string | null;
@@ -123,6 +120,9 @@ function toMarketProduct(
     distanceLabel: formatMarketDistanceKm(null, options.kmSuffix),
     sellerLabel: seller && seller.length > 0 ? seller : options.sellerFallback,
     isNew: isRecent(raw.created_at),
+    priceCents: raw.price_cents,
+    createdAt: raw.created_at ?? null,
+    status: raw.status ?? null,
     suburbLabel: raw.suburb_name?.trim() || null,
     imageUrl: getPostImageUrl(raw.thumbnail_path, raw.updated_at),
     meetupPoint: meetupPointFrom(raw.post_lat, raw.post_lng, raw.has_meetup_location),
@@ -141,7 +141,7 @@ export async function fetchMarketListings(
     locale: Locale;
     sellerFallback: string;
     kmSuffix: string;
-    /** The reader's word for a $0 listing, e.g. the Giveaway filter label. */
+    /** Localized listing price at zero. */
     freeLabel?: string;
     /** Rows already fetched (page offset). */
     offset: number;
@@ -154,6 +154,7 @@ export async function fetchMarketListings(
      * suburb outside Melbourne with Melbourne listings. Sent as the app does.
      */
     stateCode?: string;
+    categoryTopId?: number;
   },
 ): Promise<{
   products: MarketProduct[];
@@ -174,7 +175,9 @@ export async function fetchMarketListings(
       p_filter: HOME_FEED_FILTER,
       p_offset: Math.max(0, options.offset),
       p_limit: limit,
-      p_jitter_seed: options.jitterSeed,
+      ...(options.categoryTopId
+        ? { p_category_v2_top_id: options.categoryTopId }
+        : { p_jitter_seed: options.jitterSeed }),
       // app-v2 feedStateScope.ts: the state on every page, and on pages after the
       // first also as the continuation state.
       ...(options.stateCode ? { p_state_code: options.stateCode } : {}),
@@ -187,7 +190,14 @@ export async function fetchMarketListings(
       return { products: [], hasLocalListing: null, errorMessage: error.message };
     }
 
-    const rows = (Array.isArray(data) ? data : []).filter(isHomeFeedRow);
+    const feedRows = (Array.isArray(data) ? data : []).filter(isHomeFeedRow);
+    const rows = options.categoryTopId
+      ? feedRows.filter(
+          (row) =>
+            row.title?.trim() &&
+            (!row.status || row.status === "available" || row.status === "reserved"),
+        )
+      : feedRows;
     // The RPC broadcasts has_local_listing onto every row; read it off the first.
     const hasLocalListing =
       typeof rows[0]?.has_local_listing === "boolean" ? rows[0]!.has_local_listing : null;

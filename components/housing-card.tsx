@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import Image from "next/image";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { ListingIcon, type ListingIconName } from "@/components/listing-icons";
 import type { HousingCardCopy } from "@/lib/housing-card-copy";
 import { housingCoverUrl, type HousingFeedItem, type HousingRoom } from "@/lib/housing-feed";
@@ -9,13 +10,6 @@ import { fixedRents, rentList } from "@/lib/housing-rent";
 import { MARKET_CITIES } from "@/lib/market-cities";
 import type { Locale } from "@/lib/site-i18n";
 import "./housing-card.css";
-
-/**
- * A rent listing card, after the app's (app-v2 HousingCard, HousingCardMeta,
- * shared/utils/housingCardPresentation.ts): the cover with its move-in badge, the
- * weekly rent, then one line of facts. Left out on purpose: the floor-plan tile the
- * app draws in the corner, which needs its whole plan renderer.
- */
 
 const NUMBER_LOCALE: Record<Locale, string> = {
   en: "en-AU",
@@ -39,6 +33,7 @@ function dollars(cents: number): string {
 
 /** Rooms still on offer. */
 function remaining(item: HousingFeedItem): HousingRoom[] {
+  if (item.taken) return item.rooms;
   return item.rooms.filter((room) => room && !room.taken);
 }
 
@@ -104,7 +99,7 @@ function postedAgo(iso: string | null, copy: HousingCardCopy): string | null {
 
 /** A share's rooms: all private, all shared, or both. */
 function roomType(item: HousingFeedItem, copy: HousingCardCopy): string | null {
-  const kinds = new Set(remaining(item).map((room) => room.sharing));
+  const kinds = new Set(item.rooms.map((room) => room.sharing));
   if (kinds.has("private") && kinds.has("shared")) return copy.mixedRooms;
   if (kinds.has("shared")) return copy.titleSharedRoom;
   if (kinds.has("private")) return copy.titlePrivateRoom;
@@ -117,12 +112,79 @@ function suburbLabel(item: HousingFeedItem): string | null {
   return centre ? centre.defaultSuburb.name : item.suburbName;
 }
 
-function Count({ icon, children }: { icon: ListingIconName; children: string }) {
+function Count({ icon, label, value }: { icon: ListingIconName; label: string; value: string }) {
   return (
     <span className="rent-count">
       <ListingIcon name={icon} size={16} />
-      {children}
+      <span className="sr-only">{label} </span>
+      {value}
     </span>
+  );
+}
+
+function HousingMeta({
+  prefix,
+  suburb,
+  time,
+}: {
+  prefix: ReactNode;
+  suburb: string | null;
+  time: string | null;
+}) {
+  const row = useRef<HTMLDivElement>(null);
+  const measure = useRef<HTMLSpanElement>(null);
+  const [showTime, setShowTime] = useState(false);
+  useLayoutEffect(() => {
+    const line = row.current,
+      full = measure.current;
+    if (!line || !full) return;
+    let active = true;
+    const update = () => {
+      if (active)
+        setShowTime(full.getBoundingClientRect().width <= line.getBoundingClientRect().width);
+    };
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(line);
+    observer.observe(full);
+    void document.fonts.ready.then(update);
+    document.fonts.addEventListener("loadingdone", update);
+    return () => {
+      active = false;
+      observer.disconnect();
+      document.fonts.removeEventListener("loadingdone", update);
+    };
+  }, []);
+  const leading = prefix && <span className="rent-prefix">{prefix}</span>;
+  const separator = (
+    <span className="rent-divider" aria-hidden="true">
+      {" "}
+      ·{" "}
+    </span>
+  );
+  const locality = suburb && (
+    <>
+      {leading && separator}
+      <span className="rent-suburb">{suburb}</span>
+    </>
+  );
+  const elapsed = time && (
+    <>
+      {(leading || suburb) && separator}
+      <span className="rent-ago">{time}</span>
+    </>
+  );
+  return (
+    <div className="rent-meta" ref={row}>
+      {leading}
+      {locality}
+      {showTime && elapsed}
+      <span className="rent-measure" ref={measure} aria-hidden="true">
+        {leading}
+        {locality}
+        {elapsed}
+      </span>
+    </div>
   );
 }
 
@@ -139,67 +201,109 @@ export function HousingCard({
   locale: Locale;
   timeZone: string;
 }) {
-  const [photoFailed, setPhotoFailed] = useState(false);
+  const [failed, setFailed] = useState<string | null>(null);
   const price = housingPrice(item);
   const share = item.kind === "rooms";
-  const bills =
-    share && remaining(item).length > 0 && remaining(item).every((room) => room.bills_included);
-  const ago = postedAgo(item.createdAt, copy);
-  const suburb = suburbLabel(item);
-  const hasPhoto = item.photoCount > 0 && !photoFailed;
-  const badge = moveIn(item, copy, locale, timeZone);
-
-  return (
-    <Link href={href} className="rent-card">
-      <div className={hasPhoto ? "rent-photo" : "rent-photo empty"}>
-        {hasPhoto ? (
-          // The share route signs the private cover and redirects to it.
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={housingCoverUrl(item.id)}
-            alt=""
-            loading="lazy"
-            onError={() => setPhotoFailed(true)}
-          />
-        ) : (
-          <span className="rent-no-photo">{copy.noPhotos}</span>
-        )}
-        <span className="rent-badge">
-          <ListingIcon name="CalendarBlank" size={16} />
-          {badge}
+  const bills = share && item.rooms.length > 0 && item.rooms.every((room) => room.bills_included);
+  const hasPhoto = item.photoCount > 0 && failed !== item.id;
+  const badge = item.taken ? copy.taken : moveIn(item, copy, locale, timeZone);
+  const plan = item.plan;
+  const planLabel =
+    plan &&
+    (share
+      ? copy.sharePlan
+          .replace("{offered}", String(plan.offeredRooms))
+          .replace("{total}", String(plan.totalRooms))
+      : copy.housePlan);
+  const counts = [
+    { icon: "Bed", label: copy.bedCount, count: item.bedrooms, zero: copy.studio },
+    { icon: "Bathtub", label: copy.bathCount, count: item.bathrooms },
+    { icon: "Car", label: copy.carCount, count: item.carparks || null },
+  ] as const;
+  const prefix = share
+    ? roomType(item, copy)
+    : counts.some((c) => c.count !== null) && (
+        <span className="rent-counts">
+          {counts.map(
+            (c) =>
+              c.count !== null && (
+                <Count
+                  key={c.icon}
+                  icon={c.icon}
+                  label={c.label}
+                  value={c.count === 0 && "zero" in c ? c.zero : String(c.count)}
+                />
+              ),
+          )}
         </span>
+      );
+  return (
+    <Link href={href} className="rent-card" data-taken={item.taken || undefined}>
+      <div className="rent-media">
+        <div className={hasPhoto ? "rent-photo" : "rent-photo empty"}>
+          {hasPhoto ? (
+            // The share route signs the private cover and redirects to it.
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              className="rent-cover"
+              src={housingCoverUrl(item.id)}
+              alt=""
+              loading="lazy"
+              onError={() => setFailed(item.id)}
+            />
+          ) : (
+            <>
+              <Image
+                className="rent-illustration"
+                src="/images/illustrations/housing-no-photos-grey-v2.webp"
+                width={128}
+                height={128}
+                alt=""
+              />
+              <span className="rent-no-photo">{copy.noPhotos}</span>
+            </>
+          )}
+          <span className="rent-badge">
+            {!item.taken && <ListingIcon name="CalendarBlank" size={16} />}
+            {badge}
+          </span>
+        </div>
+        {plan && (
+          <svg className="rent-plan" viewBox="0 0 76 76" aria-hidden="true">
+            {plan.blocks.map((b, index) => (
+              <rect
+                key={index}
+                x={b.x}
+                y={b.y}
+                width={b.width}
+                height={b.height}
+                rx={3}
+                fill={b.offered ? "#FFA333" : "#E6E6E6"}
+              />
+            ))}
+          </svg>
+        )}
       </div>
-      <div className="rent-body">
+      <div className={plan ? "rent-body with-plan" : "rent-body"}>
         {price && (
-          <p className="rent-price">
-            <b>{price.single ?? price.couple}</b>
-            <span className={share ? "rent-week muted" : "rent-week"}> {copy.perWeek}</span>
+          <p className={share ? "rent-price share" : "rent-price"}>
+            <b>{price.single ?? price.couple}</b> {copy.perWeek}
             {price.couple && (
-              <span className="rent-week muted">
-                {" · "}
-                {price.single ? `${copy.couple} ${price.couple}` : copy.couple}
+              <span>
+                {" "}
+                · {copy.couple}
+                {price.single && ` ${price.couple}`}
               </span>
             )}
           </p>
         )}
         {bills && <p className="rent-bills">{copy.billsIncluded}</p>}
-        <p className="rent-meta">
-          {share ? (
-            roomType(item, copy) && <span className="rent-type">{roomType(item, copy)}</span>
-          ) : (
-            <span className="rent-counts">
-              <Count icon="Bed">
-                {item.bedrooms === 0 ? copy.studio : String(item.bedrooms ?? "–")}
-              </Count>
-              <Count icon="Bathtub">{String(item.bathrooms ?? "–")}</Count>
-              <Count icon="Car">
-                {item.carparks === 0 ? copy.summaryNoCar : String(item.carparks ?? "–")}
-              </Count>
-            </span>
-          )}
-          {suburb && <span className="rent-suburb">{suburb}</span>}
-          {ago && <span className="rent-ago">{ago}</span>}
-        </p>
+        <HousingMeta
+          prefix={prefix}
+          suburb={suburbLabel(item)}
+          time={postedAgo(item.createdAt, copy)}
+        />
+        {planLabel && <span className="sr-only">{planLabel}</span>}
       </div>
     </Link>
   );

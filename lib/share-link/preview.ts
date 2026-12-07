@@ -1,3 +1,4 @@
+import { COPY } from "@/lib/site-i18n";
 import {
   getSharePreviewSupabaseClient,
   isSharePreviewSupabaseConfigured,
@@ -289,15 +290,12 @@ export async function fetchSharePreview(token: string): Promise<SharePreview | n
 }
 
 /**
- * `$50` for whole dollars, `$12.50` otherwise, `Free` at zero. Always AUD.
+ * `$50` for whole dollars, `$12.50` otherwise, the English listing label at zero. Always AUD.
  *
- * Note this is intentionally NOT the site's `formatMoney()` helper: that one is
- * locale-aware and renders `FREE` in caps with no cents. The share card is a
- * fixed en-AU string embedded in an Open Graph tag — one canonical rendering
- * regardless of who opens the link.
+ * The public share card uses en-AU for its Open Graph tags and HTML.
  */
 export function formatSharePrice(cents: number): string {
-  if (!Number.isFinite(cents) || cents <= 0) return "Free";
+  if (!Number.isFinite(cents) || cents <= 0) return COPY.en.homePriceFree;
   const wholeDollars = cents % 100 === 0;
   const fractionDigits = wholeDollars ? 0 : 2;
   try {

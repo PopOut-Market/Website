@@ -2,93 +2,79 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import type { MarketProduct } from "@/lib/market-product";
+import { useEffect, useState } from "react";
+import { useSiteShell } from "./site-chrome-context";
+import { listingDetailCopy } from "@/lib/listing-detail-copy";
+import { formatAppPrice, type MarketCardProduct } from "@/lib/market-product";
+import "./market-product-card.css";
 
-type MarketProductCardCopy = {
-  postNoImageAria: string;
-  badgeNew: string;
-};
+const HOUR = 3_600_000;
 
-type MarketProductCardProps = {
-  /**
-   * Marks the card's link `rel="nofollow"`. Listing pages are `noindex, follow`
-   * and turn over in weeks, so a grid of them should not spend crawl budget.
-   */
-  nofollow?: boolean;
-  /**
-   * Heading level for the title. A grid of cards is not a page of sections: on
-   * /market the area picker is the `<h2>`, so cards must sit below it. Only a
-   * card that IS the page's subject should be a `<h2>`.
-   */
-  titleAs?: "h2" | "h3" | "p";
-  product: MarketProduct;
-  regionLabel: string;
-  copy: MarketProductCardCopy;
-  /** When set, the whole card links to the listing detail page. */
-  href?: string;
-};
-
-const CARD_CLASS =
-  "flex min-w-0 flex-col overflow-hidden rounded-2xl border border-black/5 bg-white shadow-card transition-[border-color,transform] duration-150 hover:border-black/25 hover:-translate-y-px motion-reduce:transform-none";
+function FreshnessBadge({ createdAt }: { createdAt: string | null }) {
+  const { t } = useSiteShell();
+  const [label, setLabel] = useState<"marketBadgeNew" | "marketBadgeToday" | null>(null);
+  useEffect(() => {
+    const created = Date.parse(createdAt ?? "");
+    let timer: ReturnType<typeof setTimeout>;
+    function update() {
+      const age = Date.now() - created;
+      const cutoff = age < 6 * HOUR ? 6 * HOUR : 24 * HOUR;
+      if (!Number.isFinite(age) || age >= cutoff) {
+        setLabel(null);
+        return;
+      }
+      setLabel(cutoff === 6 * HOUR ? "marketBadgeNew" : "marketBadgeToday");
+      timer = setTimeout(update, Math.min(cutoff - age, 24 * HOUR));
+    }
+    update();
+    return () => clearTimeout(timer);
+  }, [createdAt]);
+  return label && <span className="market-card-badge">{t[label]}</span>;
+}
 
 export function MarketProductCard({
   product,
   regionLabel,
-  copy,
   href,
   nofollow,
-  titleAs: TitleTag = "h2",
-}: MarketProductCardProps) {
-  const inner = (
-    <>
-      <div
-        className="relative aspect-square w-full bg-surface-raised"
-        aria-label={product.imageUrl ? undefined : copy.postNoImageAria}
-      >
-        {product.imageUrl ? (
-          <Image
-            src={product.imageUrl}
-            alt={product.title}
-            fill
-            className="object-cover"
-            sizes="(max-width: 640px) 45vw, 240px"
-          />
+  titleAs: Title = "h3",
+  sizes = "(max-width: 640px) 48vw, 240px",
+}: {
+  product: MarketCardProduct;
+  regionLabel?: string | null;
+  href: string;
+  nofollow?: boolean;
+  titleAs?: "h2" | "h3" | "p";
+  sizes?: string;
+}) {
+  const { locale, t } = useSiteShell();
+  const copy = listingDetailCopy[locale];
+  const [failed, setFailed] = useState<string | null>(null);
+  const photo = product.imageUrl && product.imageUrl !== failed ? product.imageUrl : null;
+  return (
+    <Link href={href} rel={nofollow ? "nofollow" : undefined} className="market-product-card">
+      <div className="market-card-photo">
+        {photo ? (
+          <Image src={photo} alt="" fill sizes={sizes} onError={() => setFailed(photo)} />
         ) : (
-          <div className="absolute inset-0 flex items-center justify-center text-xs font-medium text-black/30">
-            —
-          </div>
+          <span className="sr-only">{t.marketPostNoImageAria}</span>
         )}
-        {product.isNew ? (
-          <div className="absolute left-2 top-2 z-[1] max-w-[calc(100%-1rem)] truncate rounded-full bg-brand-500 px-2 py-0.5 text-[10px] font-bold text-white">
-            {copy.badgeNew}
-          </div>
-        ) : null}
+        {product.status === "reserved" ? (
+          <span className="market-card-badge">{copy.reserved}</span>
+        ) : (
+          product.status !== "sold" && (
+            <FreshnessBadge key={product.createdAt} createdAt={product.createdAt} />
+          )
+        )}
       </div>
-      <div className="flex flex-1 flex-col gap-1 p-3">
-        <TitleTag className="line-clamp-2 min-h-[2.5rem] text-left text-[0.95rem] font-semibold leading-snug text-black sm:text-base">
-          {product.title}
-        </TitleTag>
-        <div className="mt-auto flex items-baseline justify-between gap-2">
-          <span className="truncate text-lg font-bold tabular-nums text-black">
-            {product.priceLabel}
-          </span>
-          <span className="shrink-0 truncate text-xs text-black/40">{regionLabel}</span>
+      <div className="market-card-body">
+        <Title className="market-card-title">{product.title}</Title>
+        <div className="market-card-row">
+          <strong>{formatAppPrice(product.priceCents, t.homePriceFree)}</strong>
+          {regionLabel && <span>{regionLabel}</span>}
         </div>
       </div>
-    </>
+      {product.status === "sold" && <span className="market-card-sold">{copy.sold}</span>}
+    </Link>
   );
-
-  if (href) {
-    return (
-      <Link
-        href={href}
-        rel={nofollow ? "nofollow" : undefined}
-        className={`${CARD_CLASS} block text-inherit no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700`}
-      >
-        {inner}
-      </Link>
-    );
-  }
-
-  return <article className={CARD_CLASS}>{inner}</article>;
 }

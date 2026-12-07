@@ -1,3 +1,4 @@
+import { formatAppPrice } from "@/lib/market-product";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { formatMarketDistanceKm } from "@/lib/market-distance";
 import {
@@ -6,7 +7,7 @@ import {
   type SellerOtherItem,
 } from "@/lib/market-post-detail";
 import { marketSuburbFromDbId } from "@/lib/market-suburb-ids";
-import type { Locale } from "@/lib/site-i18n";
+import { COPY, type Locale } from "@/lib/site-i18n";
 import { getPostImageUrl } from "@/lib/supabase/post-image-url";
 
 const NUMBER_LOCALE: Record<Locale, string> = {
@@ -75,19 +76,6 @@ function isRecent(createdAt: string | null | undefined): boolean {
     return false;
   }
   return Date.now() - created < 3 * 24 * 60 * 60 * 1000;
-}
-
-/**
- * The app's price format (formatPrice.ts): `$1,234` for whole dollars, `$12.50`
- * otherwise, the reader's word for free at zero. Always AUD.
- */
-function formatAppPrice(cents: number, freeLabel: string): string {
-  if (!cents || cents <= 0) return freeLabel;
-  const whole = cents % 100 === 0;
-  return `$${(cents / 100).toLocaleString("en-AU", {
-    minimumFractionDigits: whole ? 0 : 2,
-    maximumFractionDigits: whole ? 0 : 2,
-  })}`;
 }
 
 function categoryText(raw: PostDetailRow): string | null {
@@ -172,8 +160,11 @@ function isPostDetailRow(v: unknown): v is PostDetailRow {
   return idOk && typeof o.price_cents === "number";
 }
 
-/** Row shape returned by `get_seller_other_posts` (5 columns). */
+/** Older seller rows omit the timestamp, status and suburb. */
 type OtherPostRow = {
+  created_at?: string | null;
+  status?: string | null;
+  suburb_name?: string | null;
   id: number | string;
   price_cents: number;
   thumbnail_path?: string | null;
@@ -250,7 +241,10 @@ function mapPostRowToDetail(
     original: originalWords(raw, options.locale),
     viewCount: null,
     title: (raw.title ?? "").toString(),
-    priceLabel: formatAppPrice(raw.price_cents, options.freeLabel ?? "FREE"),
+    priceLabel: formatAppPrice(
+      raw.price_cents,
+      options.freeLabel ?? COPY[options.locale].homePriceFree,
+    ),
     sellerLabel: seller && seller.length > 0 ? seller : options.sellerFallback,
     // The backend exposes only a default-avatar key (not a URL), so no image here.
     sellerAvatarUrl: null,
@@ -291,7 +285,7 @@ export async function fetchMarketPostDetail(
     locale: Locale;
     sellerFallback: string;
     kmSuffix: string;
-    /** The reader's word for a $0 listing, e.g. the Giveaway filter label. */
+    /** Localized listing price at zero. */
     freeLabel?: string;
   },
 ): Promise<{ detail: MarketPostDetail | null; errorMessage: string | null }> {
@@ -333,21 +327,43 @@ export async function fetchMarketPostDetail(
 
     const sellerId = row.seller_id?.toString().trim();
     if (sellerId) {
-      const { data: otherData } = await client.rpc("get_seller_other_posts", {
-        p_seller_id: sellerId,
-        p_exclude_post_id: postIdArg(postId),
-        p_locale: options.locale,
-        p_limit: MARKET_POST_DETAIL_OTHER_ITEMS_MAX,
-      });
-      const otherRows = Array.isArray(otherData) ? otherData : [];
-      detail.otherItems = otherRows.filter(isOtherPostRow).map(
-        (r): SellerOtherItem => ({
-          id: String(r.id),
-          title: (r.title ?? "").toString(),
-          priceLabel: formatAppPrice(r.price_cents, options.freeLabel ?? "FREE"),
-          imageUrl: getPostImageUrl(r.thumbnail_path, r.updated_at),
-        }),
-      );
+      const related = await client
+        .rpc("get_user_listings", {
+          p_user_id: sellerId,
+          p_status: "available",
+          p_locale: options.locale,
+          p_offset: 0,
+          p_limit: MARKET_POST_DETAIL_OTHER_ITEMS_MAX + 1,
+        })
+        .select("id,price_cents,title,thumbnail_path,updated_at,created_at,status,suburb_name");
+      const other = related.error
+        ? await client.rpc("get_seller_other_posts", {
+            p_seller_id: sellerId,
+            p_exclude_post_id: postIdArg(postId),
+            p_locale: options.locale,
+            p_limit: MARKET_POST_DETAIL_OTHER_ITEMS_MAX,
+          })
+        : related;
+      const rows: unknown[] = Array.isArray(other.data) ? other.data : [];
+      detail.otherItems = rows
+        .filter(isOtherPostRow)
+        .filter(
+          (item) =>
+            String(item.id) !== postId &&
+            (!item.status || item.status === "available" || item.status === "reserved"),
+        )
+        .slice(0, MARKET_POST_DETAIL_OTHER_ITEMS_MAX)
+        .map(
+          (r): SellerOtherItem => ({
+            id: String(r.id),
+            title: r.title ?? "",
+            priceCents: r.price_cents,
+            suburbName: r.suburb_name ?? null,
+            status: r.status ?? "available",
+            createdAt: r.created_at ?? null,
+            imageUrl: getPostImageUrl(r.thumbnail_path, r.updated_at),
+          }),
+        );
     }
 
     return { detail, errorMessage: null };

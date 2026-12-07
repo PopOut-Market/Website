@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant mobile (@media (width <= 600px));
+
 /*
  * PopOut "app-exact" theme tokens (Tailwind v4 `@theme`).
  * Anchor brand orange = #FF8C00. The `gray-*` ramp is a PURE grey (chroma 0)
@@ -234,7 +236,6 @@ dialog:focus {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  border-bottom: 1px solid var(--color-pop-hairline);
 }
 
 .pop-header-actions,
@@ -275,48 +276,21 @@ dialog:focus {
 
 .pop-site-nav a {
   display: inline-flex;
-  min-height: 44px;
-  padding-inline: 8px;
+  min-height: 36px;
+  padding-inline: 14px;
   align-items: center;
   justify-content: center;
-  border-radius: var(--radius-pop-small);
+  border-radius: 999px;
   white-space: nowrap;
 }
 
-.pop-site-nav a > span {
-  position: relative;
-  display: grid;
-  align-self: stretch;
-  align-items: center;
-  transition: transform 140ms ease-out;
-}
-
-.pop-site-nav a:active > span {
-  transform: translateY(1px);
-}
-
-.pop-site-nav a > span::after {
-  position: absolute;
-  inset: auto 0 5px;
-  height: 3px;
-  border-radius: 3px;
-  background: var(--color-pop-brand);
-  content: "";
-  opacity: 0;
-  transform: scaleX(0.35);
-  transition:
-    transform 180ms ease-out,
-    opacity 150ms ease-out;
-}
-
-.pop-site-nav a[aria-current],
-.pop-site-nav a:is(:hover, :focus-visible, :active) {
+.pop-site-nav a:hover {
   color: var(--color-pop-ink);
 }
 
-.pop-site-nav a[aria-current] > span::after {
-  opacity: 1;
-  transform: scaleX(1);
+.pop-site-nav a[aria-current] {
+  color: white;
+  background: black;
 }
 
 .pop-site-nav a:focus-visible {
@@ -368,6 +342,19 @@ dialog:focus {
   border-radius: var(--radius-pop-media);
 }
 
+/* Dim the entire filled CTA so its label and currentColor icons stay white. */
+@layer base {
+  :where(button, a):where(
+      .bg-brand-500,
+      .pop-download,
+      .listing-download,
+      .area-confirm button
+    ):is(:disabled, [aria-disabled="true"]),
+  :where(a[aria-disabled="true"]) > :where(.bg-brand-500) {
+    opacity: 0.5;
+  }
+}
+
 @media (width <= 820px) {
   :root {
     --pop-header-height: 96px;
@@ -394,8 +381,11 @@ dialog:focus {
 
   .pop-site-nav a {
     flex: 1 1 auto;
-    min-width: 44px;
-    padding-inline: 0;
+    min-width: 0;
+    min-height: 32px;
+    padding-inline: 12px;
+    white-space: normal;
+    text-align: center;
   }
 }
 

@@ -214,6 +214,7 @@ export function renderShareInAppBrowserHtml(
           padding:8px 16px;border-radius:16px;background:#ff8c00;color:white;
           font-weight:700;text-decoration:none}
       a.action:active {transform:scale(.97)}
+      a.action[aria-disabled="true"] {opacity:.5}
       p.guide {text-align:center;font-size:14px;color:#52504d}
       footer {margin-top:8px;text-align:center}
       footer a {display:inline-flex;align-items:center;justify-content:center;min-height:48px;color:inherit}

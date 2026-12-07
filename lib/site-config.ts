@@ -16,9 +16,10 @@ export const INNER_MAX = "mx-auto w-full max-w-5xl px-2 sm:px-4 md:px-6";
 /**
  * Floor matches the flat sticky header height (`h-16` = 4rem). Main content uses this as a floor so a
  * taller footer does not shrink the hero / page body — the page scrolls instead.
+ * Browse pages set their own footer gap even when only a few listings are available.
  */
 export const SITE_MAIN_SLOT_CLASS =
-  "flex w-full min-h-[calc(100dvh-4rem)] flex-grow basis-auto shrink-0 flex-col";
+  "flex w-full min-h-[calc(100dvh-4rem)] flex-grow basis-auto shrink-0 flex-col has-[>.browse-feed]:min-h-0 has-[>.browse-feed]:grow-0";
 
 /** Brand wordmark / accent text — flat brand orange-dark (#CC3200, passes WCAG AA on light; gradient killed). */
 export const POPOUT_BRAND_GRADIENT_TEXT_CLASS = "text-brand-700";
