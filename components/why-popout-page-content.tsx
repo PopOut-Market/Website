@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { Fragment } from "react";
-import { INNER_MAX, SHELL_X } from "@/lib/site-config";
 import type { Locale } from "@/lib/site-i18n";
 import { toLocalePath } from "@/lib/site-locale-routing";
 import type { WhyPopoutCopy } from "@/lib/why-popout-copy";
@@ -151,8 +150,8 @@ export function WhyPopoutPageContent({ copy: c, locale }: { copy: WhyPopoutCopy;
   const at = (hour: number, minute: number) =>
     clock.format(Date.UTC(2020, 0, 1, hour, minute)).replace(/\s+/g, " ");
   return (
-    <article className={`why-page ${SHELL_X} pt-10 mobile:pt-6`}>
-      <div className={`why-sections ${INNER_MAX}`}>
+    <article className="why-page pt-12 mobile:pt-6">
+      <div className="site-container why-sections">
         <section className="why-block why-scene">
           <div className="why-text">
             <h1>{c.introTitle}</h1>
