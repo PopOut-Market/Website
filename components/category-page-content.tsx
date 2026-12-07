@@ -2,6 +2,7 @@
 
 import { BackNavLink } from "@/components/back-nav-link";
 import { HomeListingStrip } from "@/components/home-listing-strip";
+import { SiteFacts } from "@/components/site-facts";
 import { useSiteShell } from "@/components/site-chrome-context";
 import { INNER_MAX, SECONDARY_PILL_CLASS, SHELL_X } from "@/lib/site-config";
 import { MARKET_CATEGORIES, CATEGORY_COPY, type MarketCategory } from "@/lib/market-categories";
@@ -51,6 +52,11 @@ export function CategoryPageContent({
         <div className="mt-8">
           <HomeListingStrip listings={listings} priceLabels={priceLabels} />
         </div>
+
+        <SiteFacts
+          locale={locale}
+          className="mt-8 max-w-3xl text-base leading-relaxed text-black/60"
+        />
 
         <div className="mt-8">
           <Link

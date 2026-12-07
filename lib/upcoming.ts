@@ -26,7 +26,10 @@ import type { Locale } from "@/lib/site-i18n";
 
 type UpcomingLocale = "en" | "zh-Hans" | "zh-Hant" | "ko";
 
-export type UpcomingId = "shop-offers" | "merchants" | "housing";
+// "housing" was deleted on 2026-12-03: Housing ships in the production app
+// (published listings in Melbourne and Sydney), so the site describes it as a
+// shipped feature instead (/housing, lib/jsonld.ts featureList).
+export type UpcomingId = "shop-offers" | "merchants";
 
 type Upcoming = {
   /** What shows the feature exists: a staging build, a spec, or the app's own words. */
@@ -70,21 +73,6 @@ export const UPCOMING: Record<UpcomingId, Upcoming> = {
       "zh-Hant":
         "截至{asOf}，墨爾本的店主還不能在 App 地圖上認領自己的店、自行更新店家資訊，我們正在測試這項功能，推出期間免費。",
       ko: "{asOf} 기준, 멜버른의 가게 주인은 아직 앱 지도에서 자기 가게를 등록하고 정보를 고칠 수 없으며, 출시 기간에는 무료로 쓸 수 있도록 이 기능을 시험하고 있습니다.",
-    },
-  },
-  housing: {
-    evidence:
-      "Production Discover shows Housing as an English “Coming soon!” page (app-v2 docs/features/discover-map-migration.md, 2026-09-23). Listings exist only in staging builds (docs/features/rental-room-plans.md on feat/rental-preview; docs/features/housing.md on origin/main). The full Housing page waits on its own branch until launch.",
-    owner: "Claude, approved by Eric 2026-10-24",
-    asOf: { year: 2026, month: 10 },
-    reviewBy: "2026-12-31",
-    copy: {
-      en: "As of {asOf}, the Housing section in the app still shows a “Coming soon!” page while we build a way to find a room or a whole place nearby and to list your own, and the details may change.",
-      "zh-Hans":
-        "截至{asOf}，App 里的「找房」还是「Coming soon!」页面，我们正在开发找附近单间或整套房子、自己发布房源的功能，细节可能会变。",
-      "zh-Hant":
-        "截至{asOf}，App 裡的「找房」還是「Coming soon!」頁面，我們正在開發找附近雅房或整層住家、自己刊登房源的功能，細節可能調整。",
-      ko: "{asOf} 기준, 앱의 '집 구하기'는 아직 'Coming soon!' 페이지이며, 근처의 방이나 집 전체를 찾고 직접 올리는 기능을 만들고 있고 세부 내용은 바뀔 수 있습니다.",
     },
   },
 };

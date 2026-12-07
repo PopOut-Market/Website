@@ -10,6 +10,7 @@ import { Card, CardHeading, Hero } from "@/components/market-listing-view";
 import { SuburbBoundaryMap } from "@/components/suburb-boundary-map";
 import { useSiteShell } from "@/components/site-chrome-context";
 import { housingDetailCopy, type HousingDetailCopy } from "@/lib/housing-detail-copy";
+import { fixedRents, rentList } from "@/lib/housing-rent";
 import { listingDetailCopy, type ListingDetailCopy } from "@/lib/listing-detail-copy";
 import type { Locale } from "@/lib/site-i18n";
 import type { PublicHousingDetail, PublicHousingRoom } from "@/lib/supabase/public-housing";
@@ -106,12 +107,6 @@ function dollars(cents: number): string {
     minimumFractionDigits: whole ? 0 : 2,
     maximumFractionDigits: whole ? 0 : 2,
   })}`;
-}
-
-function range(values: number[]): string {
-  const low = Math.min(...values);
-  const high = Math.max(...values);
-  return low === high ? dollars(low) : `${dollars(low)} – ${dollars(high)}`;
 }
 
 const key = (value: string) => value.trim().toLowerCase();
@@ -585,16 +580,22 @@ export function HousingDetailView({
   const share = detail.kind === "rooms";
   const allTaken = open.length === 0;
 
-  // One price line per basis (room, person), over the rooms still on offer.
+  // One price line per basis (room, person), over the rooms still on offer. Each
+  // rent is listed as its own fixed figure, never as a range (lib/housing-rent.ts);
+  // the room panels below carry each room's rent and its couple's rent.
   const bases = [...new Set(open.map((room) => (room.basis === "person" ? "person" : "room")))];
   const priceLines = bases
     .map((basis) => {
-      const rents = open
-        .filter((room) => (room.basis === "person" ? "person" : "room") === basis)
-        .map((room) => room.rentCents)
-        .filter((value): value is number => value !== null && value > 0);
+      const rents = fixedRents(
+        open
+          .filter((room) => (room.basis === "person" ? "person" : "room") === basis)
+          .map((room) => room.rentCents),
+      );
       return rents.length
-        ? { price: range(rents), suffix: basis === "person" ? copy.weekPerPerson : copy.perWeek }
+        ? {
+            price: rentList(rents, dollars, 4),
+            suffix: basis === "person" ? copy.weekPerPerson : copy.perWeek,
+          }
         : null;
     })
     .filter((line): line is { price: string; suffix: string } => line !== null);
@@ -859,8 +860,8 @@ export function HousingDetailView({
             <ListingAppButton token={token} className="listing-heart" label={t.housing.openInApp}>
               <ListingIcon name="Heart" size={24} />
             </ListingAppButton>
-            <ListingAppButton token={token} className="listing-download">
-              {t.housing.openInApp}
+            <ListingAppButton token={token} className="listing-download" chat>
+              {listing.startChat}
             </ListingAppButton>
           </div>
         </div>

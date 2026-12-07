@@ -5,6 +5,7 @@ import { useState } from "react";
 import { ListingIcon, type ListingIconName } from "@/components/listing-icons";
 import type { HousingCardCopy } from "@/lib/housing-card-copy";
 import { housingCoverUrl, type HousingFeedItem, type HousingRoom } from "@/lib/housing-feed";
+import { fixedRents, rentList } from "@/lib/housing-rent";
 import { MARKET_CITIES } from "@/lib/market-cities";
 import type { Locale } from "@/lib/site-i18n";
 import "./housing-card.css";
@@ -41,19 +42,25 @@ function remaining(item: HousingFeedItem): HousingRoom[] {
   return item.rooms.filter((room) => room && !room.taken);
 }
 
-/** "$400" or "$400 – $500", couples' prices included for a share (housingCardPrice). */
-export function housingPrice(item: HousingFeedItem): string | null {
-  const rents = remaining(item)
-    .flatMap((room) =>
-      item.kind === "rooms" && room.two_people_ok
-        ? [room.rent_cents, room.couple_rent_cents]
-        : [room.rent_cents],
-    )
-    .filter((cents): cents is number => typeof cents === "number" && cents > 0);
-  if (!rents.length) return null;
-  const low = Math.min(...rents);
-  const high = Math.max(...rents);
-  return low === high ? dollars(low) : `${dollars(low)} – ${dollars(high)}`;
+/**
+ * Each weekly rent on offer as its own fixed figure ("$320 · $350"), with a share's
+ * couple rents labelled apart. Never "$400 – $500": the app's housingCardPrice prints
+ * that range, and a rental ad may state only fixed rents (lib/housing-rent.ts).
+ */
+export function housingPrice(
+  item: HousingFeedItem,
+): { single: string | null; couple: string | null } | null {
+  const open = remaining(item);
+  const single = fixedRents(open.map((room) => room.rent_cents));
+  const couple =
+    item.kind === "rooms"
+      ? fixedRents(open.filter((room) => room.two_people_ok).map((room) => room.couple_rent_cents))
+      : [];
+  if (!single.length && !couple.length) return null;
+  return {
+    single: single.length ? rentList(single, dollars) : null,
+    couple: couple.length ? rentList(couple, dollars) : null,
+  };
 }
 
 /** "Available now", or "From 5 Jan" by the earliest room, judged in the listing's city. */
@@ -165,8 +172,14 @@ export function HousingCard({
       <div className="rent-body">
         {price && (
           <p className="rent-price">
-            <b>{price}</b>
+            <b>{price.single ?? price.couple}</b>
             <span className={share ? "rent-week muted" : "rent-week"}> {copy.perWeek}</span>
+            {price.couple && (
+              <span className="rent-week muted">
+                {" · "}
+                {price.single ? `${copy.couple} ${price.couple}` : copy.couple}
+              </span>
+            )}
           </p>
         )}
         {bills && <p className="rent-bills">{copy.billsIncluded}</p>}

@@ -25,37 +25,45 @@ import "./store-qr-dialog.css";
  * the listing in the app, or takes a phone without it to the store (/l/<token>/qr).
  */
 
-const SCAN_COPY: Record<Locale, { title: string; hint: string }> = {
+const SCAN_COPY: Record<Locale, { title: string; chatTitle: string; hint: string }> = {
   en: {
     title: "Scan to view on your phone",
+    chatTitle: "Scan to chat on your phone",
     hint: "It opens in PopOut, or takes you to the app store if you don’t have it yet.",
   },
   "zh-Hans": {
     title: "用手机扫码查看",
+    chatTitle: "扫码在手机上聊天",
     hint: "已安装 PopOut 会直接打开，没安装会带你去应用商店。",
   },
   "zh-Hant": {
     title: "用手機掃碼查看",
+    chatTitle: "掃碼在手機上聊天",
     hint: "已安裝 PopOut 會直接開啟，沒安裝會帶你到應用程式商店。",
   },
   ko: {
     title: "휴대폰으로 스캔해서 보기",
+    chatTitle: "휴대폰으로 스캔해서 채팅하기",
     hint: "PopOut이 있으면 바로 열리고, 없으면 앱 스토어로 이동해요.",
   },
   ja: {
     title: "スマホでスキャンして見る",
+    chatTitle: "スマホでスキャンしてチャットする",
     hint: "PopOut があればそのまま開き、なければアプリストアに移動します。",
   },
   vi: {
     title: "Quét mã để xem trên điện thoại",
+    chatTitle: "Quét mã để trò chuyện trên điện thoại",
     hint: "Mở ngay trong PopOut, hoặc đưa bạn tới kho ứng dụng nếu bạn chưa cài.",
   },
   fr: {
     title: "Scannez pour l’ouvrir sur votre téléphone",
+    chatTitle: "Scannez pour discuter sur votre téléphone",
     hint: "L’annonce s’ouvre dans PopOut, ou vous mène à la boutique d’applications si vous ne l’avez pas encore.",
   },
   es: {
     title: "Escanea para verlo en tu móvil",
+    chatTitle: "Escanea para chatear desde tu móvil",
     hint: "Se abre en PopOut o, si aún no la tienes, te lleva a la tienda de apps.",
   },
 };
@@ -64,6 +72,7 @@ export function ListingAppButton({
   token,
   className,
   label,
+  chat = false,
   children,
 }: {
   /** The share token (`/l/<token>`): a listing's 24-hex token, or `h-<uuid>` for housing. */
@@ -71,10 +80,13 @@ export function ListingAppButton({
   className: string;
   /** Accessible name, when the content is only an icon. */
   label?: string;
+  /** The main "Start a chat" button: its QR dialog says chat instead of view. */
+  chat?: boolean;
   children: ReactNode;
 }) {
   const { locale, t, openStoreCodes } = useSiteShell();
   const copy = SCAN_COPY[locale];
+  const title = chat ? copy.chatTitle : copy.title;
   const titleId = useId();
   const [facebook, setFacebook] = useState(false);
   useEffect(() => setFacebook(isIosFacebookBrowser(navigator.userAgent)), []);
@@ -175,7 +187,7 @@ export function ListingAppButton({
                 <path d="M6 6l12 12M18 6 6 18" />
               </svg>
             </button>
-            <h2 id={titleId}>{phone ? HANDOFF_COPY[locale].title : copy.title}</h2>
+            <h2 id={titleId}>{phone ? HANDOFF_COPY[locale].title : title}</h2>
             {phone ? (
               <AppHandoffRecovery token={token} platform={phone} locale={locale} />
             ) : (
@@ -206,7 +218,7 @@ export function ListingAppButton({
                         <img
                           className="store-qr-code"
                           src={`/l/${token}/qr`}
-                          alt={copy.title}
+                          alt={title}
                           width={200}
                           height={200}
                           onError={() => setQrFailed(true)}

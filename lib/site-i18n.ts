@@ -407,20 +407,20 @@ export const COPY: Record<Locale, SiteCopy> = {
     footerLegalStub: "This page will be updated soon.",
     footerBackHome: "Back to home",
     aboutPageTitle: "About",
-    aboutMainHeading: "About PopOut: Making Life in Melbourne Simpler & Warmer",
+    aboutMainHeading: "About PopOut: Making Neighbourhood Life in Australia Simpler & Warmer",
     aboutOurStoryTitle: "Our Story",
     aboutOurStoryP1:
       "Everyone who crosses the ocean to Australia carries a heart full of hope for the future — and perhaps a touch of loneliness from being far from home. We understand that, as an international student or someone building a new life overseas, buying everyday essentials and dealing with second-hand items should be easy. But language barriers, distance, and concerns about transaction safety often make it anything but.",
     aboutAppNameNote:
       "On the App Store and Google Play the app is called PopOut. It is made in Melbourne by PopOut Market (POPOUT MARKET PTY LTD, ABN 76 696 464 945).",
     statsLine:
-      "As of {asOf}, more than {neighbours} Melbourne neighbours have joined PopOut, and more than {items} items have been listed on it since launch.",
+      "As of {asOf}, PopOut is open in more than {suburbs} suburbs across Melbourne, Sydney, Brisbane and Perth. More than {verified} people have verified with an Australian mobile number and a one-time location check, more than {items} items have been listed since launch, and the app has been downloaded more than {downloads} times across the App Store and Google Play.",
     aboutOurStoryP2:
       'PopOut was born from this. We are more than a second-hand marketplace — we want to be your "first stop" when you arrive in Melbourne.',
     aboutWhyTitle: "Why PopOut?",
     aboutWhyNeighbourhoodTitle: 'True "Neighbourhood" Trading',
     aboutWhyNeighbourhoodBody:
-      "Precise location-based recommendations in Melbourne help you discover hidden gems right on your doorstep. Knowing the seller might live on the next street over gives every transaction a foundation of trust you can see.",
+      "Precise location-based recommendations in Melbourne, Sydney, Brisbane and Perth help you discover hidden gems right on your doorstep. Knowing the seller might live on the next street over gives every transaction a foundation of trust you can see.",
     aboutWhySafetyTitle: "Safety Is Our Core Principle",
     aboutWhySafetyBody:
       "Your safety comes first. Every PopOut account is verified with an Australian mobile number and a one-time location check that confirms your suburb and is then discarded. Meetups happen in public places the seller picks when they post, and the PopOut Market Rules are published in eight languages and readable without an account. Anything can be reported, and a restricted listing can be appealed.",
@@ -634,7 +634,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     },
     heroTitle: "Everything happening in {suburb}",
     heroLead:
-      "PopOut is the neighbourhood app for Melbourne, made by PopOut Market. Buy and sell second-hand with verified neighbours nearby, find local shops and deals, and ask your neighbours anything — each of you writing in your own language.",
+      "PopOut is the neighbourhood app for Melbourne, Sydney, Brisbane and Perth, made by PopOut Market. Buy and sell second-hand with verified neighbours nearby, find a room in a share house or a whole place to rent, catch local deals, and ask your neighbours anything — each of you writing in your own language.",
     heroTrustLine:
       "Verified by an Australian mobile number and a one-time location check. Free on iOS and Android. Live in {count} Melbourne suburbs.",
     heroGetAppCta: "Get the app",
@@ -754,20 +754,20 @@ export const COPY: Record<Locale, SiteCopy> = {
     footerLegalStub: "本页面内容即将更新。",
     footerBackHome: "返回首页",
     aboutPageTitle: "关于",
-    aboutMainHeading: "关于 PopOut：让墨尔本的生活更简单、更温暖",
+    aboutMainHeading: "关于 PopOut：让在澳洲的邻里生活更简单、更温暖",
     aboutOurStoryTitle: "我们的初衷",
     aboutOurStoryP1:
       "每一个跨越大洋来到澳洲的人，心中都带着对未来的憧憬，也难免藏着身处异乡的孤独。我们深知，作为留学生或海外奋斗者，置办生活所需、处理闲置物品本该是一件轻松的事，但不熟悉的语言、距离的隔阂以及对交易安全的担忧，往往让这件事变得复杂。",
     aboutAppNameNote:
       "这款 app 在 App Store 和 Google Play 上的名字是 PopOut，由墨尔本的 PopOut Market（POPOUT MARKET PTY LTD，ABN 76 696 464 945）开发。",
     statsLine:
-      "截至{asOf}，已有超过 {neighbours} 位墨尔本邻居加入 PopOut，上线以来挂出的物品超过 {items} 件。",
+      "截至{asOf}，PopOut 已在墨尔本、悉尼、布里斯班和珀斯开放超过 {suburbs} 个区。超过 {verified} 人通过了澳洲手机号和一次性定位核验，上线以来挂出的物品超过 {items} 件，App Store 和 Google Play 累计下载超过 {downloads} 次。",
     aboutOurStoryP2:
       "PopOut 由此诞生。我们不仅仅是一个二手交易平台，我们希望成为你来到墨尔本后的「第一站」。",
     aboutWhyTitle: "为什么选择 PopOut？",
     aboutWhyNeighbourhoodTitle: "真正的「邻里」交易",
     aboutWhyNeighbourhoodBody:
-      "基于墨尔本精准的地理位置推荐，帮你发现家门口的好物。知道卖家可能就住在隔壁街，让每一次交易都多一份看得见的信任。",
+      "基于墨尔本、悉尼、布里斯班和珀斯精准的地理位置推荐，帮你发现家门口的好物。知道卖家可能就住在隔壁街，让每一次交易都多一份看得见的信任。",
     aboutWhySafetyTitle: "安全，是我们的核心理念",
     aboutWhySafetyBody:
       "你的安全高于一切。每个 PopOut 账号都要通过澳洲手机号验证和一次性定位核验，定位只用来确认你所在的城区，确认后立即丢弃。见面地点由卖家在发布商品时从公共场所中选定；《PopOut Market 社区规则》以八种语言发布，不注册也能查看。任何内容都可以举报，被限制的商品也可以申诉。",
@@ -976,7 +976,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     },
     heroTitle: "{suburb} 的大小事",
     heroLead:
-      "PopOut 是 PopOut Market 为墨尔本打造的邻里生活 App：和身边通过认证的邻居买卖二手好物，找到附近的店铺和优惠，还能随时向邻居提问——你用你的语言写，对方用他的语言读。",
+      "PopOut 是 PopOut Market 为墨尔本、悉尼、布里斯班和珀斯打造的邻里生活 App：和身边通过认证的邻居买卖二手好物，找合租房间或整租房源，看附近的优惠，还能随时向邻居提问——你用你的语言写，对方用他的语言读。",
     heroTrustLine:
       "澳洲手机号 + 一次性定位核验完成认证。iOS 与 Android 免费下载。已覆盖墨尔本 {count} 个城区。",
     heroGetAppCta: "下载 App",
@@ -1093,20 +1093,20 @@ export const COPY: Record<Locale, SiteCopy> = {
     footerLegalStub: "本頁面內容即將更新。",
     footerBackHome: "返回首頁",
     aboutPageTitle: "關於",
-    aboutMainHeading: "關於 PopOut：讓墨爾本的生活更簡單、更溫暖",
+    aboutMainHeading: "關於 PopOut：讓在澳洲的鄰里生活更簡單、更溫暖",
     aboutOurStoryTitle: "我們的初衷",
     aboutOurStoryP1:
       "每一個跨越大洋來到澳洲的人，心中都帶著對未來的憧憬，也難免藏著一絲身處異鄉的孤獨。我們深知，作為留學生或海外奮鬥者，置辦生活所需、處理閒置物品本該是一件輕鬆的事，但不熟悉的語言、距離的隔閡以及對交易安全的擔憂，往往讓這件事變得複雜。",
     aboutAppNameNote:
       "這款 app 在 App Store 和 Google Play 上的名稱是 PopOut，由墨爾本的 PopOut Market（POPOUT MARKET PTY LTD，ABN 76 696 464 945）開發。",
     statsLine:
-      "截至{asOf}，已有超過 {neighbours} 位墨爾本鄰居加入 PopOut，上線以來刊登的物品超過 {items} 件。",
+      "截至{asOf}，PopOut 已在墨爾本、雪梨、布里斯本和珀斯開放超過 {suburbs} 個城區。超過 {verified} 人完成了澳洲手機號碼驗證與一次性的位置確認，上線以來刊登的物品超過 {items} 件，App Store 與 Google Play 累計下載超過 {downloads} 次。",
     aboutOurStoryP2:
       "PopOut 由此誕生。我們不僅僅是一個二手交易平台，我們希望成為你來到墨爾本後的「第一站」。",
     aboutWhyTitle: "為什麼選擇 PopOut？",
     aboutWhyNeighbourhoodTitle: "真正的「鄰里」交易",
     aboutWhyNeighbourhoodBody:
-      "基於墨爾本精準的地理位置推薦，幫你發現家門口的好物。知道賣家可能就住在隔壁街，讓每一次交易都多一份看得見的信任。",
+      "基於墨爾本、雪梨、布里斯本和珀斯精準的地理位置推薦，幫你發現家門口的好物。知道賣家可能就住在隔壁街，讓每一次交易都多一份看得見的信任。",
     aboutWhySafetyTitle: "安全，是我們的核心理念",
     aboutWhySafetyBody:
       "你的安全高於一切。每個 PopOut 帳號都需要通過澳洲手機號碼驗證，並完成一次性的位置確認——位置僅用來確認你所在的城區，確認後隨即刪除，之後每 30 天再確認一次。面交地點由賣家在刊登時挑選，都是公共場所；PopOut Market 使用守則以八種語言公開，不需帳號也能閱讀。任何內容都可以檢舉，刊登被限制時也可以提出申訴。",
@@ -1313,7 +1313,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     },
     heroTitle: "{suburb} 正在發生的事",
     heroLead:
-      "PopOut 是 PopOut Market 專為墨爾本打造的社區生活 App。和附近經過驗證的鄰居買賣二手好物，找到附近的店家和優惠，還能向鄰居打聽任何事——各自用自己的語言就好。",
+      "PopOut 是 PopOut Market 專為墨爾本、雪梨、布里斯本和珀斯打造的社區生活 App。和附近經過驗證的鄰居買賣二手好物，找合租房間或整層出租的房源，看附近的優惠，還能向鄰居打聽任何事——各自用自己的語言就好。",
     heroTrustLine:
       "以澳洲手機號碼與一次性位置確認完成驗證。iOS 與 Android 免費下載。已上線墨爾本 {count} 個區域。",
     heroGetAppCta: "下載 App",
@@ -1433,20 +1433,20 @@ export const COPY: Record<Locale, SiteCopy> = {
     footerLegalStub: "이 페이지는 곧 업데이트됩니다.",
     footerBackHome: "홈으로 돌아가기",
     aboutPageTitle: "소개",
-    aboutMainHeading: "PopOut 소개: 멜버른 생활을 더 간단하고 따뜻하게",
+    aboutMainHeading: "PopOut 소개: 호주에서의 동네 생활을 더 간단하고 따뜻하게",
     aboutOurStoryTitle: "우리의 이야기",
     aboutOurStoryP1:
       "바다를 건너 호주에 온 모든 이는 미래에 대한 희망을 품고, 고향에서 멀리 떨어진 외로움도 조금은 안고 옵니다. 유학생이든 새 삶을 시작하는 분이든, 생활용품을 사고 중고 물건을 다루는 일은 쉬워야 합니다. 하지만 언어 장벽, 거리, 거래 안전에 대한 걱정은 그렇게 쉽지 않게 만듭니다.",
     aboutAppNameNote:
       "App Store와 Google Play에서 앱 이름은 PopOut입니다. 멜버른의 PopOut Market(POPOUT MARKET PTY LTD, ABN 76 696 464 945)이 만들었습니다.",
     statsLine:
-      "{asOf} 기준, 멜버른 이웃 {neighbours}명 넘게 PopOut에 가입했고, 출시 이후 올라온 물건은 {items}개가 넘습니다.",
+      "{asOf} 기준, PopOut은 멜버른·시드니·브리즈번·퍼스의 서버브 {suburbs}곳 이상에서 이용할 수 있습니다. 호주 휴대폰 번호와 한 번의 위치 확인으로 인증한 사람은 {verified}명이 넘고, 출시 이후 올라온 물건은 {items}개가 넘으며, App Store와 Google Play 누적 다운로드는 {downloads}회가 넘습니다.",
     aboutOurStoryP2:
       "PopOut은 이런 고민에서 시작했습니다. 우리는 단순한 중고 마켓이 아니라, 멜버른에 도착했을 때 당신의 ‘첫 번째 정거장’이 되고 싶습니다.",
     aboutWhyTitle: "왜 PopOut인가요?",
     aboutWhyNeighbourhoodTitle: "진짜 ‘이웃’ 거래",
     aboutWhyNeighbourhoodBody:
-      "멜버른 기반의 정확한 위치 추천으로 집 앞에서 보물 같은 물건을 발견하세요. 판매자가 바로 옆 거리에 살 수 있다는 걸 알면, 모든 거래에 눈에 보이는 신뢰가 생깁니다.",
+      "멜버른·시드니·브리즈번·퍼스 기반의 정확한 위치 추천으로 집 앞에서 보물 같은 물건을 발견하세요. 판매자가 바로 옆 거리에 살 수 있다는 걸 알면, 모든 거래에 눈에 보이는 신뢰가 생깁니다.",
     aboutWhySafetyTitle: "안전이 우리의 핵심 원칙",
     aboutWhySafetyBody:
       "당신의 안전이 최우선입니다. 모든 PopOut 계정은 호주 휴대폰 번호와 한 번의 위치 확인으로 인증합니다. 위치 정보는 거주 지역만 확인한 뒤 바로 삭제됩니다. 만남은 판매자가 게시할 때 직접 고른 공공장소에서 이루어지고, PopOut Market 이용 규칙은 8개 언어로 공개되어 계정 없이도 읽을 수 있습니다. 무엇이든 신고할 수 있고, 제한된 게시글은 이의를 제기할 수 있습니다.",
@@ -1658,7 +1658,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     },
     heroTitle: "{suburb}에서 지금 일어나는 일",
     heroLead:
-      "PopOut은 PopOut Market이 만든 멜버른 동네 생활 앱입니다. 가까이 사는 인증된 이웃과 중고를 사고팔고, 동네 가게와 할인 정보를 찾고, 이웃에게 무엇이든 물어보세요 — 각자 자기 언어로 쓰면 됩니다.",
+      "PopOut은 PopOut Market이 만든 멜버른·시드니·브리즈번·퍼스의 동네 생활 앱입니다. 가까이 사는 인증된 이웃과 중고를 사고팔고, 쉐어룸이나 집 전체 렌트를 구하고, 동네 할인 정보를 보고, 이웃에게 무엇이든 물어보세요 — 각자 자기 언어로 쓰면 됩니다.",
     heroTrustLine:
       "호주 휴대폰 번호와 한 번의 위치 확인으로 인증합니다. iOS와 Android에서 무료. 멜버른 {count}개 지역에서 이용할 수 있습니다.",
     heroGetAppCta: "앱 다운로드",
@@ -1782,20 +1782,21 @@ export const COPY: Record<Locale, SiteCopy> = {
     footerLegalStub: "このページは近日更新予定です。",
     footerBackHome: "ホームに戻る",
     aboutPageTitle: "について",
-    aboutMainHeading: "PopOutについて：メルボルンの暮らしを、もっとシンプルに、もっとあたたかく",
+    aboutMainHeading:
+      "PopOutについて：オーストラリアのご近所暮らしを、もっとシンプルに、もっとあたたかく",
     aboutOurStoryTitle: "私たちのストーリー",
     aboutOurStoryP1:
       "海を渡ってオーストラリアに来る人には、未来への希望と、故郷から離れた寂しさの両方があるかもしれません。留学生や新しい生活を築く方にとって、日用品の購入や中古取引は簡単であるべきです。しかし言葉の壁、距離、安全性への不安が、それを難しくすることがよくあります。",
     aboutAppNameNote:
       "App Store と Google Play でのアプリ名は PopOut です。メルボルンの PopOut Market（POPOUT MARKET PTY LTD、ABN 76 696 464 945）が開発しています。",
     statsLine:
-      "{asOf}時点で、PopOut に参加したメルボルンのご近所さんは {neighbours} 人を超え、リリース以来出品された品物は {items} 点を超えています。",
+      "{asOf}時点で、PopOut はメルボルン、シドニー、ブリスベン、パースの {suburbs} 以上のサバーブで使えます。オーストラリアの携帯電話番号と一度きりの位置情報チェックで認証した人は {verified} 人を超え、リリース以来出品された品物は {items} 点を超え、App Store と Google Play での累計ダウンロードは {downloads} 回を超えています。",
     aboutOurStoryP2:
       "PopOutはそこから生まれました。私たちは単なる中古マーケットではなく、メルボルンに着いたときの「最初の立ち寄り先」でありたいと考えています。",
     aboutWhyTitle: "なぜ PopOut？",
     aboutWhyNeighbourhoodTitle: "本当の「近所」取引",
     aboutWhyNeighbourhoodBody:
-      "メルボルンに基づく位置情報のおすすめで、家のすぐそばの掘り出し物を見つけられます。売り手が隣の通りに住んでいるかもしれないと分かれば、取引に目に見える信頼が生まれます。",
+      "メルボルン、シドニー、ブリスベン、パースでの位置情報に基づくおすすめで、家のすぐそばの掘り出し物を見つけられます。売り手が隣の通りに住んでいるかもしれないと分かれば、取引に目に見える信頼が生まれます。",
     aboutWhySafetyTitle: "安全が私たちの核",
     aboutWhySafetyBody:
       "あなたの安全が最優先です。PopOut のアカウントはすべて、オーストラリアの携帯電話番号と、お住まいのサバーブを確認したらすぐに破棄される一度きりの位置情報チェックで認証されます。受け渡しは、出品時に出品者が選んだ公共の場所で行います。PopOut Market のルールは8言語で公開されており、アカウントがなくても読めます。気になることはいつでも通報でき、制限された出品には異議を申し立てられます。",
@@ -2020,7 +2021,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     },
     heroTitle: "{suburb}で、いま起きていること",
     heroLead:
-      "PopOut は、PopOut Market がつくったメルボルンのご近所アプリです。認証済みの近所の人と中古品を売り買いしたり、近くのお店やお得な情報を見つけたり、ご近所さんに何でも聞いてみたり——しかも、それぞれが自分の言語で書けば伝わります。",
+      "PopOut は、PopOut Market がつくったメルボルン、シドニー、ブリスベン、パースのご近所アプリです。認証済みの近所の人と中古品を売り買いしたり、シェアハウスの部屋や一軒まるごとの賃貸を探したり、近くのお得な情報を見たり、ご近所さんに何でも聞いてみたり——しかも、それぞれが自分の言語で書けば伝わります。",
     heroTrustLine:
       "オーストラリアの携帯電話番号と一度きりの位置情報チェックで認証。iOS / Android で無料。メルボルンの{count}の地域で利用できます。",
     heroGetAppCta: "アプリを入手",
@@ -2143,20 +2144,20 @@ export const COPY: Record<Locale, SiteCopy> = {
     footerLegalStub: "Trang này sẽ được cập nhật sớm.",
     footerBackHome: "Về trang chủ",
     aboutPageTitle: "Giới thiệu",
-    aboutMainHeading: "Về PopOut: Cuộc sống ở Melbourne đơn giản và ấm áp hơn",
+    aboutMainHeading: "Về PopOut: Cuộc sống khu phố ở Úc đơn giản và ấm áp hơn",
     aboutOurStoryTitle: "Câu chuyện của chúng tôi",
     aboutOurStoryP1:
       "Ai vượt đại dương đến Úc cũng mang trong lòng hy vọng về tương lai — và có lẽ chút cô đơn khi xa nhà. Chúng tôi hiểu rằng, với du học sinh hay người đang xây dựng cuộc sống mới, mua đồ dùng hằng ngày và xử lý đồ cũ lẽ ra phải dễ dàng. Nhưng rào cản ngôn ngữ, khoảng cách và lo ngại về an toàn giao dịch thường khiến mọi thứ phức tạp hơn.",
     aboutAppNameNote:
       "Trên App Store và Google Play, ứng dụng có tên là PopOut, do PopOut Market (POPOUT MARKET PTY LTD, ABN 76 696 464 945) tại Melbourne phát triển.",
     statsLine:
-      "Tính đến {asOf}, đã có hơn {neighbours} hàng xóm ở Melbourne tham gia PopOut, và hơn {items} món đồ đã được đăng kể từ khi ra mắt.",
+      "Tính đến {asOf}, PopOut đã mở tại hơn {suburbs} khu vực ở Melbourne, Sydney, Brisbane và Perth. Hơn {verified} người đã xác minh bằng số điện thoại di động Úc cùng một lần kiểm tra vị trí duy nhất, hơn {items} món đồ đã được đăng kể từ khi ra mắt, và ứng dụng đã được tải về hơn {downloads} lần trên App Store và Google Play.",
     aboutOurStoryP2:
       'PopOut ra đời từ đó. Chúng tôi không chỉ là chợ đồ cũ — chúng tôi muốn là "điểm dừng đầu tiên" của bạn khi đến Melbourne.',
     aboutWhyTitle: "Vì sao chọn PopOut?",
     aboutWhyNeighbourhoodTitle: 'Giao dịch "hàng xóm" thật sự',
     aboutWhyNeighbourhoodBody:
-      "Gợi ý theo vị trí chính xác tại Melbourne giúp bạn khám phá món hời ngay trước cửa. Biết người bán có thể ở ngay phố bên cạnh tạo nền tảng tin cậy cho mỗi giao dịch.",
+      "Gợi ý theo vị trí chính xác tại Melbourne, Sydney, Brisbane và Perth giúp bạn khám phá món hời ngay trước cửa. Biết người bán có thể ở ngay phố bên cạnh tạo nền tảng tin cậy cho mỗi giao dịch.",
     aboutWhySafetyTitle: "An toàn là nguyên tắc cốt lõi",
     aboutWhySafetyBody:
       "Sự an toàn của bạn được đặt lên hàng đầu. Mọi tài khoản PopOut đều được xác minh bằng số điện thoại di động Úc cùng một lần kiểm tra vị trí duy nhất — chỉ để xác nhận khu vực (suburb) của bạn rồi xóa ngay. Việc gặp mặt diễn ra tại địa điểm công cộng do người bán chọn khi đăng tin, và Quy tắc PopOut Market được công bố bằng tám ngôn ngữ, ai cũng đọc được mà không cần tài khoản. Mọi nội dung đều có thể được báo cáo, và tin đăng bị hạn chế có thể khiếu nại.",
@@ -2376,7 +2377,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     },
     heroTitle: "Mọi chuyện ở {suburb}",
     heroLead:
-      "PopOut là ứng dụng khu phố dành cho Melbourne do PopOut Market phát triển. Mua bán đồ cũ với hàng xóm đã xác minh quanh đây, tìm cửa hàng và ưu đãi quanh đây, và hỏi hàng xóm bất cứ điều gì — mỗi người cứ viết bằng ngôn ngữ của mình.",
+      "PopOut là ứng dụng khu phố dành cho Melbourne, Sydney, Brisbane và Perth do PopOut Market phát triển. Mua bán đồ cũ với hàng xóm đã xác minh quanh đây, tìm phòng ở ghép hoặc nguyên căn để thuê, xem ưu đãi quanh đây, và hỏi hàng xóm bất cứ điều gì — mỗi người cứ viết bằng ngôn ngữ của mình.",
     heroTrustLine:
       "Xác minh bằng số điện thoại di động Úc và một lần kiểm tra vị trí duy nhất. Miễn phí trên iOS và Android. Đã có mặt tại {count} khu vực ở Melbourne.",
     heroGetAppCta: "Tải ứng dụng",
@@ -2502,20 +2503,21 @@ export const COPY: Record<Locale, SiteCopy> = {
     footerLegalStub: "Cette page sera mise à jour prochainement.",
     footerBackHome: "Retour à l’accueil",
     aboutPageTitle: "À propos",
-    aboutMainHeading: "À propos de PopOut : une vie à Melbourne plus simple et plus chaleureuse",
+    aboutMainHeading:
+      "À propos de PopOut : une vie de quartier en Australie plus simple et plus chaleureuse",
     aboutOurStoryTitle: "Notre histoire",
     aboutOurStoryP1:
       "Tous ceux qui traversent l’océan pour venir en Australie portent en eux l’espoir d’un avenir — et peut‑être une pointe de solitude loin du pays. Nous savons qu’en tant qu’étudiant international ou nouvel arrivant, acheter l’essentiel et gérer l’occasion devrait être simple. Mais la barrière de la langue, la distance et les craintes pour la sécurité compliquent souvent les choses.",
     aboutAppNameNote:
       "Sur l'App Store et Google Play, l'application s'appelle PopOut. Elle est développée à Melbourne par PopOut Market (POPOUT MARKET PTY LTD, ABN 76 696 464 945).",
     statsLine:
-      "En {asOf}, plus de {neighbours} voisins de Melbourne avaient déjà rejoint PopOut, et plus de {items} objets y avaient été publiés depuis son lancement.",
+      "En {asOf}, PopOut est ouvert dans plus de {suburbs} quartiers à Melbourne, Sydney, Brisbane et Perth. Plus de {verified} personnes se sont vérifiées avec un numéro de mobile australien et un contrôle de localisation ponctuel, plus de {items} objets ont été publiés depuis le lancement, et l'appli a été téléchargée plus de {downloads} fois sur l'App Store et Google Play.",
     aboutOurStoryP2:
       "PopOut est né de ce constat. Nous sommes plus qu’une place de marché d’occasion — nous voulons être votre « premier arrêt » à votre arrivée à Melbourne.",
     aboutWhyTitle: "Pourquoi PopOut ?",
     aboutWhyNeighbourhoodTitle: "Un vrai commerce de « voisinage »",
     aboutWhyNeighbourhoodBody:
-      "Des recommandations précises basées sur la localisation à Melbourne vous aident à découvrir des pépites près de chez vous. Savoir que le vendeur habite peut‑être la rue suivante donne à chaque échange une confiance visible.",
+      "Des recommandations précises basées sur la localisation à Melbourne, Sydney, Brisbane et Perth vous aident à découvrir des pépites près de chez vous. Savoir que le vendeur habite peut‑être la rue suivante donne à chaque échange une confiance visible.",
     aboutWhySafetyTitle: "La sécurité est notre principe fondamental",
     aboutWhySafetyBody:
       "Votre sécurité passe avant tout. Chaque compte PopOut est vérifié par un numéro de mobile australien et un contrôle de localisation ponctuel : il confirme votre quartier, puis la position est supprimée. Les remises se font dans un lieu public choisi par le vendeur au moment de la publication, et les Règles de PopOut Market sont publiées en huit langues et consultables sans compte. Tout peut être signalé, et une annonce restreinte peut faire l’objet d’un recours.",
@@ -2740,7 +2742,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     },
     heroTitle: "Tout ce qui se passe à {suburb}",
     heroLead:
-      "PopOut, c'est l'appli de quartier de Melbourne, créée par PopOut Market. Achetez et vendez d'occasion avec des voisins vérifiés près de chez vous, trouvez les commerces et les bons plans du coin, et posez toutes vos questions à vos voisins — chacun écrivant dans sa propre langue.",
+      "PopOut, c'est l'appli de quartier de Melbourne, Sydney, Brisbane et Perth, créée par PopOut Market. Achetez et vendez d'occasion avec des voisins vérifiés près de chez vous, trouvez une chambre en colocation ou un logement entier à louer, repérez les bons plans du coin, et posez toutes vos questions à vos voisins — chacun écrivant dans sa propre langue.",
     heroTrustLine:
       "Vérification par numéro de mobile australien et contrôle de localisation ponctuel. Gratuit sur iOS et Android. Disponible dans {count} quartiers de Melbourne.",
     heroGetAppCta: "Télécharger l'appli",
@@ -2865,20 +2867,20 @@ export const COPY: Record<Locale, SiteCopy> = {
     footerLegalStub: "Esta página se actualizará pronto.",
     footerBackHome: "Volver al inicio",
     aboutPageTitle: "Acerca de",
-    aboutMainHeading: "Acerca de PopOut: una vida en Melbourne más simple y cálida",
+    aboutMainHeading: "Acerca de PopOut: una vida de barrio en Australia más simple y cálida",
     aboutOurStoryTitle: "Nuestra historia",
     aboutOurStoryP1:
       "Quien cruza el océano hacia Australia lleva esperanza en el futuro — y quizá un poco de soledad lejos de casa. Entendemos que, como estudiante internacional o persona que construye una vida nueva, comprar lo esencial y gestionar lo de segunda mano debería ser fácil. Pero la barrera del idioma, la distancia y la preocupación por la seguridad a menudo lo complican.",
     aboutAppNameNote:
       "En App Store y Google Play, la app se llama PopOut. La desarrolla en Melbourne PopOut Market (POPOUT MARKET PTY LTD, ABN 76 696 464 945).",
     statsLine:
-      "Hasta {asOf}, más de {neighbours} vecinos de Melbourne se han unido a PopOut y se han publicado más de {items} artículos desde su lanzamiento.",
+      "Hasta {asOf}, PopOut está abierta en más de {suburbs} barrios de Melbourne, Sídney, Brisbane y Perth. Más de {verified} personas se han verificado con un número de móvil australiano y una única comprobación de ubicación, se han publicado más de {items} artículos desde su lanzamiento y la app se ha descargado más de {downloads} veces entre App Store y Google Play.",
     aboutOurStoryP2:
       "PopOut nació de ahí. Somos más que un mercado de segunda mano — queremos ser tu «primera parada» al llegar a Melbourne.",
     aboutWhyTitle: "¿Por qué PopOut?",
     aboutWhyNeighbourhoodTitle: "Comercio de verdad de «vecindario»",
     aboutWhyNeighbourhoodBody:
-      "Recomendaciones precisas por ubicación en Melbourne te ayudan a descubrir joyas a la vuelta de la esquina. Saber que el vendedor puede vivir en la calle de al lado da a cada intercambio una confianza visible.",
+      "Recomendaciones precisas por ubicación en Melbourne, Sídney, Brisbane y Perth te ayudan a descubrir joyas a la vuelta de la esquina. Saber que el vendedor puede vivir en la calle de al lado da a cada intercambio una confianza visible.",
     aboutWhySafetyTitle: "La seguridad es nuestro principio central",
     aboutWhySafetyBody:
       "Tu seguridad es lo primero. Cada cuenta de PopOut se verifica con un número de móvil australiano y una única comprobación de ubicación que confirma tu barrio y después se descarta. Los encuentros se hacen en lugares públicos que elige el vendedor al publicar, y las Normas de PopOut Market están publicadas en ocho idiomas y se pueden leer sin tener cuenta. Todo se puede denunciar, y un anuncio restringido se puede apelar.",
@@ -3104,7 +3106,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     },
     heroTitle: "Todo lo que pasa en {suburb}",
     heroLead:
-      "PopOut es la app de barrio de Melbourne, creada por PopOut Market. Compra y vende de segunda mano con vecinos verificados cerca de ti, encuentra tiendas y ofertas del barrio y pregunta a tus vecinos lo que quieras — cada uno escribiendo en su propio idioma.",
+      "PopOut es la app de barrio de Melbourne, Sídney, Brisbane y Perth, creada por PopOut Market. Compra y vende de segunda mano con vecinos verificados cerca de ti, encuentra una habitación en piso compartido o una vivienda entera en alquiler, descubre ofertas del barrio y pregunta a tus vecinos lo que quieras — cada uno escribiendo en su propio idioma.",
     heroTrustLine:
       "Verificación con número de móvil australiano y una única comprobación de ubicación. Gratis en iOS y Android. Ya disponible en {count} barrios de Melbourne.",
     heroGetAppCta: "Descargar la app",

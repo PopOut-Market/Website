@@ -7,6 +7,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { dateModifiedFor } from "@/lib/content-dates";
 import { UpdatedOn } from "@/components/updated-on";
+import { SiteFacts } from "@/components/site-facts";
 
 const PATH = "/melbourne-second-hand-market";
 
@@ -533,6 +534,7 @@ export default async function MelbourneSecondHandMarketPage({ params }: LocalePa
         </h1>
         <UpdatedOn iso={dateModifiedFor(PATH)} locale={locale} />
         <p className="mt-4 text-base leading-relaxed text-gray-700">{c.description}</p>
+        <SiteFacts locale={locale} />
 
         {c.sections.map((s) => (
           <section

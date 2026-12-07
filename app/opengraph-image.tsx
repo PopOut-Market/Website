@@ -4,7 +4,8 @@ import { join } from "node:path";
 
 // Site-wide social share image (Open Graph). Placed at the app root so every
 // route inherits it. Generated at build time with next/og.
-export const alt = "PopOut Market — the neighbourhood app for Melbourne";
+export const alt =
+  "PopOut Market — second-hand and room shares in Melbourne, Sydney, Brisbane and Perth";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -54,11 +55,11 @@ export default function Image() {
           style={{
             display: "flex",
             marginTop: 24,
-            fontSize: 42,
+            fontSize: 36,
             color: "#374151",
           }}
         >
-          The neighbourhood app for Melbourne
+          Second-hand &amp; room shares near you
         </div>
         <div
           style={{
@@ -68,7 +69,7 @@ export default function Image() {
             color: "#6b7280",
           }}
         >
-          Buy and sell locally · multilingual
+          Melbourne · Sydney · Brisbane · Perth
         </div>
       </div>
     </div>,

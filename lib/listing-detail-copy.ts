@@ -4,7 +4,8 @@ import type { Locale } from "@/lib/site-i18n";
  * Copy for the listing page (/market/p/<id>), taken word for word from the mobile
  * app's locale files (app-v2 src/i18n/locales, origin/main 2026-12-02) so the page
  * reads like the app's own listing screen. The key each field came from is noted;
- * `download` is the web page's own button, in place of the app's Chat.
+ * `startChat` is the web page's main button, where the app has Chat: it opens this
+ * listing in the app (a QR code on a computer). `download` names the heart icon beside it.
  */
 export type ListingDetailCopy = {
   /** app: post_status_available */
@@ -59,7 +60,10 @@ export type ListingDetailCopy = {
   notFoundTitle: string;
   /** app: post_not_found_subtitle */
   notFoundSubtitle: string;
+  /** Web only: accessible name of the heart icon, which also opens the app. */
   download: string;
+  /** Web only: the main button's text. */
+  startChat: string;
 };
 
 export const listingDetailCopy: Record<Locale, ListingDetailCopy> = {
@@ -91,6 +95,7 @@ export const listingDetailCopy: Record<Locale, ListingDetailCopy> = {
     notFoundTitle: "Post not found",
     notFoundSubtitle: "It may have been removed or is no longer available",
     download: "Download PopOut",
+    startChat: "Start a chat",
   },
   "zh-Hans": {
     available: "可售",
@@ -120,6 +125,7 @@ export const listingDetailCopy: Record<Locale, ListingDetailCopy> = {
     notFoundTitle: "未找到帖子",
     notFoundSubtitle: "可能已被删除或不再可用",
     download: "下载 PopOut",
+    startChat: "开始聊天",
   },
   "zh-Hant": {
     available: "可售",
@@ -149,6 +155,7 @@ export const listingDetailCopy: Record<Locale, ListingDetailCopy> = {
     notFoundTitle: "找不到這則貼文",
     notFoundSubtitle: "可能已被刪除或不再可用",
     download: "下載 PopOut",
+    startChat: "開始聊天",
   },
   ko: {
     available: "판매중",
@@ -178,6 +185,7 @@ export const listingDetailCopy: Record<Locale, ListingDetailCopy> = {
     notFoundTitle: "게시물을 찾을 수 없어요",
     notFoundSubtitle: "삭제되었거나 더 이상 이용할 수 없어요",
     download: "PopOut 다운로드",
+    startChat: "채팅 시작하기",
   },
   ja: {
     available: "販売中",
@@ -207,6 +215,7 @@ export const listingDetailCopy: Record<Locale, ListingDetailCopy> = {
     notFoundTitle: "投稿が見つかりません",
     notFoundSubtitle: "削除されたか、利用できなくなった可能性があります",
     download: "PopOutをダウンロード",
+    startChat: "チャットを始める",
   },
   vi: {
     available: "Còn hàng",
@@ -236,6 +245,7 @@ export const listingDetailCopy: Record<Locale, ListingDetailCopy> = {
     notFoundTitle: "Không tìm thấy bài đăng",
     notFoundSubtitle: "Có thể bài đăng đã bị xóa hoặc không còn khả dụng",
     download: "Tải PopOut",
+    startChat: "Bắt đầu trò chuyện",
   },
   fr: {
     available: "Disponible",
@@ -265,6 +275,7 @@ export const listingDetailCopy: Record<Locale, ListingDetailCopy> = {
     notFoundTitle: "Annonce introuvable",
     notFoundSubtitle: "Elle a peut-être été supprimée ou n'est plus disponible",
     download: "Télécharger PopOut",
+    startChat: "Démarrer une discussion",
   },
   es: {
     available: "Disponible",
@@ -294,5 +305,6 @@ export const listingDetailCopy: Record<Locale, ListingDetailCopy> = {
     notFoundTitle: "Publicación no encontrada",
     notFoundSubtitle: "Es posible que se haya eliminado o ya no esté disponible",
     download: "Descargar PopOut",
+    startChat: "Iniciar un chat",
   },
 };

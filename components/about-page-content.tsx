@@ -343,7 +343,7 @@ export function AboutPageContent() {
                     <h2 className="text-lg font-semibold tracking-tight text-gray-900 sm:text-xl">
                       {upcomingHeading(locale)}
                     </h2>
-                    {(["housing", "shop-offers", "merchants"] as const).map((id, i) => (
+                    {(["shop-offers", "merchants"] as const).map((id, i) => (
                       <p
                         key={id}
                         className={`${i === 0 ? "mt-3" : "mt-4"} text-[15px] leading-relaxed text-gray-600 sm:text-base`}

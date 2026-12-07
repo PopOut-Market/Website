@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useMemo } from "react";
 import { dateModifiedFor } from "@/lib/content-dates";
 import { UpdatedOn } from "@/components/updated-on";
+import { SiteFacts } from "@/components/site-facts";
 
 type Section = { title: string; body: string };
 type Feature = { title: string; popout: string; other: string };
@@ -97,6 +98,7 @@ export function ComparisonGumtreeContent() {
         </h1>
         <UpdatedOn iso={dateModifiedFor("/comparison/gumtree")} locale={locale} />
         <p className="mt-4 text-base leading-relaxed text-gray-700">{copy.lead}</p>
+        <SiteFacts locale={locale} />
 
         <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-5 shadow-sm">
           <p className="text-sm leading-relaxed text-amber-900">{copy.disclaimer}</p>

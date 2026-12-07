@@ -18,6 +18,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { dateModifiedFor } from "@/lib/content-dates";
 import { UpdatedOn } from "@/components/updated-on";
+import { SiteFacts } from "@/components/site-facts";
 
 const HUB_PATH = "/melbourne-suburbs";
 
@@ -256,6 +257,7 @@ export default async function MelbourneRegionPage({ params }: RegionParams) {
         </h1>
         <UpdatedOn iso={dateModifiedFor(`/melbourne-suburbs/${region.slug}`)} locale={locale} />
         <p className="mt-4 text-base leading-relaxed text-gray-700">{c.intro(name, count)}</p>
+        <SiteFacts locale={locale} />
 
         <section className="mt-8 rounded-2xl border border-black/5 bg-white p-5 shadow-sm">
           <h2 className="text-lg font-semibold text-gray-900">{c.coveredHeading(name)}</h2>

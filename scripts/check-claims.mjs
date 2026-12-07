@@ -74,7 +74,7 @@ const STAT = "\\d[\\d,.]*\\s*(?:%|％|percent|per cent|퍼센트|倍|×|x\\b|tim
 const RULES = [
   {
     id: "expansion",
-    why: "An unverifiable promise to expand beyond Melbourne (removed 2026-09-06).",
+    why: "An unverifiable promise to expand beyond the cities the app is open in (removed 2026-09-06; the app opened Sydney, Brisbane and Perth on its own terms by 2026-12).",
     pattern:
       /\bmore (Australian )?cities\b|\bother Australian cities\b|더 많은 도시|확대될 예정|más ciudades|otras ciudades de Australia|plus de villes|d'autres villes d'Australie|更多城市|其他城市|他の都市|thành phố khác/i,
   },

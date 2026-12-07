@@ -7,6 +7,7 @@ import type { Locale } from "@/lib/site-i18n";
 import type { Metadata } from "next";
 import { dateModifiedFor } from "@/lib/content-dates";
 import { UpdatedOn } from "@/components/updated-on";
+import { SiteFacts } from "@/components/site-facts";
 
 const PATH = "/comparison";
 
@@ -594,6 +595,7 @@ export default async function ComparisonHubPage({ params }: LocaleParams) {
           </h1>
           <UpdatedOn iso={dateModifiedFor(PATH)} locale={locale} />
           <p className="mt-4 text-base leading-relaxed text-gray-700">{c.intro}</p>
+          <SiteFacts locale={locale} />
 
           <div className="mt-8 overflow-x-auto rounded-2xl border border-black/5 bg-white shadow-sm">
             <table className="min-w-full border-collapse text-left text-sm">

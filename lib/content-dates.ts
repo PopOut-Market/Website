@@ -55,6 +55,16 @@ export const OCTOBER_REFRESH_EDIT = "2026-10-24";
 /** The rent listings page (/housing) and its copy. */
 export const HOUSING_PAGE_EDIT = "2026-12-02";
 
+/**
+ * 2026-12-03, GEO v2: the app is open in Sydney, Brisbane and Perth as well as
+ * Melbourne, and Housing ships. /about and /faq were rewritten for the four
+ * cities and rentals (/faq gained two answers, /about lost the dated "Housing is
+ * coming soon" line). The stats sentence that the landing pages gained the same
+ * day (components/site-facts.tsx) carries its own as-of month, so it does not
+ * move their dates.
+ */
+export const FOUR_CITIES_EDIT = "2026-12-03";
+
 export const INDEXABLE_PATHS: IndexablePath[] = [
   { path: "/", freshness: "live", contentUpdated: REPOSITIONING_EDIT, priority: 1 },
   { path: "/market", freshness: "live", contentUpdated: REPOSITIONING_EDIT, priority: 0.9 },
@@ -79,8 +89,11 @@ export const INDEXABLE_PATHS: IndexablePath[] = [
     locales: ["en", "zh-cn", "zh-tw", "ko"],
   },
 
-  { path: "/about", freshness: "static", contentUpdated: OCTOBER_REFRESH_EDIT, priority: 0.7 },
-  { path: "/faq", freshness: "static", contentUpdated: OCTOBER_REFRESH_EDIT, priority: 0.7 },
+  { path: "/about", freshness: "static", contentUpdated: FOUR_CITIES_EDIT, priority: 0.7 },
+  { path: "/faq", freshness: "static", contentUpdated: FOUR_CITIES_EDIT, priority: 0.7 },
+  // The site directory (lib/site-directory.ts): every landing page, one link each,
+  // since the footer stopped listing them on 2026-12-03.
+  { path: "/explore", freshness: "static", contentUpdated: FOUR_CITIES_EDIT, priority: 0.5 },
 
   {
     path: "/melbourne-second-hand-app",

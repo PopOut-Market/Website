@@ -224,7 +224,7 @@ async function fetchReportData(
 /* ─── PDF Export ─── */
 async function exportPDF(startDate: string, endDate: string, type: ReportType) {
   const { default: html2canvas } = await import("html2canvas-pro");
-  const { default: jsPDF } = await import("jspdf");
+  const { PDFDocument } = await import("pdf-lib");
 
   const el = document.getElementById("report-content");
   if (!el) return;
@@ -232,24 +232,32 @@ async function exportPDF(startDate: string, endDate: string, type: ReportType) {
   const canvas = await html2canvas(el, { scale: 2, useCORS: true, backgroundColor: "#ffffff" });
   const imgData = canvas.toDataURL("image/png");
 
-  const pxWidth = canvas.width;
-  const pxHeight = canvas.height;
-
-  const pdfWidth = 210;
-  const pdfHeight = (pxHeight * pdfWidth) / pxWidth;
-
-  const pdf = new jsPDF({
-    orientation: pdfHeight > 297 ? "portrait" : "portrait",
-    unit: "mm",
-    format: [pdfWidth, Math.max(pdfHeight + 20, 297)],
+  const pointsPerMm = 72 / 25.4;
+  const width = 210 * pointsPerMm;
+  const imageHeight = (canvas.height * width) / canvas.width;
+  const margin = 10 * pointsPerMm;
+  const height = Math.max(imageHeight + 2 * margin, 297 * pointsPerMm);
+  const pdf = await PDFDocument.create();
+  const image = await pdf.embedPng(imgData);
+  pdf.addPage([width, height]).drawImage(image, {
+    x: 0,
+    y: height - margin - imageHeight,
+    width,
+    height: imageHeight,
   });
-
-  pdf.addImage(imgData, "PNG", 0, 10, pdfWidth, pdfHeight);
 
   const s = new Date(startDate);
   const e = new Date(endDate);
   const fileName = `${fmtDate(s)}-${fmtDate(e)}-${typeLabel(type)} report.pdf`.replace(/\//g, "_");
-  pdf.save(fileName);
+  const bytes = await pdf.save();
+  const url = URL.createObjectURL(new Blob([new Uint8Array(bytes)], { type: "application/pdf" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = fileName;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60_000);
 }
 
 /* ─── Report Page Content ─── */

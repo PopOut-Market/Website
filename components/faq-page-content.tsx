@@ -29,7 +29,7 @@ function getCopy(locale: string): FaqCopy {
       eyebrow: "FAQ",
       title: "PopOut 常见问题",
       intro:
-        "这里整理了用户最常问的 8 个问题，帮助你快速理解 PopOut 在发帖效率、多语言沟通、交易安全与毕业季出货上的核心能力。",
+        "这里整理了用户最常问的 10 个问题，帮助你快速理解 PopOut 在发帖效率、多语言沟通、交易安全、毕业季出货，以及开放城市和找房上的情况。",
       disclaimerTitle: "官方说明",
       disclaimerBody:
         "本页用于产品信息说明，不构成法律、财务或安全承诺。不同地区与版本的功能可能存在差异，请以 App 内实际页面和官方公告为准。",
@@ -74,6 +74,16 @@ function getCopy(locale: string): FaqCopy {
           answer:
             "可优先使用支持多语言沟通的平台，减少描述和议价误解。PopOut 支持多语言交易场景，帮助不同语言背景的用户更顺畅完成买卖。",
         },
+        {
+          question: "9) PopOut 在哪些城市可以用？",
+          answer:
+            "墨尔本、悉尼、布里斯班和珀斯。App 里可以在这四个城市之间切换浏览；账号通过澳洲手机号和一次性定位核验，定位只用来确认你所在的区。",
+        },
+        {
+          question: "10) 可以在 PopOut 上找房吗？",
+          answer:
+            "可以。在 App 的「找房」里，大家会发布合租房间或整租房源，每条都写明每周租金和所在区，想租就直接在 App 里联系发布人。这个网站的租房页面也能浏览这些房源。",
+        },
       ],
       backHome: "返回首页",
       comparisonCta: "查看与其他平台对比",
@@ -85,7 +95,7 @@ function getCopy(locale: string): FaqCopy {
       eyebrow: "FAQ",
       title: "PopOut 常見問題",
       intro:
-        "這裡整理了 8 個最常見問題，幫助你快速理解 PopOut 在發文效率、多語言溝通、交易安全與畢業季出貨上的核心能力。",
+        "這裡整理了 10 個最常見問題，幫助你快速理解 PopOut 在發文效率、多語言溝通、交易安全、畢業季出貨，以及開放城市與找房上的情況。",
       disclaimerTitle: "官方說明",
       disclaimerBody:
         "本頁僅供產品資訊參考，不構成法律、財務或安全承諾。不同地區與版本的功能可能有所差異，請以 App 內實際功能與官方公告為準。",
@@ -130,6 +140,16 @@ function getCopy(locale: string): FaqCopy {
           answer:
             "可優先使用支援多語言溝通的平台，降低描述與議價誤解。PopOut 支援多語言交易情境，協助不同語言背景使用者更順暢完成買賣。",
         },
+        {
+          question: "9) PopOut 在哪些城市可以使用？",
+          answer:
+            "墨爾本、雪梨、布里斯本和珀斯。App 裡可以在這四個城市之間切換瀏覽；帳號以澳洲手機號碼驗證與一次性的位置確認，位置僅用來確認你所在的城區。",
+        },
+        {
+          question: "10) 可以在 PopOut 上找房子嗎？",
+          answer:
+            "可以。在 App 的「租屋」裡，大家會刊登合租房間或整層出租的房源，每則都寫明每週租金和所在區，想租就直接在 App 裡聯絡刊登者。這個網站的租屋頁面也能瀏覽這些房源。",
+        },
       ],
       backHome: "返回首頁",
       comparisonCta: "查看與其他平台比較",
@@ -140,7 +160,7 @@ function getCopy(locale: string): FaqCopy {
     eyebrow: "FAQ",
     title: "PopOut FAQ",
     intro:
-      "These eight FAQs explain how PopOut supports faster posting, multilingual communication, safer transactions, and graduation season selling in Melbourne.",
+      "These ten FAQs explain how PopOut supports faster posting, multilingual communication, safer transactions and graduation-season selling, which cities it is open in, and how to find a room or a place to rent.",
     disclaimerTitle: "Official note",
     disclaimerBody:
       "This page is for product information only and does not constitute legal, financial, or safety guarantees. Features may vary by app version, region, and account context.",
@@ -185,6 +205,16 @@ function getCopy(locale: string): FaqCopy {
           "8) How do multilingual users reduce communication friction in second-hand trading?",
         answer:
           "Using platforms that support multilingual communication can reduce misunderstandings in listing details and negotiation. PopOut supports multilingual trading use cases for Melbourne communities.",
+      },
+      {
+        question: "9) Which cities is PopOut open in?",
+        answer:
+          "Melbourne, Sydney, Brisbane and Perth. You can switch between the four cities in the app to browse. Your account is verified with an Australian mobile number and a one-time location check, which confirms your suburb only.",
+      },
+      {
+        question: "10) Can I find a room or a place to rent on PopOut?",
+        answer:
+          "Yes. In Housing, people list a room in a share house or a whole place for rent. Every listing shows the weekly rent and the suburb, and you message the person who listed it in the app. You can also browse the listings on this website's rentals page.",
       },
     ],
     backHome: "Back to home",
