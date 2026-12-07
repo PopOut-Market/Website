@@ -6,9 +6,9 @@
 
 .seller-layout,
 .deposit-page {
-  width: min(100%, 1088px);
+  width: var(--site-width);
   margin-inline: auto;
-  padding: 20px 16px;
+  padding-block: 24px;
 }
 
 .seller-layout {
@@ -30,8 +30,8 @@
 
 .seller-block {
   min-width: 0;
-  padding: 16px;
-  border-radius: 20px;
+  padding: var(--site-panel-inset);
+  border-radius: var(--site-radius-block);
   background: white;
 }
 
@@ -70,11 +70,17 @@
   object-fit: cover;
 }
 
-.seller-person h1,
 .seller-heading {
-  font-size: 18px;
-  line-height: 1.35;
-  font-weight: 600;
+  font-size: var(--site-title);
+  line-height: 1.4;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.seller-person h1 {
+  font-size: var(--site-h3);
+  line-height: 1.25;
+  font-weight: 700;
   overflow-wrap: anywhere;
 }
 
@@ -86,11 +92,7 @@
 }
 
 .seller-row {
-  align-items: flex-start;
-}
-
-.seller-row svg {
-  margin-top: 2px;
+  min-height: 24px;
 }
 
 .seller-row svg,
@@ -103,12 +105,13 @@
   place-items: center;
   width: 100%;
   min-height: 48px;
-  padding: 6px 12px;
+  padding: 8px 12px;
   border-radius: 20px;
   color: white;
   background: var(--color-pop-brand);
   text-align: center;
-  font-size: 15px;
+  font-size: var(--site-body);
+  line-height: 1.5;
   font-weight: 700;
   cursor: pointer;
   overflow-wrap: anywhere;
@@ -119,8 +122,9 @@
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  padding: 10px 12px;
-  border-radius: 12px;
+  min-height: var(--site-hit);
+  padding: 8px 12px;
+  border-radius: var(--site-radius-button);
   background: #f3f3f3;
   font-size: 14px;
   font-weight: 600;
@@ -128,15 +132,16 @@
 
 .seller-contact {
   display: grid;
-  gap: 6px;
+  gap: 8px;
   border-top: 1px solid rgb(0 0 0 / 10%);
   padding-top: 12px;
-  font-size: 13px;
+  font-size: var(--site-meta);
   color: rgb(0 0 0 / 60%);
 }
 
 .seller-contact a {
   width: fit-content;
+  min-height: var(--site-hit);
 }
 
 .seller-mobile-action {
@@ -155,14 +160,11 @@
 }
 
 .seller-see-all {
+  min-height: var(--site-hit);
   margin-top: 12px;
   font-size: 14px;
   text-decoration: underline;
   cursor: pointer;
-}
-
-.deposit-page {
-  max-width: 752px;
 }
 
 .deposit-page header {
@@ -172,19 +174,21 @@
 }
 
 .deposit-page h1 {
-  font-size: 30px;
-  line-height: 1.2;
+  font-size: var(--site-h3);
+  line-height: 1.25;
   font-weight: 700;
 }
 
 .deposit-page header p,
 .deposit-page ul {
+  max-width: var(--site-measure);
+  font-size: var(--site-body);
   line-height: 1.5;
 }
 
 .deposit-page ul {
   display: grid;
-  gap: 6px;
+  gap: 8px;
   margin-top: 8px;
   padding-inline-start: 24px;
   list-style: disc;
@@ -224,7 +228,7 @@
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    padding: 12px;
+    padding-block: 12px;
   }
 
   .seller-sidebar {
@@ -267,16 +271,16 @@
     z-index: 10;
     inset: auto 0 0;
     display: block;
-    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    padding: 12px var(--site-gutter) calc(12px + env(safe-area-inset-bottom));
     background: white;
     box-shadow: 0 -2px 10px rgb(0 0 0 / 10%);
   }
 
   main:has(.seller-mobile-action) {
-    padding-bottom: calc(68px + env(safe-area-inset-bottom));
+    padding-bottom: calc(72px + env(safe-area-inset-bottom));
   }
 
   .deposit-page {
-    padding: 12px;
+    padding-block: 12px;
   }
 }
