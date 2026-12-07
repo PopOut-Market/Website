@@ -151,6 +151,7 @@ export type SiteCopy = {
   contactSuccess: string;
   contactErrorRequired: string;
   contactErrorFallback: string;
+  whyNav: string;
   faqNav: string;
   faqTitle: string;
   faqIntro: string;
@@ -466,6 +467,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     contactSuccess: "Sent successfully. We will get back to you soon.",
     contactErrorRequired: "Please fill in both Title and Main.",
     contactErrorFallback: "Unable to send right now. Please try again.",
+    whyNav: "Why PopOut",
     faqNav: "FAQ",
     faqTitle: "PopOut FAQ",
     faqIntro:
@@ -813,6 +815,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     contactSuccess: "已发送成功，我们会尽快回复你。",
     contactErrorRequired: "请先填写 Title 和 Main。",
     contactErrorFallback: "发送失败，请稍后重试。",
+    whyNav: "为什么选 PopOut",
     faqNav: "FAQ",
     faqTitle: "PopOut 常见问题",
     faqIntro:
@@ -1155,6 +1158,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     contactSuccess: "已成功送出，我們會盡快回覆你。",
     contactErrorRequired: "請先填寫 Title 與 Main。",
     contactErrorFallback: "送出失敗，請稍後再試。",
+    whyNav: "為什麼選 PopOut",
     faqNav: "FAQ",
     faqTitle: "PopOut 常見問題",
     faqIntro:
@@ -1501,6 +1505,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     contactSuccess: "전송되었습니다. 곧 답변드리겠습니다.",
     contactErrorRequired: "제목과 내용을 모두 입력해 주세요.",
     contactErrorFallback: "지금은 전송할 수 없습니다. 다시 시도해 주세요.",
+    whyNav: "왜 PopOut일까?",
     faqNav: "FAQ",
     faqTitle: "PopOut 자주 묻는 질문",
     faqIntro:
@@ -1854,6 +1859,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     contactSuccess: "送信が完了しました。追ってご連絡いたします。",
     contactErrorRequired: "タイトルと内容の両方を入力してください。",
     contactErrorFallback: "現在送信できません。もう一度お試しください。",
+    whyNav: "PopOutを選ぶ理由",
     faqNav: "FAQ",
     faqTitle: "PopOut よくある質問",
     faqIntro:
@@ -2218,6 +2224,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     contactSuccess: "Đã gửi thành công. Chúng tôi sẽ phản hồi bạn sớm.",
     contactErrorRequired: "Vui lòng điền cả Tiêu đề và Nội dung.",
     contactErrorFallback: "Hiện không thể gửi. Vui lòng thử lại.",
+    whyNav: "Vì sao chọn PopOut?",
     faqNav: "FAQ",
     faqTitle: "Câu hỏi thường gặp về PopOut",
     faqIntro:
@@ -2582,6 +2589,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     contactSuccess: "Envoyé avec succès. Nous vous répondrons bientôt.",
     contactErrorRequired: "Veuillez remplir le titre et le message.",
     contactErrorFallback: "Impossible d’envoyer pour le moment. Veuillez réessayer.",
+    whyNav: "Pourquoi PopOut ?",
     faqNav: "FAQ",
     faqTitle: "FAQ PopOut",
     faqIntro:
@@ -2948,6 +2956,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     contactSuccess: "Enviado correctamente. Te responderemos pronto.",
     contactErrorRequired: "Completa el título y el mensaje.",
     contactErrorFallback: "No se pudo enviar ahora. Inténtalo de nuevo.",
+    whyNav: "¿Por qué PopOut?",
     faqNav: "FAQ",
     faqTitle: "Preguntas frecuentes de PopOut",
     faqIntro:

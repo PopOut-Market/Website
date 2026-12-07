@@ -31,6 +31,46 @@ type SeoEntry = {
 //   GET /rest/v1/suburbs?select=id&is_active=eq.true   (Prefer: count=exact)
 // and update all 8 strings together if the count ever falls below the floor.
 const SEO_COPY: Record<string, Partial<Record<Locale, SeoEntry>>> = {
+  "/why-popout": {
+    en: {
+      title: "Why PopOut | PopOut Market",
+      description:
+        "See how PopOut’s Trust Meter and no-show deposits help neighbours buy and sell secondhand with confidence.",
+    },
+    ko: {
+      title: "왜 PopOut일까? | PopOut Market",
+      description:
+        "동네 중고 거래에서 누구를 믿을지, 신뢰도와 노쇼 보증금이 어떻게 도움이 되는지 알아보자.",
+    },
+    "zh-Hans": {
+      title: "为什么选 PopOut | PopOut Market",
+      description: "看看靠谱值和爽约保证金怎样帮邻居们放心见面、买卖二手好物。",
+    },
+    "zh-Hant": {
+      title: "為什麼選 PopOut | PopOut Market",
+      description: "看看靠譜值和爽約保證金，怎麼幫鄰居安心見面、買賣二手好物。",
+    },
+    ja: {
+      title: "PopOutを選ぶ理由 | PopOut Market",
+      description:
+        "信頼度と無断キャンセル保証金が、ご近所での中古品の受け渡しにどう役立つかを紹介します。",
+    },
+    vi: {
+      title: "Vì sao chọn PopOut? | PopOut Market",
+      description:
+        "Độ uy tín và tiền cọc giữ hẹn giúp bạn yên tâm hơn khi mua bán đồ cũ trong khu phố.",
+    },
+    fr: {
+      title: "Pourquoi PopOut ? | PopOut Market",
+      description:
+        "Découvrez comment le niveau de confiance et les cautions de rendez-vous facilitent les échanges d’occasion entre voisins.",
+    },
+    es: {
+      title: "¿Por qué PopOut? | PopOut Market",
+      description:
+        "Descubre cómo el nivel de confianza y los depósitos por inasistencia ayudan a comprar y vender de segunda mano entre vecinos.",
+    },
+  },
   "/": {
     es: {
       title: "PopOut Market | App de segunda mano y habitaciones en Australia",
