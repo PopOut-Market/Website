@@ -1,333 +1,268 @@
 "use client";
 
-import { showModalQuietly } from "@/lib/show-modal";
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { SiteCopy } from "@/lib/site-i18n";
+import {
+  CITY_NAMES,
+  CITY_PICKER_LABEL,
+  MARKET_CITIES,
+  marketCity,
+  type MarketCityId,
+} from "@/lib/market-cities";
+import { areaPickerCopy } from "@/lib/area-picker-copy";
+import { haversineMeters } from "@/lib/geo/meetup-point";
+import { showModalQuietly } from "@/lib/show-modal";
+import { feedSuburbName } from "@/lib/suburb-display";
 import type { ActiveSuburb } from "@/lib/supabase/fetch-active-suburbs";
+import { loadCitySuburbs } from "@/lib/use-city-area";
+import { useSiteShell } from "./site-chrome-context";
+import "./market-area-dialog.css";
 
-/**
- * The area picker on /market: a centred sheet over everything (a native modal
- * dialog sits in the top layer, so the sticky header can never cover it), found by
- * typing rather than scrolling. A city has 300 to 900 suburbs, so the sheet opens
- * on the search box with the current area and the city's centre under it, and
- * "View all" lists every suburb by initial letter for anyone who wants to browse.
- */
-
-type Copy = Pick<
-  SiteCopy,
-  | "marketAreaModalTitle"
-  | "marketAreaCloseAria"
-  | "marketAreaCount"
-  | "marketAreaSearchPlaceholder"
-  | "marketAreaViewAll"
-  | "marketAreaCollapse"
-  | "marketAreaNoResults"
-  | "marketAreaCurrent"
->;
-
-/** Lower case without accents, so "chateau" finds "Château". */
-function fold(value: string) {
-  return value
+function fold(name: string) {
+  return name
     .normalize("NFD")
     .replace(/\p{Diacritic}/gu, "")
     .toLowerCase()
     .trim();
 }
 
-/** Names starting with the query first, then a word in them, then anywhere. */
-function search(suburbs: ActiveSuburb[], query: string, label: (s: ActiveSuburb) => string) {
-  const q = fold(query);
-  const ranked: { suburb: ActiveSuburb; rank: number }[] = [];
-  for (const suburb of suburbs) {
-    const name = fold(label(suburb));
-    const rank = name.startsWith(q)
-      ? 0
-      : name.split(/[\s-]+/).some((word) => word.startsWith(q))
-        ? 1
-        : name.includes(q)
-          ? 2
-          : -1;
-    if (rank >= 0) ranked.push({ suburb, rank });
-  }
-  return ranked.sort((a, b) => a.rank - b.rank).map((r) => r.suburb);
-}
-
-function SuburbRow({
-  suburb,
-  label,
-  selected,
-  note,
-  onChoose,
-}: {
-  suburb: ActiveSuburb;
-  label: string;
-  selected: boolean;
-  note?: string;
-  onChoose: (suburb: ActiveSuburb) => void;
-}) {
-  return (
-    <li>
-      <button
-        type="button"
-        onClick={() => onChoose(suburb)}
-        aria-current={selected ? "true" : undefined}
-        className={`flex min-h-12 w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left text-base font-semibold transition-colors ${
-          selected ? "bg-brand-tint text-black" : "text-black hover:bg-black/5"
-        }`}
-      >
-        <span className="min-w-0 truncate">{label}</span>
-        <span className="flex shrink-0 items-center gap-2 text-sm font-semibold text-brand-700">
-          {note}
-          {selected && (
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 20 20"
-              className="h-4 w-4"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="m4.5 10.5 3.5 3.5 7.5-8" />
-            </svg>
-          )}
-        </span>
-      </button>
-    </li>
-  );
-}
-
 export function MarketAreaDialog({
-  open,
-  onClose,
-  cityName,
-  suburbs,
+  cityId,
   selected,
-  defaultSuburbId,
-  label,
-  onChoose,
-  copy,
+  initialSuburbs,
+  onCity,
+  onSelect,
+  onClose,
+  onConfirm,
+  mapRef,
 }: {
-  open: boolean;
-  onClose: () => void;
-  cityName: string;
-  suburbs: ActiveSuburb[];
+  cityId: MarketCityId;
   selected: ActiveSuburb;
-  /** The city's centre, offered under the current area. */
-  defaultSuburbId: number;
-  /** A suburb's display name. */
-  label: (suburb: ActiveSuburb) => string;
-  onChoose: (suburb: ActiveSuburb) => void;
-  copy: Copy;
+  initialSuburbs?: ActiveSuburb[];
+  onCity: (city: MarketCityId) => void;
+  onSelect: (suburb: ActiveSuburb) => void;
+  onClose: () => void;
+  onConfirm: () => void;
+  mapRef: (host: HTMLDivElement | null) => void;
 }) {
+  const { locale, t } = useSiteShell();
+  const copy = areaPickerCopy[locale];
   const dialog = useRef<HTMLDialogElement>(null);
-  const input = useRef<HTMLInputElement>(null);
+  const search = useRef<HTMLInputElement>(null);
+  const list = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState("");
-  const [showAll, setShowAll] = useState(false);
-
+  const [response, setResponse] = useState<{
+    city: MarketCityId;
+    rows: ActiveSuburb[] | null;
+  } | null>(null);
+  const [attempt, retry] = useState(0);
+  const city = marketCity(cityId);
   useEffect(() => {
-    const node = dialog.current;
-    if (!node) return;
-    if (open && !node.open) {
-      setQuery("");
-      setShowAll(false);
-      showModalQuietly(node);
-      // Straight into the search box with a keyboard and mouse; on a phone the
-      // keyboard would cover half the sheet before the reader asked for it.
-      if (window.matchMedia("(pointer: fine)").matches) input.current?.focus();
-    }
-    if (!open && node.open) node.close();
-  }, [open]);
-
-  const results = useMemo(
-    () => (query.trim() ? search(suburbs, query, label) : []),
-    [suburbs, query, label],
-  );
-  const groups = useMemo(() => {
-    const byLetter = new Map<string, ActiveSuburb[]>();
-    for (const suburb of suburbs) {
-      const letter = fold(label(suburb)).charAt(0).toUpperCase() || "#";
-      byLetter.set(letter, [...(byLetter.get(letter) ?? []), suburb]);
-    }
-    return [...byLetter.entries()];
-  }, [suburbs, label]);
-
-  const centre = suburbs.find((s) => s.id === defaultSuburbId);
-  const searching = query.trim().length > 0;
-  const tall = searching || showAll;
-  // Safari (26) sizes an auto-height box whose content is a percentage of it, or a
-  // flex child starting from 0%, as 0 tall: the sheet collapsed to nothing and only
-  // the backdrop showed. So nothing here depends on the dialog's own height. At
-  // rest the sheet is as tall as its content, capped in viewport units; searching
-  // or browsing everything it gets a fixed height, and only then does the list
-  // fill the room left.
-  const sheetHeight = tall ? "h-[min(640px,calc(100dvh-32px))]" : "max-h-[calc(100dvh-32px)]";
-
+    const el = dialog.current;
+    if (!el) return;
+    const trigger = document.activeElement;
+    el.dataset.keyboard = String(trigger?.matches(":focus-visible") ?? false);
+    showModalQuietly(el);
+    if (window.matchMedia("(pointer:fine) and (min-width:601px)").matches) search.current?.focus();
+    return () => {
+      el.close();
+      if (trigger instanceof HTMLElement && trigger.isConnected)
+        trigger.focus({ preventScroll: true });
+    };
+  }, []);
+  useEffect(() => {
+    let active = true;
+    loadCitySuburbs(cityId)
+      .then((rows) => {
+        if (active) setResponse({ city: cityId, rows });
+      })
+      .catch(() => {
+        if (active) setResponse({ city: cityId, rows: null });
+      });
+    return () => {
+      active = false;
+    };
+  }, [cityId, attempt]);
+  const rows = response?.city === cityId ? (response.rows ?? initialSuburbs) : initialSuburbs;
+  const ordered = useMemo(() => {
+    const anchor = selected.center ?? city.defaultSuburb.center;
+    const term = fold(query);
+    return (rows?.length ? rows : [selected])
+      .map((s) => ({
+        suburb: s,
+        name: feedSuburbName(city, s),
+        distance:
+          s.id === selected.id ? -1 : s.center ? haversineMeters(...anchor, ...s.center) : Infinity,
+      }))
+      .filter((row) => fold(row.name).includes(term))
+      .sort((a, b) => a.distance - b.distance || a.name.localeCompare(b.name, locale));
+  }, [rows, selected, city, query, locale]);
+  useEffect(() => {
+    setQuery("");
+  }, [cityId, selected.id]);
+  useEffect(() => {
+    if (list.current) list.current.scrollTop = 0;
+  }, [query, selected.id, cityId]);
   return (
     <dialog
-      tabIndex={-1}
       ref={dialog}
-      aria-labelledby="market-area-title"
-      onClose={onClose}
-      onClick={(event) => {
-        if (event.target === event.currentTarget) onClose();
+      className="area-dialog"
+      tabIndex={-1}
+      aria-labelledby="area-picker-title"
+      onCancel={(e) => {
+        e.preventDefault();
+        onClose();
       }}
-      className={`m-auto w-[min(480px,calc(100vw-32px))] max-w-none overflow-hidden rounded-3xl bg-white p-0 text-black shadow-card backdrop:bg-black/40 ${sheetHeight}`}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+      onKeyDownCapture={(e) => {
+        if (e.key === "Tab") e.currentTarget.dataset.keyboard = "true";
+      }}
+      onPointerDownCapture={(e) => {
+        e.currentTarget.dataset.keyboard = "false";
+      }}
     >
-      <div className={`flex flex-col ${sheetHeight}`}>
-        <div className="shrink-0 px-5 pt-5 sm:px-6 sm:pt-6">
-          <div className="flex items-start justify-between gap-4">
-            <div className="min-w-0">
-              <h2 id="market-area-title" className="text-xl font-semibold">
-                {copy.marketAreaModalTitle}
-              </h2>
-              <p className="mt-1 text-sm text-black/55">
-                {copy.marketAreaCount
-                  .replace("{city}", cityName)
-                  .replace("{count}", suburbs.length.toLocaleString("en-AU"))}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label={copy.marketAreaCloseAria}
-              className="-mr-1 -mt-1 grid h-10 w-10 shrink-0 place-items-center rounded-full text-black/55 transition-colors hover:bg-black/5 hover:text-black"
-            >
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                className="h-5 w-5"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-              >
-                <path d="M6 6l12 12M18 6 6 18" />
-              </svg>
-            </button>
-          </div>
-          <label className="mt-4 flex h-12 items-center gap-2 rounded-2xl border border-black/10 bg-surface-base px-4 focus-within:border-brand-500">
+      <div className="area-layout">
+        <div className="area-topbar">
+          <h2 id="area-picker-title">{copy.title}</h2>
+          <button
+            type="button"
+            className="area-close"
+            onClick={onClose}
+            aria-label={t.marketAreaCloseAria}
+          >
             <svg
               aria-hidden="true"
               viewBox="0 0 24 24"
-              className="h-5 w-5 shrink-0 text-black/45"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path className="area-cross" d="m6 6 12 12M18 6 6 18" />
+              <path className="area-back" d="m14 5-7 7 7 7" />
+            </svg>
+          </button>
+        </div>
+        <div className="area-map browse-map-frame">
+          <div ref={mapRef} className="absolute inset-0" />
+        </div>
+        <div className="area-sheet">
+          <div className="area-cities" role="group" aria-label={CITY_PICKER_LABEL[locale]}>
+            {MARKET_CITIES.map((c) => (
+              <button
+                type="button"
+                key={c.id}
+                aria-pressed={cityId === c.id}
+                onClick={() => {
+                  if (c.id !== cityId) {
+                    setQuery("");
+                    onCity(c.id);
+                  }
+                }}
+              >
+                {CITY_NAMES[locale][c.id]}
+              </button>
+            ))}
+          </div>
+          <label className="area-search">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
               strokeLinecap="round"
             >
-              <circle cx="11" cy="11" r="7" />
-              <path d="m20 20-3.5-3.5" />
+              <circle cx="10" cy="10" r="6.5" />
+              <path d="m15 15 5 5" />
             </svg>
             <input
-              ref={input}
+              ref={search}
               type="search"
               value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder={copy.marketAreaSearchPlaceholder}
-              aria-label={copy.marketAreaSearchPlaceholder}
-              autoComplete="off"
-              autoCorrect="off"
-              spellCheck={false}
-              enterKeyHint="search"
-              onKeyDown={(event) => {
-                if (event.key === "Enter" && results[0]) onChoose(results[0]);
-              }}
-              className="min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-black/40"
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={copy.search}
+              aria-label={copy.search}
             />
           </label>
-        </div>
-
-        {/* No vertical padding on the scroller itself: the letter headings stick to
-            its top edge, and a padding strip above them let rows show through. */}
-        <div
-          className={`min-h-0 overflow-y-auto overscroll-contain px-3 sm:px-4 ${tall ? "flex-1" : ""}`}
-        >
-          <div className="py-3">
-            {searching ? (
-              results.length > 0 ? (
-                <ul>
-                  {results.map((suburb) => (
-                    <SuburbRow
-                      key={suburb.id}
-                      suburb={suburb}
-                      label={label(suburb)}
-                      selected={suburb.id === selected.id}
-                      onChoose={onChoose}
-                    />
-                  ))}
-                </ul>
-              ) : (
-                <p className="px-3 py-8 text-center text-sm text-black/55">
-                  {copy.marketAreaNoResults.replace("{query}", query.trim())}
-                </p>
-              )
-            ) : (
-              <>
-                <ul>
-                  <SuburbRow
-                    suburb={selected}
-                    label={label(selected)}
-                    selected
-                    note={copy.marketAreaCurrent}
-                    onChoose={onChoose}
-                  />
-                  {centre && centre.id !== selected.id && (
-                    <SuburbRow
-                      suburb={centre}
-                      label={label(centre)}
-                      selected={false}
-                      onChoose={onChoose}
-                    />
-                  )}
-                </ul>
-                {showAll &&
-                  groups.map(([letter, list]) => (
-                    <section key={letter}>
-                      <h3 className="sticky top-0 z-[1] bg-white px-3 pb-1 pt-3 text-xs font-semibold text-black/45">
-                        {letter}
-                      </h3>
-                      <ul>
-                        {list.map((suburb) => (
-                          <SuburbRow
-                            key={suburb.id}
-                            suburb={suburb}
-                            label={label(suburb)}
-                            selected={suburb.id === selected.id}
-                            onChoose={onChoose}
-                          />
-                        ))}
-                      </ul>
-                    </section>
-                  ))}
-              </>
+          <div className="area-list" ref={list}>
+            {response?.city === cityId && !response.rows && (
+              <p role="status">
+                {copy.error}{" "}
+                <button type="button" onClick={() => retry((n) => n + 1)}>
+                  {copy.retry}
+                </button>
+              </p>
             )}
-          </div>
-        </div>
-
-        {!searching && suburbs.length > 0 && (
-          <div className="shrink-0 border-t border-black/5 px-5 py-3 sm:px-6">
-            <button
-              type="button"
-              onClick={() => setShowAll((value) => !value)}
-              aria-expanded={showAll}
-              className="flex h-11 w-full items-center justify-center gap-1.5 rounded-xl border border-black/10 text-sm font-semibold text-black transition-colors hover:border-brand-500"
+            {!ordered.length && rows && <p role="status">{copy.empty}</p>}
+            <ul
+              aria-label={copy.title}
+              onKeyDown={(event) => {
+                if (!(event.target instanceof HTMLButtonElement)) return;
+                const row = event.target.closest("li");
+                if (!row) return;
+                const next = {
+                  ArrowDown: row.nextElementSibling,
+                  ArrowUp: row.previousElementSibling,
+                  Home: event.currentTarget.firstElementChild,
+                  End: event.currentTarget.lastElementChild,
+                };
+                if (!Object.hasOwn(next, event.key)) return;
+                event.preventDefault();
+                next[event.key as keyof typeof next]?.querySelector("button")?.focus();
+              }}
             >
-              {showAll
-                ? copy.marketAreaCollapse
-                : `${copy.marketAreaViewAll} (${suburbs.length.toLocaleString("en-AU")})`}
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 20 20"
-                fill="currentColor"
-                className={`h-4 w-4 transition-transform ${showAll ? "rotate-180" : ""}`}
-              >
-                <path d="M5 8l5 5 5-5z" />
-              </svg>
+              {ordered.map(({ suburb, name }, index) => (
+                <li key={suburb.id}>
+                  <button
+                    type="button"
+                    tabIndex={index === 0 ? 0 : -1}
+                    aria-pressed={selected.id === suburb.id}
+                    onClick={() => {
+                      setQuery("");
+                      onSelect(suburb);
+                    }}
+                  >
+                    {name}
+                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                      {selected.id === suburb.id ? (
+                        <>
+                          <circle cx="12" cy="12" r="12" fill="#333" />
+                          <path
+                            transform="translate(3.6 3.6) scale(1.05)"
+                            d="M3 8L6.5 11.5L13 4.5"
+                            fill="none"
+                            stroke="white"
+                            strokeWidth="3"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </>
+                      ) : (
+                        <circle
+                          cx="12"
+                          cy="12"
+                          r="11.25"
+                          fill="white"
+                          stroke="#C6C6C6"
+                          strokeWidth="1.5"
+                        />
+                      )}
+                    </svg>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="area-confirm">
+            <p>{copy.caption}</p>
+            <button type="button" onClick={onConfirm}>
+              {copy.confirm}
             </button>
           </div>
-        )}
+        </div>
       </div>
     </dialog>
   );

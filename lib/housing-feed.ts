@@ -1,3 +1,4 @@
+import { housingPlanPreview, type HousingPlanPreview } from "./housing-plan-preview";
 import type { HousingKind } from "@/lib/housing-rent";
 
 /**
@@ -6,6 +7,7 @@ import type { HousingKind } from "@/lib/housing-rent";
  * `next_cursor` back as `p_cursor` for the page after; null means no more.
  */
 export type HousingRoom = {
+  id?: string;
   taken?: boolean;
   available_from?: string | null;
   available_until?: string | null;
@@ -29,6 +31,8 @@ export type HousingFeedItem = {
   propertyType: string | null;
   availableRoomCount: number | null;
   photoCount: number;
+  taken: boolean;
+  plan: HousingPlanPreview | null;
   createdAt: string | null;
 };
 
@@ -40,26 +44,37 @@ function count(value: unknown): number | null {
   return typeof value === "number" && Number.isFinite(value) && value >= 0 ? value : null;
 }
 
-/** Keeps only listings a card can stand behind: a known kind and still available. */
+/** Project the public response into the fields needed to render a card. */
 export function parseHousingFeed(data: unknown): HousingFeedPage {
   const page = (data ?? {}) as { items?: unknown; next_cursor?: unknown };
   const items: HousingFeedItem[] = [];
   for (const raw of Array.isArray(page.items) ? page.items : []) {
+    if (!raw || typeof raw !== "object") continue;
     const row = raw as Record<string, unknown>;
     const kind = row.kind;
     if (typeof row.id !== "string" || (kind !== "rooms" && kind !== "entire")) continue;
-    if (row.availability !== undefined && row.availability !== "available") continue;
+    if (
+      row.availability !== undefined &&
+      row.availability !== "available" &&
+      row.availability !== "taken"
+    )
+      continue;
+    const rooms: HousingRoom[] = Array.isArray(row.rooms)
+      ? row.rooms.filter((room) => room && typeof room === "object")
+      : [];
     items.push({
       id: row.id,
       kind,
       suburbId: typeof row.suburb_id === "number" ? row.suburb_id : null,
       suburbName: typeof row.suburb_name === "string" ? row.suburb_name.trim() || null : null,
-      rooms: Array.isArray(row.rooms) ? (row.rooms as HousingRoom[]) : [],
+      rooms,
       bedrooms: count(row.bedrooms),
       bathrooms: count(row.bathrooms),
       carparks: count(row.carparks),
       propertyType: typeof row.property_type === "string" ? row.property_type : null,
       availableRoomCount: count(row.available_room_count),
+      taken: row.availability === "taken",
+      plan: row.layout_skipped === false ? housingPlanPreview(row.plan, kind, rooms) : null,
       photoCount: Array.isArray(row.photos) ? row.photos.length : 0,
       createdAt: typeof row.created_at === "string" ? row.created_at : null,
     });

@@ -8,6 +8,12 @@ import type { Locale } from "@/lib/site-i18n";
 export type HousingCardCopy = {
   /** app: housing_per_week */
   perWeek: string;
+  taken: string;
+  sharePlan: string;
+  housePlan: string;
+  bedCount: string;
+  bathCount: string;
+  carCount: string;
   /** Site-only: labels a share room’s couple rent ("$400 / week · couple $500"). */
   couple: string;
   /** app: housing_feed_available_now */
@@ -70,6 +76,12 @@ export type HousingCardCopy = {
 
 export const housingCardCopy: Record<Locale, HousingCardCopy> = {
   en: {
+    taken: "Taken",
+    sharePlan: "Floor plan: {offered} of {total} rooms on offer",
+    housePlan: "House map",
+    bedCount: "Bedrooms",
+    bathCount: "Bathrooms",
+    carCount: "Carparks",
     perWeek: "/ week",
     couple: "couple",
     availableNow: "Available now",
@@ -102,6 +114,12 @@ export const housingCardCopy: Record<Locale, HousingCardCopy> = {
     agoMonthsAgo: "{value} months ago",
   },
   "zh-Hans": {
+    taken: "已租出",
+    sharePlan: "户型图：{total}个房间中有{offered}个可租",
+    housePlan: "房屋布局",
+    bedCount: "卧室",
+    bathCount: "浴室",
+    carCount: "停车位",
     perWeek: "/ 周",
     couple: "情侣",
     availableNow: "可立即入住",
@@ -134,6 +152,12 @@ export const housingCardCopy: Record<Locale, HousingCardCopy> = {
     agoMonthsAgo: "{value}个月前",
   },
   "zh-Hant": {
+    taken: "已租出",
+    sharePlan: "格局圖：{total}個房間中有{offered}個可租",
+    housePlan: "房屋佈局",
+    bedCount: "臥室",
+    bathCount: "浴室",
+    carCount: "停車位",
     perWeek: "/ 週",
     couple: "情侶",
     availableNow: "可立即入住",
@@ -166,6 +190,12 @@ export const housingCardCopy: Record<Locale, HousingCardCopy> = {
     agoMonthsAgo: "{value}個月前",
   },
   ko: {
+    taken: "계약 완료",
+    sharePlan: "평면도: 방 {total}개 중 {offered}개 입주 가능",
+    housePlan: "집 구조",
+    bedCount: "침실",
+    bathCount: "욕실",
+    carCount: "주차 공간",
     perWeek: "/ 주",
     couple: "커플",
     availableNow: "바로 입주",
@@ -198,6 +228,12 @@ export const housingCardCopy: Record<Locale, HousingCardCopy> = {
     agoMonthsAgo: "{value}개월 전",
   },
   ja: {
+    taken: "入居者決定",
+    sharePlan: "間取り：{total}部屋中{offered}部屋を募集中",
+    housePlan: "住まいの間取りマップ",
+    bedCount: "寝室",
+    bathCount: "浴室",
+    carCount: "駐車台数",
     perWeek: "/ 週",
     couple: "カップル",
     availableNow: "即入居可",
@@ -230,6 +266,12 @@ export const housingCardCopy: Record<Locale, HousingCardCopy> = {
     agoMonthsAgo: "{value}ヶ月前",
   },
   vi: {
+    taken: "Đã cho thuê",
+    sharePlan: "Sơ đồ nhà: {offered} trong {total} phòng đang cho thuê",
+    housePlan: "Sơ đồ nhà",
+    bedCount: "Phòng ngủ",
+    bathCount: "Phòng tắm",
+    carCount: "Chỗ đỗ xe",
     perWeek: "/ tuần",
     couple: "cặp đôi",
     availableNow: "Dọn vào ngay",
@@ -262,6 +304,12 @@ export const housingCardCopy: Record<Locale, HousingCardCopy> = {
     agoMonthsAgo: "{value} tháng trước",
   },
   fr: {
+    taken: "Loué",
+    sharePlan: "Plan : {offered} pièces sur {total} à louer",
+    housePlan: "Plan de la maison",
+    bedCount: "Chambres",
+    bathCount: "Salles de bains",
+    carCount: "Places de parking",
     perWeek: "/ semaine",
     couple: "couple",
     availableNow: "Disponible",
@@ -294,6 +342,12 @@ export const housingCardCopy: Record<Locale, HousingCardCopy> = {
     agoMonthsAgo: "il y a {value} mois",
   },
   es: {
+    taken: "Alquilado",
+    sharePlan: "Plano: {offered} de {total} habitaciones en alquiler",
+    housePlan: "Mapa de la casa",
+    bedCount: "Dormitorios",
+    bathCount: "Baños",
+    carCount: "Plazas de aparcamiento",
     perWeek: "/ semana",
     couple: "pareja",
     availableNow: "Disponible ya",

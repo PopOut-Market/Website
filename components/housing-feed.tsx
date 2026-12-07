@@ -165,7 +165,7 @@ export function HousingFeed({
   }
 
   return (
-    <div className="relative pb-6" aria-busy={phase === "loading" || busy}>
+    <div className="relative" aria-busy={phase === "loading" || busy}>
       {busy && (
         <div className="pointer-events-none absolute inset-x-0 -top-2 h-0.5 overflow-hidden">
           <div className="h-full w-1/3 animate-pulse rounded-full bg-brand-500" />

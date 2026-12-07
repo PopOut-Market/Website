@@ -2,13 +2,12 @@
 
 import { BackNavLink } from "@/components/back-nav-link";
 import { useSiteShell } from "@/components/site-chrome-context";
-import { INNER_MAX, SHELL_X } from "@/lib/site-config";
 
 function TermsSection({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="space-y-3">
-      <h2 className="text-lg font-semibold text-gray-900 sm:text-xl">{title}</h2>
-      <div className="space-y-3 text-sm leading-relaxed text-gray-700 sm:text-[0.95rem]">
+      <h2 className="site-title text-gray-900">{title}</h2>
+      <div className="site-body space-y-3 text-gray-700">
         {children}
       </div>
     </section>
@@ -19,15 +18,15 @@ export function TermsPageContent() {
   const { t, localizePath } = useSiteShell();
 
   return (
-    <section className={`${SHELL_X} flex flex-1 flex-col py-6 sm:py-8`}>
-      <div className={`${INNER_MAX} space-y-6`}>
+    <section className="flex flex-1 flex-col py-6 sm:py-8">
+      <div className="site-container site-prose space-y-6">
         <BackNavLink href={localizePath("/")}>{t.footerBackHome}</BackNavLink>
 
-        <div className="rounded-2xl border border-black/5 bg-white p-5 shadow-soft sm:p-7">
-          <h1 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
+        <div className="site-panel border border-black/5 bg-white shadow-soft">
+          <h1 className="site-h3 text-gray-900">
             Mobile App Terms and Conditions of Use
           </h1>
-          <div className="mt-3 space-y-1 text-sm text-gray-600">
+          <div className="site-meta mt-3 space-y-1 text-gray-600">
             <p>POPOUT MARKET PTY LTD</p>
             <p>ACN 696 464 945</p>
             <p>ABN 76 696 464 945</p>
@@ -36,7 +35,7 @@ export function TermsPageContent() {
             <p>Version: 1.0</p>
           </div>
 
-          <p className="mt-3 text-xs italic text-gray-600">{t.legalEnglishAuthoritative}</p>
+          <p className="site-caption mt-3 italic text-gray-600">{t.legalEnglishAuthoritative}</p>
 
           <div className="mt-6 space-y-6">
             <TermsSection title="1. About the Application">
@@ -84,7 +83,7 @@ export function TermsPageContent() {
                 To provide a secure and local marketplace, registration and usage may require
                 personal information, including:
               </p>
-              <ul className="list-disc space-y-1 pl-5">
+              <ul className="list-disc space-y-1 pl-6">
                 <li>Email address and preferred username;</li>
                 <li>Telephone number (verified via SMS OTP);</li>
                 <li>Current suburb (verified via GPS mapping every 30 days);</li>
@@ -109,7 +108,7 @@ export function TermsPageContent() {
 
             <TermsSection title="4. Your Obligations as a Member">
               <p>As a Member, you agree that you will:</p>
-              <ul className="list-disc space-y-1 pl-5">
+              <ul className="list-disc space-y-1 pl-6">
                 <li>not share your profile with any other person;</li>
                 <li>use the Services only as permitted by these Terms and applicable law;</li>
                 <li>keep access credentials confidential and notify us of any security breach;</li>
@@ -131,7 +130,7 @@ export function TermsPageContent() {
 
             <TermsSection title="5. Using the Application as the Receiver">
               <p>Receivers (Buyers) must:</p>
-              <ul className="list-disc space-y-1 pl-5">
+              <ul className="list-disc space-y-1 pl-6">
                 <li>create an Account and complete mandatory verification;</li>
                 <li>browse listings where AI translation may be shown for convenience;</li>
                 <li>contact Providers directly through in-app messaging;</li>
@@ -148,7 +147,7 @@ export function TermsPageContent() {
 
             <TermsSection title="6. Using the Application as the Provider">
               <p>Providers (Sellers) must:</p>
-              <ul className="list-disc space-y-1 pl-5">
+              <ul className="list-disc space-y-1 pl-6">
                 <li>create an Account and complete mandatory verification;</li>
                 <li>create accurate listings and review AI-generated draft content;</li>
                 <li>remain responsible for listing legality and accuracy;</li>

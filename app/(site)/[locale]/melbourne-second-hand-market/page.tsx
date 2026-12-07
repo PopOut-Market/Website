@@ -1,4 +1,3 @@
-import { INNER_MAX, SHELL_X } from "@/lib/site-config";
 import { localeFromParams, type LocaleParams } from "@/lib/server-locale";
 import { localizedAlternates, siteUrl, OG_IMAGE } from "@/lib/seo";
 import { toLocalePath } from "@/lib/site-locale-routing";
@@ -527,28 +526,28 @@ export default async function MelbourneSecondHandMarketPage({ params }: LocalePa
   };
 
   return (
-    <section className={`${SHELL_X} flex flex-1 flex-col py-10`}>
-      <div className={`${INNER_MAX} max-w-4xl`}>
-        <h1 className="text-balance text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl">
+    <section className="flex flex-1 flex-col py-12">
+      <div className="site-container site-prose">
+        <h1 className="site-display text-balance text-gray-900">
           {c.h1}
         </h1>
         <UpdatedOn iso={dateModifiedFor(PATH)} locale={locale} />
-        <p className="mt-4 text-base leading-relaxed text-gray-700">{c.description}</p>
+        <p className="site-lead mt-4 text-gray-700">{c.description}</p>
         <SiteFacts locale={locale} />
 
         {c.sections.map((s) => (
           <section
             key={s.heading}
-            className="mt-6 rounded-2xl border border-black/5 bg-white p-5 shadow-sm first:mt-8"
+            className="site-section-start site-panel border border-black/5 bg-white shadow-sm"
           >
-            <h2 className="text-lg font-semibold text-gray-900">{s.heading}</h2>
+            <h2 className="site-h2 text-gray-900">{s.heading}</h2>
             {s.paragraphs?.map((p, i) => (
-              <p key={i} className="mt-3 text-sm leading-relaxed text-gray-700">
+              <p key={i} className="site-body mt-3 text-gray-700">
                 {p}
               </p>
             ))}
             {s.list ? (
-              <ul className="mt-4 space-y-2 text-sm leading-relaxed text-gray-700">
+              <ul className="site-body mt-4 space-y-2 text-gray-700">
                 {s.list.map((li, i) => (
                   <li key={i}>{li}</li>
                 ))}
@@ -557,14 +556,14 @@ export default async function MelbourneSecondHandMarketPage({ params }: LocalePa
           </section>
         ))}
 
-        <section className="mt-6 rounded-2xl border border-black/5 bg-white p-5 shadow-sm">
-          <h2 className="text-lg font-semibold text-gray-900">{c.relatedHeading}</h2>
+        <section className="site-section-start site-panel border border-black/5 bg-white shadow-sm">
+          <h2 className="site-h2 text-gray-900">{c.relatedHeading}</h2>
           <div className="mt-4 flex flex-wrap gap-3">
             {c.related.map((r) => (
               <Link
                 key={r.href}
                 href={toLocalePath(r.href, locale)}
-                className="inline-flex items-center rounded-xl border border-black/5 bg-white px-4 py-2 text-sm font-semibold text-gray-900 transition-colors hover:border-brand-500"
+                className="site-meta inline-flex items-center rounded-(--site-radius-button) border border-black/5 bg-white px-4 py-2 font-semibold text-gray-900 transition-colors hover:border-brand-500"
               >
                 {r.label}
               </Link>
@@ -572,13 +571,13 @@ export default async function MelbourneSecondHandMarketPage({ params }: LocalePa
           </div>
         </section>
 
-        <section className="mt-6 rounded-2xl border border-black/5 bg-white p-5 shadow-sm">
-          <h2 className="text-lg font-semibold text-gray-900">{c.faqHeading}</h2>
+        <section className="site-section-start site-panel border border-black/5 bg-white shadow-sm">
+          <h2 className="site-h2 text-gray-900">{c.faqHeading}</h2>
           <div className="mt-4 space-y-4">
             {c.faq.map((item) => (
-              <article key={item.q} className="rounded-xl border border-gray-100 bg-gray-50/60 p-4">
-                <h3 className="text-sm font-semibold text-gray-900">{item.q}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-gray-700">{item.a}</p>
+              <article key={item.q} className="site-list-card border border-gray-100 bg-gray-50/60">
+                <h3 className="site-title text-gray-900">{item.q}</h3>
+                <p className="site-body mt-2 text-gray-700">{item.a}</p>
               </article>
             ))}
           </div>

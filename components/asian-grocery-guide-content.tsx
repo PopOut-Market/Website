@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { BackNavLink } from "@/components/back-nav-link";
 import { useSiteShell } from "@/components/site-chrome-context";
-import { INNER_MAX, SHELL_X, FOOTER_CONTACT_EMAIL } from "@/lib/site-config";
+import { FOOTER_CONTACT_EMAIL } from "@/lib/site-config";
 import { GUIDE_COPY, type GuideLocale } from "@/lib/grocery-guide-copy";
 import { groupShopsByStreet } from "@/lib/grocery-guide-streets";
 import type { GuideShop } from "@/lib/supabase/server-shops";
@@ -62,20 +62,20 @@ export function AsianGroceryGuideContent({
   const groups = groupShopsByStreet(shops, copy.headings.elsewhere);
 
   return (
-    <div className={`${SHELL_X} flex min-h-0 flex-1 flex-col pb-16 pt-8 sm:pb-24 sm:pt-10`}>
-      <div className={INNER_MAX}>
+    <div className="flex min-h-0 flex-1 flex-col pb-12 pt-8 sm:pb-24 sm:pt-12">
+      <div className="site-container site-prose">
         <BackNavLink href={localizePath("/")}>{t.footerBackHome}</BackNavLink>
 
-        <h1 className="mt-8 text-balance text-3xl font-bold tracking-tight text-black sm:text-4xl">
+        <h1 className="site-display mt-8 text-balance text-black">
           {copy.h1}
         </h1>
-        <p className="mt-5 max-w-3xl text-base leading-relaxed text-black/65">{fill(copy.intro)}</p>
+        <p className="site-body mt-6  text-black/65">{fill(copy.intro)}</p>
 
         {/* DISCLOSURE — body text, above the first shop, never collapsed.
             Position is not a style choice; see the header comment. */}
         <section
           aria-label={copy.headings.aboutThisList}
-          className="mt-7 max-w-3xl rounded-2xl border border-black/5 bg-gray-50 p-5 text-[0.95rem] leading-relaxed text-black/70 shadow-card"
+          className="site-section-start site-panel site-body  border border-black/5 bg-gray-50 text-black/70 shadow-card"
         >
           {fill(copy.disclosure)
             .split("\n\n")
@@ -87,17 +87,17 @@ export function AsianGroceryGuideContent({
         </section>
 
         {/* THE LIST — above all prose. A reader who came for shops gets shops. */}
-        <section className="mt-12">
-          <h2 className="text-xl font-bold tracking-tight text-black sm:text-2xl">
+        <section className="site-section-start">
+          <h2 className="site-h2 text-black">
             {copy.headings.shopList}
           </h2>
-          <p className="mt-2 text-sm text-black/60">{fill(copy.listLabel)}</p>
-          <p className="mt-1 text-sm text-black/60">{copy.orderingNote}</p>
+          <p className="site-meta mt-2 text-black/60">{fill(copy.listLabel)}</p>
+          <p className="site-meta mt-1 text-black/60">{copy.orderingNote}</p>
 
           {groups.map((group) => (
             <div key={group.street} className="mt-8">
-              <h3 className="text-base font-semibold text-black/80">{group.street}</h3>
-              <ul className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              <h3 className="site-title text-black/80">{group.street}</h3>
+              <ul className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {group.shops.map((shop) => (
                   <li
                     key={shop.id}
@@ -115,11 +115,11 @@ export function AsianGroceryGuideContent({
                       </div>
                     ) : null}
                     <div className="p-4">
-                      <p className="text-[0.95rem] font-semibold leading-snug text-black">
+                      <p className="site-body font-semibold text-black">
                         {shop.name}
                       </p>
-                      <p className="mt-1 text-sm leading-snug text-black/55">{shop.address}</p>
-                      <p className="mt-2 text-xs text-black/35">{copy.shopKindLabel}</p>
+                      <p className="site-meta mt-1 text-black/55">{shop.address}</p>
+                      <p className="site-caption mt-2 text-black/35">{copy.shopKindLabel}</p>
                     </div>
                   </li>
                 ))}
@@ -127,29 +127,29 @@ export function AsianGroceryGuideContent({
             </div>
           ))}
 
-          <p className="mt-6 text-xs text-black/40">{copy.photoCredit}</p>
+          <p className="site-caption mt-6 text-black/40">{copy.photoCredit}</p>
         </section>
 
         {/* CORRECTIONS / REMOVAL — the route a named business needs. */}
-        <section className="mt-10 max-w-3xl">
-          <h2 className="text-xl font-bold tracking-tight text-black sm:text-2xl">
+        <section className="site-section-start ">
+          <h2 className="site-h2 text-black">
             {copy.headings.shopOwners}
           </h2>
-          <p className="mt-3 text-[0.95rem] leading-relaxed text-black/65">
+          <p className="site-body mt-3 text-black/65">
             {fill(copy.correctionsBody)}
           </p>
         </section>
 
         {/* IN THE APP — last and short. */}
-        <section className="mt-10 max-w-3xl">
-          <h2 className="text-xl font-bold tracking-tight text-black sm:text-2xl">
+        <section className="site-section-start ">
+          <h2 className="site-h2 text-black">
             {copy.headings.inApp}
           </h2>
-          <p className="mt-3 text-[0.95rem] leading-relaxed text-black/65">{copy.inAppBody}</p>
+          <p className="site-body mt-3 text-black/65">{copy.inAppBody}</p>
         </section>
 
         <nav aria-label={copy.headings.relatedLinks} className="mt-12 border-t border-black/5 pt-8">
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-black/50">
+          <h2 className="site-title uppercase tracking-wide text-black/50">
             {copy.headings.relatedLinks}
           </h2>
           <ul className="mt-3 flex flex-wrap gap-2">
@@ -161,7 +161,7 @@ export function AsianGroceryGuideContent({
               <li key={link.path}>
                 <Link
                   href={localizePath(link.path)}
-                  className="inline-flex rounded-full border border-gray-300 bg-white px-3.5 py-1.5 text-sm font-medium text-gray-900 transition-colors hover:border-brand-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
+                  className="site-meta inline-flex rounded-full border border-gray-300 bg-white px-4 py-2 font-medium text-gray-900 transition-colors hover:border-brand-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
                 >
                   {link.label}
                 </Link>

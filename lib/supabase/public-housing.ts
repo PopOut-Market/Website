@@ -1,3 +1,4 @@
+import { profilePhotoUrl } from "./profile-photo";
 import { availableHousingRents, type HousingKind } from "@/lib/housing-rent";
 import type { Locale } from "@/lib/site-i18n";
 import {
@@ -81,6 +82,7 @@ export type PublicHousingDetail = {
   descriptionLocale: string | undefined;
   photos: { index: number; spaceId: string | null }[];
   lister: {
+    publicId: string | null;
     nickname: string;
     defaultAvatar: string | null;
     photoUrl: string | null;
@@ -117,7 +119,13 @@ export async function getPublicHousingDetail(
 
   let data: Record<string, unknown> | null = null;
   for (const rpc of DETAIL_RPCS) {
-    const result = await supabase.rpc(rpc, { p_id: id }).abortSignal(deadline);
+    let result =
+      rpc === "get_housing_detail_v15"
+        ? await supabase.rpc(rpc, { p_id: id, p_include_public_id: true }).abortSignal(deadline)
+        : await supabase.rpc(rpc, { p_id: id }).abortSignal(deadline);
+    if (rpc === "get_housing_detail_v15" && result.error?.code === "PGRST202") {
+      result = await supabase.rpc(rpc, { p_id: id }).abortSignal(deadline);
+    }
     if (result.error?.code === "PGRST202") continue;
     if (result.error) throw new Error("Could not load housing listing");
     data = result.data as Record<string, unknown> | null;
@@ -198,11 +206,10 @@ export async function getPublicHousingDetail(
     })),
     lister: lister
       ? {
+          publicId: cleanText(lister.public_id),
           nickname: cleanText(lister.nickname) ?? "",
           defaultAvatar: cleanText(lister.avatar),
-          photoUrl: photoPath
-            ? supabase.storage.from("profile_photos").getPublicUrl(photoPath).data.publicUrl
-            : null,
+          photoUrl: profilePhotoUrl(supabase, photoPath),
           suburb: cleanText(lister.verified_suburb_name),
           trustScore: typeof lister.trust_score === "number" ? lister.trust_score : null,
           hasRecord: typeof lister.has_record === "boolean" ? lister.has_record : null,

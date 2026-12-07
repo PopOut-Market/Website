@@ -32,7 +32,7 @@ export default async function HomePage({ params }: LocaleParams) {
       : null;
   const tiles = listings.map((listing) => ({
     ...listing,
-    priceLabel: formatPriceLabel("en", listing.priceCents, t.homeMarketFilterGiveaway),
+    priceLabel: formatPriceLabel("en", listing.priceCents, t.homePriceFree),
     titleParts: segmenter
       ? Array.from(segmenter.segment(listing.title), (part) => part.segment)
       : [listing.title],

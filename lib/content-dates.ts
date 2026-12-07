@@ -90,6 +90,7 @@ export const INDEXABLE_PATHS: IndexablePath[] = [
   },
 
   { path: "/about", freshness: "static", contentUpdated: FOUR_CITIES_EDIT, priority: 0.7 },
+  { path: "/why-popout", freshness: "static", contentUpdated: "2026-12-07", priority: 0.7 },
   { path: "/faq", freshness: "static", contentUpdated: FOUR_CITIES_EDIT, priority: 0.7 },
   // The site directory (lib/site-directory.ts): every landing page, one link each,
   // since the footer stopped listing them on 2026-12-03.

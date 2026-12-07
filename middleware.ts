@@ -160,7 +160,14 @@ function resolveLocaleRouting(request: NextRequest): NextResponse {
     const legacyTarget = LEGACY_SUBURB_REDIRECTS[pathname];
     const nextBase = legacyTarget ?? pathname;
     url.pathname = nextBase === "/" ? `/${seg}` : `/${seg}${nextBase}`;
-    const response = NextResponse.redirect(url, 308);
+    // Stripe uses the unprefixed seller URL as the business website.
+    const sellerPage = /^\/u\/[^/]+$/.test(pathname);
+    const response = sellerPage ? NextResponse.rewrite(url) : NextResponse.redirect(url, 308);
+    if (sellerPage) {
+      response.headers.set("Cache-Control", "private, no-store");
+      response.headers.set("Netlify-CDN-Cache-Control", "no-store");
+      response.headers.set("Vary", "Accept-Language, Cookie, Referer");
+    }
     response.cookies.set("popout_locale", seg, {
       path: "/",
       maxAge: 60 * 60 * 24 * 365,

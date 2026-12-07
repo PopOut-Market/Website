@@ -19,16 +19,16 @@ import type { SiteCopy } from "@/lib/site-i18n";
  * ## Design
  *
  * Built from the site's own tokens rather than a new look: `rounded-xl` (never
- * full pills — that is the house rule for buttons), the flat brand orange for the
+ * full pills — that is the house rule for buttons), the black fill for the
  * current page, and the same neutral outline the secondary buttons use. The
  * current page is a `<span aria-current="page">`, not a button, so it is not a
  * control that does nothing.
  */
 
 const BASE =
-  "inline-flex h-10 min-w-10 items-center justify-center rounded-xl px-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700";
-const IDLE = `${BASE} border border-gray-400 bg-white text-gray-900 hover:border-brand-500 active:bg-gray-100`;
-const CURRENT = `${BASE} bg-brand-500 text-white`;
+  "inline-flex h-(--site-hit) min-w-(--site-hit) items-center justify-center rounded-(--site-radius-button) px-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700";
+const IDLE = `${BASE} border border-gray-400 bg-white text-gray-900 hover:border-black active:bg-gray-100`;
+const CURRENT = `${BASE} bg-black text-white`;
 const DISABLED = `${BASE} border border-black/5 bg-white text-black/25`;
 
 function Chevron({ dir }: { dir: "left" | "right" }) {
@@ -76,7 +76,7 @@ export function MarketPagination({
   const nextDisabled = !hasNext || busy;
 
   return (
-    <nav aria-label={t.marketPaginationAria} className="mt-6 flex justify-center pb-4">
+    <nav aria-label={t.marketPaginationAria} className="mt-8 flex justify-center mobile:mt-6">
       <ul className="flex flex-wrap items-center justify-center gap-2">
         <li>
           <button

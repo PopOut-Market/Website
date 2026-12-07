@@ -4,12 +4,8 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  overflow: hidden;
+  min-width: 0;
   border-radius: 20px;
-
-  /* The app sets white cards on its grey canvas; on the site's white page a
-     hairline gives the card its edge. */
-  border: 1px solid var(--color-pop-hairline);
   background: #fff;
   color: #222;
   transition: background-color 120ms ease;
@@ -28,30 +24,72 @@
   outline-offset: 2px;
 }
 
-.rent-photo {
+.rent-media {
   position: relative;
   aspect-ratio: 1.618;
-  background: #ddd;
 }
 
-.rent-photo img {
+.rent-photo {
   position: absolute;
   inset: 0;
+  overflow: hidden;
+  border-radius: 20px 20px 0 0;
+  background: white;
+}
+
+.rent-cover {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
 .rent-photo.empty {
-  display: grid;
-  place-items: center;
-  background: #f3f3f3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  container-type: size;
+}
+
+.rent-illustration {
+  width: min(128px, 50cqmin);
+  height: auto;
+  opacity: 0.6;
+}
+
+.rent-card[data-taken] .rent-illustration {
+  opacity: 0.24;
+}
+
+.rent-card[data-taken] .rent-cover {
+  opacity: 0.4;
 }
 
 .rent-no-photo {
+  display: none;
   font-size: 14px;
   line-height: 20px;
   color: rgb(0 0 0 / 60%);
+}
+
+/* Golden-ratio media: the illustration uses half its height (up to 128px).
+   Its label needs another 20px plus 16px breathing room above and below. */
+@container (min-width: 7.5rem) and (min-height: 6.5rem) {
+  .rent-no-photo {
+    display: block;
+  }
+}
+
+.rent-plan {
+  position: absolute;
+  bottom: -26px;
+  right: 12px;
+  width: 76px;
+  height: 76px;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 12%);
+  pointer-events: none;
 }
 
 /* Move-in date over the photo. */
@@ -87,8 +125,13 @@
 
 .rent-body {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 4px;
   padding: 16px;
+}
+
+.rent-body.with-plan {
+  padding-right: 104px;
 }
 
 .rent-price {
@@ -103,7 +146,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-.rent-week.muted,
+.rent-price.share,
 .rent-bills,
 .rent-meta {
   color: rgb(0 0 0 / 60%);
@@ -114,41 +157,59 @@
   line-height: 20px;
 }
 
-/* One line of facts, joined by " · ". */
-.rent-meta {
+/* Measure the complete row independently of the space its visible copy has. */
+.rent-meta,
+.rent-measure,
+.rent-prefix,
+.rent-counts,
+.rent-count {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
+  flex-flow: row nowrap;
+  white-space: nowrap;
+}
+
+.rent-meta {
+  position: relative;
+  overflow: hidden;
   font-size: 14px;
   line-height: 20px;
 }
 
-.rent-meta > span + span::before {
-  content: "·";
-  margin: 0 6px;
+.rent-measure {
+  position: absolute;
+  width: max-content;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.rent-prefix,
+.rent-count,
+.rent-count svg,
+.rent-divider,
+.rent-ago {
+  flex: none;
+}
+
+.rent-divider {
+  white-space: pre;
 }
 
 .rent-counts {
-  display: inline-flex;
-  align-items: center;
   gap: 8px;
 }
 
 .rent-count {
-  display: inline-flex;
-  align-items: center;
   gap: 4px;
 }
 
-.rent-type {
-  max-width: 75%;
+.rent-suburb {
+  flex: 0 1 auto;
+  min-width: 0;
   overflow: hidden;
-  white-space: nowrap;
   text-overflow: ellipsis;
 }
 
-.rent-suburb {
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+.rent-measure > .rent-suburb {
+  flex: none;
 }

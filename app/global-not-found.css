@@ -1,0 +1,39 @@
+/* Unmatched URLs have no root layout. Keep the system light/dark fallback. */
+.missing-page {
+  display: grid;
+  min-height: 100dvh;
+  margin: 0;
+  align-items: center;
+  font-family: system-ui, sans-serif;
+  color: black;
+  background: white;
+}
+
+.missing-page main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.missing-page h1 {
+  margin: 0;
+  padding-inline-end: 24px;
+  border-inline-end: 1px solid rgb(0 0 0 / 30%);
+}
+
+.missing-page h2 {
+  margin: 0;
+  font-weight: 400;
+}
+
+@media (prefers-color-scheme: dark) {
+  .missing-page {
+    color: white;
+    background: black;
+  }
+
+  .missing-page h1 {
+    border-color: rgb(255 255 255 / 30%);
+  }
+}

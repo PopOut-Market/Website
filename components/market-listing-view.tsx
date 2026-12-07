@@ -1,10 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import { MarketProductCard } from "./market-product-card";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { HomeTrustChip } from "@/components/home-trust-chip";
+import { ListingSellerCard } from "@/components/seller-identity";
 import { ListingAppButton } from "@/components/listing-qr-dialog";
 import { ListingIcon, type ListingIconName } from "@/components/listing-icons";
 import { SuburbBoundaryMap } from "@/components/suburb-boundary-map";
@@ -27,7 +27,6 @@ import "./market-listing.css";
 
 /** Production share links, as the app builds them (SHARE_LINK_BASE in app-v2). */
 const SHARE_LINK_BASE = "https://www.popoutmarket.com.au/l/";
-const DEFAULT_AVATARS = new Set(["cockatoo", "kangaroo", "koala", "quokka", "wombat"]);
 
 /** The app's relative time (formatRelativeTime.ts): minutes, hours, days, weeks, months. */
 function timeAgo(iso: string | null, copy: ListingDetailCopy): string | null {
@@ -146,36 +145,6 @@ export function Hero({
   );
 }
 
-function SellerCard({ detail, copy }: { detail: MarketPostDetail; copy: ListingDetailCopy }) {
-  const { seller } = detail;
-  const [photoFailed, setPhotoFailed] = useState(false);
-  const animal =
-    seller.defaultAvatar && DEFAULT_AVATARS.has(seller.defaultAvatar)
-      ? `/images/avatars/${seller.defaultAvatar}.webp`
-      : null;
-  const avatar = seller.photoUrl && !photoFailed ? seller.photoUrl : animal;
-  return (
-    <Card className="listing-seller">
-      <span className="listing-avatar">
-        {avatar ? (
-          <Image src={avatar} alt="" width={56} height={56} onError={() => setPhotoFailed(true)} />
-        ) : (
-          <span aria-hidden="true">?</span>
-        )}
-      </span>
-      <span className="listing-seller-text">
-        <b>{seller.nickname}</b>
-        {seller.suburb && <span>{seller.suburb}</span>}
-      </span>
-      {seller.hasRecord === false ? (
-        <HomeTrustChip score={300} newUserLabel={copy.newUser} />
-      ) : (
-        seller.trustScore !== null && <HomeTrustChip score={seller.trustScore} />
-      )}
-    </Card>
-  );
-}
-
 export function MarketListingView({
   detail,
   copy,
@@ -291,7 +260,7 @@ export function MarketListingView({
 
         <div className="listing-body">
           <div className="listing-cards">
-            <SellerCard detail={detail} copy={copy} />
+            <ListingSellerCard seller={detail.seller} newUser={copy.newUser} />
 
             <Card className="listing-header">
               <div>
@@ -363,13 +332,12 @@ export function MarketListingView({
                 <ul className="listing-more-row">
                   {detail.otherItems.map((item) => (
                     <li key={item.id}>
-                      <Link href={listingHref(item.id)}>
-                        <span className="listing-more-photo">
-                          {item.imageUrl && <Image src={item.imageUrl} alt="" fill sizes="120px" />}
-                        </span>
-                        <span className="listing-more-title">{item.title}</span>
-                        <b className="listing-more-price">{item.priceLabel}</b>
-                      </Link>
+                      <MarketProductCard
+                        product={item}
+                        regionLabel={item.suburbName}
+                        href={listingHref(item.id)}
+                        sizes="160px"
+                      />
                     </li>
                   ))}
                 </ul>

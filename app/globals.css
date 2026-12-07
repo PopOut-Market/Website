@@ -1,4 +1,7 @@
 @import "tailwindcss";
+@import "./site-tokens.css";
+
+@custom-variant mobile (@media (width <= 600px));
 
 /*
  * PopOut "app-exact" theme tokens (Tailwind v4 `@theme`).
@@ -234,7 +237,6 @@ dialog:focus {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  border-bottom: 1px solid var(--color-pop-hairline);
 }
 
 .pop-header-actions,
@@ -275,48 +277,26 @@ dialog:focus {
 
 .pop-site-nav a {
   display: inline-flex;
-  min-height: 44px;
-  padding-inline: 8px;
+  min-height: 36px;
+  padding-inline: 14px;
   align-items: center;
   justify-content: center;
-  border-radius: var(--radius-pop-small);
+  border-radius: 999px;
   white-space: nowrap;
 }
 
-.pop-site-nav a > span {
-  position: relative;
-  display: grid;
-  align-self: stretch;
+[data-site-page] footer a {
+  display: inline-flex;
   align-items: center;
-  transition: transform 140ms ease-out;
 }
 
-.pop-site-nav a:active > span {
-  transform: translateY(1px);
-}
-
-.pop-site-nav a > span::after {
-  position: absolute;
-  inset: auto 0 5px;
-  height: 3px;
-  border-radius: 3px;
-  background: var(--color-pop-brand);
-  content: "";
-  opacity: 0;
-  transform: scaleX(0.35);
-  transition:
-    transform 180ms ease-out,
-    opacity 150ms ease-out;
-}
-
-.pop-site-nav a[aria-current],
-.pop-site-nav a:is(:hover, :focus-visible, :active) {
+.pop-site-nav a:hover {
   color: var(--color-pop-ink);
 }
 
-.pop-site-nav a[aria-current] > span::after {
-  opacity: 1;
-  transform: scaleX(1);
+.pop-site-nav a[aria-current] {
+  color: white;
+  background: black;
 }
 
 .pop-site-nav a:focus-visible {
@@ -368,6 +348,20 @@ dialog:focus {
   border-radius: var(--radius-pop-media);
 }
 
+/* Dim the entire filled CTA so its label and currentColor icons stay white. */
+@layer base {
+  :where(button, a):where(
+      .bg-brand-500,
+      .pop-download,
+      .listing-download,
+      .seller-message,
+      .area-confirm button
+    ):is(:disabled, [aria-disabled="true"]),
+  :where(a[aria-disabled="true"]) > :where(.bg-brand-500) {
+    opacity: 0.5;
+  }
+}
+
 @media (width <= 820px) {
   :root {
     --pop-header-height: 96px;
@@ -394,8 +388,11 @@ dialog:focus {
 
   .pop-site-nav a {
     flex: 1 1 auto;
-    min-width: 44px;
-    padding-inline: 0;
+    min-width: 0;
+    min-height: 32px;
+    padding-inline: 12px;
+    white-space: normal;
+    text-align: center;
   }
 }
 
@@ -428,4 +425,70 @@ dialog:focus {
     padding-inline: 10px;
     font-size: 12px;
   }
+}
+
+/* The privacy document retains its existing chrome while under legal review. */
+[data-site-page] .pop-header-inner {
+  width: var(--site-width);
+  max-width: none;
+}
+
+[data-site-page] .pop-site-nav {
+  gap: 8px;
+  font-size: var(--site-meta);
+  line-height: 1.43;
+}
+
+[data-site-page] .pop-site-nav a {
+  padding-inline: 12px;
+}
+
+[data-site-page] :is(.pop-brand, .pop-site-nav a, .pop-language, .pop-download, dialog button, footer a) {
+  min-height: var(--site-hit);
+}
+
+[data-site-page] :is(.pop-language, .store-qr-close) {
+  width: var(--site-hit);
+}
+
+[data-site-page] :is(a, button):is(.bg-brand-500, .rounded-xl.border) {
+  min-height: var(--site-hit);
+  border-radius: var(--site-radius-button);
+}
+
+[data-site-page] .pop-download {
+  border-radius: var(--site-radius-button);
+}
+
+
+[data-site-page] dialog h2 {
+  font-size: var(--site-title);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+[data-site-page] .store-qr-card {
+  padding: var(--site-dialog-inset);
+}
+
+[data-site-page] .store-qr-card h2 {
+  padding-inline: var(--site-hit);
+}
+
+[data-site-page] .store-qr-codes {
+  margin-top: 24px;
+}
+
+[data-site-page] .store-qr-codes figure {
+  padding: var(--site-card-inset);
+  border-radius: var(--site-radius-panel);
+}
+
+@media (width <= 820px) {
+  [data-site-page] .pop-site-nav { gap: 4px; }
+  [data-site-page] .pop-site-nav a { padding-inline: 4px; }
+}
+
+[data-site-page] :is(.browse-heading button, a.h-9, .app-handoff input) {
+  min-height: var(--site-hit);
 }
