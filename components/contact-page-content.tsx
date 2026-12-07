@@ -2,12 +2,7 @@
 
 import { BackNavLink } from "@/components/back-nav-link";
 import { useSiteShell } from "@/components/site-chrome-context";
-import {
-  FOOTER_CONTACT_EMAIL,
-  INNER_MAX,
-  POPOUT_BRAND_GRADIENT_TEXT_CLASS,
-  SHELL_X,
-} from "@/lib/site-config";
+import { FOOTER_CONTACT_EMAIL, POPOUT_BRAND_GRADIENT_TEXT_CLASS } from "@/lib/site-config";
 import { useState } from "react";
 
 function contactCopy(locale: string) {
@@ -112,23 +107,23 @@ export function ContactPageContent() {
   }
 
   return (
-    <section className={`${SHELL_X} flex min-h-0 flex-1 flex-col`}>
-      <div className={`${INNER_MAX} flex w-full min-h-0 flex-1 flex-col py-3 sm:py-4`}>
+    <section className="flex min-h-0 flex-1 flex-col">
+      <div className="site-container site-prose flex w-full min-h-0 flex-1 flex-col py-3 sm:py-4">
         <div className="pt-1">
           <BackNavLink href="/">{t.contactBack}</BackNavLink>
         </div>
 
-        <div className="mt-4 rounded-2xl border border-black/5 bg-white p-4 shadow-soft sm:p-6 md:p-7">
-          <h1 className={`text-2xl font-bold sm:text-3xl ${POPOUT_BRAND_GRADIENT_TEXT_CLASS}`}>
+        <div className="site-panel mt-4 border border-black/5 bg-white shadow-soft">
+          <h1 className={`site-h3 ${POPOUT_BRAND_GRADIENT_TEXT_CLASS}`}>
             {t.footerNavContact}
           </h1>
-          <p className="mt-2 text-sm leading-relaxed text-gray-600 sm:text-base">{t.contactHint}</p>
+          <p className="site-body mt-2 text-gray-600">{t.contactHint}</p>
 
           <form onSubmit={onSubmit} className="mt-6 space-y-4">
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <label
                 htmlFor="contact-email"
-                className="text-xs font-semibold uppercase tracking-wide text-gray-600"
+                className="site-caption font-semibold uppercase tracking-wide text-gray-600"
               >
                 {copy.emailLabel}
               </label>
@@ -138,14 +133,14 @@ export function ContactPageContent() {
                 value={FOOTER_CONTACT_EMAIL}
                 readOnly
                 aria-readonly="true"
-                className="h-11 w-full rounded-xl border border-black/5 bg-gray-50 px-3 text-base font-medium text-gray-700 focus-visible:outline-2 sm:text-sm focus-visible:outline-offset-2 focus-visible:outline-brand-700"
+                className="site-body h-11 w-full rounded-2xl border border-black/5 bg-gray-50 px-3 font-medium text-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
               />
             </div>
 
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <label
                 htmlFor="contact-title"
-                className="text-xs font-semibold uppercase tracking-wide text-gray-600"
+                className="site-caption font-semibold uppercase tracking-wide text-gray-600"
               >
                 {copy.titleLabel}
               </label>
@@ -158,14 +153,14 @@ export function ContactPageContent() {
                 value={title}
                 onChange={(event) => setTitle(event.target.value)}
                 placeholder={t.contactTitlePlaceholder}
-                className="h-11 w-full rounded-xl border border-black/5 bg-white px-3 text-base text-gray-900 transition-colors focus-visible:outline-2 sm:text-sm focus-visible:outline-offset-2 focus-visible:outline-brand-700"
+                className="h-11 w-full rounded-2xl border border-black/5 bg-white px-3 site-body text-gray-900 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
               />
             </div>
 
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <label
                 htmlFor="contact-main"
-                className="text-xs font-semibold uppercase tracking-wide text-gray-600"
+                className="site-caption font-semibold uppercase tracking-wide text-gray-600"
               >
                 {copy.mainLabel}
               </label>
@@ -177,17 +172,17 @@ export function ContactPageContent() {
                 value={main}
                 onChange={(event) => setMain(event.target.value)}
                 placeholder={t.contactMainPlaceholder}
-                className="min-h-40 w-full rounded-xl border border-black/5 bg-white px-3 py-3 text-base leading-relaxed text-gray-900 transition-colors focus-visible:outline-2 sm:text-sm focus-visible:outline-offset-2 focus-visible:outline-brand-700"
+                className="min-h-40 w-full rounded-2xl border border-black/5 bg-white px-3 py-3 text-base leading-relaxed text-gray-900 transition-colors focus-visible:outline-2 sm:text-sm focus-visible:outline-offset-2 focus-visible:outline-brand-700"
               />
             </div>
 
-            {error ? <p className="text-sm font-medium text-red-600">{error}</p> : null}
-            {success ? <p className="text-sm font-medium text-emerald-700">{success}</p> : null}
+            {error ? <p className="site-meta font-medium text-red-600">{error}</p> : null}
+            {success ? <p className="site-meta font-medium text-emerald-700">{success}</p> : null}
 
             <button
               type="submit"
               disabled={sending}
-              className="inline-flex h-11 items-center justify-center rounded-xl bg-brand-500 px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-600 active:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-60"
+              className="site-meta inline-flex h-11 items-center justify-center rounded-xl bg-brand-500 px-6 font-semibold text-white shadow-sm transition hover:bg-brand-600 active:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {sending ? t.contactSending : t.contactSend}
             </button>

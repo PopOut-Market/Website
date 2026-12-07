@@ -3,7 +3,6 @@
 import { BackNavLink } from "@/components/back-nav-link";
 import { suburbDisplayName } from "@/lib/suburb-display";
 import { useSiteShell } from "@/components/site-chrome-context";
-import { INNER_MAX, SHELL_X } from "@/lib/site-config";
 import { MARKET_SUBURBS } from "@/lib/site-suburbs";
 import { suburbSeoPath } from "@/lib/suburb-seo-pages";
 import Link from "next/link";
@@ -114,56 +113,56 @@ export function MelbourneNorthMelbourneSuburbContent() {
   const backLabel = t.suburbBackToHub;
 
   return (
-    <section className={`${SHELL_X} flex flex-1 flex-col py-10`}>
-      <div className={`${INNER_MAX} max-w-4xl`}>
-        <BackNavLink href={localizePath("/melbourne-suburbs")} className="mb-5">
+    <section className="flex flex-1 flex-col py-12">
+      <div className="site-container site-prose">
+        <BackNavLink href={localizePath("/melbourne-suburbs")} className="mb-6">
           {backLabel}
         </BackNavLink>
-        <h1 className="text-balance text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl">
+        <h1 className="site-display text-balance text-gray-900">
           {copy.h1}
         </h1>
         <UpdatedOn iso={dateModifiedFor("/melbourne-suburbs/north-melbourne")} locale={locale} />
-        <p className="mt-4 text-base leading-relaxed text-gray-700">{copy.lead}</p>
+        <p className="site-lead mt-4 text-gray-700">{copy.lead}</p>
         <SiteFacts locale={locale} />
 
-        <div className="mt-6 space-y-6 rounded-2xl border border-black/5 bg-white p-5 shadow-soft">
+        <div className="site-section-stack site-panel site-section-start border border-black/5 bg-white shadow-soft">
           <section>
-            <h2 className="text-base font-semibold text-gray-900">{copy.overviewTitle}</h2>
-            <p className="mt-2 text-sm leading-relaxed text-gray-700">{copy.overviewBody}</p>
+            <h2 className="site-h2 text-gray-900">{copy.overviewTitle}</h2>
+            <p className="site-body mt-2 text-gray-700">{copy.overviewBody}</p>
           </section>
           <section>
-            <h2 className="text-base font-semibold text-gray-900">{copy.communityTitle}</h2>
-            <p className="mt-2 text-sm leading-relaxed text-gray-700">{copy.communityBody}</p>
+            <h2 className="site-h2 text-gray-900">{copy.communityTitle}</h2>
+            <p className="site-body mt-2 text-gray-700">{copy.communityBody}</p>
           </section>
           <section>
-            <h2 className="text-base font-semibold text-gray-900">{copy.scenariosTitle}</h2>
-            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-gray-700">
+            <h2 className="site-h2 text-gray-900">{copy.scenariosTitle}</h2>
+            <ul className="site-body mt-2 list-disc space-y-1 pl-6 text-gray-700">
               {copy.scenarios.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
           </section>
           <section>
-            <h2 className="text-base font-semibold text-gray-900">{copy.practicalTitle}</h2>
-            <p className="mt-2 text-sm leading-relaxed text-gray-700">{copy.practicalBody}</p>
+            <h2 className="site-h2 text-gray-900">{copy.practicalTitle}</h2>
+            <p className="site-body mt-2 text-gray-700">{copy.practicalBody}</p>
           </section>
           <section>
-            <h2 className="text-base font-semibold text-gray-900">{copy.nextStepTitle}</h2>
-            <p className="mt-2 text-sm leading-relaxed text-gray-700">{copy.nextStepBody}</p>
+            <h2 className="site-h2 text-gray-900">{copy.nextStepTitle}</h2>
+            <p className="site-body mt-2 text-gray-700">{copy.nextStepBody}</p>
           </section>
         </div>
 
         <div className="mt-6">
           <Link
             href={localizePath("/market?area=North%20Melbourne")}
-            className="inline-flex items-center rounded-xl bg-brand-500 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-600 active:bg-brand-700"
+            className="site-meta inline-flex items-center rounded-(--site-radius-button) bg-brand-500 px-4 py-2 font-semibold text-white shadow-sm transition hover:bg-brand-600 active:bg-brand-700"
           >
             {copy.marketCta}
           </Link>
         </div>
 
-        <div className="mt-8 rounded-2xl border border-black/5 bg-white p-5 shadow-soft">
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-gray-600">
+        <div className="site-panel site-section-start border border-black/5 bg-white shadow-soft">
+          <h2 className="site-title uppercase tracking-wide text-gray-600">
             {copy.relatedTitle}
           </h2>
           <div className="mt-3 flex flex-wrap gap-2">
@@ -171,7 +170,7 @@ export function MelbourneNorthMelbourneSuburbContent() {
               <Link
                 key={suburb}
                 href={localizePath(suburbSeoPath(suburb))}
-                className="rounded-full border border-black/5 bg-white px-3 py-1.5 text-sm font-medium text-gray-800 transition hover:border-brand-500"
+                className="site-meta rounded-full border border-black/5 bg-white px-3 py-2 font-medium text-gray-800 transition hover:border-brand-500"
               >
                 {suburbDisplayName(suburb)}
               </Link>

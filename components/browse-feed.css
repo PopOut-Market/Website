@@ -2,11 +2,12 @@
   display: flex;
   align-items: baseline;
   min-width: 0;
-  white-space: pre;
-  font-size: clamp(18px, 4.5vw, 30px);
+  flex-wrap: wrap;
+  white-space: pre-wrap;
+  font-size: var(--site-h3);
   font-weight: 700;
   letter-spacing: -0.025em;
-  line-height: 1.3;
+  line-height: 1.25;
 }
 
 .browse-feed .rent-card {
@@ -109,7 +110,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   min-width: 240px;
   padding: 4px;
-  border-radius: 16px;
+  border-radius: var(--site-radius-control);
   background: white;
 }
 
@@ -120,10 +121,10 @@
 
 .housing-mode-switch span {
   display: grid;
-  height: 40px;
+  height: var(--site-hit);
   place-items: center;
   padding-inline: 12px;
-  border-radius: 12px;
+  border-radius: var(--site-radius-segment);
   color: rgb(0 0 0 / 60%);
   font-size: 16px;
   font-weight: 600;

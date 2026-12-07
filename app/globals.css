@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./site-tokens.css";
 
 @custom-variant mobile (@media (width <= 600px));
 
@@ -284,6 +285,11 @@ dialog:focus {
   white-space: nowrap;
 }
 
+[data-site-page] footer a {
+  display: inline-flex;
+  align-items: center;
+}
+
 .pop-site-nav a:hover {
   color: var(--color-pop-ink);
 }
@@ -419,4 +425,70 @@ dialog:focus {
     padding-inline: 10px;
     font-size: 12px;
   }
+}
+
+/* The privacy document retains its existing chrome while under legal review. */
+[data-site-page] .pop-header-inner {
+  width: var(--site-width);
+  max-width: none;
+}
+
+[data-site-page] .pop-site-nav {
+  gap: 8px;
+  font-size: var(--site-meta);
+  line-height: 1.43;
+}
+
+[data-site-page] .pop-site-nav a {
+  padding-inline: 12px;
+}
+
+[data-site-page] :is(.pop-brand, .pop-site-nav a, .pop-language, .pop-download, dialog button, footer a) {
+  min-height: var(--site-hit);
+}
+
+[data-site-page] :is(.pop-language, .store-qr-close) {
+  width: var(--site-hit);
+}
+
+[data-site-page] :is(a, button):is(.bg-brand-500, .rounded-xl.border) {
+  min-height: var(--site-hit);
+  border-radius: var(--site-radius-button);
+}
+
+[data-site-page] .pop-download {
+  border-radius: var(--site-radius-button);
+}
+
+
+[data-site-page] dialog h2 {
+  font-size: var(--site-title);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+[data-site-page] .store-qr-card {
+  padding: var(--site-dialog-inset);
+}
+
+[data-site-page] .store-qr-card h2 {
+  padding-inline: var(--site-hit);
+}
+
+[data-site-page] .store-qr-codes {
+  margin-top: 24px;
+}
+
+[data-site-page] .store-qr-codes figure {
+  padding: var(--site-card-inset);
+  border-radius: var(--site-radius-panel);
+}
+
+@media (width <= 820px) {
+  [data-site-page] .pop-site-nav { gap: 4px; }
+  [data-site-page] .pop-site-nav a { padding-inline: 4px; }
+}
+
+[data-site-page] :is(.browse-heading button, a.h-9, .app-handoff input) {
+  min-height: var(--site-hit);
 }

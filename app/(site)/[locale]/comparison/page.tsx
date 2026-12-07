@@ -1,5 +1,4 @@
 import { ComparisonHubContent } from "@/components/comparison-hub-content";
-import { INNER_MAX, SHELL_X } from "@/lib/site-config";
 import { localeFromParams, type LocaleParams } from "@/lib/server-locale";
 import { localizedAlternates, siteUrl, OG_IMAGE } from "@/lib/seo";
 import { toLocalePath } from "@/lib/site-locale-routing";
@@ -588,20 +587,20 @@ export default async function ComparisonHubPage({ params }: LocaleParams) {
 
   return (
     <>
-      <section className={SHELL_X + " flex flex-1 flex-col pt-10"}>
-        <div className={INNER_MAX + " max-w-4xl"}>
-          <h1 className="text-balance text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl">
+      <section className="flex flex-1 flex-col pt-12">
+        <div className="site-container site-prose">
+          <h1 className="site-display text-balance text-gray-900">
             {c.h1}
           </h1>
           <UpdatedOn iso={dateModifiedFor(PATH)} locale={locale} />
-          <p className="mt-4 text-base leading-relaxed text-gray-700">{c.intro}</p>
+          <p className="site-lead mt-4 text-gray-700">{c.intro}</p>
           <SiteFacts locale={locale} />
 
           <div className="mt-8 overflow-x-auto rounded-2xl border border-black/5 bg-white shadow-sm">
-            <table className="min-w-full border-collapse text-left text-sm">
+            <table className="site-meta min-w-full border-collapse text-left">
               <thead>
                 <tr className="bg-gray-50">
-                  <th className="border-b border-gray-200 px-3 py-2.5 font-semibold text-gray-900">
+                  <th className="border-b border-gray-200 px-3 py-3 font-semibold text-gray-900">
                     {c.featureHeader}
                   </th>
                   {APPS.map((app, i) => (
@@ -622,7 +621,7 @@ export default async function ComparisonHubPage({ params }: LocaleParams) {
                   <tr key={row.feature} className="align-top">
                     <th
                       scope="row"
-                      className="border-b border-gray-100 px-3 py-2.5 text-left font-semibold text-gray-900"
+                      className="border-b border-gray-100 px-3 py-3 text-left font-semibold text-gray-900"
                     >
                       {row.feature}
                     </th>
@@ -643,16 +642,16 @@ export default async function ComparisonHubPage({ params }: LocaleParams) {
             </table>
           </div>
 
-          <section className="mt-6 rounded-2xl border border-black/5 bg-white p-5 shadow-sm">
-            <h2 className="text-lg font-semibold text-gray-900">{c.faqHeading}</h2>
+          <section className="site-section-start site-panel border border-black/5 bg-white shadow-sm">
+            <h2 className="site-h2 text-gray-900">{c.faqHeading}</h2>
             <div className="mt-4 space-y-4">
               {c.faq.map((item) => (
                 <article
                   key={item.q}
-                  className="rounded-xl border border-gray-100 bg-gray-50/60 p-4"
+                  className="site-list-card border border-gray-100 bg-gray-50/60"
                 >
-                  <h3 className="text-sm font-semibold text-gray-900">{item.q}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-gray-700">{item.a}</p>
+                  <h3 className="site-title text-gray-900">{item.q}</h3>
+                  <p className="site-body mt-2 text-gray-700">{item.a}</p>
                 </article>
               ))}
             </div>

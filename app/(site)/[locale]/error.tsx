@@ -10,12 +10,12 @@ export default function SiteError({ reset }: { error: Error; reset: () => void }
   const params = useParams();
   const seg = typeof params?.locale === "string" ? params.locale : "en";
   return (
-    <main className="flex min-h-[70vh] items-center justify-center bg-gray-50 px-4 py-16 sm:px-6">
-      <section className="w-full max-w-xl rounded-2xl border border-black/5 bg-white p-8 text-center shadow-soft">
+    <main className="flex min-h-[70vh] items-center justify-center bg-gray-50 py-12">
+      <section className="site-container site-prose site-panel border border-black/5 bg-white text-center shadow-soft">
         <p className="text-sm font-semibold uppercase tracking-wider text-brand-700">
           Something went wrong
         </p>
-        <h1 className="mt-2 text-2xl font-semibold tracking-tight text-gray-900">
+        <h1 className="mt-2 site-h3 text-gray-900">
           We hit a snag loading this page
         </h1>
         <p className="mt-3 text-gray-600">
@@ -25,13 +25,13 @@ export default function SiteError({ reset }: { error: Error; reset: () => void }
           <button
             type="button"
             onClick={reset}
-            className="inline-flex rounded-xl bg-brand-500 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-600 active:bg-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
+            className="inline-flex items-center rounded-(--site-radius-button) bg-brand-500 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-600 active:bg-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
           >
             Try again
           </button>
           <Link
             href={`/${seg}`}
-            className="inline-flex rounded-xl border border-gray-400 px-5 py-3 text-sm font-semibold text-gray-900 transition-colors hover:border-brand-500"
+            className="inline-flex items-center rounded-(--site-radius-button) border border-gray-400 px-6 py-3 text-sm font-semibold text-gray-900 transition-colors hover:border-brand-500"
           >
             Back to home
           </Link>

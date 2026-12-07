@@ -1,7 +1,6 @@
 import { organizationNode } from "@/lib/jsonld";
 import { localeFromParams, type LocaleParams } from "@/lib/server-locale";
 import { OG_IMAGE } from "@/lib/seo";
-import { INNER_MAX, SHELL_X } from "@/lib/site-config";
 import { toLocalePath } from "@/lib/site-locale-routing";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -123,60 +122,60 @@ export default async function GraduationMoveOutGuidePage({ params }: LocaleParam
   const marketPath = (area: string) =>
     toLocalePath(`/market?area=${encodeURIComponent(area)}`, locale);
   return (
-    <section className={`${SHELL_X} flex flex-1 flex-col py-10`}>
-      <div className={`${INNER_MAX} max-w-4xl`}>
-        <h1 className="text-balance text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl">
+    <section className="flex flex-1 flex-col py-12">
+      <div className="site-container site-prose">
+        <h1 className="site-display text-balance text-gray-900">
           {title}
         </h1>
         <UpdatedOn iso={dateModifiedFor(PATH)} locale={"zh-Hans"} />
-        <p className="mt-4 text-base leading-relaxed text-gray-700">{description}</p>
+        <p className="site-lead mt-4 text-gray-700">{description}</p>
         <SiteFacts locale={"zh-Hans"} />
 
-        <section className="mt-8 rounded-2xl border border-black/5 bg-white p-5 shadow-sm">
-          <h2 className="text-lg font-semibold text-gray-900">1) 2026 关键卖货时间表</h2>
-          <p className="mt-3 text-sm leading-relaxed text-gray-700">
+        <section className="site-section-start site-panel border border-black/5 bg-white shadow-sm">
+          <h2 className="site-h2 text-gray-900">1) 2026 关键卖货时间表</h2>
+          <p className="site-body mt-3 text-gray-700">
             墨尔本大学 2026 年第二学期考试期为 11 月 2 日至 11 月 20
             日（以校方公布的校历为准）。结合 RMIT 的相近节奏，交易高峰通常集中在 6 月下旬与 11
             月中旬到 12 月初。
           </p>
           <div className="mt-4 rounded-xl border border-black/10 bg-brand-tint p-4">
-            <p className="text-sm font-semibold text-gray-900">S1 搬家高峰：6 月下旬</p>
-            <p className="mt-1 text-sm text-gray-700">
+            <p className="site-meta font-semibold text-gray-900">S1 搬家高峰：6 月下旬</p>
+            <p className="site-meta mt-1 text-gray-700">
               考试周后 1 周通常是家具与教材出货黄金窗口。
             </p>
-            <p className="mt-3 text-sm font-semibold text-gray-900">
+            <p className="site-meta mt-3 font-semibold text-gray-900">
               S2 毕业清仓：11 月中旬 - 12 月初（考试 11/2–11/20 结束后）
             </p>
-            <p className="mt-1 text-sm text-gray-700">全年需求最强窗口，建议提前备图并分批上架。</p>
-            <p className="mt-3 text-sm font-semibold text-gray-900">春节前离澳人群提醒</p>
-            <p className="mt-1 text-sm text-gray-700">
+            <p className="site-meta mt-1 text-gray-700">全年需求最强窗口，建议提前备图并分批上架。</p>
+            <p className="site-meta mt-3 font-semibold text-gray-900">春节前离澳人群提醒</p>
+            <p className="site-meta mt-1 text-gray-700">
               如计划春节前回国，建议 1 月初先处理大件物品，减少最后一周集中清仓压力。
             </p>
           </div>
         </section>
 
-        <section className="mt-6 rounded-2xl border border-black/5 bg-white p-5 shadow-sm">
-          <h2 className="text-lg font-semibold text-gray-900">2) 核心区域与公寓交易场景</h2>
-          <h3 className="mt-4 text-base font-semibold text-gray-900">
+        <section className="site-section-start site-panel border border-black/5 bg-white shadow-sm">
+          <h2 className="site-h2 text-gray-900">2) 核心区域与公寓交易场景</h2>
+          <h3 className="site-title mt-4 text-gray-900">
             Parkville & Carlton（墨大主场）
           </h3>
-          <p className="mt-2 text-sm leading-relaxed text-gray-700">
+          <p className="site-body mt-2 text-gray-700">
             常见学生居住圈覆盖 Little Hall、UniLodge、Scape
             等。区域内买家同校比例高，近距离面交效率更高。
           </p>
-          <h3 className="mt-4 text-base font-semibold text-gray-900">
+          <h3 className="site-title mt-4 text-gray-900">
             Melbourne CBD（RMIT / Monash City）
           </h3>
-          <p className="mt-2 text-sm leading-relaxed text-gray-700">
+          <p className="site-body mt-2 text-gray-700">
             常见公寓群包括 Scape
             Swanston、Journal、Iglu。适合“下楼即取”类型交易，对响应速度要求更高。
           </p>
         </section>
 
-        <section className="mt-6 rounded-2xl border border-black/5 bg-white p-5 shadow-sm">
-          <h2 className="text-lg font-semibold text-gray-900">3) 在 PopOut 高效出货策略</h2>
+        <section className="site-section-start site-panel border border-black/5 bg-white shadow-sm">
+          <h2 className="site-h2 text-gray-900">3) 在 PopOut 高效出货策略</h2>
           <div className="mt-4 overflow-x-auto">
-            <table className="min-w-full border-collapse text-left text-sm">
+            <table className="site-meta min-w-full border-collapse text-left">
               <thead>
                 <tr className="bg-gray-50">
                   <th className="border border-gray-200 px-3 py-2 font-semibold text-gray-900">
@@ -219,19 +218,19 @@ export default async function GraduationMoveOutGuidePage({ params }: LocaleParam
               </tbody>
             </table>
           </div>
-          <p className="mt-4 text-sm leading-relaxed text-gray-700">
+          <p className="site-body mt-4 text-gray-700">
             安全提示：即使同楼交易，也建议在 Lobby
             或公共区域交接。优先使用站内聊天沟通，避免泄露私人联系方式。
           </p>
         </section>
 
-        <section className="mt-6 rounded-2xl border border-black/5 bg-white p-5 shadow-sm">
-          <h2 className="text-lg font-semibold text-gray-900">常见问题（FAQ）</h2>
+        <section className="site-section-start site-panel border border-black/5 bg-white shadow-sm">
+          <h2 className="site-h2 text-gray-900">常见问题（FAQ）</h2>
           <div className="mt-4 space-y-4">
             {faqItems.map((item) => (
-              <article key={item.q} className="rounded-xl border border-gray-100 bg-gray-50/60 p-4">
-                <h3 className="text-sm font-semibold text-gray-900">{item.q}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-gray-700">{item.a}</p>
+              <article key={item.q} className="site-list-card border border-gray-100 bg-gray-50/60">
+                <h3 className="site-title text-gray-900">{item.q}</h3>
+                <p className="site-body mt-2 text-gray-700">{item.a}</p>
               </article>
             ))}
           </div>
@@ -240,19 +239,19 @@ export default async function GraduationMoveOutGuidePage({ params }: LocaleParam
         <div className="mt-8 flex flex-wrap gap-3">
           <Link
             href={marketPath("Carlton")}
-            className="inline-flex items-center rounded-xl border border-black/5 bg-white px-4 py-2 text-sm font-semibold text-gray-900 transition-colors hover:border-brand-500"
+            className="site-meta inline-flex items-center rounded-(--site-radius-button) border border-black/5 bg-white px-4 py-2 font-semibold text-gray-900 transition-colors hover:border-brand-500"
           >
             查看 Carlton 在售
           </Link>
           <Link
             href={marketPath("Parkville")}
-            className="inline-flex items-center rounded-xl border border-black/5 bg-white px-4 py-2 text-sm font-semibold text-gray-900 transition-colors hover:border-brand-500"
+            className="site-meta inline-flex items-center rounded-(--site-radius-button) border border-black/5 bg-white px-4 py-2 font-semibold text-gray-900 transition-colors hover:border-brand-500"
           >
             查看 Parkville 在售
           </Link>
           <Link
             href={marketPath("Melbourne CBD")}
-            className="inline-flex items-center rounded-xl border border-black/5 bg-white px-4 py-2 text-sm font-semibold text-gray-900 transition-colors hover:border-brand-500"
+            className="site-meta inline-flex items-center rounded-(--site-radius-button) border border-black/5 bg-white px-4 py-2 font-semibold text-gray-900 transition-colors hover:border-brand-500"
           >
             查看 CBD 在售
           </Link>

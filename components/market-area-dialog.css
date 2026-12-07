@@ -27,11 +27,12 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 20px 20px 0;
+  padding: var(--site-dialog-inset) var(--site-dialog-inset) 0;
 }
 
 .area-topbar h2 {
-  font-size: 22px;
+  font-size: var(--site-title);
+  line-height: 1.4;
   font-weight: 700;
 }
 
@@ -39,8 +40,8 @@
   display: grid;
   flex: none;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: var(--site-hit);
+  height: var(--site-hit);
   border-radius: 50%;
   background: #f3f3f3;
 }
@@ -72,8 +73,8 @@
   min-width: 0;
   min-height: 0;
   flex-direction: column;
-  gap: 14px;
-  padding: 14px 20px 20px;
+  gap: 12px;
+  padding: 12px var(--site-dialog-inset) var(--site-dialog-inset);
   background: white;
 }
 
@@ -85,7 +86,7 @@
 }
 
 .area-cities button {
-  height: 36px;
+  height: var(--site-hit);
   padding-inline: 16px;
   border-radius: 999px;
   background: #f3f3f3;
@@ -145,7 +146,7 @@
   gap: 12px;
   width: 100%;
   min-height: 56px;
-  padding-inline: 14px;
+  padding-inline: 16px;
   background: white;
   color: var(--color-pop-ink);
   text-align: left;
@@ -178,7 +179,7 @@
 
 .area-confirm button {
   width: 100%;
-  height: 52px;
+  height: 48px;
   border-radius: 20px;
   background: var(--color-brand-500);
   color: white;
@@ -211,7 +212,7 @@
   }
 
   .area-topbar h2 {
-    font-size: 20px;
+    font-size: var(--site-title);
   }
 
   .area-close {
@@ -230,8 +231,8 @@
     position: relative;
     margin-top: -16px;
     border-radius: 24px 24px 0 0;
-    padding: 22px 16px max(12px, env(safe-area-inset-bottom));
-    gap: 10px;
+    padding: 24px var(--site-dialog-inset) max(var(--site-dialog-inset), env(safe-area-inset-bottom));
+    gap: 12px;
   }
 
   .area-sheet::before {

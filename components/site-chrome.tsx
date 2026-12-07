@@ -168,7 +168,10 @@ export function SiteChrome({
         localizePath: withLocale,
       }}
     >
-      <main className={`flex min-h-screen flex-col bg-white ${localeFontClass}`}>
+      <main
+        data-site-page={pagePath === "/privacy" ? undefined : "public"}
+        className={`flex min-h-screen flex-col bg-white ${localeFontClass}`}
+      >
         <header className="pop-header">
           <div className="pop-header-inner">
             <Link className="pop-brand" href={withLocale("/")} aria-label={t.homeAria}>
@@ -276,8 +279,11 @@ export function SiteChrome({
           </div>
         </dialog>
 
-        <footer id="download" className={`${SHELL_X} border-t border-black/5 bg-surface-base py-8`}>
-          <div className={INNER_MAX}>
+        <footer
+          id="download"
+          className={`${pagePath === "/privacy" ? SHELL_X : ""} border-t border-black/5 bg-surface-base py-8`}
+        >
+          <div className={pagePath === "/privacy" ? INNER_MAX : "site-container"}>
             {!isHomepage && (
               <div className="py-4 sm:py-6">
                 <div className="flex w-full flex-col items-center gap-3 min-[760px]:flex-row min-[760px]:items-center min-[760px]:justify-between min-[760px]:gap-5">

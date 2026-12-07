@@ -1,0 +1,146 @@
+/* Public website layout and typography. Components from the native app keep their own tokens. */
+:root {
+  --site-max: 1056px;
+  --site-gutter: 32px;
+  --site-width: min(var(--site-max), calc(100% - 2 * var(--site-gutter)));
+  --site-section-gap: 96px;
+  --site-block-inset: 48px;
+  --site-panel-inset: 32px;
+  --site-card-inset: 16px;
+  --site-dialog-inset: 24px;
+  --site-block-gap: 12px;
+  --site-hit: 40px;
+  --site-radius-block: 24px;
+  --site-radius-panel: 20px;
+  --site-radius-control: 16px;
+  --site-radius-segment: 12px;
+  --site-radius-button: 20px;
+  --site-radius-pill: 999px;
+  --site-display: 64px;
+  --site-h2: 44px;
+  --site-h3: 32px;
+  --site-title: 20px;
+  --site-lead: 20px;
+  --site-body: 16px;
+  --site-meta: 14px;
+  --site-caption: 12px;
+  --site-measure: 65ch;
+}
+
+@media (width <= 1024px) {
+  :root {
+    --site-section-gap: 72px;
+  }
+}
+
+@media (width <= 600px) {
+  :root {
+    --site-gutter: 16px;
+    --site-section-gap: 56px;
+    --site-block-inset: 24px;
+    --site-panel-inset: 24px;
+    --site-card-inset: 12px;
+    --site-dialog-inset: 16px;
+    --site-hit: 44px;
+    --site-display: 40px;
+    --site-h2: 30px;
+    --site-h3: 24px;
+    --site-title: 18px;
+    --site-lead: 17px;
+  }
+}
+
+.site-container {
+  width: var(--site-width);
+  margin-inline: auto;
+}
+
+.site-display {
+  font-size: var(--site-display);
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.site-h2 {
+  font-size: var(--site-h2);
+  line-height: 1.1;
+  font-weight: 800;
+}
+
+.site-h3 {
+  font-size: var(--site-h3);
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+.site-title {
+  font-size: var(--site-title);
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+.site-lead {
+  font-size: var(--site-lead);
+  line-height: 1.5;
+}
+
+.site-body {
+  font-size: var(--site-body);
+  line-height: 1.5;
+}
+
+.site-meta {
+  font-size: var(--site-meta);
+  line-height: 1.43;
+}
+
+.site-caption {
+  font-size: var(--site-caption);
+  line-height: 1.33;
+}
+
+.site-prose :where(p, ul.list-disc, ol.list-decimal) {
+  max-inline-size: var(--site-measure);
+}
+
+.site-prose :where(.text-center p, p.text-center) {
+  margin-inline: auto;
+}
+
+.site-prose :where(a[class*="rounded"], button, input:not([type="hidden"]), select) {
+  min-height: var(--site-hit);
+}
+
+.site-prose :where(a[class*="rounded"]) {
+  display: inline-flex;
+  align-items: center;
+}
+
+.site-prose :where(a[class*="bg-brand-"], button[class*="bg-brand-"]) {
+  color: white;
+  border-radius: var(--site-radius-button);
+}
+
+.site-panel {
+  padding: var(--site-panel-inset);
+  border-radius: var(--site-radius-panel);
+}
+
+.site-marketing-block {
+  padding: var(--site-block-inset);
+  border-radius: var(--site-radius-block);
+}
+
+.site-list-card {
+  padding: var(--site-card-inset);
+  border-radius: var(--site-radius-panel);
+}
+
+.site-section-start {
+  margin-block-start: var(--site-section-gap);
+}
+
+.site-section-stack > :not(:first-child) {
+  margin-block-start: var(--site-section-gap);
+}

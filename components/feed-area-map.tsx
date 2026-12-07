@@ -127,7 +127,7 @@ export function FeedAreaMap({
             type="button"
             aria-label={mapControlsCopy[locale].closeMap}
             onClick={() => setExpanded(false)}
-            className="absolute right-3 top-3 z-[1] grid size-9 place-items-center rounded-full bg-white text-black shadow-card focus-visible:outline-2 focus-visible:outline-brand-700"
+            className="absolute right-3 top-3 z-[1] grid size-(--site-hit) place-items-center rounded-full bg-white text-black shadow-card focus-visible:outline-2 focus-visible:outline-brand-700"
           >
             <svg
               aria-hidden="true"

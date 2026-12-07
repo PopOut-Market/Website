@@ -2,7 +2,6 @@
 
 import { BackNavLink } from "@/components/back-nav-link";
 import { useSiteShell } from "@/components/site-chrome-context";
-import { INNER_MAX, SHELL_X } from "@/lib/site-config";
 import Link from "next/link";
 import { useMemo } from "react";
 import { dateModifiedFor } from "@/lib/content-dates";
@@ -87,61 +86,61 @@ export function ComparisonGumtreeContent() {
   );
 
   return (
-    <section className={`${SHELL_X} flex flex-1 flex-col py-10`}>
-      <div className={`${INNER_MAX} max-w-4xl`}>
-        <BackNavLink href={localizePath("/comparison")} className="mb-5">
+    <section className="flex flex-1 flex-col py-12">
+      <div className="site-container site-prose">
+        <BackNavLink href={localizePath("/comparison")} className="mb-6">
           {copy.backLabel}
         </BackNavLink>
 
-        <h1 className="text-balance text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl">
+        <h1 className="site-display text-balance text-gray-900">
           {copy.h1}
         </h1>
         <UpdatedOn iso={dateModifiedFor("/comparison/gumtree")} locale={locale} />
-        <p className="mt-4 text-base leading-relaxed text-gray-700">{copy.lead}</p>
+        <p className="site-lead mt-4 text-gray-700">{copy.lead}</p>
         <SiteFacts locale={locale} />
 
-        <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-5 shadow-sm">
-          <p className="text-sm leading-relaxed text-amber-900">{copy.disclaimer}</p>
+        <div className="site-panel mt-6 border border-amber-200 bg-amber-50 shadow-sm">
+          <p className="site-body text-amber-900">{copy.disclaimer}</p>
         </div>
 
         <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
           {visualCards.map((card) => (
             <article
               key={card.title}
-              className="rounded-2xl border border-gray-200 bg-brand-tint p-4 shadow-soft"
+              className="site-panel border border-gray-200 bg-brand-tint shadow-soft"
             >
-              <div className="inline-flex h-9 min-w-9 items-center justify-center rounded-full bg-white px-2 text-sm font-semibold text-gray-700 shadow-sm">
+              <div className="site-meta inline-flex h-9 min-w-9 items-center justify-center rounded-full bg-white px-2 font-semibold text-gray-700 shadow-sm">
                 {card.icon}
               </div>
-              <h2 className="mt-3 text-sm font-semibold text-gray-900">{card.title}</h2>
-              <p className="mt-1 text-xs leading-relaxed text-gray-600">{card.body}</p>
+              <h2 className="site-h2 mt-3 text-gray-900">{card.title}</h2>
+              <p className="site-body mt-1 text-gray-600">{card.body}</p>
             </article>
           ))}
         </div>
 
-        <div className="mt-6 space-y-6 rounded-2xl border border-black/5 bg-white p-5 shadow-soft">
+        <div className="site-section-stack site-panel site-section-start border border-black/5 bg-white shadow-soft">
           {copy.sections.map((section) => (
             <section key={section.title}>
-              <h2 className="text-base font-semibold text-gray-900">{section.title}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-gray-700">{section.body}</p>
+              <h2 className="site-h2 text-gray-900">{section.title}</h2>
+              <p className="site-body mt-2 text-gray-700">{section.body}</p>
             </section>
           ))}
         </div>
 
-        <div className="mt-6 rounded-2xl border border-black/5 bg-white p-5 shadow-soft">
-          <h2 className="text-base font-semibold text-gray-900">{copy.tableTitle}</h2>
-          <p className="mt-2 text-xs leading-relaxed text-gray-600">{copy.tableNote}</p>
+        <div className="site-panel mt-6 border border-black/5 bg-white shadow-soft">
+          <h2 className="site-h2 text-gray-900">{copy.tableTitle}</h2>
+          <p className="site-body mt-2 text-gray-600">{copy.tableNote}</p>
           <div className="mt-4 space-y-3">
             {copy.features.map((feature) => (
               <article
                 key={feature.title}
-                className="rounded-xl border border-black/5 bg-white p-4 shadow-card"
+                className="site-list-card border border-black/5 bg-white shadow-card"
               >
-                <h3 className="text-sm font-semibold text-gray-900">{feature.title}</h3>
-                <p className="mt-2 text-sm text-gray-700">
+                <h3 className="site-title text-gray-900">{feature.title}</h3>
+                <p className="site-meta mt-2 text-gray-700">
                   <span className="font-semibold text-gray-900">PopOut:</span> {feature.popout}
                 </p>
-                <p className="mt-1 text-sm text-gray-700">
+                <p className="site-meta mt-1 text-gray-700">
                   <span className="font-semibold text-gray-900">Gumtree:</span> {feature.other}
                 </p>
               </article>
@@ -149,9 +148,9 @@ export function ComparisonGumtreeContent() {
           </div>
         </div>
 
-        <div className="mt-6 rounded-2xl border border-gray-200 bg-brand-tint p-5 shadow-soft">
-          <h2 className="text-base font-semibold text-gray-900">{copy.finalTitle}</h2>
-          <p className="mt-2 text-sm leading-relaxed text-gray-700">{copy.finalBody}</p>
+        <div className="site-panel mt-6 border border-gray-200 bg-brand-tint shadow-soft">
+          <h2 className="site-h2 text-gray-900">{copy.finalTitle}</h2>
+          <p className="site-body mt-2 text-gray-700">{copy.finalBody}</p>
         </div>
       </div>
       <script

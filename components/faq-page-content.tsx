@@ -1,7 +1,6 @@
 "use client";
 
 import { useSiteShell } from "@/components/site-chrome-context";
-import { INNER_MAX, SHELL_X } from "@/lib/site-config";
 import Link from "next/link";
 import { dateModifiedFor } from "@/lib/content-dates";
 import { UpdatedOn } from "@/components/updated-on";
@@ -224,33 +223,33 @@ export function FaqPageContent() {
   // them is gone.
 
   return (
-    <section className={`${SHELL_X} flex flex-1 flex-col py-10 mobile:pt-6`}>
-      <div className={`${INNER_MAX} max-w-4xl`}>
+    <section className="flex flex-1 flex-col py-12 mobile:pt-6">
+      <div className="site-container site-prose">
         <article>
-          <h1 className="text-balance text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl md:text-[2rem] md:leading-snug">
+          <h1 className="site-h3 text-balance text-gray-900">
             {t.faqTitle}
           </h1>
-          <div className="mt-4 overflow-hidden rounded-2xl border border-black/5 bg-white px-5 py-8 shadow-card sm:px-10 sm:py-12">
+          <div className="site-marketing-block mt-4 overflow-hidden border border-black/5 bg-white shadow-card">
             <UpdatedOn iso={dateModifiedFor("/faq")} locale={locale} />
-            <p className="mt-4 text-[15px] leading-relaxed text-gray-600 sm:text-base">
+            <p className="site-body mt-4 text-gray-600">
               {t.faqIntro}
             </p>
 
-            <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-5">
-              <h2 className="text-sm font-semibold uppercase tracking-wide text-amber-700">
+            <div className="site-panel mt-6 border border-amber-200 bg-amber-50">
+              <h2 className="site-title uppercase tracking-wide text-amber-700">
                 {t.faqDisclaimerTitle}
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-amber-900">{t.faqDisclaimerBody}</p>
+              <p className="site-body mt-2 text-amber-900">{t.faqDisclaimerBody}</p>
             </div>
 
             <div className="mt-8 space-y-4">
               {copy.faqs.map((item) => (
                 <article
                   key={item.question}
-                  className="rounded-2xl border border-black/5 bg-white p-5 shadow-soft"
+                  className="site-list-card border border-black/5 bg-white shadow-soft"
                 >
-                  <h2 className="text-base font-semibold text-gray-900">{item.question}</h2>
-                  <p className="mt-2 text-sm leading-relaxed text-gray-700">{item.answer}</p>
+                  <h2 className="site-title text-gray-900">{item.question}</h2>
+                  <p className="site-body mt-2 text-gray-700">{item.answer}</p>
                 </article>
               ))}
             </div>
@@ -258,7 +257,7 @@ export function FaqPageContent() {
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
                 href={localizePath("/comparison")}
-                className="inline-flex items-center rounded-xl border border-black/5 bg-white px-4 py-2 text-sm font-semibold text-gray-900 shadow-sm transition hover:border-brand-500"
+                className="site-meta inline-flex items-center rounded-(--site-radius-button) border border-black/5 bg-white px-4 py-2 font-semibold text-gray-900 shadow-sm transition hover:border-brand-500"
               >
                 {t.faqComparisonCta}
               </Link>

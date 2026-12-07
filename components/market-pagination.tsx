@@ -26,7 +26,7 @@ import type { SiteCopy } from "@/lib/site-i18n";
  */
 
 const BASE =
-  "inline-flex h-10 min-w-10 items-center justify-center rounded-xl px-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700";
+  "inline-flex h-(--site-hit) min-w-(--site-hit) items-center justify-center rounded-(--site-radius-button) px-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700";
 const IDLE = `${BASE} border border-gray-400 bg-white text-gray-900 hover:border-black active:bg-gray-100`;
 const CURRENT = `${BASE} bg-black text-white`;
 const DISABLED = `${BASE} border border-black/5 bg-white text-black/25`;

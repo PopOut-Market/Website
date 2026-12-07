@@ -1,3 +1,5 @@
+@import "../../site-tokens.css";
+
 * {
   box-sizing: border-box;
 }
@@ -24,9 +26,9 @@ body {
 }
 
 .dl-header {
-  width: min(100%, 81rem);
+  width: var(--site-width);
   margin-inline: auto;
-  padding: max(1rem, env(safe-area-inset-top)) clamp(1.1rem, 4.5vw, 4rem) 0;
+  padding: max(1rem, env(safe-area-inset-top)) 0 0;
   display: flex;
   justify-content: flex-end;
   align-items: center;
@@ -53,12 +55,12 @@ body {
   min-height: 44px;
   display: flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 8px;
   border: 1px solid #dce0dd;
   border-radius: 12px;
-  padding: 0.55rem 0.8rem;
+  padding: 8px 12px;
   background: white;
-  font-size: 0.9375rem;
+  font-size: var(--site-body);
   font-weight: 550;
 }
 
@@ -80,8 +82,8 @@ body {
   overflow-y: auto;
   background: white;
   border: 1px solid #dce0dd;
-  border-radius: 13px;
-  padding: 0.34rem;
+  border-radius: var(--site-radius-control);
+  padding: 4px;
   box-shadow: 0 8px 28px #1c28231a;
 }
 
@@ -89,7 +91,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0.55rem 0.65rem;
+  padding: 8px 12px;
   min-height: 44px;
   border-radius: 8px;
   color: inherit;
@@ -108,9 +110,9 @@ body {
 }
 
 .dl-grid {
-  width: min(100% - 2.5rem, 29rem);
+  width: var(--site-width);
   margin: auto;
-  padding-block: clamp(1.8rem, 7svh, 4.7rem) clamp(2.6rem, 11svh, 7rem);
+  padding-block: var(--site-section-gap);
   text-align: center;
 }
 
@@ -128,10 +130,10 @@ body {
 
 .dl-main h1 {
   margin: 1.5rem 0 0.75rem;
-  font-size: clamp(2.2rem, 9.2vw, 3rem);
-  font-weight: 720;
-  line-height: 1.12;
-  letter-spacing: -0.055em;
+  font-size: var(--site-display);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
   text-wrap: balance;
   overflow-wrap: break-word;
 }
@@ -139,7 +141,7 @@ body {
 :lang(zh) .dl-main h1,
 :lang(ja) .dl-main h1,
 :lang(ko) .dl-main h1 {
-  letter-spacing: -0.045em;
+  letter-spacing: -0.02em;
   line-height: 1.25;
 }
 
@@ -151,8 +153,8 @@ body {
   max-width: 34ch;
   margin: 0 auto;
   color: #4c5651;
-  font-size: 1.0625rem;
-  line-height: 1.65;
+  font-size: var(--site-lead);
+  line-height: 1.5;
   text-wrap: balance;
 }
 
@@ -195,7 +197,7 @@ body {
 }
 
 .dl-help {
-  margin: 1.15rem auto 0;
+  margin: 16px auto 0;
   max-width: 23rem;
   color: #606863;
 }
@@ -212,7 +214,7 @@ body {
 
 .dl-help p {
   margin: 0;
-  font-size: 0.9375rem;
+  font-size: var(--site-body);
   line-height: 1.6;
 }
 
@@ -270,7 +272,7 @@ body {
 }
 
 .dl-scan h2 {
-  margin: 1.05rem 0 0.32rem;
+  margin: 16px 0 4px;
   font-size: 1.25rem;
   line-height: 1.28;
   font-weight: 680;
@@ -290,17 +292,17 @@ body {
   (width >= 48rem) and (pointer: fine),
   (width >= 48rem) and (pointer: none) {
   :root:not([data-download-device="mobile"]) .dl-header {
-    padding-top: clamp(1.5rem, 3.6vh, 2.7rem);
+    padding-top: 32px;
   }
 
   :root:not([data-download-device="mobile"]) .dl-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(14rem, 18rem);
     align-items: center;
-    gap: clamp(3rem, 7vw, 7.4rem);
-    width: min(calc(100% - 7.5rem), 58rem);
+    gap: var(--site-section-gap);
+    width: var(--site-width);
     text-align: start;
-    padding-block: 4.25rem clamp(5rem, 11vh, 8rem);
+    padding-block: var(--site-section-gap);
   }
 
   :root:not([data-download-device="mobile"]) .dl-icon {
@@ -309,9 +311,9 @@ body {
   }
 
   :root:not([data-download-device="mobile"]) .dl-main h1 {
-    margin: 1.9rem 0 1rem;
+    margin: 32px 0 1rem;
     max-width: 13ch;
-    font-size: clamp(2.85rem, 5.2vw, 4.25rem);
+    font-size: var(--site-display);
     line-height: 1.05;
   }
 
@@ -319,14 +321,14 @@ body {
   :root:not([data-download-device="mobile"]):lang(ja) .dl-main h1,
   :root:not([data-download-device="mobile"]):lang(ko) .dl-main h1 {
     max-width: 12em;
-    line-height: 1.16;
+    line-height: 1.05;
   }
 
   :root:not([data-download-device="mobile"]) .dl-intro {
     max-width: 40ch;
     margin-inline: 0;
-    font-size: clamp(1.08rem, 1.55vw, 1.23rem);
-    line-height: 1.65;
+    font-size: var(--site-lead);
+    line-height: 1.5;
   }
 
   .dl-scan {

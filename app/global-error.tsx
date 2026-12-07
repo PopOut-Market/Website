@@ -17,21 +17,22 @@ export default function GlobalError({ reset }: { reset: () => void }) {
           fontFamily: "system-ui, -apple-system, sans-serif",
         }}
       >
-        <div style={{ maxWidth: "32rem", padding: "32px", textAlign: "center" }}>
-          <h1 style={{ margin: 0, fontSize: "1.5rem", color: "#111827" }}>Something went wrong</h1>
-          <p style={{ marginTop: "12px", color: "#4b5563" }}>
+        <style>{":root{--gutter:32px;--heading:32px}@media(max-width:600px){:root{--gutter:16px;--heading:24px}}"}</style>
+        <div style={{ width: "min(1056px, calc(100% - 2 * var(--gutter)))", textAlign: "center" }}>
+          <h1 style={{ margin: 0, fontSize: "var(--heading)", lineHeight: 1.25, color: "#111827" }}>Something went wrong</h1>
+          <p style={{ marginTop: "12px", lineHeight: 1.5, color: "#4b5563" }}>
             Please refresh the page or try again shortly.
           </p>
           <button
             type="button"
             onClick={reset}
             style={{
-              marginTop: "20px",
+              marginTop: "24px", minHeight: "44px",
               background: "#CC3200",
               color: "#fff",
               border: 0,
-              borderRadius: "12px",
-              padding: "12px 22px",
+              borderRadius: "20px",
+              padding: "12px 24px",
               fontWeight: 600,
               cursor: "pointer",
             }}

@@ -2,7 +2,6 @@
 
 import { useSiteShell } from "@/components/site-chrome-context";
 import { MELBOURNE_REGIONS } from "@/lib/melbourne-regions";
-import { INNER_MAX, SHELL_X } from "@/lib/site-config";
 import { suburbDisplayName } from "@/lib/suburb-display";
 import { MARKET_SUBURBS, type MarketSuburb } from "@/lib/site-suburbs";
 import { suburbSeoPath } from "@/lib/suburb-seo-pages";
@@ -275,41 +274,41 @@ export function MelbourneSuburbsHubContent() {
   );
 
   return (
-    <section className={`${SHELL_X} flex flex-1 flex-col py-8 sm:py-10`}>
-      <div className={`${INNER_MAX} max-w-5xl`}>
-        <h1 className="text-balance text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl">
+    <section className="flex flex-1 flex-col py-8 sm:py-12">
+      <div className="site-container site-prose">
+        <h1 className="site-display text-balance text-gray-900">
           {copy.title}
         </h1>
         <UpdatedOn iso={dateModifiedFor("/melbourne-suburbs")} locale={locale} />
-        <p className="mt-4 max-w-3xl text-base leading-relaxed text-gray-700">{copy.intro}</p>
+        <p className="site-lead mt-4  text-gray-700">{copy.intro}</p>
         <SiteFacts locale={locale} />
 
-        <div className="mt-6 rounded-2xl border border-black/5 bg-white p-5 shadow-soft">
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-gray-600">
+        <div className="site-panel mt-6 border border-black/5 bg-white shadow-soft">
+          <h2 className="site-title uppercase tracking-wide text-gray-600">
             {copy.guideTitle}
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-gray-700">{copy.guideBody}</p>
+          <p className="site-body mt-2 text-gray-700">{copy.guideBody}</p>
         </div>
 
-        <div className="mt-6 rounded-2xl border border-black/5 bg-white p-5 shadow-soft">
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-gray-600">
+        <div className="site-panel mt-6 border border-black/5 bg-white shadow-soft">
+          <h2 className="site-title uppercase tracking-wide text-gray-600">
             {copy.areaIntroTitle}
           </h2>
           <div className="mt-3 space-y-3">
             {copy.sections.map((section) => (
               <article key={section.title}>
-                <h3 className="text-sm font-semibold text-gray-900">{section.title}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-gray-700">{section.body}</p>
+                <h3 className="site-title text-gray-900">{section.title}</h3>
+                <p className="site-body mt-1 text-gray-700">{section.body}</p>
               </article>
             ))}
           </div>
-          <p className="mt-4 text-sm leading-relaxed text-gray-700">{copy.closing}</p>
+          <p className="site-body mt-4 text-gray-700">{copy.closing}</p>
         </div>
 
         <div className="mt-8">
           <div className="mb-4">
-            <h2 className="text-lg font-semibold text-gray-900">{copy.cardTitle}</h2>
-            <p className="mt-1 text-sm text-gray-600">{copy.cardHint}</p>
+            <h2 className="site-h2 text-gray-900">{copy.cardTitle}</h2>
+            <p className="site-meta mt-1 text-gray-600">{copy.cardHint}</p>
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {MARKET_SUBURBS.map((suburb) => (
@@ -318,11 +317,11 @@ export function MelbourneSuburbsHubContent() {
                 href={localizePath(suburbSeoPath(suburb))}
                 className="group rounded-2xl border border-black/5 bg-white p-4 shadow-soft transition hover:-translate-y-0.5 hover:border-brand-200"
               >
-                <p className="text-base font-semibold text-gray-900">{suburbDisplayName(suburb)}</p>
-                <p className="mt-2 text-sm leading-relaxed text-gray-600">
+                <p className="site-body font-semibold text-gray-900">{suburbDisplayName(suburb)}</p>
+                <p className="site-body mt-2 text-gray-600">
                   {suburbBlurb(locale, suburb)}
                 </p>
-                <span className="mt-3 inline-flex items-center rounded-xl bg-brand-500 px-4 py-2 text-sm font-semibold text-white shadow-sm transition group-hover:bg-brand-600">
+                <span className="site-meta mt-3 inline-flex items-center rounded-xl bg-brand-500 px-4 py-2 font-semibold text-white shadow-sm transition group-hover:bg-brand-600">
                   {copy.cta}
                 </span>
               </Link>
@@ -330,10 +329,10 @@ export function MelbourneSuburbsHubContent() {
           </div>
         </div>
 
-        <div className="mt-10">
+        <div className="mt-12">
           <div className="mb-4">
-            <h2 className="text-lg font-semibold text-gray-900">{copy.regionsTitle}</h2>
-            <p className="mt-1 text-sm text-gray-600">{copy.regionsHint}</p>
+            <h2 className="site-h2 text-gray-900">{copy.regionsTitle}</h2>
+            <p className="site-meta mt-1 text-gray-600">{copy.regionsHint}</p>
           </div>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             {MELBOURNE_REGIONS.map((region) => (
@@ -342,8 +341,8 @@ export function MelbourneSuburbsHubContent() {
                 href={localizePath(`/melbourne-suburbs/${region.slug}`)}
                 className="group rounded-2xl border border-black/5 bg-white p-4 shadow-soft transition hover:-translate-y-0.5 hover:border-brand-200"
               >
-                <p className="text-base font-semibold text-gray-900">{region.names[locale]}</p>
-                <p className="mt-1 text-sm text-gray-600">
+                <p className="site-body font-semibold text-gray-900">{region.names[locale]}</p>
+                <p className="site-meta mt-1 text-gray-600">
                   {copy.suburbCount(region.suburbs.length)}
                 </p>
               </Link>

@@ -9,7 +9,6 @@ import { MarketCategoryLinks } from "./market-category-links";
 import { MarketFeed } from "./market-feed";
 import { useSiteShell } from "./site-chrome-context";
 import { CATEGORY_COPY, type MarketCategory } from "@/lib/market-categories";
-import { INNER_MAX, SHELL_X } from "@/lib/site-config";
 import { feedSuburbName } from "@/lib/suburb-display";
 import type { FeedListing } from "@/lib/feed-listing";
 import { useCityArea } from "@/lib/use-city-area";
@@ -36,9 +35,9 @@ export function CategoryPageContent({
   return (
     <>
       <section
-        className={`${SHELL_X} browse-feed flex min-h-0 flex-1 flex-col bg-surface-raised pt-10 mobile:pt-6`}
+        className="browse-feed flex min-h-0 flex-1 flex-col bg-surface-raised pt-12 mobile:pt-6"
       >
-        <div className={`${INNER_MAX} flex min-h-0 flex-1 flex-col`}>
+        <div className="site-container flex min-h-0 flex-1 flex-col">
           <BackNavLink href={market} className="mb-2 self-start">
             {copy.allSecondhand}
           </BackNavLink>
@@ -68,12 +67,12 @@ export function CategoryPageContent({
                   alt=""
                   className="opacity-60"
                 />
-                <p className="text-[17px] font-semibold leading-6">
+                <p className="site-body font-semibold">
                   {copy.emptyNear.replace("{cat}", name).replace("{area}", suburb)}
                 </p>
                 <Link
                   href={market}
-                  className="inline-flex min-h-[52px] items-center rounded-[20px] bg-brand-500 px-6 font-semibold text-white hover:bg-brand-600 active:bg-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
+                  className="inline-flex min-h-12 items-center rounded-[20px] bg-brand-500 px-6 font-semibold text-white hover:bg-brand-600 active:bg-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
                 >
                   {copy.seeAll}
                 </Link>

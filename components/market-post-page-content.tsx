@@ -5,7 +5,6 @@ import { useSiteShell } from "@/components/site-chrome-context";
 import { listingDetailCopy } from "@/lib/listing-detail-copy";
 import { createMockMarketProducts } from "@/lib/market-mock";
 import type { MarketPostDetail } from "@/lib/market-post-detail";
-import { INNER_MAX, SHELL_X } from "@/lib/site-config";
 import type { Locale, SiteCopy } from "@/lib/site-i18n";
 import { DEFAULT_MARKET_SUBURB } from "@/lib/site-suburbs";
 import { fetchMarketPostDetail } from "@/lib/supabase/fetch-market-post-detail";
@@ -142,9 +141,9 @@ export function MarketPostPageContent() {
 
   if (!safePostId) {
     return (
-      <section className={`${SHELL_X} flex min-h-0 flex-1 flex-col py-8`}>
+      <section className="flex min-h-0 flex-1 flex-col py-8">
         <div
-          className={`${INNER_MAX} flex min-h-0 flex-1 flex-col items-center justify-center gap-3 text-center`}
+          className="site-container flex min-h-0 flex-1 flex-col items-center justify-center gap-3 text-center"
         >
           <p className="max-w-md text-sm text-black/55">{t.marketPostNotFoundBody}</p>
           <Link
@@ -160,8 +159,8 @@ export function MarketPostPageContent() {
 
   if (loading) {
     return (
-      <section className={`${SHELL_X} flex min-h-0 flex-1 flex-col bg-gray-50 py-16`}>
-        <div className={`${INNER_MAX} flex min-h-0 flex-1 flex-col items-center justify-center`}>
+      <section className="flex min-h-0 flex-1 flex-col bg-gray-50 py-16">
+        <div className="site-container flex min-h-0 flex-1 flex-col items-center justify-center">
           <div
             className="h-9 w-9 animate-spin rounded-full border-2 border-black/10 border-t-black/40"
             role="status"
@@ -174,9 +173,9 @@ export function MarketPostPageContent() {
 
   if (fetchFailed) {
     return (
-      <section className={`${SHELL_X} flex min-h-0 flex-1 flex-col py-8`}>
+      <section className="flex min-h-0 flex-1 flex-col py-8">
         <div
-          className={`${INNER_MAX} flex min-h-0 flex-1 flex-col items-center justify-center gap-3 text-center`}
+          className="site-container flex min-h-0 flex-1 flex-col items-center justify-center gap-3 text-center"
         >
           <p className="max-w-md text-sm text-black/55">{t.marketSupabaseLoadError}</p>
           <button
@@ -193,9 +192,9 @@ export function MarketPostPageContent() {
 
   if (!detail) {
     return (
-      <section className={`${SHELL_X} flex min-h-0 flex-1 flex-col py-8`}>
+      <section className="flex min-h-0 flex-1 flex-col py-8">
         <div
-          className={`${INNER_MAX} flex min-h-0 flex-1 flex-col items-center justify-center gap-3 text-center`}
+          className="site-container flex min-h-0 flex-1 flex-col items-center justify-center gap-3 text-center"
         >
           <h1 className="text-lg font-semibold text-black">{t.marketPostNotFoundTitle}</h1>
           <p className="max-w-md text-sm text-black/55">{t.marketPostNotFoundBody}</p>

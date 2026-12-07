@@ -8,7 +8,6 @@ import { housingCardCopy } from "@/lib/housing-card-copy";
 import type { HousingFeedPage } from "@/lib/housing-feed";
 import type { HousingKind } from "@/lib/housing-rent";
 import { cityAreaLabel } from "@/lib/market-cities";
-import { INNER_MAX, SHELL_X } from "@/lib/site-config";
 import { suburbDisplayLabel } from "@/lib/suburb-display";
 import { useCityArea } from "@/lib/use-city-area";
 
@@ -54,9 +53,9 @@ export function HousingPageContent({ initial }: { initial?: HousingFeedPage }) {
 
   return (
     <section
-      className={`${SHELL_X} flex min-h-0 flex-1 flex-col browse-feed bg-surface-raised pt-10 pb-12 mobile:pt-6 mobile:pb-10`}
+      className="flex min-h-0 flex-1 flex-col browse-feed bg-surface-raised pt-12 pb-12 mobile:pt-6"
     >
-      <div className={`${INNER_MAX} flex min-h-0 flex-1 flex-col`}>
+      <div className="site-container flex min-h-0 flex-1 flex-col">
         <CityAreaPicker area={area} kind={mode}>
           <div
             role="radiogroup"

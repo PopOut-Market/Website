@@ -1,12 +1,14 @@
 .pop-home {
+  display: grid;
+  gap: var(--site-section-gap);
+  padding-bottom: var(--site-section-gap);
   color: var(--color-pop-ink);
   font-size: 16px;
   line-height: 24px;
 
   & .w {
-    max-width: 1120px;
+    width: var(--site-width);
     margin: auto;
-    padding-inline: 32px;
   }
 
   & .hero {
@@ -14,7 +16,7 @@
     grid-template-columns: 1.05fr 0.95fr;
     gap: 48px;
     align-items: center;
-    padding: 48px 0;
+    padding: 48px 0 12px;
   }
 
   & .hero-copy {
@@ -23,10 +25,10 @@
   }
 
   & h1 {
-    font-size: 64px;
-    line-height: 72px;
-    font-weight: 700;
-    letter-spacing: -0.5px;
+    font-size: var(--site-display);
+    line-height: 1.05;
+    font-weight: 800;
+    letter-spacing: -0.02em;
     margin-bottom: 32px;
   }
 
@@ -330,8 +332,17 @@
   }
 
   & .dots button {
-    padding: 8px 0;
+    position: relative;
+    padding: 8px 4px;
     cursor: pointer;
+  }
+
+  & .dots button::before {
+    content: "";
+    position: absolute;
+    inset: 50% 0 auto;
+    height: var(--site-hit);
+    transform: translateY(-50%);
   }
 
   & .dots button::after {
@@ -352,11 +363,6 @@
     background: var(--color-pop-surface);
   }
 
-  & .cv,
-  & .wh {
-    padding: 48px 0;
-  }
-
   & .two {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -365,8 +371,8 @@
 
   & .big {
     min-width: 0;
-    padding: 24px;
-    border-radius: var(--radius-pop-card);
+    padding: var(--site-panel-inset);
+    border-radius: var(--site-radius-panel);
     background: var(--color-pop-canvas);
   }
 
@@ -375,8 +381,8 @@
   }
 
   & h2 {
-    font-size: 24px;
-    line-height: 32px;
+    font-size: var(--site-h3);
+    line-height: 1.25;
     font-weight: 700;
   }
 
@@ -384,7 +390,7 @@
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
-    margin-top: 40px;
+    margin-top: 32px;
   }
 
   & section[tabindex="-1"]:focus {
@@ -392,6 +398,8 @@
   }
 
   & .trust {
+    padding: var(--site-block-inset);
+    border-radius: var(--site-radius-block);
     text-align: center;
   }
 
@@ -401,12 +409,15 @@
   }
 
   & .trust h2 {
-    font-size: 32px;
-    line-height: 40px;
+    font-size: var(--site-h2);
+    font-weight: 800;
+    line-height: 1.1;
   }
 
   & .trust p {
-    max-width: 560px;
+    max-width: var(--site-measure);
+    font-size: var(--site-lead);
+    line-height: 1.5;
     margin: 8px auto 0;
     color: var(--color-pop-secondary);
   }
@@ -420,7 +431,7 @@
 
     /* The quokka stands about 26px above its chip; the extra top room keeps it,
        and the 780 one's sparkle, inside the card instead of over its edge. */
-    padding: 30px 16px 16px;
+    padding: 32px 16px 16px;
   }
 
   & .profile {
@@ -434,14 +445,10 @@
     margin: 0 0 0 auto;
   }
 
-  & .closing {
-    padding-block: 48px;
-  }
-
   & .band {
     background: var(--color-pop-tint);
     border-radius: var(--radius-pop-sheet);
-    padding: 48px;
+    padding: var(--site-block-inset);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -452,6 +459,9 @@
   & .band h2 {
     /* The heading gives way, not the badges: when it has under 280px beside them,
        the pair moves below it as one row instead of stacking. */
+    font-size: var(--site-h2);
+    font-weight: 800;
+    line-height: 1.1;
     flex: 1 1 280px;
     text-wrap: balance;
   }
@@ -508,12 +518,17 @@
 
 @media (600px < width <= 820px) {
   .pop-home .hero {
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    grid-template-columns: minmax(min-content, 1.05fr) minmax(0, 0.95fr);
   }
 
-  .pop-home .hero h1 {
-    font-size: clamp(34px, 6vw, 50px);
-    line-height: 1.14;
+  .pop-home .publisher {
+    max-width: calc(100% + 8px);
+    flex-wrap: wrap;
+  }
+
+  .pop-home:lang(ja) .hero h1,
+  .pop-home:lang(zh) .hero h1 {
+    word-break: normal;
   }
 
   .pop-home .hero h1 em {
@@ -523,37 +538,22 @@
 
 @media (width <= 600px) {
   .pop-home {
-    & .w {
-      padding-inline: 16px;
-    }
-
     & .hero {
       display: flex;
       flex-direction: column;
       align-items: stretch;
       gap: 0;
-      padding: 8px 0 32px;
+      padding: 8px 0 0;
     }
 
     & h1 {
-      font-size: 32px;
-      line-height: 40px;
       margin: 0 0 16px;
       text-align: center;
       text-wrap: balance;
     }
 
-    &:lang(en) h1,
-    &:lang(ja) h1 {
-      font-size: min(7.44vw, 32px);
-    }
-
-    &:lang(es) h1 {
-      font-size: min(5.5vw, 32px);
-    }
-
-    &:lang(fr) h1 {
-      font-size: clamp(28px, 7.44vw, 32px);
+    & h1 em {
+      white-space: normal;
     }
 
     & h1 br {
@@ -584,6 +584,8 @@
     }
 
     & .dots {
+      min-height: var(--site-hit);
+      align-items: center;
       position: static;
     }
 
@@ -600,24 +602,10 @@
       grid-template-columns: 1fr;
     }
 
-    & .cv,
-    & .wh {
-      padding: 32px 0;
-    }
-
     & .levels {
       grid-template-columns: 1fr;
       gap: 8px;
       margin-top: 32px;
-    }
-
-    & .trust h2 {
-      font-size: 24px;
-      line-height: 32px;
-    }
-
-    & .closing {
-      padding-block: 32px;
     }
 
     & .band .stores a {
@@ -628,26 +616,12 @@
     & .band {
       flex-direction: column;
       align-items: stretch;
-      padding: 32px 24px;
     }
 
     /* In the column the row layout's 280px basis would become a height. */
     & .band h2,
     & .band .stores {
       flex: none;
-    }
-  }
-}
-
-@media (width <= 359px) {
-  .pop-home {
-    &:lang(ko) h1,
-    &:lang(vi) h1 {
-      font-size: 8.7vw;
-    }
-
-    &:lang(fr) h1 {
-      font-size: 7.8vw;
     }
   }
 }
