@@ -1,27 +1,20 @@
-// Match app-v2's English evaluation, report and legacy trade-review pickers.
 const evaluation: Record<string, string> = {
-  late_cancel: "They cancelled at the last minute",
-  last_minute_cancel: "They cancelled at the last minute",
-  no_show: "They didn’t show up at the meeting place",
-  turned_up_late: "They were very late",
-  not_as_described: "The condition was different from the description",
-  price_changed_at_pickup: "They changed the price at the meetup",
-  rude_or_pushy: "They were rude",
-  insults: "Insults or abuse",
+  late_cancel: "Last-minute cancel",
+  last_minute_cancel: "Last-minute cancel",
+  no_show: "No-show",
+  turned_up_late: "Late",
+  not_as_described: "Not as described",
+  price_changed_at_pickup: "Price changed",
+  rude_or_pushy: "Rude",
+  insults: "Insults",
   threats_harassment: "Threats or harassment",
-  sexual_discrimination: "Sexual harassment or discrimination",
+  sexual_discrimination: "Sexual harassment",
   scam_fraud: "Scam",
-  no_trade: "The trade just didn’t go through",
+  no_trade: "Trade fell through",
   other: "Other",
   faulty_or_damaged: "Faulty or damaged",
-  paid_less_than_agreed: "Paid less than agreed",
-  wasted_my_time: "Wasted my time",
-};
-const trade: Record<string, string> = {
-  not_as_described: "Not as described",
-  price_changed_at_pickup: "Price changed at pickup",
-  rude_or_pushy: "Rude or pushy",
-  turned_up_late: "Turned up late",
+  paid_less_than_agreed: "Paid less",
+  wasted_my_time: "Wasted time",
 };
 const report: Record<string, string> = {
   harassment: "Harassment or abuse",
@@ -45,21 +38,22 @@ const community: Record<string, string> = {
 };
 export const seriousReason = (code: string) =>
   ["threats_harassment", "sexual_discrimination", "scam_fraud"].includes(code);
-export function ReasonChip({ code, source = "" }: { code: string; source?: string }) {
-  const labels = source.startsWith("review/")
-    ? trade
-    : source.startsWith("report/") || source === "user"
+export function reasonLabel(code: string, source = "") {
+  const labels =
+    source.startsWith("report/") || source === "user"
       ? report
       : source === "Community"
         ? community
         : source === "post"
           ? post
           : {};
-  const text = Object.hasOwn(labels, code)
+  return Object.hasOwn(labels, code)
     ? labels[code]
     : Object.hasOwn(evaluation, code)
       ? evaluation[code]
       : code.replaceAll("_", " ").replace(/^./, (c) => c.toUpperCase());
+}
+export function ReasonChip({ code, source = "" }: { code: string; source?: string }) {
   return (
     <span
       className={
@@ -67,7 +61,7 @@ export function ReasonChip({ code, source = "" }: { code: string; source?: strin
         (seriousReason(code) ? "bg-red-100 text-red-800" : "bg-slate-100 text-slate-700")
       }
     >
-      {text}
+      {reasonLabel(code, source)}
     </span>
   );
 }

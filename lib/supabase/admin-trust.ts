@@ -13,7 +13,7 @@ export async function trustRead<T>(
   if (!res.ok) throw new Error(body?.error || "Unable to load Trust & Safety.");
   return body as T;
 }
-export async function trustWrite(op: string, body: Record<string, string>) {
+export async function trustWrite<T = unknown>(op: string, body: Record<string, string>) {
   const res = await adminApiFetch("/api/admin/trust/" + op, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -21,10 +21,11 @@ export async function trustWrite(op: string, body: Record<string, string>) {
   });
   const result = await res.json();
   if (!res.ok) throw new Error(result?.error || "Action failed.");
-  return result;
+  return result as T;
 }
 
 export type CaseRow = {
+  bond: { amount_cents: number; state: string; decision_due: string | null } | null;
   reporter_name?: string | null;
   subject_name?: string | null;
   case_key: string;
@@ -54,24 +55,94 @@ export type Party = {
   received: number;
   past: Past[];
 };
-export type Appointment = {
+export type Location = { lat: number | null; lng: number | null };
+export type Arrival = Location & {
+  user_id: string | null;
+  checked_at: string;
+  accuracy_m: number | null;
+};
+export type Meetup = Location & {
   id: string;
+  label: string | null;
   proposed_at: string;
-  proposer_id: string;
-  recipient_id: string;
+  proposer_id: string | null;
+  recipient_id: string | null;
   accepted_at: string | null;
-  declined_at: string | null;
   cancelled_at: string | null;
   cancelled_by: string | null;
   status: string;
   scheduled_at: string;
-  arrivals: { user_id: string; checked_at: string; accuracy_m: number | null }[];
+  proposer_going_at: string | null;
+  recipient_going_at: string | null;
 };
-export type CaseDetail = CaseRow & {
+export type Appointment = Meetup & {
+  conversation_id: string;
+  declined_at: string | null;
+  arrivals: Arrival[];
+};
+export type Bond = {
+  id: string;
+  state: string;
+  amount: number;
+  report_at: string | null;
+  deadline: string | null;
+  scheduled_at: string;
+  capture_before: string | null;
+  captured_at: string | null;
+  reason: string | null;
+  intent_id: string | null;
+  charge_id: string | null;
+  seller_account: string | null;
+};
+export type VoidedVerdict = {
+  verdict_id: string;
+  evidence: "confirmed" | "unconfirmed" | "false" | null;
+  decision_reason: string | null;
+  decided_at: string | null;
+  decided_by: string | null;
+  voided_at: string;
+  voided_by: string;
+  void_reason: string | null;
+};
+export type VoidedBond = {
+  verdict_id: string;
+  status: "manual_refund_review" | "settlement_pending" | "not_charged" | "released";
+  amount_cents: number;
+  currency: string;
+  payment_intent_id: string | null;
+  charge_id: string | null;
+  seller_account: string | null;
+  captured_at: string | null;
+  capture_time_source: string | null;
+  voided_at: string;
+  void_reason: string | null;
+};
+export type CaseDetail = Omit<CaseRow, "bond"> & {
+  appointment_id: string | null;
+  from_trade_dispute: boolean;
+  bond: Bond | null;
+  voided_bonds?: VoidedBond[];
+  voided_verdicts: VoidedVerdict[];
+  decision?: { reason: string | null; actor: string | null; at: string; snapshot: unknown } | null;
+  stripe_mode?: "test" | "live" | null;
+  no_show_record?: {
+    appointment: (Meetup & { cancelled_by_sale: boolean; closed_at: string | null }) | null;
+    arrivals: (Location & { user: string | null; at: string; accuracy_m: number | null })[];
+    messages: {
+      id: string;
+      actor: string | null;
+      at: string;
+      type: string;
+      text: string | null;
+      image_path: string | null;
+    }[];
+    consent: { buyer_id: string }[];
+    report: { case: string; at: string; reasons: string[]; note: string | null };
+  } | null;
   tag: string | null;
   version: string;
-  subject: Party;
-  reporter: Party;
+  subject: Party | null;
+  reporter: Party | null;
   note: string | null;
   verdict_id: string | null;
   disposition: string | null;
@@ -119,3 +190,6 @@ export const fmt = (iso: string) =>
 export const panel = "space-y-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm";
 export const button =
   "rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium disabled:opacity-50";
+
+export const trustStagingUrl = "https://yywerlbmbhckfvfoyfif.supabase.co";
+export const trustWritable = process.env.NEXT_PUBLIC_SUPABASE_URL === trustStagingUrl;
