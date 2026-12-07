@@ -1,0 +1,114 @@
+import { button, fmt, type CaseDetail, type VoidedBond } from "@/lib/supabase/admin-trust";
+
+export const bondAmount = (cents: number, fixed = false) =>
+  "A$" +
+  (cents / 100).toLocaleString("en-AU", {
+    minimumFractionDigits: fixed || cents % 100 !== 0 ? 2 : 0,
+    maximumFractionDigits: 2,
+  });
+
+export function BondChip({ cents }: { cents: number }) {
+  return (
+    <span className="inline-flex rounded-full bg-orange-100 px-2.5 py-1 text-xs font-semibold text-orange-800">
+      Bond {bondAmount(cents)}
+    </span>
+  );
+}
+
+export function bondBuyer(detail: CaseDetail) {
+  const id = detail.no_show_record?.consent[0]?.buyer_id;
+  if (id && id === detail.reporter?.id) return detail.reporter.nickname || "the buyer";
+  if (id && id === detail.subject?.id) return detail.subject.nickname || "the buyer";
+  return "the buyer";
+}
+
+export function reportedNoShowBond(detail: CaseDetail) {
+  const bond = detail.bond;
+  const buyer = detail.no_show_record?.consent[0]?.buyer_id;
+  return bond?.state === "reported" &&
+    detail.tag === "no_show" &&
+    !detail.from_trade_dispute &&
+    (!buyer || buyer === detail.subject?.id)
+    ? bond
+    : null;
+}
+
+export function canCharge(detail: CaseDetail, now: number) {
+  const bond = reportedNoShowBond(detail);
+  return (
+    !!bond?.deadline &&
+    Date.parse(bond.deadline) > now &&
+    !!bond.capture_before &&
+    Date.parse(bond.capture_before) - 5 * 60000 > now &&
+    Date.parse(detail.created_at) >= Date.parse(bond.scheduled_at) &&
+    Date.parse(detail.created_at) < Date.parse(bond.scheduled_at) + 86400000
+  );
+}
+
+export function BondStatus({ detail }: { detail: CaseDetail }) {
+  const bond = detail.bond;
+  if (!bond || (bond.state !== "held" && bond.state !== "reported")) return null;
+  return (
+    <p className="flex flex-wrap items-center gap-2 text-sm">
+      <BondChip cents={bond.amount} />
+      Held on {bondBuyer(detail)}’s card · not charged yet
+      {bond.deadline && " · decide by " + fmt(bond.deadline) + " or it is released"}
+    </p>
+  );
+}
+
+export function StripePaymentLink({
+  bond,
+  mode,
+}: {
+  bond: VoidedBond;
+  mode: CaseDetail["stripe_mode"];
+}) {
+  const { payment_intent_id: intent, seller_account: account } = bond;
+  const link =
+    mode && account && intent
+      ? `https://dashboard.stripe.com/${encodeURIComponent(account)}/${mode === "test" ? "test/" : ""}payments/${encodeURIComponent(intent)}`
+      : null;
+  return link ? (
+    <a className={button + " inline-block"} href={link} target="_blank" rel="noreferrer">
+      Open payment in Stripe ↗
+    </a>
+  ) : (
+    <span>Stripe payment link unavailable.</span>
+  );
+}
+
+export function VoidedPayment({ bond, detail }: { bond: VoidedBond; detail: CaseDetail }) {
+  const { payment_intent_id: intent, charge_id: charge, seller_account: account } = bond;
+  const shortId = (id: string | null) =>
+    id ? id.slice(0, id.indexOf("_") + 1) + "…" + id.slice(-6) : "Unavailable";
+  return (
+    <div className="space-y-2 rounded-lg border border-slate-200 p-3 text-sm">
+      <p className="flex flex-wrap items-center gap-2">
+        <BondChip cents={bond.amount_cents} />
+        {bond.status === "manual_refund_review" ? (
+          <>
+            Charged {bond.captured_at && fmt(bond.captured_at)} ·{" "}
+            {bondAmount(bond.amount_cents, true)}
+          </>
+        ) : bond.status === "settlement_pending" ? (
+          "Release in progress"
+        ) : (
+          "Released — nothing was charged"
+        )}
+      </p>
+      {bond.status === "manual_refund_review" && (
+        <>
+          <p className="rounded-lg bg-red-50 p-3 text-red-900">
+            Voided after the charge. No money moved automatically. If {bondBuyer(detail)} should get
+            the {bondAmount(bond.amount_cents)} back, refund it in Stripe.
+          </p>
+          <p className="break-words">
+            <strong>Payment</strong> · {shortId(intent)} / {shortId(charge)} / {shortId(account)}
+          </p>
+          <StripePaymentLink bond={bond} mode={detail.stripe_mode} />
+        </>
+      )}
+    </div>
+  );
+}

@@ -1,5 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
+import { trustStagingUrl } from "@/lib/supabase/admin-trust";
 import { requireAdmin } from "@/lib/supabase/admin-server-auth";
 
 type Context = { params: Promise<{ operation: string }> };
@@ -12,7 +13,7 @@ const reads = {
   monitor: ["admin_get_trust_monitor", []],
 } as const;
 const writes = {
-  decide: ["admin_decide_trust_case", ["case", "outcome", "version"]],
+  decide: ["admin_decide_trust_case", ["case", "outcome", "version", "reason"]],
   void: ["admin_void_trust_verdict", ["verdict", "reason"]],
   account: ["admin_trust_account_action", ["subject", "action", "reason"]],
 } as const;
@@ -43,6 +44,13 @@ async function handle(req: Request, ctx: Context, write: boolean) {
       const n = Number(v ?? 0);
       if (!Number.isSafeInteger(n) || n < 0) return reply({ error: "Invalid page" }, 400);
       args.p_offset = n;
+    } else if (operation === "decide" && k === "reason") {
+      if (["confirmed", "unconfirmed", "false"].includes(input.outcome)) {
+        const reason = typeof v === "string" ? v.trim() : "";
+        if (!reason || Array.from(reason).length > 1000)
+          return reply({ error: "DECISION_REASON_REQUIRED" }, 400);
+        args.p_reason = reason;
+      }
     } else {
       if (typeof v !== "string" || !v.trim() || v.length > 1000)
         return reply({ error: "Missing or invalid " + k }, 400);
@@ -50,6 +58,8 @@ async function handle(req: Request, ctx: Context, write: boolean) {
     }
   }
   const url = process.env.EXPO_PUBLIC_SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
+  if (write && url !== trustStagingUrl)
+    return reply({ error: "Trust & Safety is view-only on this project." }, 403);
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY;
   if (!url || !key) return reply({ error: "Admin database unavailable" }, 503);
   const db = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
@@ -74,6 +84,16 @@ async function handle(req: Request, ctx: Context, write: boolean) {
         photo: image_path ? (urls.get(image_path) ?? null) : null,
       })),
     );
+  }
+  if (operation === "detail" && data) {
+    const stripeKey =
+      process.env.STRIPE_SECRET_KEY ||
+      process.env.STRIPE_PUBLISHABLE_KEY ||
+      process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY ||
+      process.env.EXPO_PUBLIC_STRIPE_PUBLISHABLE_KEY ||
+      "";
+    const mode = /^(?:pk|sk|rk)_(test|live)_/.exec(stripeKey)?.[1] ?? null;
+    return reply({ ...data, stripe_mode: mode });
   }
   return reply(data);
 }

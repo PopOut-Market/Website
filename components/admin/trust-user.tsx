@@ -6,6 +6,7 @@ import {
   panel,
   trustRead,
   trustWrite,
+  trustWritable,
   fmt,
   type Party,
   type Change,
@@ -109,6 +110,7 @@ function UserChats({ id }: { id: string }) {
   );
 }
 export function TrustUser({ id, fromCase }: { id: string; fromCase?: string }) {
+  const [drafts] = useState(() => new Map<string, string>());
   const [p, set] = useState<(Party & { cases: (CaseRow & { direction: string })[] }) | null>(null),
     [history, show] = useState<Change[]>([]),
     [offset, page] = useState(0),
@@ -121,7 +123,6 @@ export function TrustUser({ id, fromCase }: { id: string; fromCase?: string }) {
     [selected, choose] = useState("");
   useEffect(() => {
     const a = new AbortController();
-    set(null);
     fail("");
     Promise.all([
       trustRead<Party & { cases: (CaseRow & { direction: string })[] }>(
@@ -138,7 +139,10 @@ export function TrustUser({ id, fromCase }: { id: string; fromCase?: string }) {
         }
       })
       .catch((e) => {
-        if (!a.signal.aborted) fail(e.message);
+        if (!a.signal.aborted) {
+          set(null);
+          fail(e.message);
+        }
       });
     return () => a.abort();
   }, [id, rev, offset]);
@@ -168,15 +172,15 @@ export function TrustUser({ id, fromCase }: { id: string; fromCase?: string }) {
   return (
     <div className="space-y-4">
       {err && <p role="alert">{err}</p>}
-      {p && (
+      {p && p.id === id && (
         <>
           <section className={panel}>
             <h2>
               {p.nickname} · Trust Meter {p.score}
             </h2>
             <p>
-              {p.trades} trades · Warning {p.warning_used ? "used" : "available"} ·{" "}
-              {p.banned ? "Banned" : "Active"}
+              {p.trades} {p.trades === 1 ? "trade" : "trades"} · Yellow card{" "}
+              {p.warning_used ? "used" : "unused"} · {p.banned ? "Banned" : "Active"}
             </p>
             <button className={button} onClick={() => open(!chat)}>
               {chat ? "Close chats" : "Open chats"}
@@ -187,6 +191,7 @@ export function TrustUser({ id, fromCase }: { id: string; fromCase?: string }) {
                   ? button
                   : "rounded-lg bg-red-700 px-3 py-1.5 text-sm font-semibold text-white hover:bg-red-800"
               }
+              disabled={!trustWritable}
               onClick={() => arm(!confirm)}
             >
               {p.banned ? "Unban" : "Ban"}
@@ -229,7 +234,12 @@ export function TrustUser({ id, fromCase }: { id: string; fromCase?: string }) {
             ))}
           </section>
           {selected && (
-            <CaseView key={selected} caseKey={selected} onChange={() => reload(rev + 1)} />
+            <CaseView
+              drafts={drafts}
+              key={selected}
+              caseKey={selected}
+              onChange={() => reload(rev + 1)}
+            />
           )}
           <section className={panel}>
             <h2>Trust Meter history</h2>
