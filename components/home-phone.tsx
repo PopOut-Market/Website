@@ -51,9 +51,14 @@ export function HomePhone() {
           </div>
         </div>
         <div className="fl publisher">
-          <span className="av" aria-hidden="true">
-            {share ? "🙂" : "😊"}
-          </span>
+          <Image
+            className="av"
+            src={share ? "/images/avatars/koala-circle.webp" : "/images/avatars/quokka-circle.webp"}
+            alt=""
+            width={40}
+            height={40}
+            unoptimized
+          />
           <b>{share ? "Mia" : "Jun"}</b>
           <HomeTrustChip score={share ? 426 : 512} />
         </div>
