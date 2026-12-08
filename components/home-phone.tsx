@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { localeSegment } from "@/lib/site-locale-routing";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { useSiteShell } from "./site-chrome-context";
 import { HomeTrustChip } from "./home-trust-chip";
@@ -10,7 +11,7 @@ export function HomePhone() {
   const { t, locale } = useSiteShell();
   const h = t.home;
   const shareLabel = locale === "en" ? "Share" : h.roomNav;
-  const screenLocale = ["ko", "zh-cn", "zh-tw"].includes(locale) ? locale : "en";
+  const screenLocale = locale === "ko" || locale.startsWith("zh") ? localeSegment(locale) : "en";
   const [share, setShare] = useState(false);
   const [manual, setManual] = useState(false);
   const reduced = useReducedMotion();

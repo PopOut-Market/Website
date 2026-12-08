@@ -1,261 +1,60 @@
-/* Secondhand and room share inventory, inside the rounded .big panels from home-page.css.
-   Card layout follows the panel's own width, so the same rules hold when the two panels
-   sit side by side on a laptop and when they stack on a phone. */
-.pop-home {
-  & .inventory-panel {
-    container: inventory / inline-size;
-    display: grid;
-    align-content: start;
-    gap: 16px;
-    text-wrap: pretty;
+.home-inventory,
+.home-market-grid,
+.home-housing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.home-inventory {
+  gap: 24px;
+}
+
+.inventory-panel {
+  min-width: 0;
+  padding: var(--site-panel-inset);
+  border-radius: var(--site-radius-block);
+  background: var(--color-pop-canvas);
+  container-type: inline-size;
+}
+
+.inventory-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.inventory-head a {
+  flex: none;
+}
+
+.home-market-grid,
+.home-housing-grid {
+  gap: var(--site-block-gap);
+}
+
+.home-market-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@container (width < 360px) {
+  .home-market-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  & .inventory-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 4px 12px;
-
-    /* Same height with or without the browse link, so side-by-side titles line up. */
-    min-height: var(--site-hit);
-  }
-
-  & .inventory-head h2 {
-    font-size: var(--site-h3);
-    line-height: 1.25;
-    overflow-wrap: anywhere;
-  }
-
-  & .inventory-notes {
-    display: grid;
-    gap: 8px;
-    color: var(--color-pop-secondary);
-    font-size: 14px;
-    line-height: 1.5;
-    word-break: normal;
-  }
-
-  & .inventory-notes li {
-    display: grid;
-    grid-template-columns: 12px 1fr;
-    align-items: baseline;
-    gap: 8px;
-  }
-
-  & .inventory-notes li::before {
-    content: "";
-    width: 11px;
-    height: 6px;
-    border: solid var(--color-pop-tag);
-    border-width: 0 0 2px 2px;
-    transform: translateY(-3px) rotate(-45deg);
-  }
-
-  & .market-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: var(--site-hit);
-    font-size: 14px;
-    line-height: 20px;
-    font-weight: 600;
-    color: var(--color-pop-tag);
-  }
-
-  & .market-link svg {
-    flex: none;
-  }
-
-  & .market-link:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
-  & .inventory-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-  }
-
-  & .inventory-grid li {
-    min-width: 0;
-  }
-
-  & .inventory-card {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    border-radius: var(--site-radius-panel);
-    overflow: hidden;
-    border: 1px solid var(--color-pop-hairline);
-    background: var(--color-pop-surface);
-    transition:
-      border-color 160ms ease,
-      transform 160ms ease;
-  }
-
-  & .inventory-card:focus-visible,
-  & .market-link:focus-visible {
-    outline: 2px solid var(--color-pop-tag);
-    outline-offset: 3px;
-  }
-
-  & .inventory-photo {
-    position: relative;
-    display: grid;
-    place-items: center;
-    aspect-ratio: 1;
-    background: var(--color-pop-canvas);
-  }
-
-  & .inventory-photo img {
-    object-fit: cover;
-  }
-
-  & .inventory-info {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 4px;
-    padding: var(--site-card-inset);
-  }
-
-  & .item-title {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    overflow: hidden;
-    overflow-wrap: anywhere;
-    font-size: 16px;
-    line-height: 1.5;
-    font-weight: 600;
-  }
-
-  & .item-meta,
-  & .room-meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 4px 8px;
-    font-size: 14px;
-    line-height: 20px;
-    color: var(--color-pop-secondary);
-  }
-
-  & .item-meta {
-    justify-content: space-between;
-  }
-
-  & .inventory-price {
-    font-size: var(--site-title);
-    line-height: 1.4;
-    font-variant-numeric: tabular-nums;
-    color: var(--color-pop-ink);
-  }
-
-  & .weekly-rent {
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 0 4px;
-  }
-
-  & .weekly-rent strong {
-    font-size: var(--site-title);
-  }
-
-  & .room-meta span + span {
-    border-inline-start: 1px solid var(--color-pop-hairline);
-    padding-inline-start: 8px;
-  }
-
-  /* Room cards carry a price range plus "kind | suburb", which does not fit a third of a
-     panel, so rooms always list one per row with the photo on the left. */
-  & #room-share .inventory-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
-  }
-
-  & #room-share .inventory-card {
-    display: grid;
-    grid-template-columns: min(38%, 148px) minmax(0, 1fr);
-  }
-
-  & #room-share .inventory-photo {
-    align-self: stretch;
-    aspect-ratio: auto;
-    min-height: 92px;
-  }
-
-  & #room-share .inventory-info {
-    min-width: 0;
-    justify-content: center;
-  }
-
-  & .inventory-empty {
-    padding: 24px;
-    border: 1px dashed var(--color-pop-hairline);
-    border-radius: var(--site-radius-panel);
-    color: var(--color-pop-secondary);
+  .home-housing-grid {
+    grid-template-columns: 1fr;
   }
 }
 
-@media (hover: hover) {
-  .pop-home .inventory-card:hover {
-    border-color: var(--color-pop-tag);
-    transform: translateY(-2px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pop-home .inventory-card:hover {
-    transform: none;
-  }
-}
-
-/* A narrow panel (phones, and tablets where the two panels share one row) lists one
-   card per row with the photo on the left. */
-@container inventory (width < 440px) {
-  .pop-home {
-    & .inventory-grid {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 8px;
-    }
-
-    & .inventory-card {
-      display: grid;
-      grid-template-columns: min(30%, 108px) minmax(0, 1fr);
-    }
-
-    & .inventory-photo {
-      align-self: stretch;
-      aspect-ratio: auto;
-      min-height: 92px;
-    }
-
-    & .inventory-info {
-      min-width: 0;
-      justify-content: center;
-    }
-
-    & .inventory-notes {
-      gap: 4px;
-    }
-  }
-}
-
-/* Side by side, the two panels share one height. The notes sit at the bottom of
-   both so they line up, and the listings centre in the room between the title and
-   the notes. Stacked on a phone, each panel is only as tall as its content. */
-@media (width >= 601px) {
-  .pop-home .inventory-panel {
-    grid-template-rows: auto 1fr auto;
+@media (width <= 600px) {
+  .home-inventory,
+  .home-housing-grid {
+    grid-template-columns: 1fr;
   }
 
-  .pop-home .inventory-panel > .inventory-grid,
-  .pop-home .inventory-panel > .inventory-empty {
-    align-self: center;
+  .home-housing-grid li:nth-child(n + 2) {
+    display: none;
   }
 }

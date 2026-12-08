@@ -1,5 +1,5 @@
 import { toListing, type FeedListing, type HomeFeedRow } from "@/lib/feed-listing";
-import { availableHousingRents, rentList, type HousingKind } from "@/lib/housing-rent";
+import { availableHousingRents } from "@/lib/housing-rent";
 import { parseHousingFeed, type HousingFeedPage } from "@/lib/housing-feed";
 import type { Locale } from "@/lib/site-i18n";
 
@@ -170,26 +170,10 @@ export async function fetchFeedListings(query: FeedQuery): Promise<FeedListing[]
   return (await fetchFeedListingPage(query)) ?? [];
 }
 
-export type HomeHousingListing = {
-  id: string;
-  kind: HousingKind;
-  suburb: string;
-  price: string;
-};
-
 type HousingFeedRow = {
-  id: string;
-  kind: HousingKind;
   suburb_id: number;
   availability: string;
-  photos: { path: string }[];
-  rooms: {
-    taken: boolean;
-    available_until?: string;
-    rent_cents: number;
-    two_people_ok?: boolean;
-    couple_rent_cents?: number;
-  }[];
+  photos?: { path?: string }[];
 };
 
 async function fetchHousingRows() {
@@ -256,24 +240,15 @@ export async function fetchMelbourneHomeListings(locale: Locale, limit: number) 
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Australia/Melbourne" }).format(
     new Date(),
   );
-  const rooms = housing
-    .flatMap<HomeHousingListing>((row) => {
-      const suburb = suburbById.get(row.suburb_id);
-      if (
-        !suburb ||
-        row.availability !== "available" ||
-        !row.photos?.[0]?.path ||
-        (row.kind !== "rooms" && row.kind !== "entire")
-      )
-        return [];
-      // Each room's single rent as its own fixed figure, never a range (lib/housing-rent.ts).
-      // The couple's rent is on the listing's page, labelled.
-      const rent = availableHousingRents(row.kind, row.rooms ?? [], today);
-      if (!rent?.single.length) return [];
-      const price = rentList(rent.single, (cents) => formatPriceLabel("en", cents, ""), 2);
-      return [{ id: row.id, kind: row.kind, suburb, price }];
-    })
-    .slice(0, limit);
+  const available = housing.filter(
+    (row) =>
+      row?.availability === "available" && row.photos?.[0]?.path && suburbById.has(row.suburb_id),
+  );
+  const rooms = parseHousingFeed({
+    items: available.map((row) => ({ ...row, suburb_name: suburbById.get(row.suburb_id) })),
+  })
+    .items.filter((item) => availableHousingRents(item.kind, item.rooms, today)?.single.length)
+    .slice(0, 2);
   return { listings, rooms };
 }
 
