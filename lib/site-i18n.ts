@@ -262,28 +262,17 @@ export type SiteCopy = {
     roomNav: string;
     roomTitle: string;
     download: string;
-    /** Words before the typed city in the hero accent line: "就在", "in ". */
-    heroCityLead: string;
-    /** Typed one after another after heroCityLead. Korean and Japanese carry their particle. */
-    heroCityNames: string[];
-    secondPoints: string[];
-    roomPoints: string[];
     trustLabel: string;
-    trustStart: string;
-    trustAccent: string;
-    trustEnd?: string;
-    trustBody: string | string[];
-    nick: string;
-    captions: string[];
+    headlineLead: string;
+    headlineAccent: string;
+    comparisonTitle: string;
+    usualApps: string;
+    usualRows: string[];
+    popoutRows: string[];
+    whyLink: string;
+    browse: string;
     close: string;
 
-    explore: string;
-    phoneCommunity: string;
-    items: string[];
-    free: string;
-    justListed: string;
-    privateRoom: string;
-    roomDates: string[];
     week: string;
     meetup: string;
     meetupTime: string;
@@ -296,9 +285,7 @@ export type SiteCopy = {
   heroBrowseCta: string;
   homeMarketTitle: string;
   homeMarketSubtitle: string;
-  homeMarketBrowseAll: string;
-  /** The homepage room-share panel's link to the rent listings page, /housing. */
-  homeHousingBrowseAll: string;
+
   homeMarketFilterAll: string;
   homeMarketFilterGiveaway: string;
   homeMarketFilterUnder20: string;
@@ -607,34 +594,17 @@ export const COPY: Record<Locale, SiteCopy> = {
       roomNav: "Room share",
       roomTitle: "Room share & rent",
       download: "Free download",
-      heroCityLead: "in ",
-      heroCityNames: ["Melbourne", "Sydney", "Brisbane", "Perth"],
-      secondPoints: [
-        "Everyone here actually lives here",
-        "Know they'll show up before you leave the house",
-        "See what your neighbours are letting go of",
-      ],
-      roomPoints: [
-        "Never pay just to say hi",
-        "Skip the endless scroll. Find your room in seconds",
-        "Real locals only. Your bond stays yours",
-      ],
       trustLabel: "Trust\nMeter",
-      trustStart: "Know who you're dealing with, ",
-      trustAccent: "before you meet",
-      trustBody:
-        "Everyone on PopOut has a Trust Meter. Keep your word and it climbs. Flake, lowball at the door or ghost, and it drops.",
-      nick: "No-show Nick",
-      captions: ["Stood people up", "Turns up, trades smoothly", "Never missed a meetup"],
-      close: "Designed for people who show up.",
+      headlineLead: "The marketplace where people ",
+      headlineAccent: "actually show up.",
+      comparisonTitle: "Not another marketplace.",
+      usualApps: "Usual apps",
+      usualRows: ["Strangers", "No-shows, no consequence", "Pay to message"],
+      popoutRows: ["Verified neighbours", "Trust Meter on every profile", "Free to message"],
+      whyLink: "Why we built PopOut",
+      browse: "Browse",
+      close: "Get PopOut. It's free.",
 
-      explore: "Explore",
-      phoneCommunity: "Community",
-      items: ["IKEA desk chair", '43" 4K TV', "Monstera", "City bike"],
-      free: "Free",
-      justListed: "Just listed",
-      privateRoom: "Private room",
-      roomDates: ["From 15 Dec", "Available now"],
       week: "/wk",
       meetup: "Meetup set",
       meetupTime: "Sat 2:00pm · Carlton",
@@ -650,8 +620,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     homeMarketTitle: "Buy and sell second-hand with *neighbours nearby*",
     homeMarketSubtitle:
       "Every listing comes from someone who lives near you, and you hand it over in person. Filter by Giveaway or Under $20, or browse by category.",
-    homeMarketBrowseAll: "Browse all listings",
-    homeHousingBrowseAll: "Browse all rentals",
+
     homeMarketFilterAll: "All",
     homeMarketFilterGiveaway: "Giveaway",
     homeMarketFilterUnder20: "Under $20",
@@ -947,40 +916,17 @@ export const COPY: Record<Locale, SiteCopy> = {
       roomNav: "合租",
       roomTitle: "合租和整租",
       download: "免费下载",
-      heroCityLead: "就在",
-      heroCityNames: ["墨尔本", "悉尼", "布里斯班", "珀斯"],
-      secondPoints: [
-        "这里都是完成街区认证的真实邻居",
-        "放鸽子、没礼貌的邻居，靠谱值会下降",
-        "先从离你最近的好物逛起",
-      ],
-      roomPoints: [
-        "不用啃长篇帖子，房源信息一目了然",
-        "不收任何费用，也没有手续费",
-        "想骗押金的骗子，进不来",
-      ],
       trustLabel: "靠谱值",
-      trustStart: "见面前，先看",
-      trustAccent: "靠谱值",
-      trustBody: [
-        "靠谱值（Trust Meter）",
-        "显示这位邻居",
-        "靠不靠谱。",
-        "守约就涨，",
-        "放鸽子或者",
-        "当面砍价就掉。",
-      ],
-      nick: "Nick",
-      captions: ["放鸽子，还当面改价", "总是准时赴约", "从没失过约"],
-      close: "靠谱的邻居，都在这里",
+      headlineLead: "在这里交易，",
+      headlineAccent: "约好了就会来。",
+      comparisonTitle: "这个集市不一样。",
+      usualApps: "一般平台",
+      usualRows: ["素不相识的陌生人", "放鸽子也没事", "发消息要付费"],
+      popoutRows: ["经过验证的邻居", "每个人的主页都有靠谱值 (Trust Meter)", "发消息免费"],
+      whyLink: "为什么做 PopOut",
+      browse: "逛逛",
+      close: "免费下载 PopOut。",
 
-      explore: "逛一逛",
-      phoneCommunity: "社区",
-      items: ["宜家书桌椅", "43 英寸 4K 电视", "龟背竹", "城市自行车"],
-      free: "免费",
-      justListed: "刚刚发布",
-      privateRoom: "独立卧室",
-      roomDates: ["12月15日起", "可立即入住"],
       week: "/周",
       meetup: "见面约好了",
       meetupTime: "周六下午 2 点 · Carlton",
@@ -996,8 +942,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     homeMarketTitle: "和*身边的邻居*买卖二手好物",
     homeMarketSubtitle:
       "每一件商品都来自住在你附近的人，交易全部当面完成。可以按「免费送」或「$20 以内」筛选，也可以按分类慢慢逛。",
-    homeMarketBrowseAll: "浏览全部商品",
-    homeHousingBrowseAll: "浏览全部房源",
+
     homeMarketFilterAll: "全部",
     homeMarketFilterGiveaway: "免费送",
     homeMarketFilterUnder20: "$20 以内",
@@ -1288,40 +1233,17 @@ export const COPY: Record<Locale, SiteCopy> = {
       roomNav: "合租",
       roomTitle: "合租與整租",
       download: "免費下載",
-      heroCityLead: "就在",
-      heroCityNames: ["墨爾本", "雪梨", "布里斯本", "珀斯"],
-      secondPoints: [
-        "這裡都是通過社區驗證的鄰居",
-        "放鴿子、沒禮貌，靠譜值就會下降",
-        "從離你最近的好物開始逛",
-      ],
-      roomPoints: [
-        "房源重點一目了然，不用翻長文",
-        "完全免費，也不收手續費",
-        "想騙押金的人會被擋下來",
-      ],
       trustLabel: "靠譜值",
-      trustStart: "見面前，先看",
-      trustAccent: "靠譜值",
-      trustBody: [
-        "靠譜值（Trust Meter）",
-        "顯示這位鄰居",
-        "靠不靠譜。",
-        "守約就漲，",
-        "放鴿子或",
-        "當面砍價就掉。",
-      ],
-      nick: "Nick",
-      captions: ["放鴿子，還當場改價", "總是準時赴約", "從來沒失約過"],
-      close: "守約的鄰居，都在這裡",
+      headlineLead: "在這裡交易，",
+      headlineAccent: "約好了就會來。",
+      comparisonTitle: "這個市集不一樣。",
+      usualApps: "一般平台",
+      usualRows: ["素未謀面的陌生人", "放鴿子也沒事", "傳訊息要付費"],
+      popoutRows: ["通過驗證的鄰居", "每個人的個人檔案都有靠譜值 (Trust Meter)", "傳訊息免費"],
+      whyLink: "為什麼做 PopOut",
+      browse: "逛逛",
+      close: "免費下載 PopOut。",
 
-      explore: "逛一逛",
-      phoneCommunity: "社區",
-      items: ["IKEA 書桌椅", "43 吋 4K 電視", "龜背芋", "城市單車"],
-      free: "免費",
-      justListed: "剛剛刊登",
-      privateRoom: "獨立房間",
-      roomDates: ["12 月 15 日起", "可立即入住"],
       week: "/週",
       meetup: "見面約好了",
       meetupTime: "週六下午 2 點 · Carlton",
@@ -1337,8 +1259,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     homeMarketTitle: "和*附近的鄰居*買賣二手好物",
     homeMarketSubtitle:
       "每一則刊登都來自住在你附近的人，物品由雙方親手面交。可以用「免費贈送」或「$20 以下」快速篩選，也可以依分類瀏覽。",
-    homeMarketBrowseAll: "瀏覽全部刊登",
-    homeHousingBrowseAll: "瀏覽全部房源",
+
     homeMarketFilterAll: "全部",
     homeMarketFilterGiveaway: "免費贈送",
     homeMarketFilterUnder20: "$20 以下",
@@ -1638,39 +1559,17 @@ export const COPY: Record<Locale, SiteCopy> = {
       roomNav: "쉐어",
       roomTitle: "쉐어 & 렌트",
       download: "무료 다운로드",
-      heroCityLead: "",
-      heroCityNames: ["멜버른에서", "시드니에서", "브리즈번에서", "퍼스에서"],
-      secondPoints: [
-        "동네 인증을 마친 진짜 이웃들만 모여있어요",
-        "노쇼하거나 매너없는 이웃은 신뢰도가 낮아져요",
-        "내 근처 가까운 거리의 물건들부터 구경해요",
-      ],
-      roomPoints: [
-        "복잡한 글 대신 정리된 포스트로 방 정보가 한눈에 보여요",
-        "아무런 비용도 수수료도 없어요",
-        "보증금 노리는 사기꾼은 걸러져요",
-      ],
       trustLabel: "신뢰도",
-      trustStart: "만나기 전에 ",
-      trustAccent: "신뢰도",
-      trustEnd: "부터 확인해요",
-      trustBody:
-        "신뢰도(Trust Meter)는 믿을 수 있는 이웃인지 보여주는 점수예요. 약속을 잘 지키면 올라가고, 노쇼하거나 현장에서 가격을 바꾸거나 하면 내려가요.",
-      nick: "Nick",
-      captions: [
-        "약속에 안 나오고, 현장에서 가격을 바꿔요",
-        "약속 시간을 잘 지켜요",
-        "약속을 한 번도 어긴 적 없어요",
-      ],
-      close: "약속 잘 지키는 이웃들이 모이는 곳",
+      headlineLead: "약속하면 ",
+      headlineAccent: "진짜 나오는 동네 장터.",
+      comparisonTitle: "같은 장터라도 다르다.",
+      usualApps: "보통의 앱",
+      usualRows: ["누군지 모르는 상대", "노쇼해도 그만", "메시지도 유료"],
+      popoutRows: ["인증된 이웃", "프로필마다 보이는 신뢰도 (Trust Meter)", "메시지는 무료"],
+      whyLink: "PopOut을 만든 이유",
+      browse: "둘러보기",
+      close: "PopOut, 무료로 시작하기.",
 
-      explore: "둘러보기",
-      phoneCommunity: "동네생활",
-      items: ["이케아 책상 의자", "43인치 4K TV", "몬스테라", "시티 자전거"],
-      free: "무료",
-      justListed: "방금 올라옴",
-      privateRoom: "개인실",
-      roomDates: ["12월 15일부터", "바로 입주 가능"],
       week: "/주",
       meetup: "약속 확정",
       meetupTime: "토요일 오후 2시 · Carlton",
@@ -1686,8 +1585,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     homeMarketTitle: "*가까운 이웃*과 중고를 사고파세요",
     homeMarketSubtitle:
       "모든 상품은 가까이 사는 이웃이 올린 것이고, 물건은 직접 만나서 건넵니다. 무료 나눔이나 $20 이하로 걸러 보거나 카테고리별로 둘러보세요.",
-    homeMarketBrowseAll: "전체 보기",
-    homeHousingBrowseAll: "전체 매물 보기",
+
     homeMarketFilterAll: "전체",
     homeMarketFilterGiveaway: "무료 나눔",
     homeMarketFilterUnder20: "$20 이하",
@@ -1996,48 +1894,21 @@ export const COPY: Record<Locale, SiteCopy> = {
       roomNav: "シェア",
       roomTitle: "シェア・賃貸",
       download: "無料ダウンロード",
-      heroCityLead: "",
-      heroCityNames: ["メルボルンで", "シドニーで", "ブリスベンで", "パースで"],
-      secondPoints: [
-        "地域認証を済ませた\u200bご近所さんだけ",
-        "すっぽかしたり\u200b失礼な態度を取ったりすると、\u200b信頼度が下がります",
-        "近くにある出品から\u200b見てみましょう",
-      ],
-      roomPoints: [
-        "長い投稿を読まなくても、\u200b部屋の情報がひと目でわかります",
-        "利用料も手数料も\u200bかかりません",
-        "敷金をだまし取ろうとする人は\u200b排除されます",
-      ],
       trustLabel: "信頼度",
-      trustStart: "会う前に",
-      trustAccent: "信頼度",
-      trustEnd: "をチェック",
-      trustBody: [
-        "信頼度（Trust Meter）は、",
-        "相手が",
-        "信頼できるかを",
-        "示すスコアです。",
-        "約束を守ると上がり、",
-        "待ち合わせに来なかったり、",
-        "その場で",
-        "値段を変えたりすると",
-        "下がります。",
+      headlineLead: "約束したら、",
+      headlineAccent: "ちゃんと会えるマーケット。",
+      comparisonTitle: "いつものフリマとは違う。",
+      usualApps: "よくあるアプリ",
+      usualRows: ["相手の素性がわからない", "すっぽかしてもおとがめなし", "メッセージは有料"],
+      popoutRows: [
+        "認証済みのご近所さん",
+        "全員のプロフィールに信頼度 (Trust Meter)",
+        "メッセージは無料",
       ],
-      nick: "Nick",
-      captions: [
-        "約束に来なかったり、\u200bその場で値段を変えたりします",
-        "約束の時間を守ります",
-        "一度も約束を\u200b破ったことがありません",
-      ],
-      close: "約束を守る\u200bご近所さんが\u200b集まる場所",
+      whyLink: "PopOutを作った理由",
+      browse: "一覧へ",
+      close: "PopOutを無料でダウンロード。",
 
-      explore: "もっと見る",
-      phoneCommunity: "コミュニティ",
-      items: ["イケアの\u200bデスクチェア", "43型4Kテレビ", "モンステラ", "シティサイクル"],
-      free: "無料",
-      justListed: "新着",
-      privateRoom: "個室",
-      roomDates: ["12月15日から", "即入居可"],
       week: "/週",
       meetup: "待ち合わせ決定",
       meetupTime: "土曜午後2時 · Carlton",
@@ -2053,8 +1924,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     homeMarketTitle: "*すぐ近くのご近所さん*と中古品を売り買い",
     homeMarketSubtitle:
       "出品しているのは、みんな近所に住んでいる人。受け渡しは直接手渡しです。「あげます」や「$20以下」で絞り込んだり、カテゴリから探したりできます。",
-    homeMarketBrowseAll: "すべての出品を見る",
-    homeHousingBrowseAll: "すべての物件を見る",
+
     homeMarketFilterAll: "すべて",
     homeMarketFilterGiveaway: "あげます",
     homeMarketFilterUnder20: "$20以下",
@@ -2366,38 +2236,21 @@ export const COPY: Record<Locale, SiteCopy> = {
       roomNav: "Ở ghép",
       roomTitle: "Ở ghép và thuê nhà",
       download: "Tải miễn phí",
-      heroCityLead: "ngay tại ",
-      heroCityNames: ["Melbourne", "Sydney", "Brisbane", "Perth"],
-      secondPoints: [
-        "Ai ở đây cũng là hàng xóm đã xác minh khu vực sinh sống",
-        "Ai cho người khác leo cây hoặc cư xử bất lịch sự sẽ bị giảm độ uy tín",
-        "Xem những món đồ ở gần bạn nhất trước",
-      ],
-      roomPoints: [
-        "Tin đăng có sẵn từng mục, nhìn qua là nắm được thông tin phòng",
-        "Không mất phí sử dụng hay phí giao dịch",
-        "Người tìm cách lừa lấy tiền cọc sẽ bị chặn",
-      ],
       trustLabel: "Độ uy tín",
-      trustStart: "Trước khi gặp, hãy xem ",
-      trustAccent: "độ uy tín",
-      trustBody:
-        "Độ uy tín (Trust Meter) cho biết bạn có thể tin người hàng xóm đó đến đâu. Điểm tăng khi họ giữ lời và giảm khi họ lỡ hẹn hoặc đổi giá ngay lúc gặp.",
-      nick: "Nick",
-      captions: [
-        "Hay lỡ hẹn, đến lúc gặp lại đổi giá",
-        "Luôn đến đúng giờ hẹn",
-        "Chưa từng thất hứa",
+      headlineLead: "Chợ khu phố nơi mọi người ",
+      headlineAccent: "đến như đã hẹn.",
+      comparisonTitle: "Chợ khác, cách khác.",
+      usualApps: "Ứng dụng thông thường",
+      usualRows: ["Người lạ", "Lỡ hẹn cũng chẳng sao", "Nhắn tin mất phí"],
+      popoutRows: [
+        "Hàng xóm đã xác minh",
+        "Hồ sơ nào cũng có Độ uy tín (Trust Meter)",
+        "Nhắn tin miễn phí",
       ],
-      close: "Nơi những người hàng xóm giữ lời tìm đến nhau",
+      whyLink: "Vì sao có PopOut",
+      browse: "Xem thêm",
+      close: "Tải PopOut miễn phí.",
 
-      explore: "Khám phá",
-      phoneCommunity: "Cộng đồng",
-      items: ["Ghế bàn làm việc IKEA", "TV 4K 43 inch", "Cây trầu bà lá xẻ", "Xe đạp phố"],
-      free: "Miễn phí",
-      justListed: "Vừa đăng",
-      privateRoom: "Phòng riêng",
-      roomDates: ["Từ 15/12", "Vào ở ngay"],
       week: "/tuần",
       meetup: "Đã chốt lịch gặp",
       meetupTime: "14:00 thứ Bảy · Carlton",
@@ -2413,8 +2266,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     homeMarketTitle: "Mua bán đồ cũ cùng *hàng xóm quanh đây*",
     homeMarketSubtitle:
       "Mỗi tin đăng đều đến từ một người sống gần bạn, và món đồ được trao tận tay. Lọc theo Cho tặng hoặc Dưới $20, hoặc xem theo danh mục.",
-    homeMarketBrowseAll: "Xem tất cả tin đăng",
-    homeHousingBrowseAll: "Xem tất cả nhà cho thuê",
+
     homeMarketFilterAll: "Tất cả",
     homeMarketFilterGiveaway: "Cho tặng",
     homeMarketFilterUnder20: "Dưới $20",
@@ -2735,38 +2587,21 @@ export const COPY: Record<Locale, SiteCopy> = {
       roomNav: "Colocation",
       roomTitle: "Colocation et location",
       download: "Télécharger gratuitement",
-      heroCityLead: "à ",
-      heroCityNames: ["Melbourne", "Sydney", "Brisbane", "Perth"],
-      secondPoints: [
-        "Tous les voisins ont fait vérifier qu’ils habitent le quartier",
-        "Poser un lapin ou se montrer impoli fait baisser le niveau de confiance",
-        "Découvrez d’abord les articles les plus proches de chez vous",
-      ],
-      roomPoints: [
-        "Les annonces vont à l’essentiel : les infos sur le logement se lisent en un coup d’œil",
-        "Aucun frais d’utilisation, aucune commission",
-        "Les escrocs qui cherchent à empocher la caution sont écartés",
-      ],
       trustLabel: "Niveau de\nconfiance",
-      trustStart: "Avant le rendez-vous, vérifiez le ",
-      trustAccent: "niveau de confiance",
-      trustBody:
-        "Le niveau de confiance (Trust Meter) indique si vous pouvez compter sur votre voisin. Il monte quand la personne tient parole et baisse si elle manque le rendez-vous ou change le prix sur place.",
-      nick: "Nick",
-      captions: [
-        "Manque ses rendez-vous et change le prix sur place",
-        "Arrive à l’heure convenue",
-        "A toujours tenu parole",
+      headlineLead: "Le marché où les gens ",
+      headlineAccent: "viennent vraiment au rendez-vous.",
+      comparisonTitle: "Un marché qui change la donne.",
+      usualApps: "Les applis habituelles",
+      usualRows: ["Des inconnus", "Des lapins sans conséquence", "Des messages payants"],
+      popoutRows: [
+        "Des voisins vérifiés",
+        "Un niveau de confiance (Trust Meter) sur chaque profil",
+        "Des messages gratuits",
       ],
-      close: "Ici, on se retrouve entre voisins qui tiennent parole",
+      whyLink: "Pourquoi on a créé PopOut",
+      browse: "Parcourir",
+      close: "Téléchargez PopOut. C’est gratuit.",
 
-      explore: "Explorer",
-      phoneCommunity: "Quartier",
-      items: ["Chaise de bureau IKEA", "TV 4K 43 pouces", "Monstera", "Vélo de ville"],
-      free: "Gratuit",
-      justListed: "Nouveau",
-      privateRoom: "Chambre privée",
-      roomDates: ["Dès le 15 déc.", "Disponible de suite"],
       week: "/sem.",
       meetup: "Rendez-vous fixé",
       meetupTime: "Samedi 14 h · Carlton",
@@ -2782,8 +2617,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     homeMarketTitle: "Achetez et vendez d'occasion *entre voisins*",
     homeMarketSubtitle:
       "Chaque annonce vient de quelqu'un qui habite près de chez vous, et la remise se fait en main propre. Filtrez par « À donner » ou « Moins de 20 $ », ou parcourez par catégorie.",
-    homeMarketBrowseAll: "Voir toutes les annonces",
-    homeHousingBrowseAll: "Voir toutes les locations",
+
     homeMarketFilterAll: "Tout",
     homeMarketFilterGiveaway: "À donner",
     homeMarketFilterUnder20: "Moins de 20 $",
@@ -3103,38 +2937,21 @@ export const COPY: Record<Locale, SiteCopy> = {
       roomNav: "Compartir",
       roomTitle: "Compartir y alquilar",
       download: "Descarga gratis",
-      heroCityLead: "en ",
-      heroCityNames: ["Melbourne", "Sídney", "Brisbane", "Perth"],
-      secondPoints: [
-        "Todos los vecinos han verificado que viven en el barrio",
-        "Dar plantón o tratar mal a alguien baja el nivel de confianza",
-        "Empieza por los artículos que tienes más cerca",
-      ],
-      roomPoints: [
-        "Los anuncios están organizados para que veas lo esencial de la vivienda de un vistazo",
-        "Es gratis y no se cobran comisiones",
-        "Se bloquea a quienes intentan estafar con la fianza",
-      ],
       trustLabel: "Nivel de\nconfianza",
-      trustStart: "Antes de quedar, mira el ",
-      trustAccent: "nivel de confianza",
-      trustBody:
-        "El nivel de confianza (Trust Meter) te indica si puedes fiarte de tu vecino. Sube cuando cumple su palabra y baja si falta a la cita o cambia el precio en el momento.",
-      nick: "Nick",
-      captions: [
-        "Da plantón y cambia el precio en persona",
-        "Llega a la hora acordada",
-        "Nunca ha faltado a su palabra",
+      headlineLead: "El mercado donde la gente ",
+      headlineAccent: "sí acude a la cita.",
+      comparisonTitle: "Este mercado es diferente.",
+      usualApps: "Las apps de siempre",
+      usualRows: ["Desconocidos", "Dejarte plantado sale gratis", "Pagar por enviar mensajes"],
+      popoutRows: [
+        "Vecinos verificados",
+        "Nivel de confianza (Trust Meter) en cada perfil",
+        "Mensajes gratis",
       ],
-      close: "Aquí se reúnen los vecinos que cumplen su palabra",
+      whyLink: "Por qué creamos PopOut",
+      browse: "Explorar",
+      close: "Descarga PopOut. Es gratis.",
 
-      explore: "Explorar",
-      phoneCommunity: "Comunidad",
-      items: ["Silla de escritorio IKEA", "Televisor 4K de 43 pulgadas", "Monstera", "Bici urbana"],
-      free: "Gratis",
-      justListed: "Recién publicado",
-      privateRoom: "Habitación privada",
-      roomDates: ["Desde el 15 dic.", "Disponible ya"],
       week: "/sem.",
       meetup: "Cita confirmada",
       meetupTime: "Sábado 14:00 · Carlton",
@@ -3150,8 +2967,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     homeMarketTitle: "Compra y vende de segunda mano con *vecinos cerca de ti*",
     homeMarketSubtitle:
       "Cada anuncio es de alguien que vive cerca y la entrega es siempre en persona. Filtra por Regalo o Menos de $20, o explora por categoría.",
-    homeMarketBrowseAll: "Ver todos los anuncios",
-    homeHousingBrowseAll: "Ver todos los alquileres",
+
     homeMarketFilterAll: "Todos",
     homeMarketFilterGiveaway: "Regalo",
     homeMarketFilterUnder20: "Menos de $20",

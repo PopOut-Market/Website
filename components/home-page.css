@@ -3,102 +3,6 @@
   gap: var(--site-section-gap);
   padding-bottom: var(--site-section-gap);
   color: var(--color-pop-ink);
-  font-size: 16px;
-  line-height: 24px;
-
-  & .w {
-    width: var(--site-width);
-    margin: auto;
-  }
-
-  & .hero {
-    display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
-    gap: 48px;
-    align-items: center;
-    padding: 48px 0 12px;
-  }
-
-  & .hero-copy {
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  & h1 {
-    font-size: var(--site-display);
-    line-height: 1.05;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    margin-bottom: 32px;
-  }
-
-  & em {
-    color: var(--color-pop-brand);
-    font-style: normal;
-  }
-
-  & h1 em {
-    display: block;
-    white-space: nowrap;
-  }
-
-  &:lang(ko),
-  &:lang(zh),
-  &:lang(ja) {
-    word-break: keep-all;
-    text-wrap: balance;
-  }
-
-  & .stores {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  & .stores a {
-    display: inline-flex;
-    align-items: center;
-    min-width: 0;
-    min-height: 48px;
-  }
-
-  & .stores img {
-    display: block;
-    max-width: 100%;
-    height: auto;
-  }
-
-  & .meta,
-  & small {
-    color: var(--color-pop-secondary);
-    font-size: 14px;
-    line-height: 20px;
-  }
-
-  /* The typed city in the hero heading (home-city-typer.tsx). */
-  & .city-typer {
-    position: relative;
-    display: inline-block;
-    white-space: nowrap;
-
-    /* The slot is as wide as the longest city; a shorter one starts at the lead,
-       not in the middle of the slot, even when the heading is centred. */
-    text-align: start;
-  }
-
-  & .city-caret {
-    position: absolute;
-    top: calc(50% - 0.4em);
-    left: 0.03em;
-    width: max(2px, 0.05em);
-    height: 0.8em;
-    border-radius: 2px;
-    background: currentcolor;
-  }
-
-  & .mobile-download {
-    display: none;
-  }
 
   & .visual {
     position: relative;
@@ -146,113 +50,6 @@
     display: block;
   }
 
-  & .ah {
-    background: white;
-    padding: 36px 16px 8px;
-  }
-
-  & .sub {
-    display: flex;
-    justify-content: space-between;
-    font-size: 20px;
-    line-height: 28px;
-    font-weight: 700;
-  }
-
-  & .tabs {
-    white-space: nowrap;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    margin-top: 8px;
-    font-size: 14px;
-    line-height: 20px;
-    font-weight: 600;
-    color: var(--color-pop-secondary);
-  }
-
-  & .tabs .on {
-    border-radius: 999px;
-    background: var(--color-pop-selected);
-    color: white;
-    padding: 8px 14px;
-  }
-
-  & .feed {
-    padding: 8px;
-  }
-
-  & .grid2 {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-
-  & .item-demo,
-  & .room-demo {
-    border-radius: var(--radius-pop-card);
-    overflow: hidden;
-    background: white;
-  }
-
-  & .m {
-    position: relative;
-    display: grid;
-    place-items: center;
-  }
-
-  & .item-demo .m {
-    height: 104px;
-    font-size: 36px;
-  }
-
-  & .room-demo {
-    margin-bottom: 8px;
-  }
-
-  & .room-demo .m {
-    height: 150px;
-    font-size: 44px;
-  }
-
-  & .bd {
-    position: absolute;
-    top: 8px;
-    left: 8px;
-    background: rgb(0 0 0/55%);
-    color: white;
-    padding: 4px 8px;
-    border-radius: 999px;
-    font-size: 12px;
-    line-height: 16px;
-    font-weight: 600;
-  }
-
-  & .details {
-    padding: 8px 12px 12px;
-    font-size: 14px;
-    line-height: 20px;
-  }
-
-  & .room-demo .details {
-    padding: 12px 16px;
-  }
-
-  & .room-demo b {
-    font-size: 20px;
-    line-height: 28px;
-  }
-
-  & .pr {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    font-size: 16px;
-    line-height: 24px;
-    font-weight: 700;
-  }
-
-  & .pr small,
   & .cap {
     font-size: 12px;
     line-height: 16px;
@@ -271,14 +68,10 @@
     line-height: 20px;
   }
 
-  & .publisher,
-  & .profile {
+  & .publisher {
     display: flex;
     align-items: center;
     gap: 12px;
-  }
-
-  & .publisher {
     top: 150px;
     left: -8px;
   }
@@ -297,8 +90,7 @@
     color: inherit;
   }
 
-  & .fl b,
-  & .profile b {
+  & .fl b {
     font-weight: 600;
   }
 
@@ -312,14 +104,6 @@
     display: grid;
     place-items: center;
     font-size: 20px;
-  }
-
-  & .back {
-    z-index: 0;
-  }
-
-  & .front {
-    z-index: 2;
   }
 
   & .dots {
@@ -359,207 +143,241 @@
     width: 16px;
   }
 
-  & .cv {
-    background: var(--color-pop-surface);
-  }
-
-  & .two {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px;
-  }
-
-  & .big {
-    min-width: 0;
-    padding: var(--site-panel-inset);
-    border-radius: var(--site-radius-panel);
-    background: var(--color-pop-canvas);
-  }
-
-  & section[id] {
-    scroll-margin-top: var(--pop-header-height, 72px);
-  }
-
-  & h2 {
-    font-size: var(--site-h3);
-    line-height: 1.25;
-    font-weight: 700;
-  }
-
-  & .levels {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-    margin-top: 32px;
-  }
-
-  & section[tabindex="-1"]:focus {
-    outline: none;
-  }
-
-  & .trust {
-    padding: var(--site-block-inset);
-    border-radius: var(--site-radius-block);
-    text-align: center;
-  }
-
-  & .trust h2,
-  & .trust p {
-    text-wrap: balance;
-  }
-
-  & .trust h2 {
-    font-size: var(--site-h2);
-    font-weight: 800;
-    line-height: 1.1;
-  }
-
-  & .trust p {
-    max-width: var(--site-measure);
-    font-size: var(--site-lead);
-    line-height: 1.5;
-    margin: 8px auto 0;
-    color: var(--color-pop-secondary);
-  }
-
-  & .level {
-    display: grid;
-    align-content: start;
-    gap: 12px;
-    background: var(--color-pop-surface);
-    border-radius: var(--radius-pop-control);
-
-    /* The quokka stands about 26px above its chip; the extra top room keeps it,
-       and the 780 one's sparkle, inside the card instead of over its edge. */
-    padding: 32px 16px 16px;
-  }
-
-  & .profile {
-    flex-wrap: wrap;
-    font-size: 14px;
-    line-height: 20px;
-    text-align: left;
-  }
-
-  & .profile .tc {
-    margin: 0 0 0 auto;
-  }
-
-  & .band {
-    background: var(--color-pop-tint);
-    border-radius: var(--radius-pop-sheet);
-    padding: var(--site-block-inset);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px 24px;
-  }
-
-  & .band h2 {
-    /* The heading gives way, not the badges: when it has under 280px beside them,
-       the pair moves below it as one row instead of stacking. */
-    font-size: var(--site-h2);
-    font-weight: 800;
-    line-height: 1.1;
-    flex: 1 1 280px;
-    text-wrap: balance;
-  }
-
-  & .band .stores {
-    flex: none;
-  }
-
-  & section[tabindex="-1"]:focus-visible h2 {
-    text-decoration: underline solid var(--color-pop-brand) 2px;
-    text-underline-offset: 0.2em;
+  & .visual::after {
+    content: "";
+    position: absolute;
+    width: clamp(56px, 8.5vw, 96px);
+    aspect-ratio: 1;
+    inset-inline-end: calc(50% + min(50%, 142px) - 5px);
+    inset-block-end: 6px;
+    background: center / contain no-repeat url("/images/home-quokka/welcome.webp");
+    pointer-events: none;
   }
 }
 
-/* Larger store badges on computers and tablets. The hero's text column on a tablet is
-   too narrow for the pair at this size, so there they keep the base size until the
-   desktop layout; the closing band spans the page and takes them from 601px. */
-@media (width >= 601px) {
+.pop-home .hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: 48px;
+  padding-top: var(--site-block-inset);
+}
+
+.hero-copy {
+  min-width: 0;
+}
+
+.home-eyebrow {
+  margin-bottom: 16px;
+  color: rgb(0 0 0 / 50%);
+  font-size: var(--site-meta);
+  font-weight: 700;
+}
+
+.hero-copy h1,
+.home-comparison h2,
+.home-closing h2 {
+  text-wrap: balance;
+}
+
+.pop-home:lang(ko) h1 {
+  word-break: keep-all;
+}
+
+.hero-copy em {
+  color: var(--color-pop-brand);
+  font-style: normal;
+}
+
+.home-cities,
+.pop-home .stores {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.home-cities {
+  margin-block: 24px;
+}
+
+.home-cities li {
+  padding: 5px 12px;
+  border-radius: var(--site-radius-pill);
+  background: var(--color-pop-canvas);
+  color: rgb(0 0 0 / 70%);
+  font-size: var(--site-meta);
+  font-weight: 600;
+}
+
+:where(.pop-home) .stores a {
+  display: flex;
+  min-height: var(--site-hit);
+  align-items: center;
+}
+
+.pop-home .stores img {
+  display: block;
+  width: auto;
+  height: 40px;
+}
+
+.home-comparison,
+.home-closing {
+  border-radius: var(--site-radius-block);
+  padding: var(--site-block-inset);
+  text-align: center;
+}
+
+.home-comparison {
+  background: var(--color-pop-canvas);
+}
+
+.comparison-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 820px;
+  margin: 32px auto 20px;
+  text-align: start;
+}
+
+.comparison-columns > div {
+  padding: var(--site-panel-inset);
+}
+
+.comparison-columns h3 {
+  margin-bottom: 18px;
+  font-size: var(--site-meta);
+  font-weight: 700;
+}
+
+.comparison-columns ul {
+  display: grid;
+  gap: 18px;
+}
+
+.comparison-columns li {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  font-size: var(--site-lead);
+  line-height: 1.35;
+}
+
+.comparison-columns li span {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.comparison-usual {
+  color: rgb(0 0 0 / 40%);
+  font-weight: 500;
+}
+
+.comparison-usual li span {
+  background: #e5e5e5;
+}
+
+.comparison-popout {
+  background: white;
+  border-radius: var(--site-radius-panel);
+  box-shadow: var(--shadow-soft);
+  font-weight: 700;
+}
+
+.comparison-popout h3,
+.inventory-head a {
+  color: #b35a00;
+}
+
+.comparison-popout li span {
+  color: var(--color-pop-brand);
+  background: #ffe6ca;
+}
+
+.home-comparison > a,
+.inventory-head a {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  min-height: var(--site-hit);
+  font-weight: 700;
+}
+
+.home-comparison a:hover,
+.inventory-head a:hover {
+  text-decoration: underline;
+}
+
+.home-closing {
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+  background: var(--color-pop-tint);
+}
+
+.pop-home section[id] {
+  scroll-margin-top: var(--pop-header-height, 72px);
+}
+
+@media (width >= 820px) {
   .pop-home .stores {
     gap: 12px;
   }
 
   .pop-home .stores img {
-    width: auto;
-    height: 54px;
+    height: 50px;
   }
 }
 
-@media (601px <= width <= 820px) {
-  .pop-home .hero .stores img {
-    height: 40px;
-  }
-}
-
-@media (width >= 961px) {
-  .pop-home:lang(es) .hero {
-    grid-template-columns: 1.2fr 0.8fr;
-  }
-}
-
-@media (width >= 601px) and (width <= 960px) {
-  .pop-home .levels .profile {
-    flex-wrap: wrap;
-  }
-
+@media (width <= 820px) {
   .pop-home .hero {
     gap: 16px;
-  }
-
-  .pop-home .phone {
-    max-width: 100%;
-  }
-}
-
-@media (600px < width <= 820px) {
-  .pop-home .hero {
-    grid-template-columns: minmax(min-content, 1.05fr) minmax(0, 0.95fr);
-  }
-
-  .pop-home .publisher {
-    max-width: calc(100% + 8px);
-    flex-wrap: wrap;
-  }
-
-  .pop-home:lang(ja) .hero h1,
-  .pop-home:lang(zh) .hero h1 {
-    word-break: normal;
-  }
-
-  .pop-home .hero h1 em {
-    white-space: normal;
   }
 }
 
 @media (width <= 600px) {
+  .pop-home .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 32px;
+  }
+
+  .hero-copy {
+    text-align: center;
+  }
+
+  .home-cities,
+  .pop-home .stores {
+    justify-content: center;
+  }
+
+  .home-cities {
+    margin-block: 16px;
+  }
+
+  .comparison-columns {
+    grid-template-columns: 1fr;
+    margin-block: 16px;
+  }
+
+  .comparison-columns > div {
+    padding: 20px 16px;
+  }
+
+  .pop-home .visual::after {
+    width: clamp(48px, 14vw, 56px);
+    inset-inline: 8px auto;
+    inset-block-end: 0;
+  }
+
   .pop-home {
-    & .hero {
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 0;
-      padding: 8px 0 0;
-    }
-
-    & h1 {
-      margin: 0 0 16px;
-      text-align: center;
-      text-wrap: balance;
-    }
-
-    & h1 em {
-      white-space: normal;
-    }
-
-    & h1 br {
-      display: none;
-    }
-
     & .stage {
       height: 300px;
       border-radius: var(--radius-pop-sheet);
@@ -587,41 +405,6 @@
       min-height: var(--site-hit);
       align-items: center;
       position: static;
-    }
-
-    & .hero .stores {
-      display: none;
-    }
-
-    & .mobile-download {
-      display: flex;
-      width: 100%;
-    }
-
-    & .two {
-      grid-template-columns: 1fr;
-    }
-
-    & .levels {
-      grid-template-columns: 1fr;
-      gap: 8px;
-      margin-top: 32px;
-    }
-
-    & .band .stores a {
-      flex: 1 1 0;
-      justify-content: center;
-    }
-
-    & .band {
-      flex-direction: column;
-      align-items: stretch;
-    }
-
-    /* In the column the row layout's 280px basis would become a height. */
-    & .band h2,
-    & .band .stores {
-      flex: none;
     }
   }
 }

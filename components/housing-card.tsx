@@ -194,12 +194,14 @@ export function HousingCard({
   copy,
   locale,
   timeZone,
+  nofollow,
 }: {
   item: HousingFeedItem;
   href: string;
   copy: HousingCardCopy;
   locale: Locale;
   timeZone: string;
+  nofollow?: boolean;
 }) {
   const [failed, setFailed] = useState<string | null>(null);
   const price = housingPrice(item);
@@ -238,7 +240,12 @@ export function HousingCard({
         </span>
       );
   return (
-    <Link href={href} className="rent-card" data-taken={item.taken || undefined}>
+    <Link
+      href={href}
+      rel={nofollow ? "nofollow" : undefined}
+      className="rent-card"
+      data-taken={item.taken || undefined}
+    >
       <div className="rent-media">
         <div className={hasPhoto ? "rent-photo" : "rent-photo empty"}>
           {hasPhoto ? (
