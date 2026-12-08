@@ -261,6 +261,7 @@ body {
 
 .dl-scan {
   display: var(--scan-display);
+  gap: 12px;
   justify-items: center;
   text-align: center;
   margin: 2rem 0 0;
@@ -276,20 +277,11 @@ body {
 }
 
 .dl-scan h2 {
-  margin: 16px 0 4px;
+  margin: 0;
   font-size: 1.25rem;
   line-height: 28px;
   font-weight: 700;
   letter-spacing: -0.025em;
-}
-
-.dl-scan p {
-  margin: 0 auto;
-  max-width: 30ch;
-  font-size: 1rem;
-  line-height: 1.45;
-  color: #58615c;
-  text-wrap: balance;
 }
 
 @media (width >= 48rem) and (hover: hover),

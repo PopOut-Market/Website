@@ -8,7 +8,6 @@ type DownloadCopy = {
   iphone: string;
   android: string;
   scan: string;
-  scanHelp: string;
   helpLabel: string;
   browserHelp: string;
   language: string;
@@ -25,7 +24,6 @@ export const downloadCopy: Record<Locale, DownloadCopy> = {
     iphone: "Download for iPhone",
     android: "Download for Android",
     scan: "Scan to get PopOut",
-    scanHelp: "Open your phone camera and point it at the code.",
     helpLabel: "Store won’t open?",
     browserHelp: "Open this page in Safari or Chrome, then tap your store again.",
     language: "Language",
@@ -39,7 +37,6 @@ export const downloadCopy: Record<Locale, DownloadCopy> = {
     iphone: "下载 iPhone 版",
     android: "下载 Android 版",
     scan: "扫码下载 PopOut",
-    scanHelp: "打开手机相机，对准二维码。",
     helpLabel: "应用商店打不开？",
     browserHelp: "用 Safari 或 Chrome 打开此页，再点一次下载按钮。",
     language: "语言",
@@ -53,7 +50,6 @@ export const downloadCopy: Record<Locale, DownloadCopy> = {
     iphone: "下載 iPhone 版",
     android: "下載 Android 版",
     scan: "掃碼下載 PopOut",
-    scanHelp: "打開手機相機，對準 QR Code。",
     helpLabel: "打不開應用程式商店？",
     browserHelp: "請用 Safari 或 Chrome 開啟此頁，再點一次下載按鈕。",
     language: "語言",
@@ -67,7 +63,6 @@ export const downloadCopy: Record<Locale, DownloadCopy> = {
     iphone: "iPhone용 다운로드",
     android: "Android용 다운로드",
     scan: "QR 코드로 다운로드",
-    scanHelp: "휴대폰 카메라를 열고 코드를 비춰 주세요.",
     helpLabel: "스토어가 열리지 않나요?",
     browserHelp: "Safari나 Chrome에서 이 페이지를 연 다음 스토어 버튼을 다시 눌러 주세요.",
     language: "언어",
@@ -82,7 +77,6 @@ export const downloadCopy: Record<Locale, DownloadCopy> = {
     iphone: "iPhone 版を入手",
     android: "Android 版を入手",
     scan: "QRコードでダウンロード",
-    scanHelp: "スマートフォンのカメラをコードに向けてください。",
     helpLabel: "ストアが開かない場合",
     browserHelp:
       "SafariまたはChromeでこのページを開き、ストアのボタンをもう一度タップしてください。",
@@ -98,7 +92,6 @@ export const downloadCopy: Record<Locale, DownloadCopy> = {
     iphone: "Tải cho iPhone",
     android: "Tải cho Android",
     scan: "Quét mã để tải PopOut",
-    scanHelp: "Mở camera điện thoại và hướng vào mã QR.",
     helpLabel: "Cửa hàng ứng dụng không mở?",
     browserHelp: "Mở trang này bằng Safari hoặc Chrome rồi nhấn lại vào nút tải.",
     language: "Ngôn ngữ",
@@ -113,7 +106,6 @@ export const downloadCopy: Record<Locale, DownloadCopy> = {
     iphone: "Télécharger pour iPhone",
     android: "Télécharger pour Android",
     scan: "Scannez pour télécharger",
-    scanHelp: "Ouvrez l’appareil photo de votre téléphone et visez le code.",
     helpLabel: "Le store ne s’ouvre pas ?",
     browserHelp:
       "Ouvrez cette page dans Safari ou Chrome, puis touchez à nouveau le badge de téléchargement.",
@@ -129,7 +121,6 @@ export const downloadCopy: Record<Locale, DownloadCopy> = {
     iphone: "Descargar para iPhone",
     android: "Descargar para Android",
     scan: "Escanea para descargar",
-    scanHelp: "Abre la cámara del móvil y apunta al código.",
     helpLabel: "¿No se abre la tienda?",
     browserHelp: "Abre esta página en Safari o Chrome y vuelve a tocar el botón de descarga.",
     language: "Idioma",
