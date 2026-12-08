@@ -162,7 +162,7 @@ export function HomeTrustChain({ show }: { show: boolean }) {
             >
               {step.icon}
             </span>
-            <p className="text-sm font-semibold text-black sm:mt-3 sm:text-base">{step.label}</p>
+            <p className="text-sm font-semibold text-pop-ink sm:mt-3 sm:text-base">{step.label}</p>
           </Reveal>
         ))}
       </ol>

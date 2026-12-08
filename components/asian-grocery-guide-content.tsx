@@ -66,7 +66,7 @@ export function AsianGroceryGuideContent({
       <div className="site-container site-prose">
         <BackNavLink href={localizePath("/")}>{t.footerBackHome}</BackNavLink>
 
-        <h1 className="site-display mt-8 text-balance text-black">{copy.h1}</h1>
+        <h1 className="site-display mt-8 text-balance text-pop-ink">{copy.h1}</h1>
         <p className="site-body mt-6  text-black/65">{fill(copy.intro)}</p>
 
         {/* DISCLOSURE — body text, above the first shop, never collapsed.
@@ -86,7 +86,7 @@ export function AsianGroceryGuideContent({
 
         {/* THE LIST — above all prose. A reader who came for shops gets shops. */}
         <section className="site-section-start">
-          <h2 className="site-h2 text-black">{copy.headings.shopList}</h2>
+          <h2 className="site-h2 text-pop-ink">{copy.headings.shopList}</h2>
           <p className="site-meta mt-2 text-black/60">{fill(copy.listLabel)}</p>
           <p className="site-meta mt-1 text-black/60">{copy.orderingNote}</p>
 
@@ -111,7 +111,7 @@ export function AsianGroceryGuideContent({
                       </div>
                     ) : null}
                     <div className="p-4">
-                      <p className="site-body font-semibold text-black">{shop.name}</p>
+                      <p className="site-body font-semibold text-pop-ink">{shop.name}</p>
                       <p className="site-meta mt-1 text-black/55">{shop.address}</p>
                       <p className="site-caption mt-2 text-black/35">{copy.shopKindLabel}</p>
                     </div>
@@ -126,13 +126,13 @@ export function AsianGroceryGuideContent({
 
         {/* CORRECTIONS / REMOVAL — the route a named business needs. */}
         <section className="site-section-start ">
-          <h2 className="site-h2 text-black">{copy.headings.shopOwners}</h2>
+          <h2 className="site-h2 text-pop-ink">{copy.headings.shopOwners}</h2>
           <p className="site-body mt-3 text-black/65">{fill(copy.correctionsBody)}</p>
         </section>
 
         {/* IN THE APP — last and short. */}
         <section className="site-section-start ">
-          <h2 className="site-h2 text-black">{copy.headings.inApp}</h2>
+          <h2 className="site-h2 text-pop-ink">{copy.headings.inApp}</h2>
           <p className="site-body mt-3 text-black/65">{copy.inAppBody}</p>
         </section>
 

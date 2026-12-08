@@ -30,7 +30,7 @@ export function FeedAreaMap({
   const title = t.marketSuburbMapTitle.replace("{suburb}", label);
   const areaChip = (
     <span
-      className="browse-map-chip pointer-events-none absolute z-[1] flex items-center gap-1 rounded-full bg-black/70 px-2 py-1 text-xs font-semibold text-white sm:text-sm"
+      className="browse-map-chip pointer-events-none absolute z-[1] flex items-center gap-1 rounded-full bg-pop-selected px-2 py-1 text-xs font-semibold text-white sm:text-sm"
       title={`${t.marketSeoIntroNearLabel} ${label}`}
     >
       <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4 shrink-0" fill="currentColor">
@@ -89,7 +89,7 @@ export function FeedAreaMap({
           className="group absolute inset-0 z-[1] cursor-zoom-in text-left focus-visible:outline-2 focus-visible:outline-brand-700"
         >
           {areaChip}
-          <span className="absolute right-3 top-3 grid size-8 place-items-center rounded-full bg-white text-black/60 shadow-card group-hover:text-black">
+          <span className="absolute right-3 top-3 grid size-8 place-items-center rounded-full bg-white text-black/60 shadow-card group-hover:text-pop-ink">
             <svg
               viewBox="0 0 24 24"
               className="size-4"
@@ -119,7 +119,7 @@ export function FeedAreaMap({
             type="button"
             aria-label={mapControlsCopy[locale].closeMap}
             onClick={() => setExpanded(false)}
-            className="absolute right-3 top-3 z-[1] grid size-(--site-hit) place-items-center rounded-full bg-white text-black shadow-card focus-visible:outline-2 focus-visible:outline-brand-700"
+            className="absolute right-3 top-3 z-[1] grid size-(--site-hit) place-items-center rounded-full bg-white text-pop-ink shadow-card focus-visible:outline-2 focus-visible:outline-brand-700"
           >
             <svg
               aria-hidden="true"

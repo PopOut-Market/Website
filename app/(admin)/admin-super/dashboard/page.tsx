@@ -425,7 +425,7 @@ function GranularityToggle({
           onClick={() => onChange(g)}
           aria-pressed={value === g}
           className={`px-2.5 py-1 font-medium transition ${
-            value === g ? "bg-slate-800 text-white" : "bg-white text-slate-500 hover:bg-slate-50"
+            value === g ? "bg-pop-selected text-white" : "bg-white text-slate-500 hover:bg-slate-50"
           }`}
         >
           {g === "day" ? "Day" : "Week"}

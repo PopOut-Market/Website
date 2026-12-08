@@ -148,7 +148,7 @@ export function MarketPostPageContent() {
           <p className="max-w-md text-sm text-black/55">{t.marketPostNotFoundBody}</p>
           <Link
             href={backHref}
-            className="rounded-xl border border-black/10 bg-surface-base px-4 py-2 text-sm font-semibold text-black transition-colors hover:border-brand-500"
+            className="rounded-xl border border-black/10 bg-surface-base px-4 py-2 text-sm font-semibold text-pop-ink transition-colors hover:border-brand-500"
           >
             {t.marketPostBack}
           </Link>
@@ -196,11 +196,11 @@ export function MarketPostPageContent() {
         <div
           className="site-container flex min-h-0 flex-1 flex-col items-center justify-center gap-3 text-center"
         >
-          <h1 className="text-lg font-semibold text-black">{t.marketPostNotFoundTitle}</h1>
+          <h1 className="text-lg font-semibold text-pop-ink">{t.marketPostNotFoundTitle}</h1>
           <p className="max-w-md text-sm text-black/55">{t.marketPostNotFoundBody}</p>
           <Link
             href={backHref}
-            className="rounded-xl border border-black/10 bg-surface-base px-4 py-2 text-sm font-semibold text-black transition-colors hover:border-brand-500"
+            className="rounded-xl border border-black/10 bg-surface-base px-4 py-2 text-sm font-semibold text-pop-ink transition-colors hover:border-brand-500"
           >
             {t.marketPostBack}
           </Link>

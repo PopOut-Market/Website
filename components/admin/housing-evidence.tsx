@@ -27,7 +27,7 @@ export function DomainSwitch({
           key={label}
           type="button"
           aria-pressed={housing === Boolean(index)}
-          className={`rounded-md px-3 py-1.5 text-sm font-medium ${housing === Boolean(index) ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-600"}`}
+          className={`rounded-md px-3 py-1.5 text-sm font-medium ${housing === Boolean(index) ? "bg-pop-selected text-white" : "bg-slate-100 text-slate-600"}`}
           onClick={() => onChange(Boolean(index))}
         >
           {label}

@@ -33,8 +33,9 @@
   --color-gray-600: #6b6b6b;
   --color-gray-700: #4a4a4a;
   --color-gray-800: #2e2e2e;
-  --color-gray-900: #1a1a1a;
-  --color-gray-950: #0d0d0d;
+  --color-gray-900: var(--pop-ink);
+  --color-gray-950: var(--pop-ink);
+  --color-slate-900: var(--pop-ink);
 
   /* Neutral, low-opacity, flat shadows (pure black) — replaces the warm-tinted set. */
   --shadow-2xs: 0 1px 1px 0 rgb(0 0 0 / 4%);
@@ -67,11 +68,13 @@
 
 :root {
   --pop-header-height: 68px;
+  --pill-motion: 220ms cubic-bezier(0.77, 0, 0.175, 1);
 
   color-scheme: light;
 }
 
 body {
+  color: var(--pop-ink);
   margin: 0;
   font-family:
     -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -177,6 +180,10 @@ body {
 /* Dialogs take focus themselves when they open (lib/show-modal.ts), so a mouse
    user sees no ring; the controls inside keep theirs for the keyboard. Safari
    would otherwise draw one around the whole dialog. */
+dialog {
+  color: inherit;
+}
+
 dialog:focus {
   outline: none;
 }
@@ -185,8 +192,8 @@ dialog:focus {
   --color-pop-brand: #ff8c00;
   --color-pop-tag: #ad5600;
   --color-pop-tint: #fff1e0;
-  --color-pop-ink: #222;
-  --color-pop-selected: #333;
+  --color-pop-ink: var(--pop-ink);
+  --color-pop-selected: var(--pop-selected);
   --color-pop-canvas: #f3f3f3;
   --color-pop-surface: #fff;
   --color-pop-secondary: rgb(0 0 0 / 60%);
@@ -294,7 +301,45 @@ dialog:focus {
   display: none;
 }
 
+.pop-nav-track {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: max-content;
+  gap: 8px;
+  flex: none;
+}
+
+.sliding-pill {
+  position: absolute;
+  grid-column: var(--pill-column) / span 1;
+  inset-inline: 0;
+  align-self: center;
+  height: 40px;
+  border-radius: 999px;
+  background: var(--pop-selected);
+  pointer-events: none;
+}
+
+.sliding-pill[data-measured] {
+  grid-column: auto;
+  inset-inline: 0 auto;
+  transform: translateX(var(--pill-x));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sliding-pill[data-slide] {
+    transition: transform var(--pill-motion), width var(--pill-motion);
+  }
+
+  .pop-site-nav a span,
+  .housing-mode-switch[data-interactive] label > span {
+    transition: color var(--pill-motion);
+  }
+}
+
 .pop-site-nav a {
+  position: relative;
   display: flex;
   flex: none;
   align-items: center;
@@ -302,6 +347,7 @@ dialog:focus {
 }
 
 .pop-site-nav a span {
+  color: var(--color-pop-secondary);
   display: flex;
   align-items: center;
   height: 40px;
@@ -315,13 +361,12 @@ dialog:focus {
   align-items: center;
 }
 
-.pop-site-nav a:hover {
+.pop-site-nav a:hover span {
   color: var(--color-pop-ink);
 }
 
 .pop-site-nav a[aria-current] span {
   color: white;
-  background: black;
 }
 
 .pop-site-nav a:focus-visible {
@@ -427,8 +472,32 @@ dialog:focus {
 }
 
 @media (width < 640px) {
+  :root {
+    --pop-header-height: 110px;
+  }
+
   .pop-header .pop-header-inner {
+    grid-template-rows: 40px 40px;
+    row-gap: 12px;
+    padding-block: 6px 12px;
     width: calc(100% - 32px);
+  }
+
+  .pop-header .pop-header-actions :is(.pop-download, .pop-language) {
+    position: relative;
+    height: 40px;
+    min-height: 40px;
+  }
+
+  .pop-header .pop-header-actions .pop-language {
+    width: 40px;
+  }
+
+  .pop-header-actions :is(.pop-download, .pop-language)::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
   }
 
   .pop-site-nav {

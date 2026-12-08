@@ -311,7 +311,7 @@ export function AboutPageContent() {
                   <div className="mt-6">
                     <a
                       href={`mailto:${t.aboutSupportEmail}`}
-                      className="site-body inline-flex min-h-(--site-hit) items-center font-semibold text-black underline decoration-gray-300 underline-offset-4 hover:decoration-gray-500"
+                      className="site-body inline-flex min-h-(--site-hit) items-center font-semibold text-pop-ink underline decoration-gray-300 underline-offset-4 hover:decoration-gray-500"
                     >
                       {t.aboutSupportEmail}
                     </a>

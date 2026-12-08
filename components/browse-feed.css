@@ -64,6 +64,7 @@
 }
 
 .housing-mode-switch {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   min-width: 240px;
@@ -77,7 +78,12 @@
   cursor: pointer;
 }
 
-.housing-mode-switch span {
+.housing-mode-switch .sliding-pill {
+  height: var(--site-hit);
+  border-radius: var(--site-radius-segment);
+}
+
+.housing-mode-switch label > span {
   display: grid;
   height: var(--site-hit);
   place-items: center;
@@ -89,7 +95,6 @@
 }
 
 .housing-mode-switch input:checked + span {
-  background: #222;
   color: white;
 }
 

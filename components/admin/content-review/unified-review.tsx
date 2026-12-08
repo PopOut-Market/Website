@@ -306,7 +306,7 @@ export function UnifiedReview() {
               <button
                 key={d}
                 disabled={busy}
-                className="rounded-full bg-slate-100 px-3 py-1 text-sm text-slate-700 aria-pressed:bg-slate-900 aria-pressed:text-white"
+                className="rounded-full bg-slate-100 px-3 py-1 text-sm text-slate-700 aria-pressed:bg-pop-selected aria-pressed:text-white"
                 aria-pressed={d === domain}
                 onClick={() => {
                   filter(d);

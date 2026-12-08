@@ -120,8 +120,9 @@ export function renderShareCrawlerHtml(preview: SharePreview | null, canonicalUr
 <html lang="en">
   <head>
     ${metaTags(fields, canonicalUrl)}
+    <link rel="stylesheet" href="/pop-colors.css" />
   </head>
-  <body style="margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#fff;color:#111827;">
+  <body style="margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#fff;color:var(--pop-ink);">
     <main style="max-width:640px;margin:0 auto;padding:48px 24px;text-align:center;">
       <h1 style="font-size:20px;font-weight:700;margin:0 0 8px;">${escapeHtml(fields.title)}</h1>
       <p style="font-size:15px;color:#4b5563;margin:0 0 24px;">${escapeHtml(fields.description)}</p>
@@ -196,10 +197,11 @@ export function renderShareInAppBrowserHtml(
 <html lang="${locale}">
   <head>
     ${metaTags(fields, canonicalUrl)}
+    <link rel="stylesheet" href="/pop-colors.css" />
     ${banner}
     <style>
       * {box-sizing:border-box}
-      body {margin:0;background:#f3f3f3;color:#222222;font:16px/1.45 system-ui,sans-serif}
+      body {margin:0;background:#f3f3f3;color:var(--pop-ink);font:16px/1.45 system-ui,sans-serif}
       main {width:min(100%,440px);margin:auto;padding:clamp(12px,3vh,28px) 16px 24px}
       header {display:flex;gap:8px;align-items:center;margin-bottom:16px;font-weight:700}
       header img {border-radius:8px}
@@ -221,7 +223,7 @@ export function renderShareInAppBrowserHtml(
       footer img {display:block}
       .recovery {margin-top:16px}
       .recovery input {display:block;width:100%;font:inherit;color:inherit;padding:8px;border:0;border-radius:8px}
-      .recovery input:focus-visible {outline:2px solid #333;outline-offset:2px}
+      .recovery input:focus-visible {outline:2px solid var(--pop-selected);outline-offset:2px}
     </style>
   </head>
   <body>

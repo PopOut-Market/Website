@@ -327,7 +327,7 @@ function ReportContent() {
           type="button"
           onClick={handleExport}
           disabled={!data || loading || exporting}
-          className="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-800 disabled:opacity-50"
+          className="inline-flex items-center gap-2 rounded-lg bg-pop-selected px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-800 disabled:opacity-50"
         >
           <svg
             className="h-4 w-4"

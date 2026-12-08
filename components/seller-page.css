@@ -1,7 +1,7 @@
 .seller-canvas {
   flex: 1;
   background: var(--color-surface-raised, #f3f3f3);
-  color: #222;
+  color: var(--pop-ink);
 }
 
 .seller-layout,

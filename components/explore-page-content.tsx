@@ -37,7 +37,7 @@ type PageLink = { path: string; label: string };
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="mt-12">
-      <h2 className="site-title text-black">{title}</h2>
+      <h2 className="site-title text-pop-ink">{title}</h2>
       <div className="mt-4">{children}</div>
     </section>
   );
@@ -74,7 +74,7 @@ export function ExplorePageContent() {
       <div className="site-container site-prose">
         <BackNavLink href={localizePath("/")}>{t.footerBackHome}</BackNavLink>
 
-        <h1 className="site-h3 mt-8 text-balance text-black">{copy.h1}</h1>
+        <h1 className="site-h3 mt-8 text-balance text-pop-ink">{copy.h1}</h1>
         <p className="site-body mt-6  text-black/65">{copy.intro}</p>
 
         <Section title={copy.cities}>
@@ -84,7 +84,7 @@ export function ExplorePageContent() {
                 key={city.id}
                 className="rounded-2xl border border-black/5 bg-white p-4 shadow-card sm:p-6"
               >
-                <p className="site-body font-semibold text-black">{city.name}</p>
+                <p className="site-body font-semibold text-pop-ink">{city.name}</p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   <Link href={localizePath(city.market)} className={PILL}>
                     {t.home.secondhand}

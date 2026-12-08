@@ -5,7 +5,7 @@
   margin: 0;
   align-items: center;
   font-family: system-ui, sans-serif;
-  color: black;
+  color: var(--pop-ink);
   background: white;
 }
 
@@ -30,7 +30,7 @@
 @media (prefers-color-scheme: dark) {
   .missing-page {
     color: white;
-    background: black;
+    background: var(--pop-selected);
   }
 
   .missing-page h1 {

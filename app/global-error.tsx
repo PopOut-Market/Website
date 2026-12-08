@@ -1,5 +1,7 @@
 "use client";
 
+import "../public/pop-colors.css";
+
 // Last-resort boundary for errors in the root layout itself. It replaces the
 // whole document, so it must render its own <html>/<body> and use inline styles
 // (global CSS may not be applied here).
@@ -19,7 +21,7 @@ export default function GlobalError({ reset }: { reset: () => void }) {
       >
         <style>{":root{--gutter:32px;--heading:32px}@media(max-width:600px){:root{--gutter:16px;--heading:24px}}"}</style>
         <div style={{ width: "min(1056px, calc(100% - 2 * var(--gutter)))", textAlign: "center" }}>
-          <h1 style={{ margin: 0, fontSize: "var(--heading)", lineHeight: 1.25, color: "#111827" }}>Something went wrong</h1>
+          <h1 style={{ margin: 0, fontSize: "var(--heading)", lineHeight: 1.25, color: "var(--pop-ink)" }}>Something went wrong</h1>
           <p style={{ marginTop: "12px", lineHeight: 1.5, color: "#4b5563" }}>
             Please refresh the page or try again shortly.
           </p>

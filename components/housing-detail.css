@@ -14,7 +14,7 @@
   min-height: 28px;
   padding: 4px 12px;
   border-radius: 999px;
-  background: rgb(0 0 0 / 55%);
+  background: var(--pop-selected);
   color: #fff;
   font-size: 14px;
   line-height: 20px;
@@ -55,7 +55,7 @@
   font-size: var(--site-h3);
   line-height: 1.25;
   font-weight: 700;
-  color: #222;
+  color: var(--pop-ink);
   font-variant-numeric: tabular-nums;
 }
 
@@ -98,7 +98,7 @@
   min-width: 0;
   font-size: 16px;
   line-height: 24px;
-  color: #222;
+  color: var(--pop-ink);
 }
 
 .hd-fact.full {
@@ -111,7 +111,7 @@
   display: grid;
   width: 20px;
   height: 20px;
-  color: #333;
+  color: var(--pop-selected);
 }
 
 .hd-slash {
@@ -141,7 +141,7 @@
   font-size: var(--site-body);
   line-height: 1.5;
   font-weight: 600;
-  color: #222;
+  color: var(--pop-ink);
 }
 
 /* Rooms of a share */
@@ -183,7 +183,7 @@
   font-size: var(--site-body);
   line-height: 1.5;
   font-weight: 600;
-  color: #222;
+  color: var(--pop-ink);
 }
 
 .hd-room-price {
@@ -194,7 +194,7 @@
   font-size: 16px;
   line-height: 24px;
   font-weight: 700;
-  color: #222;
+  color: var(--pop-ink);
 }
 
 .hd-caret {

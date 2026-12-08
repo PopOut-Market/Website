@@ -6,7 +6,7 @@
 
 body {
   margin: 0;
-  color: #1e2523;
+  color: var(--pop-ink);
   background: #fff;
   font:
     1rem/1.5 -apple-system,
@@ -100,7 +100,7 @@ body {
 
 .dl-languages a[aria-current]::after {
   content: "✓";
-  color: #353d35;
+  color: inherit;
   margin-inline-start: 1.5rem;
 }
 
@@ -228,9 +228,13 @@ body {
 }
 
 .dl-languages a:hover,
-.dl-languages a:focus-visible,
-.dl-languages a[aria-current] {
+.dl-languages a:focus-visible {
   background: #f2f4f1;
+}
+
+.dl-languages a[aria-current] {
+  background: var(--pop-selected);
+  color: white;
 }
 
 :root {

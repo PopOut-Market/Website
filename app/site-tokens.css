@@ -1,3 +1,5 @@
+@import "../public/pop-colors.css";
+
 /* Public website layout and typography. Components from the native app keep their own tokens. */
 :root {
   --site-max: 1056px;

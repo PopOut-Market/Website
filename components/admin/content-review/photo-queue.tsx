@@ -393,7 +393,7 @@ function PhotoCard({
                     ? "This photo was already taken down — it only needs its file destroyed."
                     : undefined
                 }
-                className="inline-flex items-center justify-center rounded-lg bg-slate-900 px-3 py-2 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:opacity-40"
+                className="inline-flex items-center justify-center rounded-lg bg-pop-selected px-3 py-2 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:opacity-40"
               >
                 {busy === "leave" ? "Leaving…" : "Leave alone"}
               </button>

@@ -174,7 +174,7 @@ export function AdminLoginForm({
             <button
               type="submit"
               disabled={!configured || submitting}
-              className="inline-flex w-full items-center justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-black disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex w-full items-center justify-center rounded-xl bg-pop-selected px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-pop-ink disabled:cursor-not-allowed disabled:opacity-50"
             >
               {submitting ? "Sending code..." : "Send code"}
             </button>
@@ -220,7 +220,7 @@ export function AdminLoginForm({
             <button
               type="submit"
               disabled={!configured || submitting}
-              className="inline-flex w-full items-center justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-black disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex w-full items-center justify-center rounded-xl bg-pop-selected px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-pop-ink disabled:cursor-not-allowed disabled:opacity-50"
             >
               {submitting ? "Verifying..." : "Verify & sign in"}
             </button>

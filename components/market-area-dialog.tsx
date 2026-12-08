@@ -229,7 +229,7 @@ export function MarketAreaDialog({
                     <svg aria-hidden="true" viewBox="0 0 24 24">
                       {selected.id === suburb.id ? (
                         <>
-                          <circle cx="12" cy="12" r="12" fill="#333" />
+                          <circle cx="12" cy="12" r="12" fill="var(--pop-selected)" />
                           <path
                             transform="translate(3.6 3.6) scale(1.05)"
                             d="M3 8L6.5 11.5L13 4.5"

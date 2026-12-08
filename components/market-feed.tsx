@@ -105,7 +105,7 @@ export function MarketFeed({
     return (
       <div className="flex min-h-0 flex-1 flex-col overflow-y-auto pt-8 mobile:pt-6">
         <div className="mb-4 rounded-2xl border border-black/10 border-l-4 border-l-warning bg-surface-base px-4 py-3 text-left text-xs text-black/55 shadow-card sm:text-sm">
-          <p className="font-semibold text-black">{t.marketSupabaseNotConfiguredTitle}</p>
+          <p className="font-semibold text-pop-ink">{t.marketSupabaseNotConfiguredTitle}</p>
           <p className="mt-1 text-black/55">{t.marketSupabaseNotConfiguredBody}</p>
         </div>
         <ul className={GRID_CLASS} aria-label={t.marketFeedListAria}>

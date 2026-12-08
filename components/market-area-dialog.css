@@ -8,7 +8,7 @@
   border: 0;
   border-radius: 24px;
   background: white;
-  color: #222;
+  color: var(--pop-ink);
 }
 
 .area-dialog::backdrop {
@@ -97,7 +97,7 @@
 }
 
 .area-cities button[aria-pressed="true"] {
-  background: black;
+  background: var(--pop-selected);
   color: white;
 }
 
@@ -117,7 +117,7 @@
   flex: 1;
   min-width: 0;
   background: transparent;
-  color: #222;
+  color: var(--pop-ink);
   outline: none;
 }
 

@@ -7,7 +7,7 @@
   min-width: 0;
   border-radius: 20px;
   background: #fff;
-  color: #222;
+  color: var(--pop-ink);
   transition: background-color 120ms ease;
 }
 
@@ -104,7 +104,7 @@
   min-height: 24px;
   padding: 4px 8px;
   border-radius: 999px;
-  background: rgb(0 0 0 / 55%);
+  background: var(--pop-selected);
   color: #fff;
   font-size: 12px;
   line-height: 16px;

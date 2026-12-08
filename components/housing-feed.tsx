@@ -90,7 +90,7 @@ export function HousingFeed({
       t={t}
       emptyState={
         <div className="flex flex-col items-center gap-2 rounded-3xl bg-[#f3f3f3] px-6 py-16 text-center">
-          <p className="text-lg font-semibold text-black">{title.replace("{suburb}", areaLabel)}</p>
+          <p className="text-lg font-semibold text-pop-ink">{title.replace("{suburb}", areaLabel)}</p>
           <p className="max-w-sm text-sm text-black/55">{body}</p>
         </div>
       }
