@@ -1,4 +1,6 @@
 .pop-home {
+  --trust-score-ink-strength: 65%;
+
   display: grid;
   gap: var(--site-section-gap);
   padding-bottom: var(--site-section-gap);
@@ -53,7 +55,7 @@
   }
 
   & .cap {
-    font-size: 12px;
+    font-size: var(--site-caption);
     line-height: 16px;
     color: var(--color-pop-secondary);
     font-weight: 400;
@@ -66,8 +68,12 @@
     box-shadow: var(--shadow-pop-floating);
     padding: 12px 16px;
     z-index: 3;
-    font-size: 14px;
+    font-size: var(--site-meta);
     line-height: 20px;
+  }
+
+  & .tc {
+    margin-top: 24px;
   }
 
   & .publisher {
@@ -158,7 +164,8 @@
 }
 
 .home-cities li {
-  padding: 5px 12px;
+  padding: 4px 12px;
+  line-height: 20px;
   border-radius: var(--site-radius-pill);
   background: var(--color-pop-canvas);
   color: rgb(0 0 0 / 70%);
@@ -190,13 +197,13 @@
 }
 
 .inventory-head a {
-  color: #b35a00;
+  color: var(--color-pop-tag);
 }
 
 .home-comparison > a,
 .inventory-head a {
   display: inline-flex;
-  gap: 6px;
+  gap: 8px;
   align-items: center;
   min-height: var(--site-hit);
   font-weight: 700;
@@ -225,6 +232,12 @@
 
   .pop-home .stores img {
     height: 50px;
+  }
+}
+
+@media (600px <= width < 1000px) {
+  .hero-copy {
+    --site-display: 52px;
   }
 }
 
@@ -314,4 +327,55 @@
 .phone-dots button[aria-pressed="true"]::after {
   width: 16px;
   background: var(--color-pop-brand);
+}
+
+@media (width <= 600px) {
+  .phone-dots button {
+    width: var(--site-hit);
+    height: var(--site-hit);
+  }
+}
+
+/* Keep chrome adjustments local to the home page. */
+[data-site-page]:has(.pop-home) {
+  & .pop-download {
+    background-color: var(--color-pop-tag);
+  }
+
+  & .pop-site-nav {
+    line-height: 20px;
+  }
+
+  & footer .leading-relaxed {
+    line-height: 20px;
+  }
+
+  & footer .select-none[aria-hidden] {
+    color: rgb(0 0 0 / 62%);
+  }
+}
+
+@media (width >= 640px) {
+  [data-site-page]:has(.pop-home) footer {
+    & a.leading-snug {
+      line-height: 24px;
+    }
+
+    & .leading-relaxed a {
+      font-weight: 600;
+    }
+  }
+}
+
+@media (width < 640px) {
+  [data-site-page]:has(.pop-home) footer {
+    & .leading-relaxed {
+      line-height: 16px;
+    }
+
+    & a.text-sm {
+      line-height: 20px;
+      font-weight: 600;
+    }
+  }
 }

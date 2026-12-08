@@ -96,7 +96,7 @@ export function HomePageContent({
                     regionLabel={item.suburbName && suburbDisplayName(item.suburbName)}
                     nofollow
                     titleAs="p"
-                    sizes="(max-width: 600px) 40vw, (max-width: 1056px) 14vw, 150px"
+                    sizes="(max-width: 600px) 40vw, (width < 1000px) 30vw, (max-width: 1056px) 14vw, 150px"
                   />
                 </li>
               ))}
