@@ -263,12 +263,6 @@
     justify-content: center;
   }
 
-  .pop-home .stage::after {
-    width: clamp(48px, 14vw, 56px);
-    inset-inline: 8px auto;
-    inset-block-end: 0;
-  }
-
   .pop-home {
     & .visual {
       --phone-frame-width: 280px;
@@ -276,8 +270,6 @@
 
     & .stage {
       height: 300px;
-      border-radius: var(--radius-pop-sheet);
-      background: var(--color-pop-tint);
       overflow: hidden;
     }
 
@@ -288,12 +280,10 @@
 
     & .publisher {
       top: 168px;
-      left: 8px;
     }
 
     & .notice {
       top: 232px;
-      right: 8px;
     }
   }
 }
@@ -301,30 +291,65 @@
 .phone-dots {
   display: flex;
   justify-content: center;
+  gap: 6px;
 }
 
 .phone-dots button {
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
+  display: flex;
+  align-items: flex-start;
+  height: 44px;
+  padding-top: 16px;
   cursor: pointer;
+}
+
+/* Extend the two hit areas outwards without spreading the visible marks. */
+.phone-dots button:first-child {
+  padding-inline-start: 38px;
+}
+
+.phone-dots button:last-child {
+  padding-inline-end: 38px;
 }
 
 .phone-dots button::after {
   content: "";
-  width: 8px;
-  height: 4px;
-  border-radius: 2px;
-  background: #c6c6c6;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #cfcfcf;
 }
 
 .phone-dots button[aria-pressed="true"]::after {
-  width: 16px;
-  background: var(--color-pop-brand);
+  width: 18px;
+  background: #ff8c00;
 }
 
 @media (width < 640px) {
+  .pop-home .stage {
+    border-radius: var(--radius-pop-sheet);
+    background: var(--color-pop-tint);
+  }
+
+  .pop-home .stage::after {
+    width: clamp(36px, 10.5vw, 42px);
+    inset-inline: 8px auto;
+    inset-block-end: 8px;
+  }
+
+  .pop-home .fl {
+    scale: 0.75;
+  }
+
+  .pop-home .publisher {
+    left: 8px;
+    transform-origin: top left;
+  }
+
+  .pop-home .notice {
+    right: 8px;
+    transform-origin: top right;
+  }
+
   .hero-copy {
     gap: 24px;
   }
@@ -349,19 +374,10 @@
     border-radius: 0;
     background: transparent;
   }
-
-  .pop-home .phone-dots button {
-    width: var(--site-hit);
-    height: var(--site-hit);
-  }
 }
 
 /* Keep chrome adjustments local to the home page. */
 [data-site-page]:has(.pop-home) {
-  & .pop-site-nav {
-    line-height: 20px;
-  }
-
   & footer .leading-relaxed {
     line-height: 20px;
   }
