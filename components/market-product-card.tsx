@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { useSiteShell } from "./site-chrome-context";
 import { housingCardCopy } from "@/lib/housing-card-copy";
 import { listingDetailCopy } from "@/lib/listing-detail-copy";
-import { formatAppPrice, type MarketCardProduct } from "@/lib/market-product";
+import { formatAppPrice, listingHeading, type MarketCardProduct } from "@/lib/market-product";
 import "./market-product-card.css";
 
 const HOUR = 3_600_000;
@@ -77,7 +77,7 @@ export function MarketProductCard({
         )}
       </div>
       <div className="market-card-body">
-        <Title className="market-card-title">{product.title}</Title>
+        <Title className="market-card-title">{listingHeading(product.title)}</Title>
         <div className="market-card-row">
           <strong>{formatAppPrice(product.priceCents, t.homePriceFree)}</strong>
           {regionLabel && <span>{regionLabel}</span>}

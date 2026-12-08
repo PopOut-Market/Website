@@ -8,6 +8,11 @@ export type MarketCardProduct = {
   status: string | null;
 };
 
+/** Format a listing title for display while preserving ellipses and the original listing data. */
+export function listingHeading(title: string): string {
+  return title.trimEnd().replace(/(?<!\.)[.。]$/, "");
+}
+
 /**
  * The app's price format (formatPrice.ts): `$1,234` for whole dollars, `$12.50`
  * otherwise, the reader's word for free at zero. Always AUD.

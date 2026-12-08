@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./site-tokens.css";
 import "./global-not-found.css";
 
-const message = "This page could not be found.";
+const message = "This page could not be found";
 
-export const metadata: Metadata = { title: `404: ${message}` };
+export const metadata: Metadata = { title: `404: ${message}.` };
 
 export default function GlobalNotFound() {
   return (

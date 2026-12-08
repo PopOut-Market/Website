@@ -20,7 +20,7 @@ export const sellerCopy = {
     available: "Listings for sale",
     soldGroup: "Sold",
     housing: "Rooms",
-    empty: "Nothing listed right now.",
+    empty: "Nothing listed right now",
   },
   "zh-Hans": {
     online: "最近在线",
@@ -41,7 +41,7 @@ export const sellerCopy = {
     available: "在售商品",
     soldGroup: "已售出",
     housing: "合租与整租",
-    empty: "目前没有发布内容。",
+    empty: "目前没有发布内容",
   },
   "zh-Hant": {
     online: "最近上線",
@@ -62,7 +62,7 @@ export const sellerCopy = {
     available: "在售商品",
     soldGroup: "已售出",
     housing: "分租與整租",
-    empty: "目前沒有刊登內容。",
+    empty: "目前沒有刊登內容",
   },
   ko: {
     online: "최근 접속",
@@ -83,7 +83,7 @@ export const sellerCopy = {
     available: "판매 중인 물품",
     soldGroup: "판매 완료",
     housing: "쉐어·임대",
-    empty: "현재 등록된 게시물이 없어요.",
+    empty: "현재 등록된 게시물이 없어요",
   },
   ja: {
     online: "最近オンライン",
@@ -104,7 +104,7 @@ export const sellerCopy = {
     available: "販売中の商品",
     soldGroup: "売却済み",
     housing: "シェア・賃貸",
-    empty: "現在掲載されているものはありません。",
+    empty: "現在掲載されているものはありません",
   },
   vi: {
     online: "Vừa online",
@@ -125,7 +125,7 @@ export const sellerCopy = {
     available: "Tin đang bán",
     soldGroup: "Đã bán",
     housing: "Ở ghép và thuê nhà",
-    empty: "Hiện chưa có tin đăng.",
+    empty: "Hiện chưa có tin đăng",
   },
   fr: {
     online: "En ligne récemment",
@@ -146,7 +146,7 @@ export const sellerCopy = {
     available: "Articles en vente",
     soldGroup: "Vendus",
     housing: "Colocations et locations",
-    empty: "Aucune annonce pour le moment.",
+    empty: "Aucune annonce pour le moment",
   },
   es: {
     online: "En línea hace poco",
@@ -167,7 +167,7 @@ export const sellerCopy = {
     available: "Artículos en venta",
     soldGroup: "Vendidos",
     housing: "Habitaciones y alquileres",
-    empty: "No hay anuncios en este momento.",
+    empty: "No hay anuncios en este momento",
   },
 } satisfies Record<Locale, SellerCopy>;
 

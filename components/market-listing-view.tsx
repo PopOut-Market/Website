@@ -9,6 +9,7 @@ import { ListingAppButton } from "@/components/listing-qr-dialog";
 import { ListingIcon, type ListingIconName } from "@/components/listing-icons";
 import { PublicAreaMap } from "./public-area-map";
 import type { ListingDetailCopy } from "@/lib/listing-detail-copy";
+import { listingHeading } from "@/lib/market-product";
 import type { MarketPostDetail } from "@/lib/market-post-detail";
 import "./market-listing.css";
 
@@ -264,7 +265,7 @@ export function MarketListingView({
 
             <Card className="listing-header">
               <div>
-                <h1 className="listing-title">{title}</h1>
+                <h1 className="listing-title">{listingHeading(title)}</h1>
                 <p className="listing-price">{detail.priceLabel}</p>
               </div>
               <div className="listing-tags">
