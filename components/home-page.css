@@ -5,6 +5,8 @@
   color: var(--color-pop-ink);
 
   & .visual {
+    --phone-frame-width: 284px;
+
     position: relative;
     display: flex;
     flex-direction: column;
@@ -24,7 +26,7 @@
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
-    width: 284px;
+    width: var(--phone-frame-width);
     height: 560px;
     border-radius: 48px;
     background: var(--color-pop-ink);
@@ -115,7 +117,7 @@
     position: absolute;
     width: clamp(56px, 8.5vw, 96px);
     aspect-ratio: 1;
-    inset-inline-end: calc(50% + min(50%, 142px) - 5px);
+    inset-inline-end: calc(50% + min(50%, var(--phone-frame-width) / 2) - 5px);
     inset-block-end: 6px;
     background: center / contain no-repeat url("/images/home-quokka/welcome.webp");
     pointer-events: none;
@@ -266,6 +268,10 @@
   }
 
   .pop-home {
+    & .visual {
+      --phone-frame-width: 280px;
+    }
+
     & .stage {
       height: 300px;
       border-radius: var(--radius-pop-sheet);
@@ -275,7 +281,6 @@
 
     & .phone {
       top: 16px;
-      width: 280px;
       height: 552px;
     }
 
@@ -298,8 +303,9 @@
 
 .phone-switch {
   order: 1;
-  display: inline-flex;
-  max-width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: var(--phone-frame-width);
   padding: 5px;
   background: white;
   border-radius: var(--site-radius-pill);
@@ -315,13 +321,18 @@
   justify-content: center;
   gap: 8px;
   height: 46px;
-  padding-inline: 20px;
+  padding-inline: 2px;
+  white-space: nowrap;
   border-radius: inherit;
   font-size: 16px;
   line-height: 1.1;
   font-weight: 700;
   color: rgb(0 0 0 / 55%);
   cursor: pointer;
+}
+
+.phone-switch:lang(es) button {
+  font-size: 15px;
 }
 
 .phone-switch svg {
