@@ -133,6 +133,8 @@
 }
 
 .hero-copy {
+  display: grid;
+  gap: 32px;
   min-width: 0;
 }
 
@@ -142,8 +144,17 @@
   text-wrap: balance;
 }
 
-.pop-home:lang(ko) h1 {
+.pop-home:is(:lang(ko), :lang(zh)) h1 {
   word-break: keep-all;
+}
+
+.pop-home:is(:lang(zh), :lang(ja)) h1 {
+  line-break: strict;
+}
+
+.pop-home:lang(ja) h1 {
+  word-break: auto-phrase;
+  font-feature-settings: "palt";
 }
 
 .hero-copy em {
@@ -151,26 +162,15 @@
   font-style: normal;
 }
 
-.home-cities,
+.hero-copy em span {
+  display: inline-block;
+}
+
 .pop-home .stores {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-}
-
-.home-cities {
-  margin-block: 24px;
-}
-
-.home-cities li {
-  padding: 4px 12px;
-  line-height: 20px;
-  border-radius: var(--site-radius-pill);
-  background: var(--color-pop-canvas);
-  color: rgb(0 0 0 / 70%);
-  font-size: var(--site-meta);
-  font-weight: 600;
 }
 
 :where(.pop-home) .stores a {
@@ -259,13 +259,8 @@
     text-align: center;
   }
 
-  .home-cities,
   .pop-home .stores {
     justify-content: center;
-  }
-
-  .home-cities {
-    margin-block: 16px;
   }
 
   .pop-home .stage::after {
@@ -330,6 +325,10 @@
 }
 
 @media (width < 640px) {
+  .hero-copy {
+    gap: 24px;
+  }
+
   [data-site-page]:has(.pop-home) .pop-header,
   .pop-home {
     --site-hit: 44px;
@@ -349,10 +348,6 @@
     padding: 0;
     border-radius: 0;
     background: transparent;
-  }
-
-  .home-cities li {
-    background: var(--color-pop-surface);
   }
 
   .pop-home .phone-dots button {

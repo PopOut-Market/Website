@@ -5,7 +5,6 @@ import type { ReactNode } from "react";
 import type { FeedListing } from "@/lib/feed-listing";
 import type { HousingFeedItem } from "@/lib/housing-feed";
 import { housingCardCopy } from "@/lib/housing-card-copy";
-import { CITY_NAMES, MARKET_CITIES } from "@/lib/market-cities";
 import { suburbDisplayName } from "@/lib/suburb-display";
 import { HomeFeatureTiles } from "./home-feature-tiles";
 import { HomePhone } from "./home-phone";
@@ -53,19 +52,18 @@ export function HomePageContent({
 }) {
   const { t, locale, localizePath } = useSiteShell();
   const h = t.home;
+  const accentEnding = h.headlineAccent.split(" ").slice(-2).join(" ");
   return (
     <div className="pop-home site-container" lang={locale}>
       <section className="hero">
         <div className="hero-copy">
           <h1 className="site-display">
             {h.headlineLead}
-            <em>{h.headlineAccent}</em>
+            <em>
+              {h.headlineAccent.slice(0, -accentEnding.length)}
+              <span>{accentEnding}</span>
+            </em>
           </h1>
-          <ul className="home-cities">
-            {MARKET_CITIES.map((city) => (
-              <li key={city.id}>{CITY_NAMES[locale][city.id]}</li>
-            ))}
-          </ul>
           <StoreLinks />
         </div>
         <HomePhone />
