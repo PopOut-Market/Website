@@ -112,7 +112,7 @@
 }
 
 .feature-meters > :where(:first-child) small {
-  color: var(--color-pop-tag);
+  color: #b35a00;
 }
 
 .feature-deposit,
@@ -158,7 +158,7 @@
 .feature-chat strong {
   padding: 8px 12px;
   border-radius: 16px 16px 4px;
-  background: var(--color-pop-tag);
+  background: var(--color-pop-brand);
   color: white;
 }
 

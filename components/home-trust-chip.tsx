@@ -92,7 +92,9 @@ export function HomeTrustChip({
           <b
             className="ts"
             style={{
-              color: `color-mix(in srgb, ${color} var(--trust-score-ink-strength, 100%), black)`,
+              color: low
+                ? `color-mix(in srgb, ${color} var(--trust-low-score-ink-strength, 100%), black)`
+                : color,
             }}
           >
             {score}
