@@ -22,7 +22,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 20px;
+  margin-bottom: 24px;
 }
 
 .inventory-head a {
@@ -48,8 +48,13 @@
   }
 }
 
+@media (width < 1000px) {
+  .home-inventory {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (width <= 600px) {
-  .home-inventory,
   .home-housing-grid {
     grid-template-columns: 1fr;
   }
