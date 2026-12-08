@@ -67,10 +67,7 @@ export type SiteCopy = {
   marketLocationDeniedHint: string;
   marketLocationUnsupportedHint: string;
   marketLocationRetry: string;
-  marketPaginationAria: string;
-  marketPagePrev: string;
-  marketPageNext: string;
-  marketPageNumberAria: string;
+  marketShowMore: string;
   marketPostBack: string;
   marketPostBackAria: string;
   marketPostNotFoundTitle: string;
@@ -353,10 +350,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     marketLocationUnsupportedHint:
       "This browser does not support location, so distances cannot be shown.",
     marketLocationRetry: "Ask for location again",
-    marketPaginationAria: "Listing pages",
-    marketPagePrev: "Previous",
-    marketPageNext: "Next",
-    marketPageNumberAria: "Page {page}",
+    marketShowMore: "Show more",
     marketPostBack: "Back",
     marketPostBackAria: "Back to Market",
     marketPostNotFoundTitle: "Listing not found",
@@ -685,10 +679,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     marketLocationDeniedHint: "在浏览器中允许位置权限后，可显示到见面地点的直线距离。",
     marketLocationUnsupportedHint: "当前浏览器不支持定位，无法显示距离。",
     marketLocationRetry: "再次请求位置",
-    marketPaginationAria: "商品分页",
-    marketPagePrev: "上一页",
-    marketPageNext: "下一页",
-    marketPageNumberAria: "第 {page} 页",
+    marketShowMore: "查看更多",
     marketPostBack: "返回",
     marketPostBackAria: "返回市集",
     marketPostNotFoundTitle: "找不到该商品",
@@ -1001,10 +992,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     marketLocationDeniedHint: "請在瀏覽器允許位置，以顯示到面交點的直線距離。",
     marketLocationUnsupportedHint: "此瀏覽器不支援定位，無法顯示距離。",
     marketLocationRetry: "再次要求位置",
-    marketPaginationAria: "商品分頁",
-    marketPagePrev: "上一頁",
-    marketPageNext: "下一頁",
-    marketPageNumberAria: "第 {page} 頁",
+    marketShowMore: "查看更多",
     marketPostBack: "返回",
     marketPostBackAria: "返回市集",
     marketPostNotFoundTitle: "找不到刊登",
@@ -1318,10 +1306,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     marketLocationUnsupportedHint:
       "이 브라우저는 위치 정보를 지원하지 않아 거리를 표시할 수 없습니다.",
     marketLocationRetry: "위치 다시 요청",
-    marketPaginationAria: "상품 목록 페이지",
-    marketPagePrev: "이전",
-    marketPageNext: "다음",
-    marketPageNumberAria: "{page}페이지",
+    marketShowMore: "더 보기",
     marketPostBack: "뒤로",
     marketPostBackAria: "마켓으로 돌아가기",
     marketPostNotFoundTitle: "게시글을 찾을 수 없습니다",
@@ -1643,10 +1628,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     marketLocationUnsupportedHint:
       "このブラウザは位置情報に対応していないため、距離を表示できません。",
     marketLocationRetry: "位置情報を再リクエスト",
-    marketPaginationAria: "商品一覧のページ送り",
-    marketPagePrev: "前へ",
-    marketPageNext: "次へ",
-    marketPageNumberAria: "{page}ページ目",
+    marketShowMore: "もっと見る",
     marketPostBack: "戻る",
     marketPostBackAria: "マーケットに戻る",
     marketPostNotFoundTitle: "出品が見つかりません",
@@ -1975,10 +1957,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     marketLocationUnsupportedHint:
       "Trình duyệt này không hỗ trợ định vị nên không thể hiển thị khoảng cách.",
     marketLocationRetry: "Yêu cầu vị trí lại",
-    marketPaginationAria: "Các trang tin đăng",
-    marketPagePrev: "Trước",
-    marketPageNext: "Sau",
-    marketPageNumberAria: "Trang {page}",
+    marketShowMore: "Xem thêm",
     marketPostBack: "Quay lại",
     marketPostBackAria: "Quay lại chợ",
     marketPostNotFoundTitle: "Không tìm thấy tin",
@@ -2312,10 +2291,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     marketLocationUnsupportedHint:
       "Ce navigateur ne prend pas en charge la géolocalisation, la distance ne peut pas s’afficher.",
     marketLocationRetry: "Redemander la position",
-    marketPaginationAria: "Pages d’annonces",
-    marketPagePrev: "Précédent",
-    marketPageNext: "Suivant",
-    marketPageNumberAria: "Page {page}",
+    marketShowMore: "Voir plus",
     marketPostBack: "Retour",
     marketPostBackAria: "Retour au marché",
     marketPostNotFoundTitle: "Annonce introuvable",
@@ -2655,10 +2631,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     marketLocationUnsupportedHint:
       "Este navegador no admite ubicación, así que no se pueden mostrar las distancias.",
     marketLocationRetry: "Volver a pedir ubicación",
-    marketPaginationAria: "Páginas de anuncios",
-    marketPagePrev: "Anterior",
-    marketPageNext: "Siguiente",
-    marketPageNumberAria: "Página {page}",
+    marketShowMore: "Ver más",
     marketPostBack: "Volver",
     marketPostBackAria: "Volver al mercado",
     marketPostNotFoundTitle: "Anuncio no encontrado",
