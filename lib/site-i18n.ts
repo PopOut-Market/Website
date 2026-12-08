@@ -445,7 +445,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     contactSuccess: "Sent successfully. We will get back to you soon.",
     contactErrorRequired: "Please fill in both Title and Main.",
     contactErrorFallback: "Unable to send right now. Please try again.",
-    whyNav: "Why PopOut",
+    whyNav: "Why we built PopOut",
     faqNav: "FAQ",
     faqTitle: "PopOut FAQ",
     faqIntro:
@@ -769,7 +769,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     contactSuccess: "已发送成功，我们会尽快回复你。",
     contactErrorRequired: "请先填写 Title 和 Main。",
     contactErrorFallback: "发送失败，请稍后重试。",
-    whyNav: "为什么选 PopOut",
+    whyNav: "我们为什么做 PopOut",
     faqNav: "FAQ",
     faqTitle: "PopOut 常见问题",
     faqIntro:
@@ -905,7 +905,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       headlineLead: "不怕放鸽子、不怕被骗的",
       headlineAccent: "澳洲交易平台",
       comparisonTitle: "这个集市不一样",
-      whyLink: "为什么做 PopOut",
+      whyLink: "我们为什么做 PopOut",
       browse: "逛逛",
       close: "免费下载 PopOut",
 
@@ -1082,7 +1082,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     contactSuccess: "已成功送出，我們會盡快回覆你。",
     contactErrorRequired: "請先填寫 Title 與 Main。",
     contactErrorFallback: "送出失敗，請稍後再試。",
-    whyNav: "為什麼選 PopOut",
+    whyNav: "我們為什麼做 PopOut",
     faqNav: "FAQ",
     faqTitle: "PopOut 常見問題",
     faqIntro:
@@ -1216,7 +1216,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       headlineLead: "不怕放鴿子、不怕被騙的",
       headlineAccent: "澳洲交易平台",
       comparisonTitle: "這個市集不一樣",
-      whyLink: "為什麼做 PopOut",
+      whyLink: "我們為什麼做 PopOut",
       browse: "逛逛",
       close: "免費下載 PopOut",
 
@@ -1724,7 +1724,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     contactSuccess: "送信が完了しました。追ってご連絡いたします。",
     contactErrorRequired: "タイトルと内容の両方を入力してください。",
     contactErrorFallback: "現在送信できません。もう一度お試しください。",
-    whyNav: "PopOutを選ぶ理由",
+    whyNav: "PopOutを作った理由",
     faqNav: "FAQ",
     faqTitle: "PopOut よくある質問",
     faqIntro:
@@ -2051,7 +2051,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     contactSuccess: "Đã gửi thành công. Chúng tôi sẽ phản hồi bạn sớm.",
     contactErrorRequired: "Vui lòng điền cả Tiêu đề và Nội dung.",
     contactErrorFallback: "Hiện không thể gửi. Vui lòng thử lại.",
-    whyNav: "Vì sao chọn PopOut?",
+    whyNav: "Vì sao chúng tôi làm PopOut",
     faqNav: "FAQ",
     faqTitle: "Câu hỏi thường gặp về PopOut",
     faqIntro:
@@ -2197,7 +2197,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       headlineLead: "Chợ Úc nơi mọi người ",
       headlineAccent: "đến như đã hẹn",
       comparisonTitle: "Chợ khác, cách khác",
-      whyLink: "Vì sao có PopOut",
+      whyLink: "Vì sao chúng tôi làm PopOut",
       browse: "Xem thêm",
       close: "Tải PopOut miễn phí",
 
@@ -2538,7 +2538,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       headlineLead: "Le marché australien où les gens ",
       headlineAccent: "viennent vraiment au rendez-vous",
       comparisonTitle: "Un marché qui change la donne",
-      whyLink: "Pourquoi on a créé PopOut",
+      whyLink: "Pourquoi nous avons créé PopOut",
       browse: "Parcourir",
       close: "Téléchargez PopOut gratuitement",
 
