@@ -66,6 +66,18 @@ function FooterSocialLink({
 const FOOTER_ACN_EN = "ACN 696 464 945";
 const FOOTER_ABN_EN = "ABN 76 696 464 945";
 
+// Switching locale remounts the localized layout, including the globe button.
+let globeFocusDestination: string | null = null;
+
+function rememberGlobeFocus(destination: string) {
+  globeFocusDestination = destination;
+}
+
+function restoreGlobeFocus(pathname: string, globe: HTMLButtonElement | null) {
+  if (globeFocusDestination === pathname) globe?.focus({ preventScroll: true });
+  globeFocusDestination = null;
+}
+
 export function SiteChrome({
   children,
   initialLocale = "en",
@@ -97,6 +109,7 @@ export function SiteChrome({
     const nextPath = toLocalePath(currentPath, nextLocale);
     const search = typeof window !== "undefined" ? window.location.search : "";
     const hash = typeof window !== "undefined" ? window.location.hash : "";
+    if (nextPath !== currentPath) rememberGlobeFocus(nextPath);
     router.push(`${nextPath}${search}${hash}`);
   }
 
@@ -115,6 +128,7 @@ export function SiteChrome({
       localeFromPathname(typeof window !== "undefined" ? window.location.pathname : pathname) ??
       initialLocale;
     setLocale(pathLocale);
+    restoreGlobeFocus(pathname, languageButtonRef.current);
   }, [pathname, initialLocale]);
 
   // Keep the browser tab title in sync when the language is switched client-side.
@@ -219,7 +233,24 @@ export function SiteChrome({
           tabIndex={-1}
           ref={languageDialogRef}
           aria-labelledby="language-dialog-title"
-          onClose={() => setLanguageModalOpen(false)}
+          onClose={() => {
+            setLanguageModalOpen(false);
+            languageButtonRef.current?.focus({ preventScroll: true });
+          }}
+          onKeyDown={(event) => {
+            if (event.key !== "Tab") return;
+            const dialog = event.currentTarget;
+            const options = dialog.querySelectorAll("button");
+            const first = options[0];
+            const last = options[options.length - 1];
+            if (event.shiftKey && (event.target === dialog || event.target === first)) {
+              event.preventDefault();
+              last.focus();
+            } else if (!event.shiftKey && event.target === last) {
+              event.preventDefault();
+              first.focus();
+            }
+          }}
           onClick={(event) => {
             // The panel fills the dialog, so a click on the dialog itself is the backdrop.
             if (event.target === event.currentTarget) setLanguageModalOpen(false);
@@ -227,27 +258,14 @@ export function SiteChrome({
           className="m-auto w-[min(576px,calc(100vw-32px))] max-w-none max-h-[min(84vh,calc(100dvh-32px))] overflow-hidden rounded-3xl bg-white p-0 shadow-card backdrop:bg-black/40"
         >
           <div className="flex max-h-[min(84vh,calc(100dvh-32px))] w-full flex-col overflow-hidden">
-            <div className="flex items-start justify-between gap-4 border-b border-black/5 p-4 sm:p-6">
-              <div>
-                <h2
-                  id="language-dialog-title"
-                  className="text-lg font-semibold text-black sm:text-xl"
-                >
-                  {t.languageModalTitle}
-                </h2>
-                <p className="mt-1 text-xs text-black/55 sm:text-sm">{t.languageModalHint}</p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setLanguageModalOpen(false)}
-                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-black/10 bg-surface-base text-black/55 transition-colors hover:border-brand-500 hover:text-black"
-                aria-label={t.languageModalCloseAria}
-              >
-                ×
-              </button>
-            </div>
+            <h2
+              id="language-dialog-title"
+              className="shrink-0 px-4 pt-4 text-lg font-semibold text-black sm:px-6 sm:pt-6 sm:text-xl"
+            >
+              {t.languageModalTitle}
+            </h2>
 
-            <div className="overflow-y-auto p-4 sm:p-6">
+            <div className="overflow-y-auto px-4 pt-3 pb-4 sm:px-6 sm:pb-6">
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 {LANGUAGE_LIBRARY.map((item) => {
                   const selected = item.code === locale;

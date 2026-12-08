@@ -31,7 +31,6 @@ export type SiteCopy = {
   topDownload: string;
   topLanguage: string;
   languageModalTitle: string;
-  languageModalHint: string;
   downloadLine: string;
   homeAria: string;
   appStoreAlt: string;
@@ -138,7 +137,6 @@ export type SiteCopy = {
   aboutFeedbackLead: string;
   aboutSupportEmail: string;
   legalEnglishAuthoritative: string;
-  languageModalCloseAria: string;
   contactBack: string;
   contactHint: string;
   contactTitlePlaceholder: string;
@@ -315,7 +313,6 @@ export const COPY: Record<Locale, SiteCopy> = {
     topDownload: "Download",
     topLanguage: "Language",
     languageModalTitle: "Choose your language",
-    languageModalHint: "PopOut supports local communities in multiple languages.",
     downloadLine: "Download the PopOut app for iOS or Android",
     homeAria: "PopOut home",
     appStoreAlt: "Download on the App Store",
@@ -435,7 +432,6 @@ export const COPY: Record<Locale, SiteCopy> = {
       "We're always evolving. If you have any ideas, or simply want to say hello, feel free to reach out:",
     aboutSupportEmail: "contact@popoutmarket.com.au",
     legalEnglishAuthoritative: "The English version of this document is authoritative.",
-    languageModalCloseAria: "Close language picker",
     contactBack: "Back Home",
     contactHint: "Tell us your question or partnership request and we will reply by email.",
     contactTitlePlaceholder: "Enter a short title",
@@ -646,7 +642,6 @@ export const COPY: Record<Locale, SiteCopy> = {
     topDownload: "下载",
     topLanguage: "语言",
     languageModalTitle: "选择你的语言",
-    languageModalHint: "PopOut 以多语言连接本地社区。",
     downloadLine: "下载 PopOut 应用，支持 iOS 和 Android",
     homeAria: "PopOut 首页",
     appStoreAlt: "在 App Store 下载",
@@ -759,7 +754,6 @@ export const COPY: Record<Locale, SiteCopy> = {
     aboutFeedbackLead: "我们始终在进化。如果你有任何想法，或仅仅是想和我们打个招呼，请随时联络：",
     aboutSupportEmail: "contact@popoutmarket.com.au",
     legalEnglishAuthoritative: "本文件以英文版本为准。",
-    languageModalCloseAria: "关闭语言选择",
     contactBack: "返回首页",
     contactHint: "留下你的问题或合作需求，我们会尽快通过邮箱回复。",
     contactTitlePlaceholder: "请输入标题",
@@ -769,7 +763,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     contactSuccess: "已发送成功，我们会尽快回复你。",
     contactErrorRequired: "请先填写 Title 和 Main。",
     contactErrorFallback: "发送失败，请稍后重试。",
-    whyNav: "我们为什么做 PopOut",
+    whyNav: "PopOut 的初衷",
     faqNav: "FAQ",
     faqTitle: "PopOut 常见问题",
     faqIntro:
@@ -960,7 +954,6 @@ export const COPY: Record<Locale, SiteCopy> = {
     topDownload: "下載",
     topLanguage: "語言",
     languageModalTitle: "選擇你的語言",
-    languageModalHint: "PopOut 以多語言連結在地社群。",
     downloadLine: "下載 PopOut 應用，支援 iOS 與 Android",
     homeAria: "PopOut 首頁",
     appStoreAlt: "在 App Store 下載",
@@ -1072,7 +1065,6 @@ export const COPY: Record<Locale, SiteCopy> = {
     aboutFeedbackLead: "我們始終在進化。如果你有任何想法，或僅僅是想和我們打個招呼，請隨時聯絡：",
     aboutSupportEmail: "contact@popoutmarket.com.au",
     legalEnglishAuthoritative: "本文件以英文版本為準。",
-    languageModalCloseAria: "關閉語言選擇",
     contactBack: "返回首頁",
     contactHint: "留下你的問題或合作需求，我們會盡快透過信箱回覆。",
     contactTitlePlaceholder: "請輸入標題",
@@ -1082,7 +1074,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     contactSuccess: "已成功送出，我們會盡快回覆你。",
     contactErrorRequired: "請先填寫 Title 與 Main。",
     contactErrorFallback: "送出失敗，請稍後再試。",
-    whyNav: "我們為什麼做 PopOut",
+    whyNav: "PopOut 的初衷",
     faqNav: "FAQ",
     faqTitle: "PopOut 常見問題",
     faqIntro:
@@ -1271,7 +1263,6 @@ export const COPY: Record<Locale, SiteCopy> = {
     topDownload: "다운로드",
     topLanguage: "언어",
     languageModalTitle: "언어 선택",
-    languageModalHint: "PopOut은 다양한 언어로 지역 커뮤니티를 연결합니다.",
     downloadLine: "iOS 및 Android용 PopOut 앱을 다운로드하세요",
     homeAria: "PopOut 홈",
     appStoreAlt: "App Store에서 다운로드",
@@ -1389,7 +1380,6 @@ export const COPY: Record<Locale, SiteCopy> = {
       "우리는 끊임없이 발전합니다. 아이디어가 있거나 인사만 하고 싶어도 언제든 연락 주세요:",
     aboutSupportEmail: "contact@popoutmarket.com.au",
     legalEnglishAuthoritative: "이 문서는 영어 버전이 기준입니다.",
-    languageModalCloseAria: "언어 선택 닫기",
     contactBack: "홈으로 돌아가기",
     contactHint: "문의 사항이나 제휴 요청을 남겨 주시면 이메일로 회신해 드립니다.",
     contactTitlePlaceholder: "제목을 입력하세요",
@@ -1593,7 +1583,6 @@ export const COPY: Record<Locale, SiteCopy> = {
     topDownload: "ダウンロード",
     topLanguage: "言語",
     languageModalTitle: "言語を選択",
-    languageModalHint: "PopOut は多言語で地域コミュニティをつなぎます。",
     downloadLine: "iOS / Android 向け PopOut アプリをダウンロード",
     homeAria: "PopOut ホーム",
     appStoreAlt: "App Storeでダウンロード",
@@ -1714,7 +1703,6 @@ export const COPY: Record<Locale, SiteCopy> = {
       "私たちは常に進化しています。アイデアや、ご挨拶だけでもお気軽にご連絡ください:",
     aboutSupportEmail: "contact@popoutmarket.com.au",
     legalEnglishAuthoritative: "本書類は英語版を正文とします。",
-    languageModalCloseAria: "言語選択を閉じる",
     contactBack: "ホームに戻る",
     contactHint: "ご質問や提携のご相談をお寄せください。メールにて返信いたします。",
     contactTitlePlaceholder: "タイトルを入力",
@@ -1922,7 +1910,6 @@ export const COPY: Record<Locale, SiteCopy> = {
     topDownload: "Tải xuống",
     topLanguage: "Ngôn ngữ",
     languageModalTitle: "Chọn ngôn ngữ của bạn",
-    languageModalHint: "PopOut hỗ trợ cộng đồng địa phương với nhiều ngôn ngữ.",
     downloadLine: "Tải ứng dụng PopOut cho iOS và Android",
     homeAria: "Trang chủ PopOut",
     appStoreAlt: "Tải trên App Store",
@@ -2041,7 +2028,6 @@ export const COPY: Record<Locale, SiteCopy> = {
       "Chúng tôi luôn phát triển. Nếu bạn có ý tưởng hoặc chỉ muốn chào hỏi, hãy liên hệ:",
     aboutSupportEmail: "contact@popoutmarket.com.au",
     legalEnglishAuthoritative: "Bản tiếng Anh của tài liệu này là bản có hiệu lực.",
-    languageModalCloseAria: "Đóng bộ chọn ngôn ngữ",
     contactBack: "Về trang chủ",
     contactHint: "Hãy để lại câu hỏi hoặc đề nghị hợp tác, chúng tôi sẽ phản hồi qua email.",
     contactTitlePlaceholder: "Nhập tiêu đề ngắn",
@@ -2255,7 +2241,6 @@ export const COPY: Record<Locale, SiteCopy> = {
     topDownload: "Télécharger",
     topLanguage: "Langue",
     languageModalTitle: "Choisissez votre langue",
-    languageModalHint: "PopOut soutient les communautés locales en plusieurs langues.",
     downloadLine: "Téléchargez l'application PopOut pour iOS et Android",
     homeAria: "Accueil PopOut",
     appStoreAlt: "Télécharger sur l'App Store",
@@ -2377,7 +2362,6 @@ export const COPY: Record<Locale, SiteCopy> = {
       "Nous évoluons en permanence. Pour toute idée ou simplement pour dire bonjour, écrivez‑nous :",
     aboutSupportEmail: "contact@popoutmarket.com.au",
     legalEnglishAuthoritative: "La version anglaise de ce document fait foi.",
-    languageModalCloseAria: "Fermer le sélecteur de langue",
     contactBack: "Retour à l’accueil",
     contactHint:
       "Indiquez votre question ou votre demande de partenariat, nous vous répondrons par e-mail.",
@@ -2595,7 +2579,6 @@ export const COPY: Record<Locale, SiteCopy> = {
     topDownload: "Descargar",
     topLanguage: "Idioma",
     languageModalTitle: "Elige tu idioma",
-    languageModalHint: "PopOut conecta comunidades locales en varios idiomas.",
     downloadLine: "Descarga la app PopOut para iOS y Android",
     homeAria: "Inicio de PopOut",
     appStoreAlt: "Descargar en App Store",
@@ -2716,7 +2699,6 @@ export const COPY: Record<Locale, SiteCopy> = {
       "Seguimos evolucionando. Si tienes ideas o solo quieres saludar, escríbenos:",
     aboutSupportEmail: "contact@popoutmarket.com.au",
     legalEnglishAuthoritative: "La versión en inglés de este documento es la auténtica.",
-    languageModalCloseAria: "Cerrar el selector de idioma",
     contactBack: "Volver al inicio",
     contactHint:
       "Cuéntanos tu pregunta o solicitud de colaboración y te responderemos por correo electrónico.",
