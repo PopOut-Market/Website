@@ -248,6 +248,7 @@ dialog:focus {
 }
 
 .pop-brand {
+  position: relative;
   font-size: 20px;
   line-height: 28px;
   font-weight: 700;
@@ -263,8 +264,19 @@ dialog:focus {
   cursor: pointer;
 }
 
-.pop-brand img {
-  border-radius: 8px;
+/* Preserve the previous link's intrinsic width in each locale's header font.
+   Only the outlined wordmark is painted or exposed as the logo. */
+.pop-brand::before {
+  content: "PopOut";
+  visibility: hidden;
+  padding-inline-start: 44px;
+}
+
+.pop-brand svg {
+  position: absolute;
+  inset-inline-start: 0;
+  width: auto;
+  height: 32px;
 }
 
 .pop-site-nav {
@@ -363,6 +375,10 @@ dialog:focus {
 }
 
 @media (width <= 820px) {
+  .pop-brand svg {
+    height: 28px;
+  }
+
   :root {
     --pop-header-height: 96px;
   }
@@ -443,7 +459,8 @@ dialog:focus {
   padding-inline: 12px;
 }
 
-[data-site-page] :is(.pop-brand, .pop-site-nav a, .pop-language, .pop-download, dialog button, footer a) {
+[data-site-page]
+  :is(.pop-brand, .pop-site-nav a, .pop-language, .pop-download, dialog button, footer a) {
   min-height: var(--site-hit);
 }
 
@@ -459,7 +476,6 @@ dialog:focus {
 [data-site-page] .pop-download {
   border-radius: var(--site-radius-button);
 }
-
 
 [data-site-page] dialog h2 {
   font-size: var(--site-title);
@@ -485,8 +501,13 @@ dialog:focus {
 }
 
 @media (width <= 820px) {
-  [data-site-page] .pop-site-nav { gap: 4px; }
-  [data-site-page] .pop-site-nav a { padding-inline: 4px; }
+  [data-site-page] .pop-site-nav {
+    gap: 4px;
+  }
+
+  [data-site-page] .pop-site-nav a {
+    padding-inline: 4px;
+  }
 }
 
 [data-site-page] :is(.browse-heading button, a.h-9, .app-handoff input) {
