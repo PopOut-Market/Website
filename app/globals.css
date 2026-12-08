@@ -332,8 +332,7 @@ dialog:focus {
     transition: transform var(--pill-motion), width var(--pill-motion);
   }
 
-  .pop-site-nav a span,
-  .housing-mode-switch[data-interactive] label > span {
+  .pop-site-nav a span {
     transition: color var(--pill-motion);
   }
 }

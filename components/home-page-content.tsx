@@ -103,7 +103,7 @@ export function HomePageContent({
             <p>{t.marketSupabaseEmpty}</p>
           )}
         </InventoryPanel>
-        <InventoryPanel id="room-share" title={h.roomTitle} href={localizePath("/housing")}>
+        <InventoryPanel id="room-share" title={h.rentalsLabel} href={localizePath("/housing")}>
           {rooms.length ? (
             <ul className="home-housing-grid">
               {rooms.map((item) => (

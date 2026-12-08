@@ -150,7 +150,7 @@ export function SiteChrome({
       heading: footerHeadings.product,
       links: [
         { href: withLocale("/market"), label: t.home.secondhand },
-        { href: withLocale("/housing"), label: t.home.roomNav },
+        { href: withLocale("/housing"), label: t.home.rentalsLabel },
         { href: DOWNLOAD_PATH, label: t.heroGetAppCta },
       ],
     },

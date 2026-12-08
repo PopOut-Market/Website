@@ -110,7 +110,7 @@ export function HomeFeatureTiles() {
         ]}
       />
       <FeatureRow
-        label={t.home.roomTitle}
+        label={t.home.rentalsLabel}
         tiles={c.housing}
         visuals={[
           <div key="chat" className="feature-chat">

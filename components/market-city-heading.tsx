@@ -9,7 +9,7 @@ export function MarketCityHeading({
   onOpen,
 }: {
   categoryHeading?: string;
-  kind: "market" | "rooms" | "entire";
+  kind: "market" | "housing";
   area: string;
   open: boolean;
   onOpen: () => void;

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type ReactNode } from "react";
+import { useRef, useState } from "react";
 import { MarketAreaDialog } from "./market-area-dialog";
 import { MarketCityHeading } from "./market-city-heading";
 import { FeedAreaMap } from "./feed-area-map";
@@ -19,12 +19,10 @@ type Draft = { cityId: MarketCityId; suburb: ActiveSuburb };
 export function CityAreaPicker({
   area,
   kind,
-  children,
   categoryHeading,
 }: {
   area: CityArea;
-  kind: "market" | "rooms" | "entire";
-  children?: ReactNode;
+  kind: "market" | "housing";
   categoryHeading?: string;
 }) {
   const [draft, setDraft] = useState<Draft | null>(null);
@@ -63,26 +61,15 @@ export function CityAreaPicker({
     }
   };
 
-  const heading = (
-    <MarketCityHeading
-      kind={kind}
-      area={label}
-      categoryHeading={categoryHeading}
-      open={!!draft}
-      onOpen={() => setDraft({ cityId: area.cityId, suburb: area.selected })}
-    />
-  );
-
   return (
     <>
-      {children ? (
-        <div className="housing-heading-row">
-          {heading}
-          {children}
-        </div>
-      ) : (
-        heading
-      )}
+      <MarketCityHeading
+        kind={kind}
+        area={label}
+        categoryHeading={categoryHeading}
+        open={!!draft}
+        onOpen={() => setDraft({ cityId: area.cityId, suburb: area.selected })}
+      />
       <FeedAreaMap
         suburb={draft?.suburb ?? area.selected}
         label={label}

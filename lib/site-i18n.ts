@@ -254,6 +254,7 @@ export type SiteCopy = {
     heroMiddle: string;
     heroAccent: string;
     secondhand: string;
+    rentalsLabel: string;
     roomNav: string;
     roomTitle: string;
     download: string;
@@ -578,6 +579,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       heroMiddle: "rooms",
       heroAccent: "near you",
       secondhand: "Secondhand",
+      rentalsLabel: "Rentals",
       roomNav: "Rooms",
       roomTitle: "Rooms",
       download: "Free download",
@@ -892,6 +894,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       heroMiddle: "找合租，",
       heroAccent: "就在你附近",
       secondhand: "二手交易",
+      rentalsLabel: "租房",
       roomNav: "合租",
       roomTitle: "合租和整租",
       download: "免费下载",
@@ -1201,6 +1204,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       heroMiddle: "找合租，",
       heroAccent: "就在你附近",
       secondhand: "二手交易",
+      rentalsLabel: "租屋",
       roomNav: "合租",
       roomTitle: "合租與整租",
       download: "免費下載",
@@ -1519,6 +1523,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       heroMiddle: "쉐어 구하기도",
       heroAccent: "우리 동네에서",
       secondhand: "중고거래",
+      rentalsLabel: "쉐어·렌트",
       roomNav: "쉐어",
       roomTitle: "쉐어 & 렌트",
       download: "무료 다운로드",
@@ -1846,6 +1851,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       heroMiddle: "シェアする部屋も",
       heroAccent: "ご近所で",
       secondhand: "中古品",
+      rentalsLabel: "シェア・賃貸",
       roomNav: "シェア",
       roomTitle: "シェア・賃貸",
       download: "無料ダウンロード",
@@ -2176,6 +2182,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       heroMiddle: "phòng ở ghép",
       heroAccent: "ngay gần bạn",
       secondhand: "Đồ cũ",
+      rentalsLabel: "Thuê nhà",
       roomNav: "Ở ghép",
       roomTitle: "Ở ghép và thuê nhà",
       download: "Tải miễn phí",
@@ -2515,6 +2522,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       heroMiddle: "colocations",
       heroAccent: "près de chez vous",
       secondhand: "Occasions",
+      rentalsLabel: "Location",
       roomNav: "Colocation",
       roomTitle: "Colocation et location",
       download: "Télécharger gratuitement",
@@ -2853,6 +2861,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       heroMiddle: "pisos compartidos",
       heroAccent: "cerca de ti",
       secondhand: "Segunda mano",
+      rentalsLabel: "Alquiler",
       roomNav: "Compartir",
       roomTitle: "Compartir y alquilar",
       download: "Descarga gratis",

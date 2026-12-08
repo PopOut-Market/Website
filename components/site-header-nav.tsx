@@ -11,7 +11,7 @@ export function SiteHeaderNav({ path }: { path: string }) {
   const active = categoryByPath(path) ? "market" : section;
   const links = [
     { id: "market", label: t.home.secondhand, href: localizePath("/market") },
-    { id: "housing", label: t.home.roomNav, href: localizePath("/housing") },
+    { id: "housing", label: t.home.rentalsLabel, href: localizePath("/housing") },
     { id: "why-popout", label: t.whyNav, href: localizePath("/why-popout") },
     { id: "faq", label: t.faqNav, href: localizePath("/faq") },
   ];

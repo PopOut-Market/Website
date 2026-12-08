@@ -3,57 +3,48 @@ import type { Locale } from "./site-i18n";
 type FeedCopy = {
   market: string;
   marketCollectionName: string;
-  rooms: string;
-  entire: string;
+  housing: string;
 };
 
 export const browseFeedCopy: Record<Locale, FeedCopy> = {
   en: {
     market: "Secondhand in {area}",
-    rooms: "Rooms in {area}",
-    entire: "Whole places in {area}",
+    housing: "Rooms and rentals in {area}",
     marketCollectionName: "Secondhand near {area}",
   },
   "zh-Hans": {
     market: "{area}的二手",
-    rooms: "{area}的合租",
-    entire: "{area}的整租",
+    housing: "{area}的合租和整租",
     marketCollectionName: "{area}附近的二手商品",
   },
   "zh-Hant": {
     market: "{area}的二手",
-    rooms: "{area}的合租",
-    entire: "{area}的整租",
+    housing: "{area}的合租與整租",
     marketCollectionName: "{area}附近的二手商品",
   },
   ko: {
     market: "{area} 중고",
-    rooms: "{area} 쉐어",
-    entire: "{area} 렌트",
+    housing: "{area} 쉐어·렌트",
     marketCollectionName: "{area} 근처 중고거래",
   },
   ja: {
     market: "{area}の中古品",
-    rooms: "{area}のシェア",
-    entire: "{area}の賃貸",
+    housing: "{area}のシェア・賃貸",
     marketCollectionName: "{area}周辺の中古品",
   },
   vi: {
     market: "Đồ cũ tại {area}",
-    rooms: "Phòng ở ghép tại {area}",
-    entire: "Nhà nguyên căn tại {area}",
+    housing: "Ở ghép và thuê nhà tại {area}",
     marketCollectionName: "Đồ cũ gần {area}",
   },
   fr: {
     market: "Occasions à {area}",
-    rooms: "Colocations à {area}",
-    entire: "Logements entiers à {area}",
+    housing: "Colocation et location à {area}",
     marketCollectionName: "Occasions près de {area}",
   },
   es: {
     market: "Segunda mano en {area}",
-    rooms: "Pisos compartidos en {area}",
-    entire: "Viviendas en {area}",
+    housing: "Habitaciones y alquileres en {area}",
     marketCollectionName: "Segunda mano cerca de {area}",
   },
 };
