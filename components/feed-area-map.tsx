@@ -1,19 +1,12 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import { PublicAreaMap } from "./public-area-map";
 import { createPortal } from "react-dom";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { mapControlsCopy } from "@/lib/browse-feed-copy";
 import { useSiteShell } from "./site-chrome-context";
 import { showModalQuietly } from "@/lib/show-modal";
 import type { ActiveSuburb } from "@/lib/supabase/fetch-active-suburbs";
-
-const MapboxAreaMap = dynamic(() => import("./mapbox-area-map"), { ssr: false });
-const LeafletAreaMap = dynamic(
-  () => import("./suburb-boundary-map").then((module) => module.SuburbBoundaryMap),
-  { ssr: false },
-);
-const token = process.env.NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN?.trim();
 
 export function FeedAreaMap({
   suburb,
@@ -34,7 +27,6 @@ export function FeedAreaMap({
   const dialog = useRef<HTMLDialogElement>(null);
   const [expanded, setExpanded] = useState(false);
   const [host, setHost] = useState<HTMLDivElement | null>(null);
-  const [failed, setFailed] = useState(false);
   const title = t.marketSuburbMapTitle.replace("{suburb}", label);
   const areaChip = (
     <span
@@ -146,27 +138,14 @@ export function FeedAreaMap({
       </dialog>
       {host &&
         createPortal(
-          token && !failed ? (
-            <MapboxAreaMap
-              token={token}
-              suburb={suburb}
-              title={pickerLabel ? t.marketSuburbMapTitle.replace("{suburb}", pickerLabel) : title}
-              expanded={expanded || !!pickerHost}
-              onPickPoint={onPickPoint}
-              onFailure={setFailed}
-            />
-          ) : (
-            <LeafletAreaMap
-              suburbId={suburb.id}
-              center={suburb.center}
-              interactive={expanded || !!pickerHost}
-              onPickPoint={onPickPoint}
-              showZoomControl={!expanded}
-              zoomLabels={mapControlsCopy[locale]}
-              title={pickerLabel ? t.marketSuburbMapTitle.replace("{suburb}", pickerLabel) : title}
-              className="h-full w-full"
-            />
-          ),
+          <PublicAreaMap
+            suburbId={suburb.id}
+            center={suburb.center}
+            title={pickerLabel ? t.marketSuburbMapTitle.replace("{suburb}", pickerLabel) : title}
+            expanded={expanded || !!pickerHost}
+            onPickPoint={onPickPoint}
+            showZoomControl={!expanded}
+          />,
           host,
         )}
     </>

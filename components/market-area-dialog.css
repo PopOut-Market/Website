@@ -92,6 +92,7 @@
   background: #f3f3f3;
   color: rgb(0 0 0 / 70%);
   font-size: 14px;
+  line-height: 20px;
   font-weight: 600;
 }
 
@@ -168,6 +169,7 @@
 .area-confirm p {
   color: rgb(0 0 0 / 60%);
   font-size: 14px;
+  line-height: 20px;
 }
 
 .area-confirm {
@@ -231,7 +233,8 @@
     position: relative;
     margin-top: -16px;
     border-radius: 24px 24px 0 0;
-    padding: 24px var(--site-dialog-inset) max(var(--site-dialog-inset), env(safe-area-inset-bottom));
+    padding: 24px var(--site-dialog-inset)
+      max(var(--site-dialog-inset), env(safe-area-inset-bottom));
     gap: 12px;
   }
 

@@ -246,14 +246,12 @@ export default async function MelbourneRegionPage({ params }: RegionParams) {
       <div className="site-container site-prose">
         <Link
           href={toLocalePath(HUB_PATH, locale)}
-          className="site-meta font-medium text-brand-600 hover:text-brand-700"
+          className="site-meta font-semibold text-pop-tag hover:text-brand-700"
         >
           ← {c.allRegions}
         </Link>
 
-        <h1 className="site-display mt-3 text-balance text-gray-900">
-          {c.h1(name)}
-        </h1>
+        <h1 className="site-display mt-3 text-balance text-gray-900">{c.h1(name)}</h1>
         <UpdatedOn iso={dateModifiedFor(`/melbourne-suburbs/${region.slug}`)} locale={locale} />
         <p className="site-lead mt-4 text-gray-700">{c.intro(name, count)}</p>
         <SiteFacts locale={locale} />
@@ -271,7 +269,7 @@ export default async function MelbourneRegionPage({ params }: RegionParams) {
                   {pagePath ? (
                     <Link
                       href={toLocalePath(pagePath, locale)}
-                      className="site-meta inline-flex items-center rounded-lg border border-brand-200 bg-brand-50 px-3 py-2 font-medium text-brand-700 transition-colors hover:border-brand-400"
+                      className="site-meta inline-flex items-center rounded-lg border border-brand-200 bg-brand-50 px-3 py-2 font-semibold text-brand-700 transition-colors hover:border-brand-400"
                     >
                       {suburb}
                     </Link>

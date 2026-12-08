@@ -71,8 +71,8 @@
 }
 
 .seller-heading {
-  font-size: var(--site-title);
-  line-height: 1.4;
+  font-size: 20px;
+  line-height: 28px;
   font-weight: 700;
   overflow-wrap: anywhere;
 }
@@ -127,6 +127,7 @@
   border-radius: var(--site-radius-button);
   background: #f3f3f3;
   font-size: 14px;
+  line-height: 20px;
   font-weight: 600;
 }
 
@@ -136,6 +137,7 @@
   border-top: 1px solid rgb(0 0 0 / 10%);
   padding-top: 12px;
   font-size: var(--site-meta);
+  line-height: 20px;
   color: rgb(0 0 0 / 60%);
 }
 
@@ -163,6 +165,7 @@
   min-height: var(--site-hit);
   margin-top: 12px;
   font-size: 14px;
+  line-height: 20px;
   text-decoration: underline;
   cursor: pointer;
 }
@@ -174,8 +177,8 @@
 }
 
 .deposit-page h1 {
-  font-size: var(--site-h3);
-  line-height: 1.25;
+  font-size: 32px;
+  line-height: 40px;
   font-weight: 700;
 }
 

@@ -118,9 +118,7 @@ export function MelbourneCbdSuburbContent() {
         <BackNavLink href={localizePath("/melbourne-suburbs")} className="mb-6">
           {backLabel}
         </BackNavLink>
-        <h1 className="site-display text-balance text-gray-900">
-          {copy.h1}
-        </h1>
+        <h1 className="site-display text-balance text-gray-900">{copy.h1}</h1>
         <UpdatedOn iso={dateModifiedFor("/melbourne-suburbs/melbourne-cbd")} locale={locale} />
         <p className="site-lead mt-4 text-gray-700">{copy.lead}</p>
         <SiteFacts locale={locale} />
@@ -162,15 +160,13 @@ export function MelbourneCbdSuburbContent() {
         </div>
 
         <div className="site-panel site-section-start border border-black/5 bg-white shadow-soft">
-          <h2 className="site-title uppercase tracking-wide text-gray-600">
-            {copy.relatedTitle}
-          </h2>
+          <h2 className="site-title uppercase tracking-wide text-gray-600">{copy.relatedTitle}</h2>
           <div className="mt-3 flex flex-wrap gap-2">
             {MARKET_SUBURBS.filter((s) => s !== "Melbourne CBD").map((suburb) => (
               <Link
                 key={suburb}
                 href={localizePath(suburbSeoPath(suburb))}
-                className="site-meta rounded-full border border-black/5 bg-white px-3 py-2 font-medium text-gray-800 transition hover:border-brand-500"
+                className="site-meta rounded-full border border-black/5 bg-white px-3 py-2 font-semibold text-gray-800 transition hover:border-brand-500"
               >
                 {suburbDisplayName(suburb)}
               </Link>

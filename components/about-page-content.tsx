@@ -160,12 +160,10 @@ export function AboutPageContent() {
         >
           <div className="site-marketing-block">
             <Reveal show={shown} distance="lg" durationMs={400} easing={ease} delayMs={0}>
-              <p className="site-caption font-semibold uppercase tracking-[0.2em] text-gray-400">
+              <p className="site-caption font-semibold uppercase tracking-[0.2em] text-black/62">
                 {t.aboutPageTitle}
               </p>
-              <h1 className="site-display mt-3 text-balance text-gray-900">
-                {t.aboutMainHeading}
-              </h1>
+              <h1 className="site-display mt-3 text-balance text-gray-900">{t.aboutMainHeading}</h1>
               <UpdatedOn iso={dateModifiedFor("/about")} locale={locale} />
             </Reveal>
 
@@ -175,53 +173,29 @@ export function AboutPageContent() {
                   <p className="site-lead mb-8 mt-4 rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 font-semibold">
                     <span className={POPOUT_BRAND_GRADIENT_TEXT_CLASS}>{extra.introHighlight}</span>
                   </p>
-                  <h2 className="site-h2 text-gray-900">
-                    {t.aboutOurStoryTitle}
-                  </h2>
-                  <p className="site-body mt-3 text-gray-600">
-                    {t.aboutOurStoryP1}
-                  </p>
-                  <p className="site-lead mt-4 text-gray-600">
-                    {t.aboutOurStoryP2}
-                  </p>
-                  <p className="site-lead mt-4 text-gray-600">
-                    {t.aboutAppNameNote}
-                  </p>
-                  <p className="site-lead mt-4 text-gray-600">
-                    {fillStats(t.statsLine, locale)}
-                  </p>
+                  <h2 className="site-h2 text-gray-900">{t.aboutOurStoryTitle}</h2>
+                  <p className="site-body mt-3 text-gray-600">{t.aboutOurStoryP1}</p>
+                  <p className="site-lead mt-4 text-gray-600">{t.aboutOurStoryP2}</p>
+                  <p className="site-lead mt-4 text-gray-600">{t.aboutAppNameNote}</p>
+                  <p className="site-lead mt-4 text-gray-600">{fillStats(t.statsLine, locale)}</p>
                 </section>
               </Reveal>
 
               <Reveal show={shown} distance="lg" durationMs={400} easing={ease} delayMs={150}>
                 <section>
-                  <h2 className="site-h2 text-gray-900">
-                    {t.aboutWhyTitle}
-                  </h2>
+                  <h2 className="site-h2 text-gray-900">{t.aboutWhyTitle}</h2>
                   <div className="mt-6 space-y-6">
                     <div>
-                      <h3 className="site-title text-gray-800">
-                        {t.aboutWhyNeighbourhoodTitle}
-                      </h3>
-                      <p className="site-body mt-2 text-gray-600">
-                        {t.aboutWhyNeighbourhoodBody}
-                      </p>
+                      <h3 className="site-title text-gray-800">{t.aboutWhyNeighbourhoodTitle}</h3>
+                      <p className="site-body mt-2 text-gray-600">{t.aboutWhyNeighbourhoodBody}</p>
                     </div>
                     <div>
-                      <h3 className="site-title text-gray-800">
-                        {t.aboutWhySafetyTitle}
-                      </h3>
-                      <p className="site-body mt-2 text-gray-600">
-                        {t.aboutWhySafetyBody}
-                      </p>
+                      <h3 className="site-title text-gray-800">{t.aboutWhySafetyTitle}</h3>
+                      <p className="site-body mt-2 text-gray-600">{t.aboutWhySafetyBody}</p>
                     </div>
                     <div>
-                      <h3 className="site-title text-gray-800">
-                        {t.aboutWhyCommunicationTitle}
-                      </h3>
-                      <p className="site-body mt-2 text-gray-600">
-                        {t.aboutWhyCommunicationBody}
-                      </p>
+                      <h3 className="site-title text-gray-800">{t.aboutWhyCommunicationTitle}</h3>
+                      <p className="site-body mt-2 text-gray-600">{t.aboutWhyCommunicationBody}</p>
                     </div>
                   </div>
                 </section>
@@ -229,70 +203,48 @@ export function AboutPageContent() {
 
               <Reveal show={shown} distance="lg" durationMs={400} easing={ease} delayMs={175}>
                 <section>
-                  <h2 className="site-h2 text-gray-900">
-                    {extra.localTitle}
-                  </h2>
-                  <p className="site-body mt-3 text-gray-600">
-                    {extra.localP1}
-                  </p>
-                  <p className="site-lead mt-4 text-gray-600">
-                    {extra.localP2}
-                  </p>
+                  <h2 className="site-h2 text-gray-900">{extra.localTitle}</h2>
+                  <p className="site-body mt-3 text-gray-600">{extra.localP1}</p>
+                  <p className="site-lead mt-4 text-gray-600">{extra.localP2}</p>
                 </section>
               </Reveal>
 
               <Reveal show={shown} distance="lg" durationMs={400} easing={ease} delayMs={190}>
                 <section>
-                  <h2 className="site-h2 text-gray-900">
-                    {extra.languageTitle}
-                  </h2>
-                  <p className="site-body mt-3 text-gray-600">
-                    {extra.languageP1}
-                  </p>
-                  <p className="site-lead mt-4 text-gray-600">
-                    {extra.languageP2}
-                  </p>
+                  <h2 className="site-h2 text-gray-900">{extra.languageTitle}</h2>
+                  <p className="site-body mt-3 text-gray-600">{extra.languageP1}</p>
+                  <p className="site-lead mt-4 text-gray-600">{extra.languageP2}</p>
                 </section>
               </Reveal>
 
               <Reveal show={shown} distance="lg" durationMs={400} easing={ease} delayMs={200}>
                 <section>
-                  <h2 className="site-h2 text-gray-900">
-                    {t.aboutPrivacyTitle}
-                  </h2>
-                  <p className="site-body mt-3 text-gray-600">
-                    {t.aboutPrivacyLead}
-                  </p>
+                  <h2 className="site-h2 text-gray-900">{t.aboutPrivacyTitle}</h2>
+                  <p className="site-body mt-3 text-gray-600">{t.aboutPrivacyLead}</p>
                   <ul className="mt-6 space-y-6">
                     <li>
                       <p className="site-meta font-semibold text-gray-800">
                         {t.aboutPrivacyMinimalTitle}
                       </p>
-                      <p className="site-body mt-2 text-gray-600">
-                        {t.aboutPrivacyMinimalBody}
-                      </p>
+                      <p className="site-body mt-2 text-gray-600">{t.aboutPrivacyMinimalBody}</p>
                     </li>
                     <li>
                       <p className="site-meta font-semibold text-gray-800">
                         {t.aboutPrivacyStorageTitle}
                       </p>
-                      <p className="site-body mt-2 text-gray-600">
-                        {t.aboutPrivacyStorageBody}
-                      </p>
+                      <p className="site-body mt-2 text-gray-600">{t.aboutPrivacyStorageBody}</p>
                     </li>
                     <li>
                       <p className="site-meta font-semibold text-gray-800">
                         {t.aboutPrivacyNoTracesTitle}
                       </p>
-                      <p className="site-body mt-2 text-gray-600">
-                        {t.aboutPrivacyNoTracesBody}
-                      </p>
+                      <p className="site-body mt-2 text-gray-600">{t.aboutPrivacyNoTracesBody}</p>
                     </li>
                   </ul>
                   <div className="mt-8 flex justify-center sm:justify-start">
                     <Link
                       href={localizePath("/privacy")}
-                      className="site-meta inline-flex max-w-full items-center gap-2 rounded-xl border border-black/5 bg-white px-6 py-3 font-medium text-gray-900 shadow-sm transition hover:border-brand-500"
+                      className="site-meta inline-flex max-w-full items-center gap-2 rounded-xl border border-black/5 bg-white px-6 py-3 font-semibold text-gray-900 shadow-sm transition hover:border-brand-500"
                     >
                       <span className="text-balance text-center">{t.aboutPrivacyLinkMore}</span>
                       <span aria-hidden className="text-gray-400">
@@ -305,32 +257,18 @@ export function AboutPageContent() {
 
               <Reveal show={shown} distance="lg" durationMs={400} easing={ease} delayMs={230}>
                 <section>
-                  <h2 className="site-h2 text-gray-900">
-                    {extra.studentTitle}
-                  </h2>
-                  <p className="site-body mt-3 text-gray-600">
-                    {extra.studentP1}
-                  </p>
-                  <p className="site-lead mt-4 text-gray-600">
-                    {extra.studentP2}
-                  </p>
+                  <h2 className="site-h2 text-gray-900">{extra.studentTitle}</h2>
+                  <p className="site-body mt-3 text-gray-600">{extra.studentP1}</p>
+                  <p className="site-lead mt-4 text-gray-600">{extra.studentP2}</p>
                 </section>
               </Reveal>
 
               <Reveal show={shown} distance="lg" durationMs={400} easing={ease} delayMs={250}>
                 <section>
-                  <h2 className="site-h2 text-gray-900">
-                    {t.aboutVisionTitle}
-                  </h2>
-                  <p className="site-body mt-3 text-gray-600">
-                    {t.aboutVisionP1}
-                  </p>
-                  <p className="site-lead mt-4 text-gray-600">
-                    {t.aboutVisionP2}
-                  </p>
-                  <p className="site-lead mt-4 text-gray-600">
-                    {t.aboutVisionP3}
-                  </p>
+                  <h2 className="site-h2 text-gray-900">{t.aboutVisionTitle}</h2>
+                  <p className="site-body mt-3 text-gray-600">{t.aboutVisionP1}</p>
+                  <p className="site-lead mt-4 text-gray-600">{t.aboutVisionP2}</p>
+                  <p className="site-lead mt-4 text-gray-600">{t.aboutVisionP3}</p>
                 </section>
               </Reveal>
 
@@ -340,9 +278,7 @@ export function AboutPageContent() {
               {upcomingHeading(locale) ? (
                 <Reveal show={shown} distance="lg" durationMs={400} easing={ease} delayMs={275}>
                   <section>
-                    <h2 className="site-h2 text-gray-900">
-                      {upcomingHeading(locale)}
-                    </h2>
+                    <h2 className="site-h2 text-gray-900">{upcomingHeading(locale)}</h2>
                     {(["shop-offers", "merchants"] as const).map((id, i) => (
                       <p
                         key={id}
@@ -357,15 +293,9 @@ export function AboutPageContent() {
 
               <Reveal show={shown} distance="lg" durationMs={400} easing={ease} delayMs={300}>
                 <section>
-                  <h2 className="site-h2 text-gray-900">
-                    {extra.legalTitle}
-                  </h2>
-                  <p className="site-body mt-3 text-gray-600">
-                    {extra.legalBody}
-                  </p>
-                  <h3 className="site-title mt-6 text-gray-900">
-                    {extra.geoTitle}
-                  </h3>
+                  <h2 className="site-h2 text-gray-900">{extra.legalTitle}</h2>
+                  <p className="site-body mt-3 text-gray-600">{extra.legalBody}</p>
+                  <h3 className="site-title mt-6 text-gray-900">{extra.geoTitle}</h3>
                   <ul className="site-body mt-3 list-disc space-y-2 pl-6 text-gray-600">
                     {extra.geoItems.map((item) => (
                       <li key={item}>{item}</li>
@@ -376,16 +306,12 @@ export function AboutPageContent() {
 
               <Reveal show={shown} distance="lg" durationMs={400} easing={ease} delayMs={320}>
                 <section>
-                  <h2 className="site-h2 text-gray-900">
-                    {t.aboutFeedbackTitle}
-                  </h2>
-                  <p className="site-body mt-3 text-gray-600">
-                    {t.aboutFeedbackLead}
-                  </p>
+                  <h2 className="site-h2 text-gray-900">{t.aboutFeedbackTitle}</h2>
+                  <p className="site-body mt-3 text-gray-600">{t.aboutFeedbackLead}</p>
                   <div className="mt-6">
                     <a
                       href={`mailto:${t.aboutSupportEmail}`}
-                      className="site-body inline-flex min-h-(--site-hit) items-center font-medium text-black underline decoration-gray-300 underline-offset-4 hover:decoration-gray-500"
+                      className="site-body inline-flex min-h-(--site-hit) items-center font-semibold text-black underline decoration-gray-300 underline-offset-4 hover:decoration-gray-500"
                     >
                       {t.aboutSupportEmail}
                     </a>

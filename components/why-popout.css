@@ -109,9 +109,10 @@
   color: #222;
 }
 
-.why-final h2 {
-  font-size: var(--site-display);
-  line-height: 1.05;
+@media (600px <= width < 1000px) {
+  .why-page {
+    --site-display: 52px;
+  }
 }
 
 .why-bridge {
@@ -133,6 +134,7 @@
 }
 
 .why-diagram h2 {
+  font-weight: 700;
   font-size: var(--site-h3);
   line-height: 1.25;
 }
@@ -178,7 +180,7 @@
 
 .why-stamp {
   margin-top: 4px;
-  color: rgb(0 0 0 / 45%);
+  color: rgb(0 0 0 / 62%);
   font-size: 12px;
   line-height: 16px;
 }
@@ -209,8 +211,9 @@
   padding: 4px 12px;
   text-align: center;
   background: rgb(0 0 0 / 6%);
-  color: rgb(0 0 0 / 50%);
+  color: rgb(0 0 0 / 62%);
   font-size: 12px;
+  line-height: 16px;
 }
 
 .why-comparison {
@@ -232,7 +235,7 @@
 
 .why-ratings {
   background: #f3f3f3;
-  color: rgb(0 0 0 / 45%);
+  color: rgb(0 0 0 / 62%);
 }
 
 .why-label {
@@ -260,7 +263,7 @@
 
 .why-versus {
   place-self: center;
-  color: rgb(0 0 0 / 35%);
+  color: rgb(0 0 0 / 62%);
   font-size: var(--site-meta);
   line-height: 1.43;
   font-weight: 700;
@@ -294,7 +297,7 @@
 
 .why-signal-groups .why-label {
   margin-bottom: 8px;
-  color: rgb(0 0 0 / 50%);
+  color: rgb(0 0 0 / 62%);
 }
 
 .why-signals {
@@ -329,7 +332,7 @@
 
 .why-positive {
   background: #e8f6ec;
-  color: #1e8e3e;
+  color: #197436;
 }
 
 .why-negative {
@@ -361,7 +364,6 @@
     transform: scale(1.4);
   }
 
-
   .why-chip:where(:lang(vi), :lang(fr), :lang(es)) .tc {
     transform: scale(1.25);
   }
@@ -383,7 +385,7 @@
   display: inline-block;
   min-height: var(--site-hit);
   margin-top: 12px;
-  font-weight: 650;
+  font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
