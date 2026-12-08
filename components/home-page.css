@@ -329,8 +329,33 @@
   background: var(--color-pop-brand);
 }
 
-@media (width <= 600px) {
-  .phone-dots button {
+@media (width < 640px) {
+  [data-site-page]:has(.pop-home) .pop-header,
+  .pop-home {
+    --site-hit: 44px;
+  }
+
+  .pop-home {
+    --site-gutter: 16px;
+    --site-section-gap: 56px;
+
+    width: 100%;
+    padding-inline: var(--site-gutter);
+    background: var(--color-pop-canvas);
+  }
+
+  .pop-home .home-comparison,
+  .pop-home .inventory-panel {
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .home-cities li {
+    background: var(--color-pop-surface);
+  }
+
+  .pop-home .phone-dots button {
     width: var(--site-hit);
     height: var(--site-hit);
   }

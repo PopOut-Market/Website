@@ -54,6 +54,16 @@
   }
 }
 
+@media (width < 640px) {
+  .home-inventory {
+    gap: var(--site-section-gap);
+  }
+
+  .pop-home .inventory-head a {
+    color: var(--color-pop-tag);
+  }
+}
+
 @media (width <= 600px) {
   .home-housing-grid {
     grid-template-columns: 1fr;
