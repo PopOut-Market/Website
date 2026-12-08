@@ -266,9 +266,6 @@ export type SiteCopy = {
     headlineLead: string;
     headlineAccent: string;
     comparisonTitle: string;
-    usualApps: string;
-    usualRows: string[];
-    popoutRows: string[];
     whyLink: string;
     browse: string;
     close: string;
@@ -598,9 +595,6 @@ export const COPY: Record<Locale, SiteCopy> = {
       headlineLead: "The marketplace where people ",
       headlineAccent: "actually show up.",
       comparisonTitle: "Not another marketplace.",
-      usualApps: "Usual apps",
-      usualRows: ["Strangers", "No-shows, no consequence", "Pay to message"],
-      popoutRows: ["Verified neighbours", "Trust Meter on every profile", "Free to message"],
       whyLink: "Why we built PopOut",
       browse: "Browse",
       close: "Get PopOut. It's free.",
@@ -920,9 +914,6 @@ export const COPY: Record<Locale, SiteCopy> = {
       headlineLead: "在这里交易，",
       headlineAccent: "约好了就会来。",
       comparisonTitle: "这个集市不一样。",
-      usualApps: "一般平台",
-      usualRows: ["素不相识的陌生人", "放鸽子也没事", "发消息要付费"],
-      popoutRows: ["经过验证的邻居", "每个人的主页都有靠谱值 (Trust Meter)", "发消息免费"],
       whyLink: "为什么做 PopOut",
       browse: "逛逛",
       close: "免费下载 PopOut。",
@@ -1237,9 +1228,6 @@ export const COPY: Record<Locale, SiteCopy> = {
       headlineLead: "在這裡交易，",
       headlineAccent: "約好了就會來。",
       comparisonTitle: "這個市集不一樣。",
-      usualApps: "一般平台",
-      usualRows: ["素未謀面的陌生人", "放鴿子也沒事", "傳訊息要付費"],
-      popoutRows: ["通過驗證的鄰居", "每個人的個人檔案都有靠譜值 (Trust Meter)", "傳訊息免費"],
       whyLink: "為什麼做 PopOut",
       browse: "逛逛",
       close: "免費下載 PopOut。",
@@ -1562,10 +1550,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       trustLabel: "신뢰도",
       headlineLead: "약속하면 ",
       headlineAccent: "진짜 나오는 동네 장터.",
-      comparisonTitle: "같은 장터라도 다르다.",
-      usualApps: "보통의 앱",
-      usualRows: ["누군지 모르는 상대", "노쇼해도 그만", "메시지도 유료"],
-      popoutRows: ["인증된 이웃", "프로필마다 보이는 신뢰도 (Trust Meter)", "메시지는 무료"],
+      comparisonTitle: "그냥 장터가 아니다.",
       whyLink: "PopOut을 만든 이유",
       browse: "둘러보기",
       close: "PopOut, 무료로 시작하기.",
@@ -1898,13 +1883,6 @@ export const COPY: Record<Locale, SiteCopy> = {
       headlineLead: "約束したら、",
       headlineAccent: "ちゃんと会えるマーケット。",
       comparisonTitle: "いつものフリマとは違う。",
-      usualApps: "よくあるアプリ",
-      usualRows: ["相手の素性がわからない", "すっぽかしてもおとがめなし", "メッセージは有料"],
-      popoutRows: [
-        "認証済みのご近所さん",
-        "全員のプロフィールに信頼度 (Trust Meter)",
-        "メッセージは無料",
-      ],
       whyLink: "PopOutを作った理由",
       browse: "一覧へ",
       close: "PopOutを無料でダウンロード。",
@@ -2240,13 +2218,6 @@ export const COPY: Record<Locale, SiteCopy> = {
       headlineLead: "Chợ khu phố nơi mọi người ",
       headlineAccent: "đến như đã hẹn.",
       comparisonTitle: "Chợ khác, cách khác.",
-      usualApps: "Ứng dụng thông thường",
-      usualRows: ["Người lạ", "Lỡ hẹn cũng chẳng sao", "Nhắn tin mất phí"],
-      popoutRows: [
-        "Hàng xóm đã xác minh",
-        "Hồ sơ nào cũng có Độ uy tín (Trust Meter)",
-        "Nhắn tin miễn phí",
-      ],
       whyLink: "Vì sao có PopOut",
       browse: "Xem thêm",
       close: "Tải PopOut miễn phí.",
@@ -2591,13 +2562,6 @@ export const COPY: Record<Locale, SiteCopy> = {
       headlineLead: "Le marché où les gens ",
       headlineAccent: "viennent vraiment au rendez-vous.",
       comparisonTitle: "Un marché qui change la donne.",
-      usualApps: "Les applis habituelles",
-      usualRows: ["Des inconnus", "Des lapins sans conséquence", "Des messages payants"],
-      popoutRows: [
-        "Des voisins vérifiés",
-        "Un niveau de confiance (Trust Meter) sur chaque profil",
-        "Des messages gratuits",
-      ],
       whyLink: "Pourquoi on a créé PopOut",
       browse: "Parcourir",
       close: "Téléchargez PopOut. C’est gratuit.",
@@ -2941,13 +2905,6 @@ export const COPY: Record<Locale, SiteCopy> = {
       headlineLead: "El mercado donde la gente ",
       headlineAccent: "sí acude a la cita.",
       comparisonTitle: "Este mercado es diferente.",
-      usualApps: "Las apps de siempre",
-      usualRows: ["Desconocidos", "Dejarte plantado sale gratis", "Pagar por enviar mensajes"],
-      popoutRows: [
-        "Vecinos verificados",
-        "Nivel de confianza (Trust Meter) en cada perfil",
-        "Mensajes gratis",
-      ],
       whyLink: "Por qué creamos PopOut",
       browse: "Explorar",
       close: "Descarga PopOut. Es gratis.",
