@@ -23,6 +23,35 @@
   object-fit: cover;
 }
 
+.market-card-photo[data-empty] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  container-type: size;
+  background: var(--color-pop-surface);
+}
+
+.market-card-photo[data-empty] img {
+  width: min(128px, 50cqmin);
+  height: min(128px, 50cqmin);
+  object-fit: contain;
+  opacity: 0.6;
+}
+
+.market-card-no-photos {
+  display: none;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-pop-secondary);
+}
+
+@container (min-width: 7.5rem) and (min-height: 6.5rem) {
+  .market-card-no-photos {
+    display: block;
+  }
+}
+
 .market-card-badge,
 .market-card-sold {
   color: white;
@@ -39,6 +68,12 @@
   border-radius: 999px;
   background: rgb(0 0 0 / 55%);
   text-shadow: 0 1px 1px rgb(0 0 0 / 25%);
+}
+
+.market-card-photo[data-empty] .market-card-badge {
+  background: var(--color-pop-canvas);
+  color: var(--color-pop-secondary);
+  text-shadow: none;
 }
 
 .market-card-body {

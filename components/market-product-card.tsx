@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useSiteShell } from "./site-chrome-context";
+import { housingCardCopy } from "@/lib/housing-card-copy";
 import { listingDetailCopy } from "@/lib/listing-detail-copy";
 import { formatAppPrice, type MarketCardProduct } from "@/lib/market-product";
 import "./market-product-card.css";
@@ -53,11 +54,19 @@ export function MarketProductCard({
   const photo = product.imageUrl && product.imageUrl !== failed ? product.imageUrl : null;
   return (
     <Link href={href} rel={nofollow ? "nofollow" : undefined} className="market-product-card">
-      <div className="market-card-photo">
+      <div className="market-card-photo" data-empty={!photo || undefined}>
         {photo ? (
           <Image src={photo} alt="" fill sizes={sizes} onError={() => setFailed(photo)} />
         ) : (
-          <span className="sr-only">{t.marketPostNoImageAria}</span>
+          <>
+            <Image
+              src="/images/illustrations/saved-secondhand-grey-v1.webp"
+              width={128}
+              height={128}
+              alt=""
+            />
+            <span className="market-card-no-photos">{housingCardCopy[locale].noPhotos}</span>
+          </>
         )}
         {product.status === "reserved" ? (
           <span className="market-card-badge">{copy.reserved}</span>
