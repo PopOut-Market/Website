@@ -218,7 +218,7 @@ type CategoryFrame = {
   browseAll: string;
   /** Heading over the full category list, e.g. on /market. */
   browseByCategory: string;
-  nearHeading: string;
+  feedHeading: string;
   allSecondhand: string;
   seeAll: string;
   emptyNear: string;
@@ -236,7 +236,7 @@ export const CATEGORY_COPY: Record<Locale, CategoryFrame> = {
     intro:
       "These are {cat} listings live on PopOut Market right now, ranked by how close they are to {area}. Every seller is a verified neighbour — an Australian mobile number plus a one-time location check — and every item is handed over in person at a public meetup spot. There is no postage and no courier step.",
     browseAll: "Browse everything for sale near you",
-    nearHeading: "{cat} near {area}",
+    feedHeading: "{category} in {area}",
     allSecondhand: "All secondhand",
     seeAll: "See all secondhand",
     emptyNear: "No {cat} near {area} yet",
@@ -252,7 +252,7 @@ export const CATEGORY_COPY: Record<Locale, CategoryFrame> = {
     intro:
       "以下是 PopOut Market 上正在出售的二手{cat}，按距离{area}的远近排序。每位卖家都通过澳洲手机号验证并完成了一次性定位核验，所有商品都在公共地点当面交付，没有邮寄，也没有快递环节。",
     browseAll: "浏览附近所有在售商品",
-    nearHeading: "{area}附近的{cat}",
+    feedHeading: "{area}的{category}",
     allSecondhand: "全部二手商品",
     seeAll: "查看全部二手商品",
     emptyNear: "{area}附近暂时没有{cat}",
@@ -268,7 +268,7 @@ export const CATEGORY_COPY: Record<Locale, CategoryFrame> = {
     intro:
       "以下是 PopOut Market 上正在販售的二手{cat}，依距離{area}的遠近排序。每位賣家都通過澳洲手機號碼驗證並完成一次性位置驗證，所有商品都在公共地點當面交付，沒有郵寄，也沒有快遞環節。",
     browseAll: "瀏覽附近所有在售商品",
-    nearHeading: "{area}附近的{cat}",
+    feedHeading: "{area}的{category}",
     allSecondhand: "所有二手商品",
     seeAll: "查看所有二手商品",
     emptyNear: "{area}附近暫時沒有{cat}",
@@ -284,7 +284,7 @@ export const CATEGORY_COPY: Record<Locale, CategoryFrame> = {
     intro:
       "PopOut Market에 지금 올라와 있는 중고 {cat} 매물입니다. {area}에서 가까운 순으로 정렬됩니다. 판매자는 모두 호주 휴대폰 번호와 일회성 위치 확인을 거친 이웃이며, 거래는 공공장소에서 직접 만나 진행합니다. 택배나 배송 절차는 없습니다.",
     browseAll: "근처의 모든 매물 보기",
-    nearHeading: "{area} 근처 {cat}",
+    feedHeading: "{area} {category}",
     allSecondhand: "중고거래 전체",
     seeAll: "중고거래 전체 보기",
     emptyNear: "아직 {area} 근처에 {cat} 상품이 없어요",
@@ -300,7 +300,7 @@ export const CATEGORY_COPY: Record<Locale, CategoryFrame> = {
     intro:
       "PopOut Market にいま出品されている中古{cat}です。{area}からの近さ順に並んでいます。出品者はオーストラリアの携帯番号と一度きりの位置確認を済ませたご近所さんで、取引は公共の場所での手渡しのみ。郵送や宅配の手順はありません。",
     browseAll: "近くの出品をすべて見る",
-    nearHeading: "{area}周辺の{cat}",
+    feedHeading: "{area}の{category}",
     allSecondhand: "すべての中古品",
     seeAll: "すべての中古品を見る",
     emptyNear: "{area}周辺にはまだ「{cat}」の出品がありません",
@@ -316,7 +316,7 @@ export const CATEGORY_COPY: Record<Locale, CategoryFrame> = {
     intro:
       "Đây là các tin đăng {cat} cũ đang có trên PopOut Market, xếp theo khoảng cách tới {area}. Mọi người bán đều là hàng xóm đã xác minh bằng số di động Úc và một lần kiểm tra vị trí, và mọi món đồ đều được trao tay trực tiếp tại một địa điểm công cộng. Không gửi bưu điện, không chuyển phát.",
     browseAll: "Xem tất cả tin đăng gần bạn",
-    nearHeading: "{cat} gần {area}",
+    feedHeading: "{category} tại {area}",
     allSecondhand: "Tất cả đồ cũ",
     seeAll: "Xem tất cả đồ cũ",
     emptyNear: "Chưa có tin đăng mục {cat} gần {area}",
@@ -332,7 +332,7 @@ export const CATEGORY_COPY: Record<Locale, CategoryFrame> = {
     intro:
       "Voici les annonces {cat} d'occasion actuellement en ligne sur PopOut Market, classées selon leur proximité avec {area}. Chaque vendeur est un voisin vérifié — numéro de mobile australien et vérification de position unique — et chaque objet est remis en main propre dans un lieu public. Ni envoi postal, ni livraison.",
     browseAll: "Voir toutes les annonces près de chez vous",
-    nearHeading: "{cat} près de {area}",
+    feedHeading: "{category} à {area}",
     allSecondhand: "Tous les articles d’occasion",
     seeAll: "Voir tous les articles d’occasion",
     emptyNear: "Aucune annonce dans la catégorie « {cat} » près de {area} pour le moment",
@@ -348,7 +348,7 @@ export const CATEGORY_COPY: Record<Locale, CategoryFrame> = {
     intro:
       "Estos son los anuncios de {cat} de segunda mano activos ahora mismo en PopOut Market, ordenados por cercanía al {area}. Cada vendedor es un vecino verificado — número de móvil australiano y una comprobación de ubicación única — y cada artículo se entrega en persona en un lugar público. Sin envíos ni mensajería.",
     browseAll: "Ver todo lo que se vende cerca de ti",
-    nearHeading: "{cat} cerca de {area}",
+    feedHeading: "{category} en {area}",
     allSecondhand: "Todo de segunda mano",
     seeAll: "Ver todo de segunda mano",
     emptyNear: "Aún no hay anuncios de {cat} cerca de {area}",

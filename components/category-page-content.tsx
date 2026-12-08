@@ -44,7 +44,7 @@ export function CategoryPageContent({
           <CityAreaPicker
             area={area}
             kind="market"
-            categoryHeading={copy.nearHeading.replace("{cat}", name)}
+            categoryHeading={copy.feedHeading.replace("{category}", name)}
           />
           <MarketFeed
             key={`${category.slug}:${locale}:${area.cityId}:${area.selected.id}`}

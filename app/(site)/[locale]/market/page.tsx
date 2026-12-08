@@ -51,7 +51,7 @@ export default async function MarketPage({ params }: LocaleParams) {
   }));
 
   const canonical = `${SITE_ORIGIN}${toLocalePath(PATH, locale)}`;
-  const heading = browseFeedCopy[locale].market.replace(
+  const heading = browseFeedCopy[locale].marketCollectionName.replace(
     "{area}",
     suburbDisplayLabel(DEFAULT_MARKET_SUBURB),
   );

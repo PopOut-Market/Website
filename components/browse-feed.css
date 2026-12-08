@@ -1,9 +1,5 @@
 .browse-heading {
-  display: flex;
-  align-items: baseline;
   min-width: 0;
-  flex-wrap: wrap;
-  white-space: pre-wrap;
   font-size: var(--site-h3);
   font-weight: 700;
   letter-spacing: -0.025em;
@@ -65,8 +61,6 @@
 
 .housing-heading-row .browse-heading {
   align-self: center;
-  flex-wrap: wrap;
-  white-space: pre-wrap;
 }
 
 .housing-mode-switch {
