@@ -2,6 +2,7 @@
 
 import { showModalQuietly } from "@/lib/show-modal";
 import { FreeDownloadLink } from "./free-download-link";
+import { PopoutWordmark } from "./popout-wordmark";
 import { SiteHeaderNav } from "./site-header-nav";
 import { StoreQrDialog, canInstallHere, type StoreCodes } from "./store-qr-dialog";
 import Image from "next/image";
@@ -175,8 +176,7 @@ export function SiteChrome({
         <header className="pop-header">
           <div className="pop-header-inner">
             <Link className="pop-brand" href={withLocale("/")} aria-label={t.homeAria}>
-              <Image src={LOGO_MARK_SRC} alt="" width={36} height={36} />
-              PopOut
+              <PopoutWordmark />
             </Link>
             <SiteHeaderNav key={pathname} path={pagePath} />
             <div className="pop-header-actions">
