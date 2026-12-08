@@ -315,7 +315,8 @@ export function UnifiedReview() {
                   pick("");
                 }}
               >
-                {d} {loading ? "" : rows.filter((x) => d === "All" || x.domain === d).length}
+                {d === "Housing" ? "Rooms" : d}{" "}
+                {loading ? "" : rows.filter((x) => d === "All" || x.domain === d).length}
               </button>
             ))}
           </div>
@@ -344,7 +345,7 @@ export function UnifiedReview() {
               <span>
                 <strong>{x.title}</strong>
                 <span className="block text-sm text-slate-600">
-                  {x.domain} · {x.price && x.price + " · "}
+                  {x.domain === "Housing" ? "Rooms" : x.domain} · {x.price && x.price + " · "}
                   {x.name || (x.domain === "Housing" ? "New listing" : "Unknown author")}
                 </span>
               </span>
@@ -355,7 +356,8 @@ export function UnifiedReview() {
           <article className="space-y-4">
             <section className={panel}>
               <p>
-                {r.domain} · Posted {visibleAuthor?.posted ? fmt(visibleAuthor.posted) : "—"}
+                {r.domain === "Housing" ? "Rooms" : r.domain} · Posted{" "}
+                {visibleAuthor?.posted ? fmt(visibleAuthor.posted) : "—"}
               </p>
               <h2 className="text-xl font-semibold">{r.title}</h2>
               {r.price && <strong>{r.price}</strong>}

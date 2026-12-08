@@ -180,7 +180,8 @@ export default function Reports() {
                 )}
               </strong>
               <p>
-                {x.domain} · {x.target_kind} · {fmt(x.created_at)}
+                {x.domain === "Housing" ? "Rooms" : x.domain} · {x.target_kind} ·{" "}
+                {fmt(x.created_at)}
               </p>
             </button>
           ))}

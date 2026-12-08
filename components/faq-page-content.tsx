@@ -205,7 +205,7 @@ function getCopy(locale: string): FaqCopy {
       {
         question: "10) Can I find a room or a place to rent on PopOut?",
         answer:
-          "Yes. In Housing, people list a room in a share house or a whole place for rent. Every listing shows the weekly rent and the suburb, and you message the person who listed it in the app. You can also browse the listings on this website's rentals page.",
+          "Yes. In Rooms, people list a room in a share house or a whole place for rent. Every listing shows the weekly rent and the suburb, and you message the person who listed it in the app. You can also browse the listings on this website's Rooms page.",
       },
     ],
     comparisonCta: "Compare with other markets",

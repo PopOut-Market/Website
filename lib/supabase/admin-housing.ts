@@ -70,7 +70,7 @@ export type Listing = Evidence & {
 };
 export type Snapshot = Evidence & { edited_since_report: boolean };
 export function housingTitle(row: Summary) {
-  const kind = { rooms: "Share", entire: "Rent" }[row.kind];
+  const kind = { rooms: "Room", entire: "Whole place" }[row.kind];
   return kind
     ? kind + " · " + (row.suburb || row.housing_listing_id)
     : "Housing listing · " + row.housing_listing_id;

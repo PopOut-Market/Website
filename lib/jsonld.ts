@@ -136,7 +136,7 @@ export function mobileAppNode() {
     // Shipped features only — every line here is verifiable in the app today.
     featureList: [
       "Second-hand listings ranked by how close they are to your suburb in Melbourne, Sydney, Brisbane or Perth",
-      "Room shares and whole places for rent, each listing showing the weekly rent and the suburb",
+      "Rooms and whole places for rent, each listing showing the weekly rent and the suburb",
       "Listing, chat and community-post translation across eight languages",
       "AI-drafted listings from photos, including bulk drafts from a whole room",
       "A public meetup spot chosen when a listing is created and shown to the buyer",

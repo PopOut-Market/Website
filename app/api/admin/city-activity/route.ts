@@ -140,7 +140,7 @@ export async function GET(req: Request) {
           listing,
           listing.kind === "rooms" ? "share" : "rent",
           listing.suburb_id,
-          listing.kind === "rooms" ? "Share listing" : "Entire home",
+          listing.kind === "rooms" ? "Room" : "Whole place",
         );
     }
     for (const r of postReports)
@@ -150,9 +150,9 @@ export async function GET(req: Request) {
         r.post?.suburb_id ?? r.housing?.suburb_id,
         r.post?.raw_title ||
           (r.housing?.kind === "rooms"
-            ? "Share listing"
+            ? "Room"
             : r.housing?.kind === "entire"
-              ? "Rent listing"
+              ? "Whole place"
               : "Listing report"),
         r.reason,
         "post",

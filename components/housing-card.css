@@ -82,7 +82,7 @@
 
 .rent-plan {
   position: absolute;
-  bottom: -26px;
+  bottom: -12px;
   right: 12px;
   width: 76px;
   height: 76px;
@@ -130,11 +130,10 @@
   padding: 16px;
 }
 
-.rent-body.with-plan {
-  padding-right: 104px;
-}
-
 .rent-price {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-size: 14px;
   line-height: 20px;
 }
@@ -147,14 +146,8 @@
 }
 
 .rent-price.share,
-.rent-bills,
 .rent-meta {
   color: rgb(0 0 0 / 60%);
-}
-
-.rent-bills {
-  font-size: 14px;
-  line-height: 20px;
 }
 
 /* Measure the complete row independently of the space its visible copy has. */

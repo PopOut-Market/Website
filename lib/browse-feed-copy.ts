@@ -9,8 +9,8 @@ type FeedCopy = {
 export const browseFeedCopy: Record<Locale, FeedCopy> = {
   en: {
     market: "Secondhand near {area}",
-    rooms: "Room shares near {area}",
-    entire: "Rentals near {area}",
+    rooms: "Rooms",
+    entire: "Whole places",
   },
   "zh-Hans": {
     market: "{area}附近的二手商品",

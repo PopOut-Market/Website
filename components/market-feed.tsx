@@ -11,7 +11,7 @@ import {
   getSupabaseBrowserClient,
   isSupabaseBrowserConfigured,
 } from "@/lib/supabase/browser-client";
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 type GridItem = MarketCardProduct & { id: string; suburbLabel?: string | null };
 
@@ -100,7 +100,6 @@ export function MarketFeed({
           ? "error"
           : "skeleton",
   );
-  const [transitioning, setTransitioning] = useState(false);
   /** 1-indexed. */
   const [page, setPage] = useState(1);
   const serverHasNext = (initialItems?.length ?? 0) > PAGE_SIZE;
@@ -113,32 +112,20 @@ export function MarketFeed({
 
   const seedRef = useRef<number | null>(null);
   const loadingRef = useRef(false);
-  const prevLocaleRef = useRef(locale);
   const scrollRef = useRef<HTMLDivElement | null>(null);
-
-  const itemsRef = useRef<GridItem[]>(items);
-  useLayoutEffect(() => {
-    itemsRef.current = items;
-  }, [items]);
 
   if (seedRef.current === null) {
     seedRef.current = newSeed();
   }
 
-  /**
-   * Load one page.
-   *
-   * `clearVisible` shows a skeleton; otherwise the current grid stays up until
-   * the new rows land, which is what makes a suburb switch feel like a filter
-   * rather than a reload.
-   */
   const loadPage = useCallback(
-    async (target: number, clearVisible: boolean) => {
+    async (target: number) => {
       if (!isSupabaseBrowserConfigured()) {
         return;
       }
       const gen = ++genRef.current;
       if (categoryTopId && initialItems && target === 1) {
+        loadingRef.current = false;
         setItems(initialItems.slice(0, PAGE_SIZE));
         setHasNext(serverHasNext);
         setPage(1);
@@ -146,14 +133,7 @@ export function MarketFeed({
         return;
       }
       loadingRef.current = true;
-      const keptItems = !clearVisible && itemsRef.current.length > 0;
-      if (keptItems) {
-        setTransitioning(true);
-        setHasLocalListing(null); // hide the stale "nearby" notice during the swap
-      } else {
-        setItems([]);
-        setPhase("skeleton");
-      }
+      setPhase("skeleton");
       try {
         const client = getSupabaseBrowserClient();
         const {
@@ -201,7 +181,6 @@ export function MarketFeed({
       } finally {
         if (gen === genRef.current) {
           loadingRef.current = false;
-          setTransitioning(false);
         }
       }
     },
@@ -225,11 +204,10 @@ export function MarketFeed({
       }
       // Another page starts at the top of the page, as opening a new page would,
       // including a step back to page 1. The window is what scrolls here; the feed
-      // is only its own scroll area if a layout ever gives it a fixed height. The
-      // old grid stays up under the loading bar until the new rows land.
+      // is only its own scroll area if a layout ever gives it a fixed height.
       window.scrollTo({ top: 0, behavior: "instant" });
       scrollRef.current?.scrollTo({ top: 0 });
-      void loadPage(target, false);
+      void loadPage(target);
     },
     [loadPage],
   );
@@ -237,20 +215,17 @@ export function MarketFeed({
   const refresh = useCallback(() => {
     seedRef.current = newSeed();
     setKnownPages(1);
-    void loadPage(1, true);
+    void loadPage(1);
   }, [loadPage]);
 
-  // Suburb switch keeps the old grid (transition); language switch forces a skeleton.
   useEffect(() => {
     if (!configured) {
       return;
     }
     if (categoryTopId && initialItems) return;
-    const localeChanged = prevLocaleRef.current !== locale;
-    prevLocaleRef.current = locale;
     // A different suburb is a different result set, so paging restarts at 1.
     setKnownPages(1);
-    void loadPage(1, localeChanged);
+    void loadPage(1);
   }, [suburbId, locale, configured, loadPage, categoryTopId, initialItems]);
 
   if (!configured && !categoryTopId) {
@@ -282,22 +257,24 @@ export function MarketFeed({
       className="relative flex min-h-0 flex-1 flex-col overflow-y-auto pt-8 mobile:pt-6"
       aria-busy={phase === "skeleton"}
     >
-      {transitioning ? (
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-0.5 overflow-hidden">
-          <div className="h-full w-1/3 animate-pulse rounded-full bg-brand-500" />
-        </div>
-      ) : null}
-
       {phase === "skeleton" ? (
         <ul className={GRID_CLASS} role="status" aria-label={t.marketSupabaseLoadingAria}>
           {Array.from({ length: 8 }).map((_, i) => (
-            <li key={i} className="min-w-0">
-              <div className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-black/5 bg-white shadow-card">
-                <div className="aspect-square w-full animate-pulse bg-surface-raised" />
-                <div className="flex flex-col gap-1 p-3">
-                  <div className="h-4 w-3/4 animate-pulse rounded bg-surface-raised" />
-                  <div className="h-4 w-1/3 animate-pulse rounded bg-surface-raised" />
-                  <div className="h-3 w-1/2 animate-pulse rounded bg-surface-raised" />
+            <li
+              key={i}
+              aria-hidden="true"
+              className="market-product-card motion-safe:animate-pulse"
+            >
+              <div className="market-card-photo" />
+              <div className="market-card-body">
+                <div className="market-card-title">
+                  <div className="h-4 w-3/4 rounded bg-gray-200" />
+                </div>
+                <div className="market-card-row">
+                  <strong className="w-1/2">
+                    <i className="inline-block h-3 w-full rounded bg-gray-200" />
+                  </strong>
+                  <span>&nbsp;</span>
                 </div>
               </div>
             </li>
@@ -353,16 +330,18 @@ export function MarketFeed({
               </li>
             ))}
           </ul>
-          <MarketPagination
-            page={page}
-            knownPages={knownPages}
-            hasNext={hasNext}
-            busy={transitioning}
-            onGo={goToPage}
-            t={t}
-          />
         </>
       ) : null}
+      {(phase === "list" || phase === "skeleton") && (
+        <MarketPagination
+          page={page}
+          knownPages={knownPages}
+          hasNext={hasNext}
+          busy={phase === "skeleton"}
+          onGo={goToPage}
+          t={t}
+        />
+      )}
     </div>
   );
 }

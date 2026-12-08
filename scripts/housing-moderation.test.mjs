@@ -27,9 +27,9 @@ test("report targets preserve post titles and distinguish Housing UUIDs", () => 
     labels = new Map([[id, housingTitle(listing)]]);
   assert.equal(reportTarget(42, null, titles, labels), "Desk");
   assert.equal(reportTarget(12, null, titles, labels), "Post #12");
-  assert.equal(reportTarget(null, id, titles, labels), "Share · Carlton");
-  assert.equal(housingTitle({ ...listing, kind: "entire" }), "Rent · Carlton");
-  assert.equal(housingTitle({ ...listing, suburb: null }), "Share · " + id);
+  assert.equal(reportTarget(null, id, titles, labels), "Room · Carlton");
+  assert.equal(housingTitle({ ...listing, kind: "entire" }), "Whole place · Carlton");
+  assert.equal(housingTitle({ ...listing, suburb: null }), "Room · " + id);
   assert.equal(reportTarget(null, id, titles, new Map()), "Housing listing · " + id);
 });
 test("render report-time evidence, changes, legacy reports and deleted listings", () => {
@@ -167,7 +167,7 @@ test("Reports GET enriches each target independently and Housing triage patches 
   assert.equal(rows.find((r) => r.id === "r1").target, "Desk");
   const housing = rows.find((r) => r.id === "r2");
   assert.equal(housing.kind, "post");
-  assert.equal(housing.target, "Rent · Carlton");
+  assert.equal(housing.target, "Whole place · Carlton");
   assert.equal(housing.housingListingId, id);
   assert.equal(requests.find((r) => r.table === "posts").url.searchParams.get("id"), "in.(42)");
   assert.match(

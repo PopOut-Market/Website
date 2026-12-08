@@ -206,7 +206,14 @@ export function HousingCard({
   const [failed, setFailed] = useState<string | null>(null);
   const price = housingPrice(item);
   const share = item.kind === "rooms";
-  const bills = share && item.rooms.length > 0 && item.rooms.every((room) => room.bills_included);
+  const bills = item.rooms.length > 0 && item.rooms.every((room) => room.bills_included);
+  const priceSuffix = [
+    price && copy.perWeek,
+    price?.couple && (price.single ? `${copy.couple} ${price.couple}` : copy.couple),
+    bills && copy.billsIncluded,
+  ]
+    .filter(Boolean)
+    .join(" · ");
   const hasPhoto = item.photoCount > 0 && failed !== item.id;
   const badge = item.taken ? copy.taken : moveIn(item, copy, locale, timeZone);
   const plan = item.plan;
@@ -291,20 +298,15 @@ export function HousingCard({
           </svg>
         )}
       </div>
-      <div className={plan ? "rent-body with-plan" : "rent-body"}>
-        {price && (
-          <p className={share ? "rent-price share" : "rent-price"}>
-            <b>{price.single ?? price.couple}</b> {copy.perWeek}
-            {price.couple && (
-              <span>
-                {" "}
-                · {copy.couple}
-                {price.single && ` ${price.couple}`}
-              </span>
-            )}
+      <div className="rent-body">
+        {(price || bills) && (
+          <p
+            className={share ? "rent-price share" : "rent-price"}
+            title={[price?.single ?? price?.couple, priceSuffix].filter(Boolean).join(" ")}
+          >
+            {price && <b>{price.single ?? price.couple}</b>} {priceSuffix}
           </p>
         )}
-        {bills && <p className="rent-bills">{copy.billsIncluded}</p>}
         <HousingMeta
           prefix={prefix}
           suburb={suburbLabel(item)}

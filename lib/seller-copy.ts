@@ -19,7 +19,7 @@ export const sellerCopy = {
     seeAll: "See all {count} in the PopOut app",
     available: "Listings for sale",
     soldGroup: "Sold",
-    housing: "Room share & rent",
+    housing: "Rooms",
     empty: "Nothing listed right now.",
   },
   "zh-Hans": {

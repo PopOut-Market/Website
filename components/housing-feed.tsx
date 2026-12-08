@@ -48,7 +48,7 @@ export function HousingFeed({
   suburbId: number;
   stateCode: string;
   timeZone: string;
-  /** For the empty state: "No share rooms in {suburb} yet". */
+  /** For the empty state: "No rooms in {suburb} yet". */
   areaLabel: string;
   mode: HousingKind;
   /** The server's first page for Melbourne's default area, shown until the browser's own. */
@@ -70,7 +70,7 @@ export function HousingFeed({
   );
   const [hasNext, setHasNext] = useState(false);
   const [phase, setPhase] = useState<Phase>(items.length ? "list" : "loading");
-  const [busy, setBusy] = useState(false);
+  const busy = phase === "loading";
 
   /** One page of this mode, starting at `cursor`. */
   const fetchPage = useCallback(
@@ -100,7 +100,7 @@ export function HousingFeed({
     async (target: number, from: HousingCursor[]) => {
       if (!isSupabaseBrowserConfigured()) return;
       const run = ++generation.current;
-      setBusy(true);
+      setPhase("loading");
       try {
         const result = await fetchPage(from[target - 1] ?? null);
         if (run !== generation.current) return;
@@ -119,8 +119,6 @@ export function HousingFeed({
         setPhase(result.items.length ? "list" : "empty");
       } catch {
         if (run === generation.current) setPhase("error");
-      } finally {
-        if (run === generation.current) setBusy(false);
       }
     },
     [fetchPage],
@@ -165,33 +163,38 @@ export function HousingFeed({
   }
 
   return (
-    <div className="relative" aria-busy={phase === "loading" || busy}>
-      {busy && (
-        <div className="pointer-events-none absolute inset-x-0 -top-2 h-0.5 overflow-hidden">
-          <div className="h-full w-1/3 animate-pulse rounded-full bg-brand-500" />
-        </div>
-      )}
-      {phase === "loading" && items.length === 0 ? (
-        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {[0, 1, 2].map((key) => (
-            <li key={key} className="h-[22rem] animate-pulse rounded-[20px] bg-white" />
-          ))}
-        </ul>
-      ) : (
-        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((item) => (
-            <li key={item.id} className="min-w-0">
-              <HousingCard
-                item={item}
-                href={listingHref(item.id)}
-                copy={copy}
-                locale={locale}
-                timeZone={timeZone}
-              />
-            </li>
-          ))}
-        </ul>
-      )}
+    <div aria-busy={busy}>
+      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {busy
+          ? Array.from({ length: 6 }, (_, index) => (
+              <li
+                key={index}
+                aria-hidden="true"
+                className="rent-card overflow-hidden motion-safe:animate-pulse"
+              >
+                <div className="rent-media bg-gray-200" />
+                <div className="rent-body">
+                  <div className="flex h-8 items-center">
+                    <div className="h-4 w-3/4 rounded bg-gray-200" />
+                  </div>
+                  <div className="flex h-5 items-center">
+                    <div className="h-3 w-1/2 rounded bg-gray-200" />
+                  </div>
+                </div>
+              </li>
+            ))
+          : items.map((item) => (
+              <li key={item.id} className="min-w-0">
+                <HousingCard
+                  item={item}
+                  href={listingHref(item.id)}
+                  copy={copy}
+                  locale={locale}
+                  timeZone={timeZone}
+                />
+              </li>
+            ))}
+      </ul>
       <MarketPagination
         page={page}
         knownPages={reached}

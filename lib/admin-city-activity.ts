@@ -9,8 +9,8 @@ export const cities = Object.keys(cityStates) as City[];
 export const metrics = {
   users: "Users",
   secondhand: "Active secondhand",
-  share: "Share recruiting",
-  rent: "Rent recruiting",
+  share: "Active room listings",
+  rent: "Active whole-place listings",
   reports: "Pending reports",
 } as const;
 export type Metric = keyof typeof metrics;

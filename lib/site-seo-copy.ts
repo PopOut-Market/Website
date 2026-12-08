@@ -100,7 +100,7 @@ const SEO_COPY: Record<string, Partial<Record<Locale, SeoEntry>>> = {
     en: {
       title: "PopOut Market | Australia Second-Hand Marketplace & Room Rentals",
       description:
-        "PopOut Market is the neighbourhood app for buying and selling second-hand and finding a room share or a whole place to rent, open in more than 2,300 suburbs across Melbourne, Sydney, Brisbane and Perth. Browse by suburb, chat in 8 languages, and deal with verified neighbours nearby.",
+        "PopOut Market is the neighbourhood app for buying and selling second-hand and finding a room or a whole place to rent, open in more than 2,300 suburbs across Melbourne, Sydney, Brisbane and Perth. Browse by suburb, chat in 8 languages, and deal with verified neighbours nearby.",
       keywords: [
         "Australia second hand app",
         "Australia second hand marketplace",
@@ -212,9 +212,9 @@ const SEO_COPY: Record<string, Partial<Record<Locale, SeoEntry>>> = {
   },
   "/housing": {
     en: {
-      title: "Room Share & Rentals in Melbourne, Australia | PopOut Market",
+      title: "Rooms and Whole Places for Rent in Melbourne, Australia | PopOut Market",
       description:
-        "Browse room shares and whole homes for rent in Melbourne, Australia, by suburb, with the weekly rent on every listing. Message the lister in the PopOut app.",
+        "Browse rooms and whole places for rent in Melbourne, Australia, by suburb, with the weekly rent on every listing. Message the lister in the PopOut app.",
     },
     "zh-Hans": {
       title: "澳洲墨尔本合租和整租 | PopOut Market",
@@ -367,7 +367,7 @@ const SEO_COPY: Record<string, Partial<Record<Locale, SeoEntry>>> = {
     en: {
       title: "Explore PopOut Market | Cities, Melbourne Areas, Categories and Guides",
       description:
-        "Every page on the PopOut Market site in one place: second-hand and room shares in Melbourne, Sydney, Brisbane and Perth, Melbourne's areas and suburbs, second-hand categories, guides and comparisons.",
+        "Every page on the PopOut Market site in one place: second-hand and rooms for rent in Melbourne, Sydney, Brisbane and Perth, Melbourne's areas and suburbs, second-hand categories, guides and comparisons.",
     },
     "zh-Hans": {
       title: "探索 PopOut Market | 城市、墨尔本区域、分类和指南",

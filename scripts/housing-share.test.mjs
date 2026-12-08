@@ -227,7 +227,7 @@ test("share handler HTML, native targets and anonymous photo access", async (t) 
       const response = await request(token, ua);
       assert.equal(response.status, 200);
       const html = await response.text();
-      const title = token === share ? "Share in Carlton" : "Entire home for rent in Carlton";
+      const title = token === share ? "Room for rent in Carlton" : "Whole place for rent in Carlton";
       assert.ok(html.includes(`property="og:title" content="${title}"`));
       assert.match(html, /property="og:description" content="2 bedrooms · 1 bathroom"/);
       assert.ok(html.includes(`/l/${token}/photo"`));

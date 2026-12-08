@@ -218,7 +218,7 @@ async function fetchHousingPreview(token: string): Promise<HousingSharePreview |
   const data = await getPublicHousingListing(token.slice(2));
   if (!data) return null;
   const suburb = data.suburb;
-  const title = data.kind === "rooms" ? `Share in ${suburb}` : `Entire home for rent in ${suburb}`;
+  const title = data.kind === "rooms" ? `Room for rent in ${suburb}` : `Whole place for rent in ${suburb}`;
   const facts: string[] = [];
   if (data.availability === "taken") facts.push("Taken");
   for (const [count, label] of [

@@ -297,7 +297,7 @@ export function HousingModeration({ initialId }: { initialId: string }) {
           }
         }}
       >
-        <h2 className="text-lg font-semibold">Find a Housing listing</h2>
+        <h2 className="text-lg font-semibold">Find a room or whole place</h2>
         <div className="flex flex-wrap gap-2">
           <select
             aria-label="Lookup method"
@@ -315,7 +315,7 @@ export function HousingModeration({ initialId }: { initialId: string }) {
             <option value="owner">By owner nickname</option>
           </select>
           <input
-            aria-label="Housing lookup"
+            aria-label="Find a room or whole place"
             className={field + " min-w-0 flex-1"}
             placeholder={
               mode === "uuid" ? "Listing UUID" : mode === "owner" ? "Owner nickname" : "Suburb"

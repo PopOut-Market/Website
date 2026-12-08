@@ -22,7 +22,7 @@ export function DomainSwitch({
 }) {
   return (
     <div className="flex gap-1" aria-label="Listing type">
-      {["Secondhand", "Housing"].map((label, index) => (
+      {["Secondhand", "Rooms"].map((label, index) => (
         <button
           key={label}
           type="button"

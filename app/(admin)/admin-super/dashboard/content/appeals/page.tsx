@@ -53,7 +53,7 @@ export default function Appeals() {
         options={{
           All: "All",
           Secondhand: "Secondhand",
-          Housing: "Housing",
+          Housing: "Rooms",
           Community: "Community",
         }}
         value={filter}
@@ -70,7 +70,7 @@ export default function Appeals() {
         }
         return (
           <div key={key}>
-            <p className="text-xs font-semibold">{r.type}</p>
+            <p className="text-xs font-semibold">{r.type === "Housing" ? "Rooms" : r.type}</p>
             {r.type === "Community" ? (
               <CommunityAppealCard
                 row={r.data}
