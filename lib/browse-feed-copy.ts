@@ -35,7 +35,7 @@ export const browseFeedCopy: Record<Locale, FeedCopy> = {
   ja: {
     market: "{area}の中古品",
     rooms: "{area}のシェア",
-    entire: "{area}の貸切物件",
+    entire: "{area}の賃貸",
     marketCollectionName: "{area}周辺の中古品",
   },
   vi: {
