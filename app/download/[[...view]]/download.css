@@ -61,7 +61,7 @@ body {
   padding: 8px 12px;
   background: white;
   font-size: var(--site-body);
-  font-weight: 550;
+  font-weight: 600;
 }
 
 .dl-chevron {
@@ -215,7 +215,7 @@ body {
 .dl-help p {
   margin: 0;
   font-size: var(--site-body);
-  line-height: 1.6;
+  line-height: 24px;
 }
 
 .dl-languages:not([open]) nav {
@@ -274,8 +274,8 @@ body {
 .dl-scan h2 {
   margin: 16px 0 4px;
   font-size: 1.25rem;
-  line-height: 1.28;
-  font-weight: 680;
+  line-height: 28px;
+  font-weight: 700;
   letter-spacing: -0.025em;
 }
 

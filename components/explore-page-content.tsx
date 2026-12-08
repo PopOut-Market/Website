@@ -30,7 +30,7 @@ import { suburbSeoPath } from "@/lib/suburb-seo-pages";
  */
 
 const PILL =
-  "inline-flex items-center rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-medium text-black/75 transition-colors hover:border-brand-500 hover:text-brand-700 sm:text-base";
+  "inline-flex items-center rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-semibold text-black/75 transition-colors hover:border-brand-500 hover:text-brand-700 sm:text-base";
 
 type PageLink = { path: string; label: string };
 
@@ -74,12 +74,8 @@ export function ExplorePageContent() {
       <div className="site-container site-prose">
         <BackNavLink href={localizePath("/")}>{t.footerBackHome}</BackNavLink>
 
-        <h1 className="site-h3 mt-8 text-balance text-black">
-          {copy.h1}
-        </h1>
-        <p className="site-body mt-6  text-black/65">
-          {copy.intro}
-        </p>
+        <h1 className="site-h3 mt-8 text-balance text-black">{copy.h1}</h1>
+        <p className="site-body mt-6  text-black/65">{copy.intro}</p>
 
         <Section title={copy.cities}>
           <ul className="grid gap-3 sm:grid-cols-2">

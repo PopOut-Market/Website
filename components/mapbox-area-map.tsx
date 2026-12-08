@@ -8,7 +8,8 @@ import {
   isSupabaseBrowserConfigured,
 } from "@/lib/supabase/browser-client";
 import { fetchSuburbBoundary, type SuburbBoundary } from "@/lib/supabase/fetch-suburb-boundary";
-import type { ActiveSuburb } from "@/lib/supabase/fetch-active-suburbs";
+import { APP_PIN_HTML, APP_PIN_ANCHOR } from "./meetup-pin";
+import "./mapbox-controls.css";
 import { useSiteShell } from "./site-chrome-context";
 import { mapControlsCopy } from "@/lib/browse-feed-copy";
 
@@ -33,14 +34,18 @@ function boundsOf(geometry: SuburbBoundary): [number, number, number, number] | 
 
 export default function MapboxAreaMap({
   token,
-  suburb,
+  suburbId,
+  center,
+  marker,
   title,
   expanded,
   onFailure,
   onPickPoint,
 }: {
   token: string;
-  suburb: ActiveSuburb;
+  suburbId: number;
+  center?: [number, number] | null;
+  marker?: [number, number] | null;
   title: string;
   expanded: boolean;
   onFailure: (failed: true) => void;
@@ -51,14 +56,16 @@ export default function MapboxAreaMap({
   const container = useRef<HTMLDivElement>(null);
   const [map, setMap] = useState<GLMap | null>(null);
   const [feature, setFeature] = useState<{ id: number; geometry: SuburbBoundary } | null>(null);
-  const lat = suburb.center?.[0] ?? -37.8136,
-    lng = suburb.center?.[1] ?? 144.9631;
+  const [lat, lng] = marker ?? center ?? [-37.8136, 144.9631];
+  const hasPin = !!marker;
+  const boundaryId = hasPin ? 0 : suburbId;
+  const zoom = hasPin ? 16 : 13;
   const initialLocale = useRef({
     "Map.Title": title,
     "LogoControl.Title": controls.mapboxHome,
     "AttributionControl.ToggleAttribution": controls.attribution,
   });
-  const location = useRef<[number, number]>([lng, lat]);
+  const initialView = useRef({ center: [lng, lat] as [number, number], zoom });
 
   useEffect(() => {
     let disposed = false;
@@ -74,8 +81,7 @@ export default function MapboxAreaMap({
         container: container.current,
         accessToken: token,
         style: "mapbox://styles/mapbox/light-v11",
-        center: location.current,
-        zoom: 13,
+        ...initialView.current,
         logoPosition: "bottom-right",
         attributionControl: false,
         locale: initialLocale.current,
@@ -121,10 +127,10 @@ export default function MapboxAreaMap({
 
   useEffect(() => {
     let live = true;
-    if (suburb.id > 0 && isSupabaseBrowserConfigured()) {
-      void fetchSuburbBoundary(getSupabaseBrowserClient(), suburb.id)
+    if (boundaryId > 0 && isSupabaseBrowserConfigured()) {
+      void fetchSuburbBoundary(getSupabaseBrowserClient(), boundaryId)
         .then((geometry) => {
-          if (live && geometry) setFeature({ id: suburb.id, geometry });
+          if (live && geometry) setFeature({ id: boundaryId, geometry });
         })
         .catch(() => {
           /* The centroid still locates the selected area. */
@@ -133,11 +139,11 @@ export default function MapboxAreaMap({
     return () => {
       live = false;
     };
-  }, [suburb.id]);
+  }, [boundaryId]);
 
   useEffect(() => {
     if (!map) return;
-    const geometry = feature?.id === suburb.id ? feature.geometry : null;
+    const geometry = feature?.id === boundaryId ? feature.geometry : null;
     map
       .getSource<GeoJSONSource>(sourceId)
       ?.setData(geometry ? { type: "Feature", geometry, properties: {} } : empty);
@@ -145,13 +151,36 @@ export default function MapboxAreaMap({
     const frame = () => {
       map.resize();
       if (bounds) map.fitBounds(bounds, { padding: expanded ? 28 : 12, duration: 0 });
-      else map.jumpTo({ center: [lng, lat], zoom: 13 });
+      else map.jumpTo({ center: [lng, lat], zoom });
     };
     frame();
     const resize = new ResizeObserver(frame);
     resize.observe(map.getContainer());
     return () => resize.disconnect();
-  }, [map, feature, suburb.id, lng, lat, expanded]);
+  }, [map, feature, boundaryId, lng, lat, zoom, expanded]);
+
+  useEffect(() => {
+    if (!map || !hasPin) return;
+    let disposed = false;
+    let pin: import("mapbox-gl").Marker | undefined;
+    void import("mapbox-gl").then(({ Marker }) => {
+      if (disposed) return;
+      const element = document.createElement("div");
+      element.innerHTML = APP_PIN_HTML;
+      element.setAttribute("aria-hidden", "true");
+      pin = new Marker({
+        element,
+        anchor: "top-left",
+        offset: [-APP_PIN_ANCHOR[0], -APP_PIN_ANCHOR[1]],
+      })
+        .setLngLat([lng, lat])
+        .addTo(map);
+    });
+    return () => {
+      disposed = true;
+      pin?.remove();
+    };
+  }, [map, hasPin, lat, lng]);
 
   useEffect(() => {
     if (!map) return;

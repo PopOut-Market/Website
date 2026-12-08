@@ -589,9 +589,7 @@ export default async function ComparisonHubPage({ params }: LocaleParams) {
     <>
       <section className="flex flex-1 flex-col pt-12">
         <div className="site-container site-prose">
-          <h1 className="site-display text-balance text-gray-900">
-            {c.h1}
-          </h1>
+          <h1 className="site-display text-balance text-gray-900">{c.h1}</h1>
           <UpdatedOn iso={dateModifiedFor(PATH)} locale={locale} />
           <p className="site-lead mt-4 text-gray-700">{c.intro}</p>
           <SiteFacts locale={locale} />
@@ -608,7 +606,7 @@ export default async function ComparisonHubPage({ params }: LocaleParams) {
                       key={app}
                       className={
                         "border-b border-gray-200 px-3 py-2.5 font-semibold " +
-                        (i === 0 ? "bg-brand-tint text-brand-700" : "text-gray-900")
+                        (i === 0 ? "bg-brand-tint text-black/70" : "text-gray-900")
                       }
                     >
                       {app}
@@ -630,7 +628,7 @@ export default async function ComparisonHubPage({ params }: LocaleParams) {
                         key={i}
                         className={
                           "border-b border-gray-100 px-3 py-2.5 text-gray-700 " +
-                          (i === 0 ? "bg-brand-tint/40 font-medium text-gray-900" : "")
+                          (i === 0 ? "bg-brand-tint/40 font-normal text-gray-900" : "")
                         }
                       >
                         {v}

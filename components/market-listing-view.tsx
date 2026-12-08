@@ -7,7 +7,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ListingSellerCard } from "@/components/seller-identity";
 import { ListingAppButton } from "@/components/listing-qr-dialog";
 import { ListingIcon, type ListingIconName } from "@/components/listing-icons";
-import { SuburbBoundaryMap } from "@/components/suburb-boundary-map";
+import { PublicAreaMap } from "./public-area-map";
 import type { ListingDetailCopy } from "@/lib/listing-detail-copy";
 import type { MarketPostDetail } from "@/lib/market-post-detail";
 import "./market-listing.css";
@@ -308,7 +308,7 @@ export function MarketListingView({
               {meetupLine && <p className="listing-meetup-line">{meetupLine}</p>}
               {showMap && (
                 <div className="listing-map">
-                  <SuburbBoundaryMap
+                  <PublicAreaMap
                     suburbId={detail.suburbId ?? 0}
                     center={
                       detail.suburbCentroid
@@ -320,7 +320,6 @@ export function MarketListingView({
                     }
                     variant="app"
                     title={meetupLine ?? copy.meetup}
-                    className="listing-map-canvas"
                   />
                 </div>
               )}

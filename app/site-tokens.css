@@ -144,3 +144,36 @@
 .site-section-stack > :not(:first-child) {
   margin-block-start: var(--site-section-gap);
 }
+
+/* Editorial pages use the same hierarchy at every viewport. */
+[data-site-page] .site-prose h1 {
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 700;
+}
+
+[data-site-page] .site-prose h2 {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+}
+
+[data-site-page] .site-prose h3 {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+}
+
+[data-site-page] footer a.font-medium {
+  font-weight: 600;
+}
+
+[data-site-page] footer .text-xs.leading-snug {
+  line-height: 16px;
+}
+
+@media (width >= 640px) {
+  [data-site-page] footer .text-xs.leading-snug {
+    line-height: 20px;
+  }
+}

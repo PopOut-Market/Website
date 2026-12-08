@@ -143,9 +143,9 @@
   align-items: center;
   gap: 8px;
   margin-bottom: 12px;
-  font-size: var(--site-title);
-  line-height: 1.4;
-  font-weight: 600;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
 }
 
 .listing-heading svg {
@@ -192,9 +192,9 @@
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  font-size: var(--site-title);
-  line-height: 1.4;
-  font-weight: 600;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
 }
 
 .listing-seller-text span {
@@ -207,7 +207,7 @@
 }
 
 .listing-seller .tc {
-  margin-top: 22px;
+  margin-top: 24px;
 }
 
 /* Title, price, chips, meta */
@@ -328,6 +328,9 @@
 }
 
 .listing-map {
+  --control-inset: 6px;
+  --credit-width: min(43%, 240px);
+
   position: relative;
 
   /* The app: a fifth of the screen's height. */

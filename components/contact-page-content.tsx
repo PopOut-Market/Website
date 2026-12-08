@@ -114,9 +114,7 @@ export function ContactPageContent() {
         </div>
 
         <div className="site-panel mt-4 border border-black/5 bg-white shadow-soft">
-          <h1 className={`site-h3 ${POPOUT_BRAND_GRADIENT_TEXT_CLASS}`}>
-            {t.footerNavContact}
-          </h1>
+          <h1 className={`site-h3 ${POPOUT_BRAND_GRADIENT_TEXT_CLASS}`}>{t.footerNavContact}</h1>
           <p className="site-body mt-2 text-gray-600">{t.contactHint}</p>
 
           <form onSubmit={onSubmit} className="mt-6 space-y-4">
@@ -133,7 +131,7 @@ export function ContactPageContent() {
                 value={FOOTER_CONTACT_EMAIL}
                 readOnly
                 aria-readonly="true"
-                className="site-body h-11 w-full rounded-2xl border border-black/5 bg-gray-50 px-3 font-medium text-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
+                className="site-body h-11 w-full rounded-2xl border border-black/5 bg-gray-50 px-3 font-semibold text-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
               />
             </div>
 
@@ -172,12 +170,12 @@ export function ContactPageContent() {
                 value={main}
                 onChange={(event) => setMain(event.target.value)}
                 placeholder={t.contactMainPlaceholder}
-                className="min-h-40 w-full rounded-2xl border border-black/5 bg-white px-3 py-3 text-base leading-relaxed text-gray-900 transition-colors focus-visible:outline-2 sm:text-sm focus-visible:outline-offset-2 focus-visible:outline-brand-700"
+                className="min-h-40 w-full rounded-2xl border border-black/5 bg-white px-3 py-3 text-base leading-6 text-gray-900 transition-colors focus-visible:outline-2 sm:text-sm focus-visible:outline-offset-2 focus-visible:outline-brand-700"
               />
             </div>
 
-            {error ? <p className="site-meta font-medium text-red-600">{error}</p> : null}
-            {success ? <p className="site-meta font-medium text-emerald-700">{success}</p> : null}
+            {error ? <p className="site-meta font-normal text-red-600">{error}</p> : null}
+            {success ? <p className="site-meta font-normal text-emerald-700">{success}</p> : null}
 
             <button
               type="submit"

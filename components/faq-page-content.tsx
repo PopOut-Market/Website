@@ -223,30 +223,24 @@ export function FaqPageContent() {
   // them is gone.
 
   return (
-    <section className="flex flex-1 flex-col py-12 mobile:pt-6">
+    <section className="flex flex-1 flex-col bg-surface-raised py-12 mobile:pt-6">
       <div className="site-container site-prose">
         <article>
-          <h1 className="site-h3 text-balance text-gray-900">
-            {t.faqTitle}
-          </h1>
-          <div className="site-marketing-block mt-4 overflow-hidden border border-black/5 bg-white shadow-card">
+          <h1 className="site-h3 text-balance text-gray-900">{t.faqTitle}</h1>
+          <div className="mt-4">
             <UpdatedOn iso={dateModifiedFor("/faq")} locale={locale} />
-            <p className="site-body mt-4 text-gray-600">
-              {t.faqIntro}
-            </p>
+            <p className="site-body mt-4 text-gray-600">{t.faqIntro}</p>
 
-            <div className="site-panel mt-6 border border-amber-200 bg-amber-50">
-              <h2 className="site-title uppercase tracking-wide text-amber-700">
-                {t.faqDisclaimerTitle}
-              </h2>
-              <p className="site-body mt-2 text-amber-900">{t.faqDisclaimerBody}</p>
+            <div className="mt-6 rounded-(--site-radius-block) bg-white p-(--site-panel-inset)">
+              <h2 className="site-title text-gray-800">{t.faqDisclaimerTitle}</h2>
+              <p className="site-body mt-2 text-gray-700">{t.faqDisclaimerBody}</p>
             </div>
 
             <div className="mt-8 space-y-4">
               {copy.faqs.map((item) => (
                 <article
                   key={item.question}
-                  className="site-list-card border border-black/5 bg-white shadow-soft"
+                  className="rounded-(--site-radius-block) bg-white p-(--site-panel-inset)"
                 >
                   <h2 className="site-title text-gray-900">{item.question}</h2>
                   <p className="site-body mt-2 text-gray-700">{item.answer}</p>
