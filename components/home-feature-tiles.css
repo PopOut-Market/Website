@@ -78,8 +78,8 @@
   flex: none;
   width: 36px;
   height: 36px;
-  overflow: hidden;
   border-radius: 50%;
+  image-rendering: pixelated;
 }
 
 .feature-profile small {
