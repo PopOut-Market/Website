@@ -1414,7 +1414,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     contactSuccess: "전송되었습니다. 곧 답변드리겠습니다.",
     contactErrorRequired: "제목과 내용을 모두 입력해 주세요.",
     contactErrorFallback: "지금은 전송할 수 없습니다. 다시 시도해 주세요.",
-    whyNav: "왜 PopOut일까?",
+    whyNav: "PopOut을 만든 이유",
     faqNav: "FAQ",
     faqTitle: "PopOut 자주 묻는 질문",
     faqIntro:

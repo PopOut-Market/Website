@@ -424,6 +424,10 @@ dialog:focus {
     grid-template-columns: repeat(3, minmax(0, 1fr)) 44px;
   }
 
+  .pop-site-nav:lang(ko) {
+    grid-template-columns: auto auto max-content auto;
+  }
+
   .pop-site-nav a {
     white-space: normal;
     text-align: center;
