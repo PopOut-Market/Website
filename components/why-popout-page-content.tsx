@@ -173,6 +173,7 @@ export function WhyPopoutPageContent({ copy: c, locale }: { copy: WhyPopoutCopy;
           <div className="why-text">
             <h2>{c.depositTitle}</h2>
             <p>{c.stranger}</p>
+            <p>{c.scam}</p>
             <p>{c.lost}</p>
           </div>
           <Chat
@@ -229,7 +230,7 @@ export function WhyPopoutPageContent({ copy: c, locale }: { copy: WhyPopoutCopy;
           <div className="why-text">
             <h2>{c.finalTitle}</h2>
             <p>{c.trade}</p>
-            <p>
+            <p className="text-balance">
               <strong>{c.closing}</strong>
             </p>
             <FreeDownloadLink className="why-download">{c.download}</FreeDownloadLink>

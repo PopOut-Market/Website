@@ -8,7 +8,10 @@ const english = {
   depositTitle: "Send $20 to a stranger?",
   stranger:
     "The seller wants a deposit before they hold it. You've never met them. Their profile is a first name and a blurry photo.",
-  lost: "You don't send it. They sell to someone else. Nobody wins.",
+  scam:
+    "Deposit-and-disappear scams are common, too. In Australia, more people lose money to buying-and-selling scams than to any other kind.",
+  lost:
+    "So you don't send it. The item goes to someone else. The honest seller and the buyer both lose out.",
   bridge: "Both come down to one thing:",
   cause: "you can't tell who to trust",
   built: "So we built the trust in.",
@@ -62,7 +65,7 @@ const english = {
   finalTitle: "Australia runs on secondhand",
   trade:
     "A couch off the kerb, a cot from the next suburb, a bike for the summer. Billions of dollars of stuff changes hands here every year. But the apps we use were never built for the part where you actually meet.",
-  closing: "Time to do it properly. PopOut. Where people show up",
+  closing: "We built PopOut for that moment. The marketplace you can actually trust",
   download: "Get the app — it's free",
   meeting: "See you at Flinders St at 6!",
   clocks: "I'm here, by the clocks 👋",
@@ -91,7 +94,8 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
     depositTitle: "처음 보는 사람에게 먼저 20달러?",
     stranger:
       "판매자는 보증금을 보내야 물건을 맡아 두겠다고 합니다. 만난 적도 없는 사람인데, 프로필에는 이름 하나와 흐릿한 사진 한 장뿐입니다.",
-    lost: "결국 돈은 보내지 않습니다. 물건은 다른 사람에게 팔립니다. 둘 다 아쉬운 결말입니다.",
+    scam: "보증금만 받고 사라지는 사기도 흔합니다. 호주에서 돈을 잃는 사기 중 가장 많은 게 바로 이런 거래 사기입니다.",
+    lost: "그래서 결국 돈을 보내지 않습니다. 물건은 다른 사람에게 팔립니다. 정직한 판매자도, 구매자도 둘 다 손해입니다.",
     bridge: "결국 문제는 하나입니다",
     cause: "누구를 믿어야 할지 모른다는 것",
     built: "그래서 믿을 만한 근거를 거래 안에 담았습니다",
@@ -145,7 +149,7 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
     finalTitle: "호주는 중고 거래의 나라입니다",
     trade:
       "길가에서 건진 소파, 옆 동네에서 물려받은 아기 침대, 여름 내내 탈 자전거. 호주에서는 해마다 수십억 달러어치의 물건이 새 주인을 찾습니다. 그런데 지금 쓰는 앱들은 정작 만나서 물건을 주고받는 순간까지 생각하고 만든 게 아닙니다.",
-    closing: "이제 제대로 만납시다. PopOut, 약속 지키는 사람들이 모이는 곳.",
+    closing: "이제 PopOut에서 믿고 만나세요",
     download: "무료로 앱 받기",
     meeting: "6시에 플린더스 스트리트역에서 봬요!",
     clocks: "저 도착했어요! 시계 아래 있어요 👋",
@@ -169,7 +173,8 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
     depositTitle: "给陌生人转 20 澳元？",
     stranger:
       "卖家说，先交定金才肯帮你留着。你们从没见过，对方的资料里只有一个名字和一张模糊的照片。",
-    lost: "你没转钱。对方把东西卖给了别人。谁都没落着好。",
+    scam: "收了定金就消失的骗局也很常见。在澳洲，让人损失钱财的骗局里，最多的就是这类买卖骗局。",
+    lost: "所以你没有转钱。东西卖给了别人。诚实的卖家和买家，都吃了亏。",
     bridge: "说到底，都是同一个难题：",
     cause: "你不知道谁靠得住",
     built: "所以，我们把信任做进了交易里。",
@@ -223,7 +228,7 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
     finalTitle: "澳洲是二手交易大国",
     trade:
       "路边捡到的沙发、从隔壁街区淘来的婴儿床、一辆陪你过夏天的自行车。在澳洲，每年有价值数十亿澳元的物品易手。可我们常用的那些应用，当初并没考虑到双方真正见面的那一步。",
-    closing: "是时候把这件事做好了。PopOut，和说到做到的人见面",
+    closing: "现在，就来 PopOut 放心见面吧",
     download: "免费下载 App",
     meeting: "六点在弗林德斯街站见！",
     clocks: "我到了，在大钟下面 👋",
@@ -247,7 +252,8 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
     depositTitle: "要匯 20 澳元給陌生人？",
     stranger:
       "賣家說，先付訂金才肯幫你留著。你們從沒見過面，對方的個人檔案只有一個名字和一張模糊的照片。",
-    lost: "你沒匯款。東西賣給了別人。誰都沒賺到。",
+    scam: "收了訂金就消失的騙局也很常見。在澳洲，讓人損失錢財的騙局裡，最多的就是這類買賣騙局。",
+    lost: "所以你沒有轉錢。東西賣給了別人。誠實的賣家和買家，都吃了虧。",
     bridge: "說到底，都是同一個難題：",
     cause: "你不知道誰靠得住",
     built: "所以，我們把信任做進交易裡。",
@@ -301,7 +307,7 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
     finalTitle: "澳洲是二手交易大國",
     trade:
       "路邊撿到的沙發、從隔壁社區淘來的嬰兒床、一輛陪你過夏天的腳踏車。在澳洲，每年有價值數十億澳元的物品轉手。可我們常用的那些 App，當初並沒有考慮到雙方真正見面的那一步。",
-    closing: "是時候把這件事做好了。PopOut，和說到做到的人見面",
+    closing: "現在，就來 PopOut 放心見面吧",
     download: "免費下載 App",
     meeting: "六點在弗林德斯街站見！",
     clocks: "我到了，在大鐘下面 👋",
@@ -325,7 +331,8 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
     depositTitle: "初対面の相手に先に20ドルを送りますか？",
     stranger:
       "売り手から「取り置きには手付金が必要です」と言われます。まだ一度も会ったことのない相手です。プロフィールを見ても、名前とぼやけた写真が一枚あるだけです。",
-    lost: "結局、お金を送るのはやめます。品物は別の人に売れてしまいます。どちらにとっても残念な結果です。",
+    scam: "手付金だけ受け取って消える詐欺もよくあります。オーストラリアで金銭被害が最も多い詐欺は、こうした売買の詐欺です。",
+    lost: "結局、お金は送りません。品物は別の人に売れてしまいます。誠実な売り手も買い手も、どちらも損をします。",
     bridge: "どちらも、困っていることは同じです",
     cause: "誰を信じていいのかわかりません",
     built: "そこで、相手を信頼できるか判断する手がかりを、取引の仕組みに取り入れました。",
@@ -379,7 +386,7 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
     finalTitle: "オーストラリアは、中古が当たり前の国です",
     trade:
       "道端で見つけたソファも、隣町で譲ってもらったベビーベッドも、夏の間ずっと乗る自転車も、誰かが使っていたものです。オーストラリアでは毎年、数十億ドル分の品物が新しい持ち主の手に渡ります。でも、普段使っているアプリは、実際に会って品物を受け渡すときのことまで考えて作られたものではありません。",
-    closing: "これからは、安心して待ち合わせをしませんか。PopOutは、約束を守る人が集まる場所です",
+    closing: "PopOutは、その瞬間のために作りました。安心して会えるマーケットです",
     download: "アプリを無料でダウンロード",
     meeting: "では、6時にフリンダース・ストリート駅でお会いしましょう！",
     clocks: "着きました！ 時計の下にいます 👋",
@@ -403,7 +410,10 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
     depositTitle: "Chuyển 20 đô cho người lạ?",
     stranger:
       "Người bán đòi tiền cọc mới chịu giữ món đồ. Hai người chưa từng gặp nhau. Trang cá nhân của họ chỉ có một cái tên và tấm ảnh mờ.",
-    lost: "Bạn không chuyển. Họ bán cho người khác. Cả hai đều lỡ việc.",
+    scam:
+      "Lừa nhận cọc rồi biến mất cũng rất phổ biến. Ở Úc, lừa đảo mua bán là loại khiến nhiều người mất tiền nhất.",
+    lost:
+      "Thế là bạn không chuyển tiền. Món đồ được bán cho người khác. Cả người bán trung thực lẫn người mua đều thiệt.",
     bridge: "Rốt cuộc vẫn là một chuyện:",
     cause: "biết tin ai bây giờ?",
     built: "Vậy nên chúng tôi đưa chữ tín vào từng giao dịch.",
@@ -457,7 +467,7 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
     finalTitle: "Ở Úc, đồ cũ là một phần cuộc sống",
     trade:
       "Chiếc sofa nhặt bên đường, cái cũi xin lại ở khu bên, chiếc xe đạp để vi vu cả mùa hè. Mỗi năm ở Úc, số đồ trị giá hàng tỷ đô lại đổi chủ. Nhưng những ứng dụng ta vẫn dùng vốn đâu được làm ra cho lúc hai bên thực sự gặp nhau.",
-    closing: "Đến lúc làm cho đàng hoàng. PopOut. Nơi mọi người giữ hẹn",
+    closing: "Giờ thì cứ yên tâm gặp nhau trên PopOut",
     download: "Tải ứng dụng miễn phí",
     meeting: "6 giờ gặp ở ga Flinders St nhé!",
     clocks: "Mình tới rồi, ngay dưới mấy cái đồng hồ 👋",
@@ -481,7 +491,10 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
     depositTitle: "Envoyer 20 $ à un inconnu ?",
     stranger:
       "Le vendeur veut un acompte pour vous garder l’objet. Vous ne l’avez jamais vu. Sur son profil, un prénom et une photo floue.",
-    lost: "Vous n’envoyez rien. Il vend à quelqu’un d’autre. Tout le monde y perd.",
+    scam:
+      "Les arnaques à l’acompte, où le vendeur disparaît avec l’argent, sont courantes. En Australie, ce sont les arnaques à l’achat-vente qui font perdre de l’argent au plus grand nombre de personnes.",
+    lost:
+      "Alors vous n’envoyez rien. L’objet part chez quelqu’un d’autre. Le vendeur honnête et l’acheteur y perdent tous les deux.",
     bridge: "Au fond, le problème est le même :",
     cause: "comment savoir à qui se fier ?",
     built: "C’est pour cela que nous vous donnons des repères pour savoir à qui faire confiance.",
@@ -536,7 +549,7 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
     trade:
       "Un canapé récupéré sur le trottoir, un lit de bébé déniché dans le quartier voisin, un vélo pour l’été. Chaque année, des milliards de dollars d’objets changent de main ici. Mais les applis qu’on utilise n’ont pas été pensées pour le moment où on se retrouve en personne.",
     closing:
-      "Retrouvons-nous en toute confiance. Sur PopOut, vous rencontrez des gens qui tiennent parole",
+      "Nous avons créé PopOut pour ce moment-là. Le marché où l’on se rencontre en confiance",
     download: "Télécharger l’appli gratuitement",
     meeting: "À demain, 18 h à la gare de Flinders St !",
     clocks: "Je suis sur place, sous les horloges 👋",
@@ -560,7 +573,10 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
     depositTitle: "¿Mandarle 20 dólares a un desconocido?",
     stranger:
       "Te piden un adelanto para reservarte el artículo. Nunca has visto a quien lo vende. En su perfil solo hay un nombre y una foto borrosa.",
-    lost: "No mandas el dinero. Se lo venden a otra persona. Nadie sale ganando.",
+    scam:
+      "Las estafas de cobrar la señal y desaparecer también son comunes. En Australia, las estafas de compraventa son las que hacen perder dinero a más personas.",
+    lost:
+      "Así que no envías nada. El artículo se vende a otra persona. El vendedor honesto y el comprador salen perdiendo.",
     bridge: "En el fondo, el problema es el mismo:",
     cause: "no sabes en quién confiar",
     built: "Por eso hicimos de la confianza parte del trato.",
@@ -614,7 +630,7 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
     finalTitle: "En Australia, la segunda mano mueve el día a día",
     trade:
       "Un sofá rescatado de la acera, una cuna del barrio de al lado, una bici para el verano. Aquí cambian de manos objetos por valor de miles de millones de dólares cada año. Pero las apps que usamos no se diseñaron pensando en el momento de encontrarse cara a cara.",
-    closing: "Es hora de hacerlo bien. PopOut. Donde la gente sí se presenta",
+    closing: "Creamos PopOut para ese momento. El mercado en el que puedes confiar",
     download: "Descarga la app gratis",
     meeting: "¡Nos vemos a las 6 en la estación de Flinders St!",
     clocks: "Ya estoy aquí, junto a los relojes 👋",
