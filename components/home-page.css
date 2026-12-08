@@ -1,5 +1,5 @@
 .pop-home {
-  --trust-score-ink-strength: 65%;
+  --trust-low-score-ink-strength: 65%;
 
   display: grid;
   gap: var(--site-section-gap);
@@ -197,7 +197,7 @@
 }
 
 .inventory-head a {
-  color: var(--color-pop-tag);
+  color: #b35a00;
 }
 
 .home-comparison > a,
@@ -338,10 +338,6 @@
 
 /* Keep chrome adjustments local to the home page. */
 [data-site-page]:has(.pop-home) {
-  & .pop-download {
-    background-color: var(--color-pop-tag);
-  }
-
   & .pop-site-nav {
     line-height: 20px;
   }
