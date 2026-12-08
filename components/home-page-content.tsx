@@ -7,6 +7,7 @@ import type { HousingFeedItem } from "@/lib/housing-feed";
 import { housingCardCopy } from "@/lib/housing-card-copy";
 import { CITY_NAMES, MARKET_CITIES } from "@/lib/market-cities";
 import { suburbDisplayName } from "@/lib/suburb-display";
+import { HomeFeatureTiles } from "./home-feature-tiles";
 import { HomePhone } from "./home-phone";
 import { StoreLinks } from "./home-store-links";
 import { HousingCard } from "./housing-card";
@@ -14,30 +15,6 @@ import { MarketProductCard } from "./market-product-card";
 import { useSiteShell } from "./site-chrome-context";
 import "./home-page.css";
 import "./home-inventory.css";
-
-function ComparisonColumn({
-  label,
-  rows,
-  popout = false,
-}: {
-  label: string;
-  rows: string[];
-  popout?: boolean;
-}) {
-  return (
-    <div className={popout ? "comparison-popout" : "comparison-usual"}>
-      <h3>{label}</h3>
-      <ul>
-        {rows.map((row) => (
-          <li key={row}>
-            <span aria-hidden="true">{popout ? "✓" : "✕"}</span>
-            {row}
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
 
 function InventoryPanel({
   id,
@@ -80,9 +57,6 @@ export function HomePageContent({
     <div className="pop-home site-container" lang={locale}>
       <section className="hero">
         <div className="hero-copy">
-          <p className="home-eyebrow">
-            {h.secondhand} · {h.roomNav}
-          </p>
           <h1 className="site-display">
             {h.headlineLead}
             <em>{h.headlineAccent}</em>
@@ -105,10 +79,7 @@ export function HomePageContent({
         <h2 className="site-h2" id="comparison-title">
           {h.comparisonTitle}
         </h2>
-        <div className="comparison-columns">
-          <ComparisonColumn label={h.usualApps} rows={h.usualRows} />
-          <ComparisonColumn label="PopOut" rows={h.popoutRows} popout />
-        </div>
+        <HomeFeatureTiles />
         <Link href={localizePath("/why-popout")}>
           {h.whyLink} <span aria-hidden="true">→</span>
         </Link>
