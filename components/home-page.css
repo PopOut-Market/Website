@@ -8,10 +8,6 @@
     --phone-frame-width: 284px;
 
     position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
     grid-column: 2;
     grid-row: 1;
     min-width: 0;
@@ -112,7 +108,7 @@
     font-size: 20px;
   }
 
-  & .phone-panel::after {
+  & .stage::after {
     content: "";
     position: absolute;
     width: clamp(56px, 8.5vw, 96px);
@@ -261,7 +257,7 @@
     margin-block: 16px;
   }
 
-  .pop-home .phone-panel::after {
+  .pop-home .stage::after {
     width: clamp(48px, 14vw, 56px);
     inset-inline: 8px auto;
     inset-block-end: 0;
@@ -296,55 +292,28 @@
   }
 }
 
-.phone-panel {
-  position: relative;
-  width: 100%;
-}
-
-.phone-switch {
-  order: 1;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  width: var(--phone-frame-width);
-  padding: 5px;
-  background: white;
-  border-radius: var(--site-radius-pill);
-  box-shadow:
-    0 6px 24px rgb(0 0 0 / 10%),
-    0 1px 3px rgb(0 0 0 / 6%);
-}
-
-.phone-switch button {
-  min-width: 0;
-  display: inline-flex;
-  align-items: center;
+.phone-dots {
+  display: flex;
   justify-content: center;
-  gap: 8px;
-  height: 46px;
-  padding-inline: 2px;
-  white-space: nowrap;
-  border-radius: inherit;
-  font-size: 16px;
-  line-height: 1.1;
-  font-weight: 700;
-  color: rgb(0 0 0 / 55%);
+}
+
+.phone-dots button {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
   cursor: pointer;
 }
 
-.phone-switch:lang(es) button {
-  font-size: 15px;
+.phone-dots button::after {
+  content: "";
+  width: 8px;
+  height: 4px;
+  border-radius: 2px;
+  background: #c6c6c6;
 }
 
-.phone-switch svg {
-  flex: none;
-  color: rgb(0 0 0 / 50%);
-}
-
-.phone-switch button[aria-selected="true"] {
-  background: #222;
-  color: white;
-}
-
-.phone-switch button[aria-selected="true"] svg {
-  color: inherit;
+.phone-dots button[aria-pressed="true"]::after {
+  width: 16px;
+  background: var(--color-pop-brand);
 }
