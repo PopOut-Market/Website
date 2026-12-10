@@ -2,46 +2,46 @@ import type { Locale } from "@/lib/site-i18n";
 
 export const depositCopy = {
   en: {
-    title: "No-show deposits",
+    title: "No-show bonds",
     intro:
-      "When you book a meetup, the seller can ask for a small deposit. It's only charged if you don't turn up without letting them know.",
+      "When you arrange a meetup, the seller may request a small bond. It is charged only if you do not attend and have not contacted the seller.",
     sections: [
       {
-        heading: "When your card is held",
+        heading: "When the bond is placed on your card",
         bullets: [
           "Stripe processes your card number. PopOut does not store it.",
           "A hold is placed 1 day before the meetup, or straight away if the meetup is sooner.",
-          "A hold isn't a charge. Your bank may show it as pending.",
+          "A hold is not a charge. Your bank may show it as pending.",
         ],
       },
       {
-        heading: "When it's charged",
+        heading: "When it is charged",
         bullets: [
-          "You didn't turn up and didn't let the seller know.",
+          "You did not attend and did not notify the seller.",
           "The seller reports it within 24 hours, and the PopOut team reads the chat and arrival records before deciding.",
-          "If it isn't clear, you aren't charged.",
+          "If the no-show cannot be confirmed, you are not charged.",
         ],
       },
       {
-        heading: "When it's released",
+        heading: "When it is released",
         bullets: [
           "The trade goes ahead.",
           "Either of you cancels before the meetup time.",
-          "No report within 24 hours, or the report isn't upheld.",
+          "No report within 24 hours, or the report is not upheld.",
         ],
       },
       {
         heading: "Where the money goes",
         bullets: [
-          "The deposit goes to the seller, paid out by Stripe. PopOut doesn't take a cut.",
+          "Stripe pays the bond to the seller. PopOut does not take a commission.",
           "The seller pays the card fee: 1.65% + A$0.30.",
           "It shows on your statement as POPOUT* NO-SHOW BOND.",
         ],
       },
       {
-        heading: "Think a charge is wrong?",
+        heading: "What if a charge is incorrect?",
         bullets: [
-          "Contact us first: {email} or {phone}.",
+          "Please contact us first at {email} or {phone}.",
           "You can also dispute it with your bank.",
         ],
       },
@@ -49,7 +49,8 @@ export const depositCopy = {
   },
   "zh-Hans": {
     title: "爽约保证金",
-    intro: "预约见面时，卖家可以要求一笔小额保证金。只有在你未事先告知对方且未赴约时才会扣款。",
+    intro:
+      "预约见面时，卖家可以要求一笔小额保证金。只有在您未事先告知对方且未赴约时才会扣款。",
     sections: [
       {
         heading: "何时冻结款项",
@@ -62,7 +63,7 @@ export const depositCopy = {
       {
         heading: "何时扣款",
         bullets: [
-          "你未赴约，也没有提前告知卖家。",
+          "您未赴约，也没有提前告知卖家。",
           "卖家须在 24 小时内报告。PopOut 团队会查看聊天和到场记录后再作决定。",
           "如果情况不明确，就不会扣款。",
         ],
@@ -85,13 +86,17 @@ export const depositCopy = {
       },
       {
         heading: "认为扣款有误？",
-        bullets: ["请先联系我们：{email} 或 {phone}。", "你也可以向银行提出争议。"],
+        bullets: [
+          "请先联系我们：{email} 或 {phone}。",
+          "您也可以向银行提出争议。",
+        ],
       },
     ],
   },
   "zh-Hant": {
     title: "爽約保證金",
-    intro: "預約見面時，賣家可以要求一筆小額保證金。只有在你未事先告知對方且未赴約時才會扣款。",
+    intro:
+      "預約見面時，賣家可以要求一筆小額保證金。只有在您未事先告知對方且未赴約時才會扣款。",
     sections: [
       {
         heading: "何時圈存款項",
@@ -104,7 +109,7 @@ export const depositCopy = {
       {
         heading: "何時扣款",
         bullets: [
-          "你未赴約，也沒有提前告知賣家。",
+          "您未赴約，也沒有提前告知賣家。",
           "賣家須在 24 小時內通報。PopOut 團隊會查看聊天和到場紀錄後再作決定。",
           "如果情況不明確，就不會扣款。",
         ],
@@ -127,52 +132,55 @@ export const depositCopy = {
       },
       {
         heading: "認為扣款有誤？",
-        bullets: ["請先聯絡我們：{email} 或 {phone}。", "你也可以向銀行提出爭議。"],
+        bullets: [
+          "請先聯絡我們：{email} 或 {phone}。",
+          "您也可以向銀行提出爭議。",
+        ],
       },
     ],
   },
   ko: {
     title: "노쇼 보증금",
     intro:
-      "만남을 예약할 때 판매자가 소액의 보증금을 요청할 수 있어요. 미리 알리지 않고 약속에 나오지 않은 경우에만 청구돼요.",
+      "약속을 잡을 때 판매자가 소액의 보증금을 요청할 수 있습니다. 판매자에게 연락하지 않고 약속에 나오지 않은 경우에만 결제됩니다.",
     sections: [
       {
-        heading: "카드 금액이 보류되는 시점",
+        heading: "카드에 보증금을 거는 시점",
         bullets: [
           "카드 번호는 결제사 Stripe가 처리하며 PopOut에 저장되지 않습니다.",
-          "약속 하루 전에 금액이 보류돼요. 약속까지 하루가 채 남지 않았다면 즉시 보류돼요.",
-          "보류는 결제가 아니에요. 은행에서는 처리 중으로 표시될 수 있어요.",
+          "약속 하루 전에 카드에 보증금을 겁니다. 약속까지 하루가 채 남지 않았다면 수락 즉시 보증금을 겁니다.",
+          "보증금을 걸어도 바로 결제되지는 않습니다. 은행 앱에는 ‘대기 중’으로 표시될 수 있습니다.",
         ],
       },
       {
-        heading: "청구되는 경우",
+        heading: "보증금이 결제되는 경우",
         bullets: [
-          "판매자에게 알리지 않고 약속에 나오지 않았어요.",
-          "판매자가 24시간 안에 신고하면 PopOut 팀이 채팅과 도착 기록을 확인한 후 결정해요.",
-          "상황이 분명하지 않으면 청구하지 않아요.",
+          "판매자에게 연락하지 않고 약속에 나오지 않은 경우입니다.",
+          "판매자가 24시간 안에 신고하면 PopOut 팀이 채팅과 도착 기록을 확인한 후 결정합니다.",
+          "노쇼가 확인되지 않으면 결제되지 않습니다.",
         ],
       },
       {
-        heading: "보류가 해제되는 경우",
+        heading: "보증금이 자동으로 취소되는 경우",
         bullets: [
-          "거래가 정상적으로 진행됐어요.",
-          "약속 시간 전에 둘 중 한 사람이 취소했어요.",
-          "24시간 안에 신고가 없거나 신고가 받아들여지지 않았어요.",
+          "거래가 정상적으로 완료된 경우입니다.",
+          "약속 시간 전에 어느 한쪽이 약속을 취소한 경우입니다.",
+          "24시간 안에 신고가 없거나 신고가 받아들여지지 않은 경우입니다.",
         ],
       },
       {
         heading: "보증금을 받는 사람",
         bullets: [
-          "Stripe가 판매자에게 보증금을 지급해요. PopOut은 수수료를 받지 않아요.",
-          "카드 수수료 1.65% + 0.30호주달러는 판매자가 부담해요.",
-          "명세서에는 POPOUT* NO-SHOW BOND로 표시돼요.",
+          "Stripe가 판매자에게 보증금을 지급합니다. PopOut은 수수료를 받지 않습니다.",
+          "카드 수수료 1.65% + 0.30호주달러는 판매자가 부담합니다.",
+          "명세서에는 POPOUT* NO-SHOW BOND로 표시됩니다.",
         ],
       },
       {
-        heading: "잘못 청구됐나요?",
+        heading: "잘못된 결제에 대한 문의",
         bullets: [
-          "먼저 {email} 또는 {phone}로 문의해 주세요.",
-          "은행에 이의를 제기할 수도 있어요.",
+          "먼저 {email} 또는 {phone}로 문의해 주시기 바랍니다.",
+          "은행에 이의를 제기할 수도 있습니다.",
         ],
       },
     ],
@@ -201,9 +209,9 @@ export const depositCopy = {
       {
         heading: "利用枠が解放されるとき",
         bullets: [
-          "取引が行われた場合。",
-          "どちらかが待ち合わせ時刻より前にキャンセルした場合。",
-          "24時間以内に報告がない場合、または報告が認められなかった場合。",
+          "取引が完了した場合です。",
+          "どちらかが待ち合わせ時刻より前にキャンセルした場合です。",
+          "24時間以内に報告がない場合、または報告が認められなかった場合です。",
         ],
       },
       {
@@ -226,7 +234,7 @@ export const depositCopy = {
   vi: {
     title: "Tiền cọc giữ hẹn",
     intro:
-      "Khi bạn hẹn gặp, người bán có thể yêu cầu một khoản cọc nhỏ. Bạn chỉ bị trừ tiền nếu không đến mà không báo trước.",
+      "Khi quý vị hẹn gặp, người bán có thể yêu cầu một khoản cọc nhỏ. Quý vị chỉ bị trừ tiền nếu không đến mà không báo trước.",
     sections: [
       {
         heading: "Khi nào thẻ bị tạm giữ tiền",
@@ -237,11 +245,11 @@ export const depositCopy = {
         ],
       },
       {
-        heading: "Khi nào bạn bị trừ tiền",
+        heading: "Khi nào quý vị bị trừ tiền",
         bullets: [
-          "Bạn không đến và không báo cho người bán.",
+          "Quý vị không đến và không báo cho người bán.",
           "Người bán báo trong vòng 24 giờ. Đội ngũ PopOut xem nội dung trò chuyện và thông tin ghi nhận lúc đến trước khi quyết định.",
-          "Nếu sự việc chưa rõ, bạn sẽ không bị trừ tiền.",
+          "Nếu sự việc chưa rõ, quý vị sẽ không bị trừ tiền.",
         ],
       },
       {
@@ -257,14 +265,14 @@ export const depositCopy = {
         bullets: [
           "Stripe chuyển tiền cọc cho người bán. PopOut không thu hoa hồng.",
           "Người bán chịu phí thẻ là 1,65% cộng 0,30 đô la Úc.",
-          "Sao kê của bạn sẽ ghi POPOUT* NO-SHOW BOND.",
+          "Sao kê của quý vị sẽ ghi POPOUT* NO-SHOW BOND.",
         ],
       },
       {
-        heading: "Bạn cho rằng mình bị trừ tiền nhầm?",
+        heading: "Quý vị cho rằng mình bị trừ tiền nhầm?",
         bullets: [
-          "Hãy liên hệ với chúng tôi trước qua {email} hoặc {phone}.",
-          "Bạn cũng có thể khiếu nại với ngân hàng.",
+          "Vui lòng liên hệ với chúng tôi trước qua {email} hoặc {phone}.",
+          "Quý vị cũng có thể khiếu nại với ngân hàng.",
         ],
       },
     ],
@@ -272,7 +280,7 @@ export const depositCopy = {
   fr: {
     title: "Garantie de rendez-vous",
     intro:
-      "À la prise de rendez-vous, le vendeur peut demander une petite garantie. Elle n’est débitée que si vous ne venez pas sans prévenir.",
+      "À la prise de rendez-vous, le vendeur peut demander une petite garantie. Elle n’est débitée que si vous êtes absent sans avoir prévenu le vendeur.",
     sections: [
       {
         heading: "Quand le montant est bloqué",
@@ -307,7 +315,7 @@ export const depositCopy = {
         ],
       },
       {
-        heading: "Vous pensez qu’un débit est incorrect ?",
+        heading: "Que faire en cas de débit incorrect ?",
         bullets: [
           "Contactez-nous d’abord à {email} ou au {phone}.",
           "Vous pouvez aussi le contester auprès de votre banque.",
@@ -316,24 +324,24 @@ export const depositCopy = {
     ],
   },
   es: {
-    title: "Depósitos por inasistencia",
+    title: "Garantías por inasistencia",
     intro:
-      "Al concertar una cita, el vendedor puede pedir un pequeño depósito. Solo se cobra si faltas sin avisar.",
+      "Al concertar una cita, el vendedor puede pedir una pequeña garantía. Solo se cobra si no acude y no avisa al vendedor.",
     sections: [
       {
         heading: "Cuándo se retiene el importe",
         bullets: [
           "Stripe procesa el número de su tarjeta. PopOut no lo almacena.",
-          "El importe se retiene en tu tarjeta un día antes de la cita, o de inmediato si falta menos de un día.",
-          "Una retención no es un cargo. Tu banco puede mostrarla como pendiente.",
+          "El importe se retiene en su tarjeta un día antes de la cita, o de inmediato si falta menos de un día.",
+          "Una retención no es un cargo. Su banco puede mostrarla como pendiente.",
         ],
       },
       {
         heading: "Cuándo se cobra",
         bullets: [
-          "Faltaste a la cita sin avisar al vendedor.",
+          "No acudió a la cita sin avisar al vendedor.",
           "El vendedor lo comunica en un plazo de 24 horas. El equipo de PopOut revisa el chat y los registros de llegada antes de decidir.",
-          "Si no está claro qué ocurrió, no se te cobra.",
+          "Si no está claro qué ocurrió, no se le cobra.",
         ],
       },
       {
@@ -347,16 +355,16 @@ export const depositCopy = {
       {
         heading: "Quién recibe el dinero",
         bullets: [
-          "Stripe abona el depósito al vendedor. PopOut no se queda con ninguna comisión.",
+          "Stripe abona la garantía al vendedor. PopOut no se queda con ninguna comisión.",
           "El vendedor paga la comisión de tarjeta del 1,65 % más 0,30 AUD.",
-          "En tu extracto aparecerá POPOUT* NO-SHOW BOND.",
+          "En su extracto aparecerá POPOUT* NO-SHOW BOND.",
         ],
       },
       {
-        heading: "¿Crees que un cargo es incorrecto?",
+        heading: "¿Qué debe hacer si un cargo es incorrecto?",
         bullets: [
-          "Primero contacta con nosotros en {email} o en el {phone}.",
-          "También puedes reclamar a tu banco.",
+          "Primero contacte con nosotros en {email} o en el {phone}.",
+          "También puede presentar una reclamación ante su banco.",
         ],
       },
     ],
