@@ -9,6 +9,7 @@ export const depositCopy = {
       {
         heading: "When your card is held",
         bullets: [
+          "Stripe processes your card number. PopOut does not store it.",
           "A hold is placed 1 day before the meetup, or straight away if the meetup is sooner.",
           "A hold isn't a charge. Your bank may show it as pending.",
         ],
@@ -53,6 +54,7 @@ export const depositCopy = {
       {
         heading: "何时冻结款项",
         bullets: [
+          "您的银行卡号由 Stripe 处理，PopOut 不会保存该卡号。",
           "见面前 1 天会冻结款项。如果距离见面不足 1 天，则立即冻结。",
           "冻结并非扣款。银行可能会显示为待处理。",
         ],
@@ -94,6 +96,7 @@ export const depositCopy = {
       {
         heading: "何時圈存款項",
         bullets: [
+          "您的卡號由 Stripe 處理，PopOut 不會儲存該卡號。",
           "見面前 1 天會圈存款項。如果距離見面不足 1 天，則立即圈存。",
           "圈存並非扣款。銀行可能會顯示為待處理。",
         ],
@@ -136,6 +139,7 @@ export const depositCopy = {
       {
         heading: "카드 금액이 보류되는 시점",
         bullets: [
+          "카드 번호는 결제사 Stripe가 처리하며 PopOut에 저장되지 않습니다.",
           "약속 하루 전에 금액이 보류돼요. 약속까지 하루가 채 남지 않았다면 즉시 보류돼요.",
           "보류는 결제가 아니에요. 은행에서는 처리 중으로 표시될 수 있어요.",
         ],
@@ -181,6 +185,7 @@ export const depositCopy = {
       {
         heading: "カードの利用枠が確保されるとき",
         bullets: [
+          "カード番号はStripeが処理し、PopOutには保存されません。",
           "待ち合わせの1日前に利用枠を確保します。待ち合わせまで1日を切っている場合は、すぐに確保します。",
           "利用枠の確保は請求ではありません。銀行では保留中と表示されることがあります。",
         ],
@@ -226,6 +231,7 @@ export const depositCopy = {
       {
         heading: "Khi nào thẻ bị tạm giữ tiền",
         bullets: [
+          "Stripe xử lý số thẻ của quý vị. PopOut không lưu số thẻ này.",
           "Khoản tiền được tạm giữ trước buổi hẹn 1 ngày, hoặc ngay lập tức nếu còn chưa đầy 1 ngày.",
           "Tạm giữ không phải là trừ tiền. Ngân hàng có thể hiển thị giao dịch đang chờ xử lý.",
         ],
@@ -271,6 +277,7 @@ export const depositCopy = {
       {
         heading: "Quand le montant est bloqué",
         bullets: [
+          "Stripe traite votre numéro de carte. PopOut ne le conserve pas.",
           "Le montant est bloqué sur votre carte la veille du rendez-vous, ou immédiatement s’il a lieu dans moins d’un jour.",
           "Ce blocage n’est pas un débit. Votre banque peut l’afficher comme une opération en attente.",
         ],
@@ -316,6 +323,7 @@ export const depositCopy = {
       {
         heading: "Cuándo se retiene el importe",
         bullets: [
+          "Stripe procesa el número de su tarjeta. PopOut no lo almacena.",
           "El importe se retiene en tu tarjeta un día antes de la cita, o de inmediato si falta menos de un día.",
           "Una retención no es un cargo. Tu banco puede mostrarla como pendiente.",
         ],
