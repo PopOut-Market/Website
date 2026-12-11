@@ -121,6 +121,20 @@ export type CaseDetail = Omit<CaseRow, "bond"> & {
   appointment_id: string | null;
   from_trade_dispute: boolean;
   bond: Bond | null;
+  bond_disputes?: {
+    status: "opened" | "submitted" | "won" | "lost";
+    submitted_at: string | null;
+    evidence: {
+      policy: string;
+      communication: string;
+      service: string;
+      summary: string;
+      date: string;
+      policyFile: string;
+      chatFile: string;
+      serviceFile: string;
+    } | null;
+  }[];
   voided_bonds?: VoidedBond[];
   voided_verdicts: VoidedVerdict[];
   decision?: { reason: string | null; actor: string | null; at: string; snapshot: unknown } | null;

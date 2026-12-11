@@ -47,6 +47,31 @@ export function canCharge(detail: CaseDetail, now: number) {
 
 export function BondStatus({ detail }: { detail: CaseDetail }) {
   const bond = detail.bond;
+  if (detail.bond_disputes?.length) {
+    return (
+      <div className="space-y-2 text-sm">
+        {detail.bond_disputes.map(({ status, submitted_at: submitted, evidence }, index) => (
+          <section key={index} className="space-y-1">
+            <strong>Bond dispute · {status}</strong>
+            {submitted && <p>Submitted {fmt(submitted)}</p>}
+            {evidence ? (
+              <details className="break-words">
+                <summary className="cursor-pointer font-semibold">Submitted evidence</summary>
+                <p>{evidence.summary}</p>
+                <p>Service date · {evidence.date}</p>
+                <p>{evidence.policy}</p>
+                <p>{evidence.communication}</p>
+                <p>{evidence.service}</p>
+                <p>Stripe files · {evidence.policyFile} · {evidence.chatFile} · {evidence.serviceFile}</p>
+              </details>
+            ) : (
+              <p>No PopOut submission recorded.</p>
+            )}
+          </section>
+        ))}
+      </div>
+    );
+  }
   if (!bond || (bond.state !== "held" && bond.state !== "reported")) return null;
   return (
     <p className="flex flex-wrap items-center gap-2 text-sm">
