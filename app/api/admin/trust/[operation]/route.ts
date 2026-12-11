@@ -13,6 +13,8 @@ const reads = {
   monitor: ["admin_get_trust_monitor", []],
 } as const;
 const writes = {
+  rule: ["admin_rule_action", ["verdict", "action"]],
+  judge: ["admin_judge_incident", ["case", "outcome", "version", "reason", "tag"]],
   decide: ["admin_decide_trust_case", ["case", "outcome", "version", "reason"]],
   void: ["admin_void_trust_verdict", ["verdict", "reason"]],
   account: ["admin_trust_account_action", ["subject", "action", "reason"]],
@@ -44,7 +46,7 @@ async function handle(req: Request, ctx: Context, write: boolean) {
       const n = Number(v ?? 0);
       if (!Number.isSafeInteger(n) || n < 0) return reply({ error: "Invalid page" }, 400);
       args.p_offset = n;
-    } else if (operation === "decide" && k === "reason") {
+    } else if ((operation === "decide" || operation === "judge") && k === "reason") {
       if (["confirmed", "unconfirmed", "false"].includes(input.outcome)) {
         const reason = typeof v === "string" ? v.trim() : "";
         if (!reason || Array.from(reason).length > 1000)

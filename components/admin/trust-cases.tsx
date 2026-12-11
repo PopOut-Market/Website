@@ -1,8 +1,8 @@
 "use client";
 import { FilterPills } from "./filter-pills";
-import { ReasonChip, ReasonChips } from "./reason-chip";
+import { ReasonChips } from "./reason-chip";
 import Image from "next/image";
-import Link from "next/link";
+
 import { useEffect, useState } from "react";
 import {
   button,
@@ -11,7 +11,6 @@ import {
   trustRead,
   type CaseRow,
   type CaseDetail,
-  type Party,
   type Monitor,
 } from "@/lib/supabase/admin-trust";
 import { CaseVerdict, verdictLabels } from "./trust-case-verdict";
@@ -24,49 +23,12 @@ import {
   bondAmount,
   bondBuyer,
 } from "./trust-case-bond";
-const userLink = (id: string) => "/admin-super/dashboard/trust/users/" + id;
-function Person({ p, label }: { p: Party | null; label: string }) {
+function Person({ p, label }: { p: CaseDetail["subject"]; label: string }) {
   return (
-    <section className="space-y-1 rounded-lg bg-slate-50 p-3 text-sm">
-      <div className="flex items-center gap-2">
-        <span
-          className={
-            "size-2.5 rounded-full " + (label === "Reporter" ? "bg-sky-600" : "bg-violet-600")
-          }
-        />
-        <span>{label}</span>
-        {p && (
-          <Link className="font-semibold underline" href={userLink(p.id)}>
-            {p.nickname || "User details"}
-          </Link>
-        )}
-      </div>
-      {p ? (
-        <>
-          <p>
-            Trust Meter {p.score} · {p.trades} {p.trades === 1 ? "trade" : "trades"}
-          </p>
-          <p>
-            Yellow card {p.warning_used ? "used" : "unused"} · {p.received}{" "}
-            {p.received === 1 ? "report" : "reports"} received
-          </p>
-          <details>
-            <summary>Past verdicts</summary>
-            {p.past.length === 0
-              ? "None yet"
-              : p.past.map((v) => (
-                  <p key={v.id}>
-                    {fmt(v.decided_at)} · {v.direction} · <ReasonChip code={v.reason} /> ·{" "}
-                    {v.evidence}
-                    {v.voided_at ? " · voided" : ""}
-                  </p>
-                ))}
-          </details>
-        </>
-      ) : (
-        <p>Account unavailable</p>
-      )}
-    </section>
+    <div className="flex gap-2 text-sm">
+      <span>{label}</span>
+      <strong>{p?.nickname || "Account unavailable"}</strong>
+    </div>
   );
 }
 type Msg = {
@@ -330,13 +292,26 @@ export function CaseView({
       <section className={panel}>
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="text-lg font-semibold">
-            {reporter} reported {subject}
+            {d.sale ? (
+              <>
+                {reporter} says the trade with {subject} didn’t happen
+              </>
+            ) : (
+              <>
+                {reporter} reported {subject}
+              </>
+            )}
           </h2>
           <span className="text-xs text-slate-600">
             Reported {fmt(d.created_at)}
             {waiting && " · " + remaining(d.due_at, now)}
           </span>
         </div>
+        {d.sale && (
+          <p>
+            Marked sold by {subject} · {fmt(d.sale.sold_at)} · {d.sale.title}
+          </p>
+        )}
         {reopened && <VoidHistory detail={d} />}
         <div className="flex flex-wrap items-center gap-1">
           <ReasonChips codes={d.reasons} source={d.case_key} />
@@ -352,6 +327,21 @@ export function CaseView({
           <Person p={d.subject} label="Reported" />
         </div>
       </section>
+      {!!d.related?.length && (
+        <section className={panel}>
+          <h3 className="font-semibold">
+            Same meetup · {d.related.length} more {d.related.length === 1 ? "record" : "records"}
+          </h3>
+          <p>Judged together as one incident</p>
+          {d.related.map((row) => (
+            <div key={row.case_key} className="text-sm">
+              {row.reporter} → {row.subject} · {row.source} ·{" "}
+              <ReasonChips codes={row.reasons} source={row.case_key} /> · {fmt(row.at)}
+              {row.note && <p className="whitespace-pre-wrap break-words">{row.note}</p>}
+            </div>
+          ))}
+        </section>
+      )}
       <CaseTimeline detail={d} />
       <Chat detail={d} />
       {!reopened && <VoidHistory detail={d} />}
@@ -401,9 +391,7 @@ export function TrustCases() {
       .then((r) => {
         if (!a.signal.aborted) {
           set(r);
-          choose((current) =>
-            r.some((row) => row.case_key === current) ? current : r[0]?.case_key || "",
-          );
+          choose((current) => current || r[0]?.case_key || "");
           load(false);
         }
       })

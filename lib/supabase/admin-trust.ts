@@ -141,8 +141,20 @@ export type CaseDetail = Omit<CaseRow, "bond"> & {
   } | null;
   tag: string | null;
   version: string;
-  subject: Party | null;
-  reporter: Party | null;
+  subject: Pick<Party, "id" | "nickname"> | null;
+  reporter: Pick<Party, "id" | "nickname"> | null;
+  chosen?: string | null;
+  sale?: { title: string; sold_at: string } | null;
+  related?: {
+    case_key: string;
+    reporter: string;
+    subject: string;
+    source: string;
+    reasons: string[];
+    note: string | null;
+    at: string;
+  }[];
+  rule_action?: { count: number; action: string | null } | null;
   note: string | null;
   verdict_id: string | null;
   disposition: string | null;

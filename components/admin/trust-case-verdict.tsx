@@ -1,8 +1,8 @@
 "use client";
-import Link from "next/link";
+
 import { useRef, useState } from "react";
 import { button, trustWritable, trustWrite, type CaseDetail } from "@/lib/supabase/admin-trust";
-import { seriousReason } from "./reason-chip";
+import { reasonLabel } from "./reason-chip";
 import {
   BondStatus,
   bondAmount,
@@ -11,6 +11,19 @@ import {
   reportedNoShowBond,
 } from "./trust-case-bond";
 
+const reductions: Record<string, string[]> = {
+  no_show: ["late_cancel", "turned_up_late"],
+  scam_fraud: ["not_as_described", "price_changed_at_pickup"],
+  threats_harassment: ["insults", "rude_or_pushy"],
+  sexual_discrimination: ["insults", "rude_or_pushy"],
+  insults: ["rude_or_pushy"],
+};
+const labelFor = (code: string) =>
+  code === "late_cancel"
+    ? "Cancelled at the last minute"
+    : code === "turned_up_late"
+      ? "Very late"
+      : reasonLabel(code);
 export const verdictLabels = {
   confirmed: "Confirmed",
   unconfirmed: "Unconfirmed",
@@ -40,7 +53,6 @@ function Consequences({
   charge: boolean;
   reason: string;
 }) {
-  const subject = detail.subject?.nickname || "Reported user";
   const bond = detail.bond;
   const reportedBond = reportedNoShowBond(detail);
   const pastCharge = detail.voided_bonds?.find((b) => b.status === "manual_refund_review");
@@ -69,17 +81,13 @@ function Consequences({
         <li>The case is closed without a verdict.</li>
       ) : (
         <>
-          <li>
-            {action === "false" ? (
-              <>Nothing counts against {subject}.</>
-            ) : action === "unconfirmed" ? (
-              "Counts only if another person reports the same kind of thing."
-            ) : seriousReason(detail.tag || "") || detail.subject?.warning_used ? (
-              "The score can go down at the next batch."
-            ) : (
-              <>{subject}’s yellow card is used. The score stays the same.</>
-            )}
-          </li>
+          {detail.sale && (
+            <li>
+              {action === "false"
+                ? "The sale stays."
+                : "The sale is reverted. Both lose the 0.3 and the buyer can leave a meetup problem."}
+            </li>
+          )}
           {reportedBond &&
             (action === "confirmed" && charge ? (
               <li>
@@ -127,16 +135,31 @@ export function CaseVerdict({
   const [error, setError] = useState("");
   const stale = error.includes(staleMessage);
   const valid = !!reason.trim() && Array.from(reason.trim()).length <= 1000;
-  const subject = detail.subject?.nickname || "Reported user";
-  const subjective = ["turned_up_late", "rude_or_pushy"].includes(detail.tag || "");
-  const severe = seriousReason(detail.tag || "");
-  const charge = canCharge(detail, now);
+
+  const [tag, selectTag] = useState(detail.tag || "");
+  const subjective = ["turned_up_late", "rude_or_pushy"].includes(tag);
+
+  const charge = tag === "no_show" && canCharge(detail, now);
   const amount = detail.bond ? bondAmount(detail.bond.amount) : "";
   function edit(value: string) {
     setReason(value);
     if (value) drafts.set(draftKey, value);
     else drafts.delete(draftKey);
     setPending(null);
+  }
+  async function account(action: string) {
+    if (!detail.verdict_id || saving.current || !trustWritable) return;
+    if (action !== "warn" && !window.confirm("Ban this account now?")) return;
+    saving.current = true;
+    setBusy(true);
+    try {
+      await trustWrite("rule", { verdict: detail.verdict_id, action });
+      onSaved();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Account action failed");
+      saving.current = false;
+      setBusy(false);
+    }
   }
   async function save() {
     if (!pending || saving.current || stale || !trustWritable || (pending !== "dismiss" && !valid))
@@ -149,7 +172,8 @@ export function CaseVerdict({
         if (!detail.verdict_id) throw new Error(staleMessage);
         await trustWrite("void", { verdict: detail.verdict_id, reason: reason.trim() });
       } else {
-        await trustWrite("decide", {
+        await trustWrite(tag && tag !== detail.tag ? "judge" : "decide", {
+          ...(tag && tag !== detail.tag ? { tag } : {}),
           case: detail.case_key,
           outcome: pending,
           version: detail.version,
@@ -178,6 +202,7 @@ export function CaseVerdict({
         <>
           <h3 aria-live="polite" className="font-semibold">
             Confirm: {labels[pending]}
+            {waiting && tag && " · " + labelFor(tag)}
           </h3>
           <Consequences action={pending} detail={detail} reason={reason} charge={charge} />
         </>
@@ -185,19 +210,18 @@ export function CaseVerdict({
         <>
           <div className="flex flex-wrap items-baseline gap-x-3">
             <h3 className="font-semibold">Verdict</h3>
-            {waiting && (
-              <p className="flex-1 basis-72 text-sm text-slate-700">
-                {!detail.tag
-                  ? "No Trust Meter reason"
-                  : subjective
-                    ? "Counts only when another neighbour reports the same type of problem."
-                    : severe
-                      ? "Confirmed serious evidence can affect the score at the next batch."
-                      : subject +
-                        (detail.subject?.warning_used
-                          ? "’s yellow card is already used — a confirmed offence can lower the score at the next batch."
-                          : "’s yellow card is unused — if confirmed, it uses the card and the score stays the same.")}
-              </p>
+            {waiting && detail.tag && !detail.sale && (
+              <label>
+                What happened{" "}
+                <select className={button} value={tag} onChange={(e) => selectTag(e.target.value)}>
+                  <option value={detail.tag}>{labelFor(detail.tag)} (as reported)</option>
+                  {reductions[detail.tag]?.map((code) => (
+                    <option key={code} value={code}>
+                      {labelFor(code)}
+                    </option>
+                  ))}
+                </select>
+              </label>
             )}
           </div>
           {judged && (
@@ -211,6 +235,36 @@ export function CaseVerdict({
             </>
           )}
           {detail.state === "archive" && <p>Before 3.2.0 — not scored</p>}
+          {judged && detail.chosen && <p>What happened · {labelFor(detail.chosen)}</p>}
+          {judged && detail.rule_action && (
+            <section className="space-y-2 rounded-lg bg-red-50 p-3">
+              <h3 className="font-semibold">Account action · rule violation</h3>
+              <p>
+                {detail.subject?.nickname} ·{" "}
+                {detail.rule_action.count === 1
+                  ? "1st confirmed rule violation → Warning. A 2nd one bans the account."
+                  : detail.rule_action.count + " confirmed rule violations → Ban account."}
+              </p>
+              {detail.rule_action.action ? (
+                <p>{detail.rule_action.action === "warn" ? "Warning sent" : "Account banned"}</p>
+              ) : (
+                trustWritable && (
+                  <div className="flex gap-2">
+                    <button
+                      disabled={busy}
+                      className={actionButton("confirmed")}
+                      onClick={() => account(detail.rule_action?.count === 1 ? "warn" : "ban")}
+                    >
+                      {detail.rule_action.count === 1 ? "Send warning" : "Ban account"}
+                    </button>
+                    <button disabled={busy} className={button} onClick={() => account("severe")}>
+                      Ban now (severe)
+                    </button>
+                  </div>
+                )
+              )}
+            </section>
+          )}
           <BondStatus detail={detail} />
         </>
       )}
@@ -293,18 +347,12 @@ export function CaseVerdict({
                     Dismiss
                   </button>
                 )}
-                {(severe || !detail.tag) && detail.subject && (
-                  <Link
-                    className={button}
-                    href={
-                      "/admin-super/dashboard/trust/users/" +
-                      detail.subject.id +
-                      "?case=" +
-                      encodeURIComponent(detail.case_key)
-                    }
-                  >
-                    Account action
-                  </Link>
+                {detail.sale && (
+                  <p className="w-full text-sm">
+                    Confirmed / Unconfirmed → sale is reverted, both lose the 0.3,{" "}
+                    {detail.reporter?.nickname || "the buyer"} can leave a meetup problem. Not true
+                    → sale stays.
+                  </p>
                 )}
               </div>
             )
