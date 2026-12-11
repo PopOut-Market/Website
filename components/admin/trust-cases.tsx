@@ -330,13 +330,18 @@ export function CaseView({
       {!!d.related?.length && (
         <section className={panel}>
           <h3 className="font-semibold">
-            Same meetup · {d.related.length} more {d.related.length === 1 ? "record" : "records"}
+            Same meetup · earlier records
           </h3>
-          <p>Judged together as one incident</p>
           {d.related.map((row) => (
             <div key={row.case_key} className="text-sm">
               {row.reporter} → {row.subject} · {row.source} ·{" "}
-              <ReasonChips codes={row.reasons} source={row.case_key} /> · {fmt(row.at)}
+              <ReasonChips codes={row.reasons} source={row.case_key} /> · {fmt(row.at)} ·{" "}
+              <span className={row.outcome === "confirmed"
+                ? "rounded-full bg-green-100 px-2 py-1 text-xs font-semibold text-green-800"
+                : "rounded-full bg-slate-100 px-2 py-1 text-xs font-semibold text-slate-700"}>
+                {row.outcome === "voided" ? "Voided" : row.outcome ? verdictLabels[row.outcome] : "Not judged yet"}
+                {row.outcome && row.outcome_at && <> · <time dateTime={row.outcome_at}>{new Date(row.outcome_at).toLocaleTimeString("en-AU", {timeZone: "Australia/Melbourne", timeStyle: "short"})}</time></>}
+              </span>
               {row.note && <p className="whitespace-pre-wrap break-words">{row.note}</p>}
             </div>
           ))}

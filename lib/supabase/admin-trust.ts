@@ -160,6 +160,8 @@ export type CaseDetail = Omit<CaseRow, "bond"> & {
   chosen?: string | null;
   sale?: { title: string; sold_at: string } | null;
   related?: {
+    outcome?: "confirmed" | "unconfirmed" | "false" | "voided" | null;
+    outcome_at?: string | null;
     case_key: string;
     reporter: string;
     subject: string;
