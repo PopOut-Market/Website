@@ -1,6 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
-import { trustStagingUrl } from "@/lib/supabase/admin-trust";
+import { matchesTrustProject } from "@/lib/supabase/trust-project";
 import { requireAdmin } from "@/lib/supabase/admin-server-auth";
 
 type Context = { params: Promise<{ operation: string }> };
@@ -23,6 +23,14 @@ const reply = (data: unknown, status = 200) =>
   NextResponse.json(data, { status, headers: { "Cache-Control": "private, no-store" } });
 
 async function handle(req: Request, ctx: Context, write: boolean) {
+  if (
+    write &&
+    !matchesTrustProject(
+      process.env.NEXT_PUBLIC_TRUST_ENV,
+      process.env.NEXT_PUBLIC_SUPABASE_URL,
+      process.env.EXPO_PUBLIC_SUPABASE_URL,
+    )
+  ) return reply({ error: "Trust & Safety is view-only on this project." }, 403);
   const gate = await requireAdmin(req);
   if (gate instanceof NextResponse) return gate;
   const { operation } = await ctx.params;
@@ -60,8 +68,6 @@ async function handle(req: Request, ctx: Context, write: boolean) {
     }
   }
   const url = process.env.EXPO_PUBLIC_SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
-  if (write && url !== trustStagingUrl)
-    return reply({ error: "Trust & Safety is view-only on this project." }, 403);
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY;
   if (!url || !key) return reply({ error: "Admin database unavailable" }, 503);
   const db = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });

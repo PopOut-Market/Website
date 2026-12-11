@@ -219,5 +219,8 @@ export const panel = "space-y-3 rounded-xl border border-slate-200 bg-white p-4 
 export const button =
   "rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium disabled:opacity-50";
 
-export const trustStagingUrl = "https://yywerlbmbhckfvfoyfif.supabase.co";
-export const trustWritable = process.env.NEXT_PUBLIC_SUPABASE_URL === trustStagingUrl;
+import { matchesTrustProject } from "./trust-project";
+export const trustWritable = matchesTrustProject(
+  process.env.NEXT_PUBLIC_TRUST_ENV,
+  process.env.NEXT_PUBLIC_SUPABASE_URL,
+);
