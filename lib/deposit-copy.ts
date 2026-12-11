@@ -3,8 +3,7 @@ import type { Locale } from "@/lib/site-i18n";
 export const depositCopy = {
   en: {
     title: "No-show bonds",
-    intro:
-      "When you arrange a meetup, the seller may request a small bond. It is charged only if you do not attend and have not contacted the seller.",
+    intro: "If you do not attend or cancel from two hours before the meetup, the seller is paid if they report it.",
     sections: [
       {
         heading: "When the bond is placed on your card",
@@ -17,17 +16,16 @@ export const depositCopy = {
       {
         heading: "When it is charged",
         bullets: [
-          "You did not attend and did not notify the seller.",
-          "The seller reports it within 24 hours, and the PopOut team reads the chat and arrival records before deciding.",
-          "If the no-show cannot be confirmed, you are not charged.",
+          "If you do not attend or cancel from two hours before the meetup, the seller is paid if they report it.",
+          "The seller must report by 24 hours after the meetup. If the buyer cancels late in the app and the seller reports a late cancellation, payment is automatic after the undo window.",
+          "We review chat and arrival records for other late cancellations and no-shows. A message saying you cannot attend counts as late from two hours before the meetup.",
         ],
       },
       {
         heading: "When it is released",
         bullets: [
-          "The trade goes ahead.",
-          "Either of you cancels before the meetup time.",
-          "No report within 24 hours, or the report is not upheld.",
+          "The hold is released automatically if you complete the trade or cancel more than two hours before the meetup.",
+          "Cancel more than two hours before the meetup to avoid being charged.",
         ],
       },
       {
@@ -49,8 +47,7 @@ export const depositCopy = {
   },
   "zh-Hans": {
     title: "爽约保证金",
-    intro:
-      "预约见面时，卖家可以要求一笔小额保证金。只有在您未事先告知对方且未赴约时才会扣款。",
+    intro: "如果您未赴约或从见面前两小时起取消，卖家举报后将收到保证金。",
     sections: [
       {
         heading: "何时冻结款项",
@@ -63,17 +60,16 @@ export const depositCopy = {
       {
         heading: "何时扣款",
         bullets: [
-          "您未赴约，也没有提前告知卖家。",
-          "卖家须在 24 小时内报告。PopOut 团队会查看聊天和到场记录后再作决定。",
-          "如果情况不明确，就不会扣款。",
+          "如果您未赴约或从见面前两小时起取消，卖家举报后将收到保证金。",
+          "卖家须在约定时间后24小时内举报。买家在应用内临时取消且卖家举报临时取消，撤销期结束后自动扣款。",
+          "其他临时取消和爽约将根据聊天和到达记录审核。从见面前两小时起发消息说无法赴约也算临时取消。",
         ],
       },
       {
         heading: "何时解除冻结",
         bullets: [
-          "交易正常进行。",
-          "任一方在约定的见面时间前取消。",
-          "24 小时内没有收到报告，或报告不成立。",
+          "交易完成或提前超过两小时取消，预留款将自动解除。",
+          "提前超过两小时取消不会收取保证金。",
         ],
       },
       {
@@ -95,8 +91,7 @@ export const depositCopy = {
   },
   "zh-Hant": {
     title: "爽約保證金",
-    intro:
-      "預約見面時，賣家可以要求一筆小額保證金。只有在您未事先告知對方且未赴約時才會扣款。",
+    intro: "若您未赴約或從見面前兩小時起取消，賣家檢舉後將收到保證金。",
     sections: [
       {
         heading: "何時圈存款項",
@@ -109,17 +104,16 @@ export const depositCopy = {
       {
         heading: "何時扣款",
         bullets: [
-          "您未赴約，也沒有提前告知賣家。",
-          "賣家須在 24 小時內通報。PopOut 團隊會查看聊天和到場紀錄後再作決定。",
-          "如果情況不明確，就不會扣款。",
+          "若您未赴約或從見面前兩小時起取消，賣家檢舉後將收到保證金。",
+          "賣家須在約定時間後24小時內檢舉。買家在應用程式內臨時取消且賣家檢舉臨時取消，撤銷期結束後自動扣款。",
+          "其他臨時取消和爽約將根據聊天和抵達紀錄審核。從見面前兩小時起傳訊息說無法赴約也算臨時取消。",
         ],
       },
       {
         heading: "何時解除圈存",
         bullets: [
-          "交易照常進行。",
-          "任一方在約定見面時間前取消。",
-          "24 小時內未收到通報，或通報不成立。",
+          "交易完成或提前超過兩小時取消，預留款將自動解除。",
+          "提前超過兩小時取消不會收取保證金。",
         ],
       },
       {
@@ -141,8 +135,7 @@ export const depositCopy = {
   },
   ko: {
     title: "노쇼 보증금",
-    intro:
-      "약속을 잡을 때 판매자가 소액의 보증금을 요청할 수 있습니다. 판매자에게 연락하지 않고 약속에 나오지 않은 경우에만 결제됩니다.",
+    intro: "약속에 나오지 않거나 약속 2시간 전 이후에 취소하면, 판매자가 신고한 경우 판매자에게 결제됩니다.",
     sections: [
       {
         heading: "카드에 보증금을 거는 시점",
@@ -155,17 +148,16 @@ export const depositCopy = {
       {
         heading: "보증금이 결제되는 경우",
         bullets: [
-          "판매자에게 연락하지 않고 약속에 나오지 않은 경우입니다.",
-          "판매자가 24시간 안에 신고하면 PopOut 팀이 채팅과 도착 기록을 확인한 후 결정합니다.",
-          "노쇼가 확인되지 않으면 결제되지 않습니다.",
+          "약속에 나오지 않거나 약속 2시간 전 이후에 취소하면, 판매자가 신고한 경우 판매자에게 결제됩니다.",
+          "판매자는 약속 시간부터 24시간 안에 신고해야 합니다. 구매자가 직접 직전에 취소하고 판매자가 직전 취소로 신고하면 별도 심사 없이 결제됩니다.",
+          "그 밖의 노쇼·직전 취소 신고는 채팅과 도착 기록을 검토한 뒤 결정합니다. 약속 2시간 전 이후에 채팅으로 불참을 알려도 직전 취소에 해당합니다.",
         ],
       },
       {
         heading: "보증금이 자동으로 취소되는 경우",
         bullets: [
-          "거래가 정상적으로 완료된 경우입니다.",
-          "약속 시간 전에 어느 한쪽이 약속을 취소한 경우입니다.",
-          "24시간 안에 신고가 없거나 신고가 받아들여지지 않은 경우입니다.",
+          "거래를 마치거나 약속 2시간 전까지 취소하면 자동으로 취소됩니다.",
+          "약속 2시간 전까지 취소하면 보증금은 결제되지 않습니다.",
         ],
       },
       {
@@ -187,8 +179,7 @@ export const depositCopy = {
   },
   ja: {
     title: "無断欠席の保証金",
-    intro:
-      "待ち合わせの予約時に、出品者が少額の保証金を求める場合があります。連絡せずに待ち合わせに来なかった場合に限り請求されます。",
+    intro: "欠席または待ち合わせの2時間前以降にキャンセルした場合、売り手が報告すると保証金が支払われます。",
     sections: [
       {
         heading: "カードの利用枠が確保されるとき",
@@ -201,17 +192,16 @@ export const depositCopy = {
       {
         heading: "請求されるとき",
         bullets: [
-          "出品者に連絡せず、待ち合わせに来なかった場合です。",
-          "出品者が24時間以内に報告し、PopOutチームがチャットと到着記録を確認して判断します。",
-          "状況が明確でない場合は請求されません。",
+          "欠席または待ち合わせの2時間前以降にキャンセルした場合、売り手が報告すると保証金が支払われます。",
+          "売り手の報告期限は予定時刻の24時間後です。買い手がアプリで直前にキャンセルし、売り手が直前キャンセルを報告すると、取り消し期間後に自動で請求されます。",
+          "その他の直前キャンセルや欠席はチャットと到着記録で審査します。待ち合わせの2時間前以降に行けないと伝えた場合も直前キャンセルです。",
         ],
       },
       {
         heading: "利用枠が解放されるとき",
         bullets: [
-          "取引が完了した場合です。",
-          "どちらかが待ち合わせ時刻より前にキャンセルした場合です。",
-          "24時間以内に報告がない場合、または報告が認められなかった場合です。",
+          "取引が完了した場合や待ち合わせまで2時間を超える時点でキャンセルした場合、保留は自動で解除されます。",
+          "待ち合わせまで2時間を超える時点でキャンセルすれば保証金は請求されません。",
         ],
       },
       {
@@ -233,8 +223,7 @@ export const depositCopy = {
   },
   vi: {
     title: "Tiền cọc giữ hẹn",
-    intro:
-      "Khi quý vị hẹn gặp, người bán có thể yêu cầu một khoản cọc nhỏ. Quý vị chỉ bị trừ tiền nếu không đến mà không báo trước.",
+    intro: "Nếu quý vị không đến hoặc hủy từ hai giờ trước giờ hẹn trở đi, người bán sẽ nhận tiền khi báo cáo.",
     sections: [
       {
         heading: "Khi nào thẻ bị tạm giữ tiền",
@@ -247,17 +236,16 @@ export const depositCopy = {
       {
         heading: "Khi nào quý vị bị trừ tiền",
         bullets: [
-          "Quý vị không đến và không báo cho người bán.",
-          "Người bán báo trong vòng 24 giờ. Đội ngũ PopOut xem nội dung trò chuyện và thông tin ghi nhận lúc đến trước khi quyết định.",
-          "Nếu sự việc chưa rõ, quý vị sẽ không bị trừ tiền.",
+          "Nếu quý vị không đến hoặc hủy từ hai giờ trước giờ hẹn trở đi, người bán sẽ nhận tiền khi báo cáo.",
+          "Người bán phải báo cáo chậm nhất 24 giờ sau giờ hẹn. Nếu người mua hủy muộn trong ứng dụng và người bán báo hủy muộn, tiền sẽ tự động được thu sau thời gian hoàn tác.",
+          "Các trường hợp khác được xét dựa trên tin nhắn và lịch sử đến nơi. Nhắn không thể đến từ hai giờ trước giờ hẹn trở đi cũng là hủy muộn.",
         ],
       },
       {
         heading: "Khi nào khoản tạm giữ được giải tỏa",
         bullets: [
-          "Giao dịch diễn ra như đã hẹn.",
-          "Một trong hai người hủy trước giờ hẹn.",
-          "Không có báo cáo trong vòng 24 giờ, hoặc báo cáo không được chấp nhận.",
+          "Khoản tạm giữ tự động được giải tỏa khi giao dịch hoàn tất hoặc quý vị hủy trước giờ hẹn hơn hai giờ.",
+          "Hủy trước giờ hẹn hơn hai giờ để không bị thu tiền bảo đảm.",
         ],
       },
       {
@@ -279,8 +267,7 @@ export const depositCopy = {
   },
   fr: {
     title: "Garantie de rendez-vous",
-    intro:
-      "À la prise de rendez-vous, le vendeur peut demander une petite garantie. Elle n’est débitée que si vous êtes absent sans avoir prévenu le vendeur.",
+    intro: "En cas d’absence ou d’annulation à partir de deux heures avant le rendez-vous, le vendeur reçoit la garantie s’il le signale.",
     sections: [
       {
         heading: "Quand le montant est bloqué",
@@ -293,17 +280,16 @@ export const depositCopy = {
       {
         heading: "Quand le montant est débité",
         bullets: [
-          "Vous ne vous êtes pas présenté et n’avez pas prévenu le vendeur.",
-          "Le vendeur le signale dans les 24 heures. L’équipe PopOut examine les messages et les enregistrements d’arrivée avant de décider.",
-          "En cas de doute, vous n’êtes pas débité.",
+          "En cas d’absence ou d’annulation à partir de deux heures avant le rendez-vous, le vendeur reçoit la garantie s’il le signale.",
+          "Le vendeur a jusqu’à 24 heures après le rendez-vous pour le signaler. Si l’acheteur annule tardivement dans l’application et que le vendeur signale cette annulation, le débit est automatique après le délai d’annulation du signalement.",
+          "Les autres cas sont examinés à partir des messages et des arrivées. Prévenir par message à partir de deux heures avant le rendez-vous compte aussi comme une annulation tardive.",
         ],
       },
       {
         heading: "Quand le montant est débloqué",
         bullets: [
-          "La transaction a lieu.",
-          "L’un de vous annule avant l’heure du rendez-vous.",
-          "Aucun signalement n’est fait dans les 24 heures, ou le signalement est rejeté.",
+          "La somme est libérée automatiquement si la vente aboutit ou si vous annulez plus de deux heures à l’avance.",
+          "Annulez plus de deux heures à l’avance pour éviter tout débit.",
         ],
       },
       {
@@ -325,8 +311,7 @@ export const depositCopy = {
   },
   es: {
     title: "Garantías por inasistencia",
-    intro:
-      "Al concertar una cita, el vendedor puede pedir una pequeña garantía. Solo se cobra si no acude y no avisa al vendedor.",
+    intro: "Si no acude o cancela a partir de dos horas antes de la cita, el vendedor recibe la garantía si lo comunica.",
     sections: [
       {
         heading: "Cuándo se retiene el importe",
@@ -339,17 +324,16 @@ export const depositCopy = {
       {
         heading: "Cuándo se cobra",
         bullets: [
-          "No acudió a la cita sin avisar al vendedor.",
-          "El vendedor lo comunica en un plazo de 24 horas. El equipo de PopOut revisa el chat y los registros de llegada antes de decidir.",
-          "Si no está claro qué ocurrió, no se le cobra.",
+          "Si no acude o cancela a partir de dos horas antes de la cita, el vendedor recibe la garantía si lo comunica.",
+          "El vendedor puede comunicarlo hasta 24 horas después de la cita. Si el comprador cancela tarde en la aplicación y el vendedor comunica la cancelación tardía, el cobro es automático al finalizar el plazo para deshacer.",
+          "En los demás casos se revisan el chat y las llegadas. Avisar por mensaje a partir de dos horas antes de la cita también cuenta como cancelación tardía.",
         ],
       },
       {
         heading: "Cuándo se libera la retención",
         bullets: [
-          "La compraventa se lleva a cabo.",
-          "Cualquiera de los dos cancela antes de la hora de la cita.",
-          "No se recibe ningún aviso en 24 horas o se desestima el aviso.",
+          "La retención se libera automáticamente si se completa la venta o cancela con más de dos horas de antelación.",
+          "Cancele con más de dos horas de antelación para evitar el cobro.",
         ],
       },
       {

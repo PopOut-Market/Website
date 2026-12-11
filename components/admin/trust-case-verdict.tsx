@@ -139,7 +139,7 @@ export function CaseVerdict({
   const [tag, selectTag] = useState(detail.tag || "");
   const subjective = ["turned_up_late", "rude_or_pushy"].includes(tag);
 
-  const charge = tag === "no_show" && canCharge(detail, now);
+  const charge = (tag === "no_show" || tag === "late_cancel") && canCharge(detail, now);
   const amount = detail.bond ? bondAmount(detail.bond.amount) : "";
   function edit(value: string) {
     setReason(value);
