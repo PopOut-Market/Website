@@ -10,6 +10,7 @@ const evaluation: Record<string, string> = {
   threats_harassment: "Threats or harassment",
   sexual_discrimination: "Sexual harassment",
   scam_fraud: "Scam",
+  trade_dispute: "Trade dispute",
   no_trade: "Trade fell through",
   other: "Other",
   faulty_or_damaged: "Faulty or damaged",

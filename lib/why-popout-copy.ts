@@ -8,16 +8,14 @@ const english = {
   depositTitle: "Send $20 to a stranger?",
   stranger:
     "The seller wants a deposit before they hold it. You've never met them. Their profile is a first name and a blurry photo.",
-  scam:
-    "Deposit-and-disappear scams are common, too. In Australia, more people lose money to buying-and-selling scams than to any other kind.",
-  lost:
-    "So you don't send it. The item goes to someone else. The honest seller and the buyer both lose out.",
+  scam: "Deposit-and-disappear scams are common, too. In Australia, more people lose money to buying-and-selling scams than to any other kind.",
+  lost: "So you don't send it. The item goes to someone else. The honest seller and the buyer both lose out.",
   bridge: "Both come down to one thing:",
   cause: "you can't tell who to trust",
   built: "So we built the trust in.",
   trustTitle: "See who keeps their word",
   trust:
-    "Star ratings don't tell you much. Almost everyone's a 4.9, and none of it says whether they'll turn up. So every PopOut neighbour has a Trust Meter instead, starting at 300. Turn up, stick to the price, be decent, and it climbs. Flake, haggle at the door or get nasty, and it drops, for everyone to see.",
+    "Star ratings don't tell you much. Almost everyone's a 4.9, and none of it says whether they'll turn up. So every PopOut neighbour has a Trust Meter instead, starting at 300. Every good trade lifts it. Repeated no-shows drag it down. Everyone can see the score. Changing the agreed price at pickup or treating someone badly can lower it too.",
   starRatings: "Star ratings",
   everyone: "Everyone's a 4.9.",
   willTheyShow: "Will they turn up? No idea.",
@@ -101,7 +99,7 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
     built: "그래서 믿을 만한 근거를 거래 안에 담았습니다",
     trustTitle: "약속 지키는 사람인지, 미리 보입니다",
     trust:
-      "별점만으로는 알 수 있는 게 별로 없습니다. 거의 다 4.9점인데, 정작 약속 장소에 나올 사람인지는 알 길이 없습니다. 그래서 PopOut에는 별점 대신 신뢰도 (Trust Meter)가 있습니다. 모든 이웃은 300점에서 시작합니다. 약속에 나오고, 정한 가격을 지키고, 기분 좋게 거래하면 올라갑니다. 약속을 펑크 내거나, 만나서 값을 깎거나, 무례하게 굴면 내려갑니다. 그 점수는 누구나 볼 수 있습니다.",
+      "별점만으로는 알 수 있는 게 별로 없습니다. 거의 다 4.9점인데, 정작 약속 장소에 나올 사람인지는 알 길이 없습니다. 그래서 PopOut에는 별점 대신 신뢰도 (Trust Meter)가 있습니다. 모든 이웃은 300점에서 시작합니다. 좋은 거래를 할 때마다 올라가고, 노쇼가 반복되면 내려갑니다. 약속한 가격을 현장에서 바꾸거나 무례하게 굴어도 점수가 내려갈 수 있습니다. 점수는 누구나 볼 수 있습니다.",
     starRatings: "별점",
     everyone: "모두 4.9점",
     willTheyShow: "약속에 나올지는 알 수 없습니다",
@@ -180,7 +178,7 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
     built: "所以，我们把信任做进了交易里。",
     trustTitle: "看看谁说到做到",
     trust:
-      "光看星级，看不出多少门道。几乎人人都是 4.9 分，可谁会按时赴约，星星告诉不了你。所以在 PopOut，每位邻居用的都是靠谱值 (Trust Meter)，从 300 分起。按约到场、遵守说好的价格、待人厚道，分数就会上升。放鸽子、见面才砍价或出言不逊，分数就会下降，大家都看得见。",
+      "光看星级，看不出多少门道。几乎人人都是 4.9 分，可谁会按时赴约，星星告诉不了你。所以在 PopOut，每位邻居用的都是靠谱值 (Trust Meter)，从 300 分起。每次愉快交易都会加分，屡次爽约会扣分。见面时临时改价或对人无礼也可能被扣分。所有人都能看到分数。",
     starRatings: "星级评分",
     everyone: "人人都是 4.9 分。",
     willTheyShow: "会不会赴约？看不出来。",
@@ -259,7 +257,7 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
     built: "所以，我們把信任做進交易裡。",
     trustTitle: "看看誰說到做到",
     trust:
-      "光看星等，看不出多少端倪。幾乎人人都是 4.9 分，卻看不出誰會依約出現。所以在 PopOut，每位鄰居用的都是靠譜值 (Trust Meter)，從 300 分起跳。依約到場、照說好的價格交易、待人厚道，分數就會上升。放鴿子、見面才殺價或口出惡言，分數就會下降，大家都看得見。",
+      "光看星等，看不出多少端倪。幾乎人人都是 4.9 分，卻看不出誰會依約出現。所以在 PopOut，每位鄰居用的都是靠譜值 (Trust Meter)，從 300 分起跳。每次愉快交易都會加分，屢次爽約會扣分。見面時臨時改價或對人無禮也可能被扣分。所有人都能看到分數。",
     starRatings: "星等評分",
     everyone: "人人都是 4.9 分。",
     willTheyShow: "會不會赴約？看不出來。",
@@ -338,7 +336,7 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
     built: "そこで、相手を信頼できるか判断する手がかりを、取引の仕組みに取り入れました。",
     trustTitle: "約束を守る人がひと目でわかります",
     trust:
-      "星の数だけでは、わからないことがあります。ほとんどの人が星4.9でも、本当に待ち合わせに来てくれるかまではわかりません。そこでPopOutでは、星の代わりに信頼度 (Trust Meter) を使います。誰もが300点からのスタートです。待ち合わせに来て、決めた値段を守り、気持ちよく取引をすると点数が上がります。無断でキャンセルしたり、受け渡しの場で値切ったり、失礼な態度を取ったりすると下がります。その点数は誰でも確認できます。",
+      "星の数だけでは、わからないことがあります。ほとんどの人が星4.9でも、本当に待ち合わせに来てくれるかまではわかりません。そこでPopOutでは、星の代わりに信頼度 (Trust Meter) を使います。誰もが300点からのスタートです。気持ちよく取引するたびに上がり、すっぽかしを繰り返すと下がります。受け渡しの場で約束した金額を変えたり、失礼な態度を取ったりしても点数が下がることがあります。点数は誰でも確認できます。",
     starRatings: "星の評価",
     everyone: "ほとんどの人が星4.9です",
     willTheyShow: "約束どおり来てくれるかはわかりません",
@@ -410,16 +408,14 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
     depositTitle: "Chuyển 20 đô cho người lạ?",
     stranger:
       "Người bán đòi tiền cọc mới chịu giữ món đồ. Hai người chưa từng gặp nhau. Trang cá nhân của họ chỉ có một cái tên và tấm ảnh mờ.",
-    scam:
-      "Lừa nhận cọc rồi biến mất cũng rất phổ biến. Ở Úc, lừa đảo mua bán là loại khiến nhiều người mất tiền nhất.",
-    lost:
-      "Thế là bạn không chuyển tiền. Món đồ được bán cho người khác. Cả người bán trung thực lẫn người mua đều thiệt.",
+    scam: "Lừa nhận cọc rồi biến mất cũng rất phổ biến. Ở Úc, lừa đảo mua bán là loại khiến nhiều người mất tiền nhất.",
+    lost: "Thế là bạn không chuyển tiền. Món đồ được bán cho người khác. Cả người bán trung thực lẫn người mua đều thiệt.",
     bridge: "Rốt cuộc vẫn là một chuyện:",
     cause: "biết tin ai bây giờ?",
     built: "Vậy nên chúng tôi đưa chữ tín vào từng giao dịch.",
     trustTitle: "Biết ai là người giữ lời",
     trust:
-      "Mấy ngôi sao chẳng nói lên được bao nhiêu. Gần như ai cũng được 4,9 sao, nhưng nhìn vào đó thì biết ai sẽ đến đúng hẹn? Vì thế, thay cho số sao, mỗi người trên PopOut đều có Độ uy tín (Trust Meter), bắt đầu từ 300 điểm. Đến đúng hẹn, giữ giá đã chốt và cư xử tử tế thì điểm tăng. Cho người ta leo cây, đến tận cửa còn mặc cả hay buông lời khó nghe thì điểm giảm. Ai cũng thấy.",
+      "Mấy ngôi sao chẳng nói lên được bao nhiêu. Gần như ai cũng được 4,9 sao, nhưng nhìn vào đó thì biết ai sẽ đến đúng hẹn? Vì thế, thay cho số sao, mỗi người trên PopOut đều có Độ uy tín (Trust Meter), bắt đầu từ 300 điểm. Mỗi giao dịch suôn sẻ đều giúp tăng điểm. Bùng hẹn nhiều lần sẽ bị trừ điểm. Đổi giá đã chốt khi gặp mặt hoặc cư xử bất lịch sự cũng có thể khiến bạn mất điểm. Ai cũng xem được điểm này.",
     starRatings: "Điểm đánh giá",
     everyone: "Ai cũng được 4,9 sao.",
     willTheyShow: "Họ có đến không? Chẳng biết được.",
@@ -491,16 +487,14 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
     depositTitle: "Envoyer 20 $ à un inconnu ?",
     stranger:
       "Le vendeur veut un acompte pour vous garder l’objet. Vous ne l’avez jamais vu. Sur son profil, un prénom et une photo floue.",
-    scam:
-      "Les arnaques à l’acompte, où le vendeur disparaît avec l’argent, sont courantes. En Australie, ce sont les arnaques à l’achat-vente qui font perdre de l’argent au plus grand nombre de personnes.",
-    lost:
-      "Alors vous n’envoyez rien. L’objet part chez quelqu’un d’autre. Le vendeur honnête et l’acheteur y perdent tous les deux.",
+    scam: "Les arnaques à l’acompte, où le vendeur disparaît avec l’argent, sont courantes. En Australie, ce sont les arnaques à l’achat-vente qui font perdre de l’argent au plus grand nombre de personnes.",
+    lost: "Alors vous n’envoyez rien. L’objet part chez quelqu’un d’autre. Le vendeur honnête et l’acheteur y perdent tous les deux.",
     bridge: "Au fond, le problème est le même :",
     cause: "comment savoir à qui se fier ?",
     built: "C’est pour cela que nous vous donnons des repères pour savoir à qui faire confiance.",
     trustTitle: "Voyez qui tient parole",
     trust:
-      "Les étoiles ne disent pas grand-chose. Presque tout le monde a 4,9 sur 5. Comment savoir si la personne viendra au rendez-vous ? Sur PopOut, les étoiles laissent place au niveau de confiance (Trust Meter). Comme tout le monde, vous commencez à 300 points. Si vous venez au rendez-vous, respectez le prix convenu et faites preuve de courtoisie, votre score monte. Si vous manquez le rendez-vous sans prévenir, renégociez le prix sur place ou manquez de respect, il baisse. Tout le monde peut le consulter.",
+      "Les étoiles ne disent pas grand-chose. Presque tout le monde a 4,9 sur 5. Comment savoir si la personne viendra au rendez-vous ? Sur PopOut, les étoiles laissent place au niveau de confiance (Trust Meter). Comme tout le monde, vous commencez à 300 points. Chaque échange réussi fait monter le score. Les rendez-vous manqués à répétition le font baisser. Revenir sur le prix convenu au rendez-vous ou manquer de respect peut aussi faire baisser le score. Tout le monde peut le consulter.",
     starRatings: "Notes en étoiles",
     everyone: "Tout le monde a 4,9.",
     willTheyShow: "Viendront-ils au rendez-vous ? Aucune idée.",
@@ -573,16 +567,14 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
     depositTitle: "¿Mandarle 20 dólares a un desconocido?",
     stranger:
       "Te piden un adelanto para reservarte el artículo. Nunca has visto a quien lo vende. En su perfil solo hay un nombre y una foto borrosa.",
-    scam:
-      "Las estafas de cobrar la señal y desaparecer también son comunes. En Australia, las estafas de compraventa son las que hacen perder dinero a más personas.",
-    lost:
-      "Así que no envías nada. El artículo se vende a otra persona. El vendedor honesto y el comprador salen perdiendo.",
+    scam: "Las estafas de cobrar la señal y desaparecer también son comunes. En Australia, las estafas de compraventa son las que hacen perder dinero a más personas.",
+    lost: "Así que no envías nada. El artículo se vende a otra persona. El vendedor honesto y el comprador salen perdiendo.",
     bridge: "En el fondo, el problema es el mismo:",
     cause: "no sabes en quién confiar",
     built: "Por eso hicimos de la confianza parte del trato.",
     trustTitle: "Mira quién cumple su palabra",
     trust:
-      "Las estrellas dicen poco. Casi todo el mundo tiene un 4,9, pero eso no te dice si va a acudir a la cita. Por eso, en vez de estrellas, cada vecino en PopOut tiene un nivel de confianza (Trust Meter) que empieza en 300. Si acude, respeta el precio y trata bien a los demás, sube. Si deja a alguien plantado, regatea en la puerta o se pone agresivo, baja. Y cualquiera puede verlo.",
+      "Las estrellas dicen poco. Casi todo el mundo tiene un 4,9, pero eso no te dice si va a acudir a la cita. Por eso, en vez de estrellas, cada vecino en PopOut tiene un nivel de confianza (Trust Meter) que empieza en 300. Cada buena compraventa suma puntos. Dejar plantados a los demás repetidamente resta puntos. Cambiar el precio acordado al quedar o tratar mal a alguien también puede bajar la puntuación. Cualquiera puede verla.",
     starRatings: "Puntuación en estrellas",
     everyone: "Todo el mundo tiene un 4,9.",
     willTheyShow: "¿Acudirá a la cita? Ni idea.",

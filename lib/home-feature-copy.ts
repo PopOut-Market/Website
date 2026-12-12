@@ -26,7 +26,7 @@ export const homeFeatures: Record<Locale, HomeFeatures> = {
       },
       {
         title: "See who flakes, before you meet",
-        body: "Every neighbour has a Trust Meter. No-shows pull it down.",
+        body: "Every neighbour has a Trust Meter. Every good trade lifts it. Repeated no-shows drag it down.",
       },
       {
         title: "Flake, and it costs you",
@@ -67,7 +67,7 @@ export const homeFeatures: Record<Locale, HomeFeatures> = {
       },
       {
         title: "약속 지킬 사람, 만나기 전에",
-        body: "이웃마다 신뢰도 (Trust Meter)가 있다. 노쇼하면 점수가 내려간다.",
+        body: "이웃마다 신뢰도 (Trust Meter)가 있다. 좋은 거래를 할 때마다 올라가고, 노쇼가 반복되면 내려간다.",
       },
       {
         title: "노쇼엔 대가가 따른다",
@@ -108,7 +108,7 @@ export const homeFeatures: Record<Locale, HomeFeatures> = {
       },
       {
         title: "谁爱放鸽子，见面前就知道",
-        body: "每位邻居都有靠谱值 (Trust Meter)。爽约就会掉分。",
+        body: "每位邻居都有靠谱值 (Trust Meter)。每次愉快交易都会加分，屡次爽约会扣分。",
       },
       {
         title: "放鸽子有代价",
@@ -149,7 +149,7 @@ export const homeFeatures: Record<Locale, HomeFeatures> = {
       },
       {
         title: "誰愛放鴿子，見面前就知道",
-        body: "每位鄰居都有靠譜值 (Trust Meter)。爽約就會掉分。",
+        body: "每位鄰居都有靠譜值 (Trust Meter)。每次愉快交易都會加分，屢次爽約會扣分。",
       },
       {
         title: "放鴿子有代價",
@@ -190,7 +190,7 @@ export const homeFeatures: Record<Locale, HomeFeatures> = {
       },
       {
         title: "約束を守る人か、会う前に",
-        body: "誰にでも信頼度 (Trust Meter) がある。すっぽかすと点数が下がる。",
+        body: "誰にでも信頼度 (Trust Meter) がある。気持ちよく取引するたびに上がり、すっぽかしを繰り返すと下がる。",
       },
       {
         title: "すっぽかすと代償がある",
@@ -231,7 +231,7 @@ export const homeFeatures: Record<Locale, HomeFeatures> = {
       },
       {
         title: "Biết ai hay lỡ hẹn",
-        body: "Mỗi người đều có Độ uy tín (Trust Meter). Bùng hẹn là mất điểm.",
+        body: "Mỗi người đều có Độ uy tín (Trust Meter). Mỗi giao dịch suôn sẻ đều giúp tăng điểm. Bùng hẹn nhiều lần sẽ bị trừ điểm.",
       },
       {
         title: "Bùng hẹn có cái giá của nó",
@@ -272,7 +272,7 @@ export const homeFeatures: Record<Locale, HomeFeatures> = {
       },
       {
         title: "Avant de sortir, voyez qui tient parole",
-        body: "Chaque voisin a un Niveau de confiance (Trust Meter). Un lapin fait baisser le score.",
+        body: "Chaque voisin a un Niveau de confiance (Trust Meter). Chaque échange réussi fait monter le score. Les rendez-vous manqués à répétition le font baisser.",
       },
       {
         title: "Poser un lapin a un prix",
@@ -319,7 +319,7 @@ export const homeFeatures: Record<Locale, HomeFeatures> = {
       },
       {
         title: "Mira quién cumple antes de quedar",
-        body: "Cada vecino tiene un Nivel de confianza (Trust Meter). Si te deja plantado, pierde puntos.",
+        body: "Cada vecino tiene un Nivel de confianza (Trust Meter). Cada buena compraventa suma puntos. Dejar plantados a los demás repetidamente resta puntos.",
       },
       {
         title: "Dar plantón tiene un precio",

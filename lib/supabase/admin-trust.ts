@@ -121,6 +121,20 @@ export type CaseDetail = Omit<CaseRow, "bond"> & {
   appointment_id: string | null;
   from_trade_dispute: boolean;
   bond: Bond | null;
+  bond_disputes?: {
+    status: "opened" | "submitted" | "won" | "lost";
+    submitted_at: string | null;
+    evidence: {
+      policy: string;
+      communication: string;
+      service: string;
+      summary: string;
+      date: string;
+      policyFile: string;
+      chatFile: string;
+      serviceFile: string;
+    } | null;
+  }[];
   voided_bonds?: VoidedBond[];
   voided_verdicts: VoidedVerdict[];
   decision?: { reason: string | null; actor: string | null; at: string; snapshot: unknown } | null;
@@ -141,8 +155,22 @@ export type CaseDetail = Omit<CaseRow, "bond"> & {
   } | null;
   tag: string | null;
   version: string;
-  subject: Party | null;
-  reporter: Party | null;
+  subject: Pick<Party, "id" | "nickname"> | null;
+  reporter: Pick<Party, "id" | "nickname"> | null;
+  chosen?: string | null;
+  sale?: { title: string; sold_at: string } | null;
+  related?: {
+    outcome?: "confirmed" | "unconfirmed" | "false" | "voided" | null;
+    outcome_at?: string | null;
+    case_key: string;
+    reporter: string;
+    subject: string;
+    source: string;
+    reasons: string[];
+    note: string | null;
+    at: string;
+  }[];
+  rule_action?: { count: number; action: string | null } | null;
   note: string | null;
   verdict_id: string | null;
   disposition: string | null;
@@ -191,5 +219,8 @@ export const panel = "space-y-3 rounded-xl border border-slate-200 bg-white p-4 
 export const button =
   "rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium disabled:opacity-50";
 
-export const trustStagingUrl = "https://yywerlbmbhckfvfoyfif.supabase.co";
-export const trustWritable = process.env.NEXT_PUBLIC_SUPABASE_URL === trustStagingUrl;
+import { matchesTrustProject } from "./trust-project";
+export const trustWritable = matchesTrustProject(
+  process.env.NEXT_PUBLIC_TRUST_ENV,
+  process.env.NEXT_PUBLIC_SUPABASE_URL,
+);
