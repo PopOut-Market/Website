@@ -26,8 +26,9 @@ export function reportedNoShowBond(detail: CaseDetail) {
   const bond = detail.bond;
   const buyer = detail.no_show_record?.consent[0]?.buyer_id;
   return bond?.state === "reported" &&
-    (detail.tag === "no_show" || (detail.tag === "late_cancel" &&
-      detail.no_show_record?.appointment?.cancelled_by !== detail.subject?.id)) &&
+    (detail.tag === "no_show" ||
+      (detail.tag === "late_cancel" &&
+        detail.no_show_record?.appointment?.cancelled_by !== detail.subject?.id)) &&
     !detail.from_trade_dispute &&
     (!buyer || buyer === detail.subject?.id)
     ? bond
@@ -63,7 +64,10 @@ export function BondStatus({ detail }: { detail: CaseDetail }) {
                 <p>{evidence.policy}</p>
                 <p>{evidence.communication}</p>
                 <p>{evidence.service}</p>
-                <p>Stripe files · {evidence.policyFile} · {evidence.chatFile} · {evidence.serviceFile}</p>
+                <p>
+                  Stripe files · {evidence.policyFile} · {evidence.chatFile} ·{" "}
+                  {evidence.serviceFile}
+                </p>
               </details>
             ) : (
               <p>No PopOut submission recorded.</p>

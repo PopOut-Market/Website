@@ -8,10 +8,8 @@ const english = {
   depositTitle: "Send $20 to a stranger?",
   stranger:
     "The seller wants a deposit before they hold it. You've never met them. Their profile is a first name and a blurry photo.",
-  scam:
-    "Deposit-and-disappear scams are common, too. In Australia, more people lose money to buying-and-selling scams than to any other kind.",
-  lost:
-    "So you don't send it. The item goes to someone else. The honest seller and the buyer both lose out.",
+  scam: "Deposit-and-disappear scams are common, too. In Australia, more people lose money to buying-and-selling scams than to any other kind.",
+  lost: "So you don't send it. The item goes to someone else. The honest seller and the buyer both lose out.",
   bridge: "Both come down to one thing:",
   cause: "you can't tell who to trust",
   built: "So we built the trust in.",
@@ -410,10 +408,8 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
     depositTitle: "Chuyển 20 đô cho người lạ?",
     stranger:
       "Người bán đòi tiền cọc mới chịu giữ món đồ. Hai người chưa từng gặp nhau. Trang cá nhân của họ chỉ có một cái tên và tấm ảnh mờ.",
-    scam:
-      "Lừa nhận cọc rồi biến mất cũng rất phổ biến. Ở Úc, lừa đảo mua bán là loại khiến nhiều người mất tiền nhất.",
-    lost:
-      "Thế là bạn không chuyển tiền. Món đồ được bán cho người khác. Cả người bán trung thực lẫn người mua đều thiệt.",
+    scam: "Lừa nhận cọc rồi biến mất cũng rất phổ biến. Ở Úc, lừa đảo mua bán là loại khiến nhiều người mất tiền nhất.",
+    lost: "Thế là bạn không chuyển tiền. Món đồ được bán cho người khác. Cả người bán trung thực lẫn người mua đều thiệt.",
     bridge: "Rốt cuộc vẫn là một chuyện:",
     cause: "biết tin ai bây giờ?",
     built: "Vậy nên chúng tôi đưa chữ tín vào từng giao dịch.",
@@ -491,10 +487,8 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
     depositTitle: "Envoyer 20 $ à un inconnu ?",
     stranger:
       "Le vendeur veut un acompte pour vous garder l’objet. Vous ne l’avez jamais vu. Sur son profil, un prénom et une photo floue.",
-    scam:
-      "Les arnaques à l’acompte, où le vendeur disparaît avec l’argent, sont courantes. En Australie, ce sont les arnaques à l’achat-vente qui font perdre de l’argent au plus grand nombre de personnes.",
-    lost:
-      "Alors vous n’envoyez rien. L’objet part chez quelqu’un d’autre. Le vendeur honnête et l’acheteur y perdent tous les deux.",
+    scam: "Les arnaques à l’acompte, où le vendeur disparaît avec l’argent, sont courantes. En Australie, ce sont les arnaques à l’achat-vente qui font perdre de l’argent au plus grand nombre de personnes.",
+    lost: "Alors vous n’envoyez rien. L’objet part chez quelqu’un d’autre. Le vendeur honnête et l’acheteur y perdent tous les deux.",
     bridge: "Au fond, le problème est le même :",
     cause: "comment savoir à qui se fier ?",
     built: "C’est pour cela que nous vous donnons des repères pour savoir à qui faire confiance.",
@@ -573,10 +567,8 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
     depositTitle: "¿Mandarle 20 dólares a un desconocido?",
     stranger:
       "Te piden un adelanto para reservarte el artículo. Nunca has visto a quien lo vende. En su perfil solo hay un nombre y una foto borrosa.",
-    scam:
-      "Las estafas de cobrar la señal y desaparecer también son comunes. En Australia, las estafas de compraventa son las que hacen perder dinero a más personas.",
-    lost:
-      "Así que no envías nada. El artículo se vende a otra persona. El vendedor honesto y el comprador salen perdiendo.",
+    scam: "Las estafas de cobrar la señal y desaparecer también son comunes. En Australia, las estafas de compraventa son las que hacen perder dinero a más personas.",
+    lost: "Así que no envías nada. El artículo se vende a otra persona. El vendedor honesto y el comprador salen perdiendo.",
     bridge: "En el fondo, el problema es el mismo:",
     cause: "no sabes en quién confiar",
     built: "Por eso hicimos de la confianza parte del trato.",

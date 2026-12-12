@@ -3,7 +3,8 @@ import type { Locale } from "@/lib/site-i18n";
 export const depositCopy = {
   en: {
     title: "No-show bonds",
-    intro: "If you do not attend or cancel less than 2 hours before the meetup, the seller is paid if they report it.",
+    intro:
+      "If you do not attend or cancel less than 2 hours before the meetup, the seller is paid if they report it.",
     sections: [
       {
         heading: "When the bond is placed on your card",
@@ -82,10 +83,7 @@ export const depositCopy = {
       },
       {
         heading: "认为扣款有误？",
-        bullets: [
-          "请先联系我们：{email} 或 {phone}。",
-          "您也可以向银行提出争议。",
-        ],
+        bullets: ["请先联系我们：{email} 或 {phone}。", "您也可以向银行提出争议。"],
       },
     ],
   },
@@ -126,16 +124,14 @@ export const depositCopy = {
       },
       {
         heading: "認為扣款有誤？",
-        bullets: [
-          "請先聯絡我們：{email} 或 {phone}。",
-          "您也可以向銀行提出爭議。",
-        ],
+        bullets: ["請先聯絡我們：{email} 或 {phone}。", "您也可以向銀行提出爭議。"],
       },
     ],
   },
   ko: {
     title: "노쇼 보증금",
-    intro: "약속에 나오지 않거나 약속까지 2시간이 안 남았을 때 취소하면, 판매자가 신고한 경우 판매자에게 결제됩니다.",
+    intro:
+      "약속에 나오지 않거나 약속까지 2시간이 안 남았을 때 취소하면, 판매자가 신고한 경우 판매자에게 결제됩니다.",
     sections: [
       {
         heading: "카드에 보증금을 거는 시점",
@@ -179,7 +175,8 @@ export const depositCopy = {
   },
   ja: {
     title: "無断欠席の保証金",
-    intro: "欠席または待ち合わせまで2時間を切ってからキャンセルした場合、売り手が報告すると保証金が支払われます。",
+    intro:
+      "欠席または待ち合わせまで2時間を切ってからキャンセルした場合、売り手が報告すると保証金が支払われます。",
     sections: [
       {
         heading: "カードの利用枠が確保されるとき",
@@ -223,7 +220,8 @@ export const depositCopy = {
   },
   vi: {
     title: "Tiền cọc giữ hẹn",
-    intro: "Nếu quý vị không đến hoặc hủy khi còn chưa đầy hai giờ nữa đến giờ hẹn, người bán sẽ nhận tiền khi báo cáo.",
+    intro:
+      "Nếu quý vị không đến hoặc hủy khi còn chưa đầy hai giờ nữa đến giờ hẹn, người bán sẽ nhận tiền khi báo cáo.",
     sections: [
       {
         heading: "Khi nào thẻ bị tạm giữ tiền",
@@ -267,7 +265,8 @@ export const depositCopy = {
   },
   fr: {
     title: "Garantie de rendez-vous",
-    intro: "En cas d’absence ou d’annulation moins de deux heures avant le rendez-vous, le vendeur reçoit la garantie s’il le signale.",
+    intro:
+      "En cas d’absence ou d’annulation moins de deux heures avant le rendez-vous, le vendeur reçoit la garantie s’il le signale.",
     sections: [
       {
         heading: "Quand le montant est bloqué",
@@ -311,7 +310,8 @@ export const depositCopy = {
   },
   es: {
     title: "Garantías por inasistencia",
-    intro: "Si no acude o cancela menos de dos horas antes de la cita, el vendedor recibe la garantía si lo comunica.",
+    intro:
+      "Si no acude o cancela menos de dos horas antes de la cita, el vendedor recibe la garantía si lo comunica.",
     sections: [
       {
         heading: "Cuándo se retiene el importe",

@@ -30,7 +30,8 @@ async function handle(req: Request, ctx: Context, write: boolean) {
       process.env.NEXT_PUBLIC_SUPABASE_URL,
       process.env.EXPO_PUBLIC_SUPABASE_URL,
     )
-  ) return reply({ error: "Trust & Safety is view-only on this project." }, 403);
+  )
+    return reply({ error: "Trust & Safety is view-only on this project." }, 403);
   const gate = await requireAdmin(req);
   if (gate instanceof NextResponse) return gate;
   const { operation } = await ctx.params;
