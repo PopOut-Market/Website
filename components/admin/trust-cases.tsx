@@ -9,6 +9,8 @@ import {
   panel,
   fmt,
   trustRead,
+  trustWrite,
+  trustWritable,
   type CaseRow,
   type CaseDetail,
   type Monitor,
@@ -23,6 +25,98 @@ import {
   bondAmount,
   bondBuyer,
 } from "./trust-case-bond";
+function PaymentReview({
+  payment: p,
+  detail,
+  reload,
+}: {
+  payment: NonNullable<CaseDetail["payments"]>[number];
+  detail: CaseDetail;
+  reload: () => void;
+}) {
+  const [reason, setReason] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(false);
+  async function record(action: string) {
+    if (busy || !reason.trim()) return;
+    setBusy(true);
+    setError(false);
+    try {
+      await trustWrite("payment", {
+        case: detail.case_key,
+        request: p.id,
+        action,
+        reason: reason.trim(),
+      });
+      reload();
+    } catch {
+      setError(true);
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <section className={panel}>
+      <strong>
+        PopOut Pay · {p.state} · {bondAmount(p.amount, true)}
+      </strong>
+      <p>
+        {fmt(p.at)} · {p.id}
+      </p>
+      {p.fee !== null && p.net !== null && (
+        <p>
+          Processing {bondAmount(p.fee, true)} · PopOut A$0 · Original net {bondAmount(p.net, true)}
+        </p>
+      )}
+      <p>
+        Refunded {bondAmount(p.refunded, true)} {p.refundState} · Dispute {p.dispute ?? "none"}{" "}
+        {p.disputeFee != null && bondAmount(p.disputeFee, true)}
+      </p>
+      {p.intent && (
+        <StripePaymentLink
+          bond={{ payment_intent_id: p.intent, seller_account: p.account }}
+          mode={detail.stripe_mode}
+        />
+      )}
+      {p.reviews.map((entry, i) => (
+        <p key={i}>
+          {fmt(entry.at)} · {entry.action === "refund_review" ? "Refund review" : "Dispute review"}{" "}
+          · {entry.reason}
+        </p>
+      ))}
+      {trustWritable && p.state === "paid" && (
+        <>
+          <p>
+            Record a review here. An authorised Stripe operator must handle refunds and dispute
+            evidence in Stripe.
+          </p>
+          <textarea
+            aria-label="Payment review reason"
+            className="w-full rounded-lg border p-2"
+            maxLength={1000}
+            value={reason}
+            onChange={(e) => setReason(e.target.value)}
+          />
+          <button
+            className={button}
+            disabled={busy || !reason.trim() || p.refunded === p.amount}
+            onClick={() => void record("refund_review")}
+          >
+            Log refund review
+          </button>
+          <button
+            className={button}
+            disabled={busy || !reason.trim()}
+            onClick={() => void record("dispute_review")}
+          >
+            Log dispute review
+          </button>
+          {error && <p role="alert">Could not record the review.</p>}
+        </>
+      )}
+    </section>
+  );
+}
 function Person({ p, label }: { p: CaseDetail["subject"]; label: string }) {
   return (
     <div className="flex gap-2 text-sm">
@@ -115,7 +209,9 @@ function Chat({ detail }: { detail: CaseDetail }) {
               >
                 <strong>{name}</strong>{" "}
                 <span className="text-xs text-slate-500">{fmt(r.created_at)}</span>
-                {r.sender_only && <div className="text-xs text-slate-500">Sender only · Not delivered</div>}
+                {r.sender_only && (
+                  <div className="text-xs text-slate-500">Sender only · Not delivered</div>
+                )}
                 {r.message_type === "image" ? (
                   r.photo ? (
                     <a href={r.photo} target="_blank" rel="noreferrer">
@@ -367,6 +463,9 @@ export function CaseView({
         </section>
       )}
       <CaseTimeline detail={d} />
+      {d.payments?.map((p) => (
+        <PaymentReview key={p.id} payment={p} detail={d} reload={() => reload((n) => n + 1)} />
+      ))}
       <Chat detail={d} />
       {!reopened && <VoidHistory detail={d} />}
       <div aria-hidden className="h-8" />

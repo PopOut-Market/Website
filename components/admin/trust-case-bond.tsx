@@ -98,7 +98,7 @@ export function StripePaymentLink({
   bond,
   mode,
 }: {
-  bond: VoidedBond;
+  bond: Pick<VoidedBond, "payment_intent_id" | "seller_account">;
   mode: CaseDetail["stripe_mode"];
 }) {
   const { payment_intent_id: intent, seller_account: account } = bond;

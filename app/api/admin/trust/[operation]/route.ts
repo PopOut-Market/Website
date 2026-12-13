@@ -13,6 +13,7 @@ const reads = {
   monitor: ["admin_get_trust_monitor", []],
 } as const;
 const writes = {
+  payment: ["admin_onsite_case", ["case", "request", "action", "reason"]],
   rule: ["admin_rule_action", ["verdict", "action"]],
   judge: ["admin_judge_incident", ["case", "outcome", "version", "reason", "tag"]],
   decide: ["admin_decide_trust_case", ["case", "outcome", "version", "reason"]],
@@ -102,7 +103,15 @@ async function handle(req: Request, ctx: Context, write: boolean) {
       process.env.EXPO_PUBLIC_STRIPE_PUBLISHABLE_KEY ||
       "";
     const mode = /^(?:pk|sk|rk)_(test|live)_/.exec(stripeKey)?.[1] ?? null;
-    return reply({ ...data, stripe_mode: mode });
+    const payments = await db.rpc("admin_onsite_case", {
+      p_actor: gate.userId,
+      p_case: args.p_case,
+    });
+    return reply({
+      ...data,
+      stripe_mode: mode,
+      payments: payments.error ? undefined : payments.data,
+    });
   }
   return reply(data);
 }

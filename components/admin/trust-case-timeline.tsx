@@ -82,7 +82,13 @@ export const CaseTimeline = memo(function CaseTimeline({ detail }: { detail: Cas
           ...row,
           appointment_id: fallback?.id ?? null,
         })));
-  if (!meetup && !arrivals.length && !detail.block_events?.length && !record?.messages.length)
+  if (
+    !detail.payments?.length &&
+    !meetup &&
+    !arrivals.length &&
+    !detail.block_events?.length &&
+    !record?.messages.length
+  )
     return null;
   const report = record?.report;
   const reportAt = report?.at ?? detail.created_at;
@@ -178,6 +184,19 @@ export const CaseTimeline = memo(function CaseTimeline({ detail }: { detail: Cas
       actor(a.recipient_id).name || "Recipient",
     );
     add(a.scheduled_at, null, title + " scheduled time · " + a.status + place, undefined, "meetup");
+  }
+  for (const payment of detail.payments ?? []) {
+    add(
+      payment.at,
+      null,
+      "PopOut Pay · " + bondAmount(payment.amount, true) + " · " + payment.state,
+    );
+    for (const entry of payment.reviews)
+      add(
+        entry.at,
+        null,
+        entry.action === "refund_review" ? "Refund review requested" : "Dispute review requested",
+      );
   }
   const bond = detail.bond;
   if (
@@ -297,7 +316,9 @@ export const CaseTimeline = memo(function CaseTimeline({ detail }: { detail: Cas
   if (record && subject)
     summary.push(
       lastMessage
-        ? "last message " + fmt(lastMessage.at) + (lastMessage.sender_only ? " (not delivered)" : "")
+        ? "last message " +
+            fmt(lastMessage.at) +
+            (lastMessage.sender_only ? " (not delivered)" : "")
         : "no messages",
     );
   return (

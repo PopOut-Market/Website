@@ -126,6 +126,21 @@ export type CaseDetail = Omit<CaseRow, "bond"> & {
   appointment_id: string | null;
   from_trade_dispute: boolean;
   bond: Bond | null;
+  payments?: Array<{
+    id: string;
+    at: string;
+    state: string;
+    amount: number;
+    fee: number | null;
+    net: number | null;
+    account: string;
+    intent: string | null;
+    refunded: number;
+    refundState: string | null;
+    dispute: string | null;
+    disputeFee: number | null;
+    reviews: Array<{ at: string; reason: string; action: string }>;
+  }>;
   bond_disputes?: {
     status: "opened" | "submitted" | "won" | "lost";
     submitted_at: string | null;
