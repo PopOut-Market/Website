@@ -76,6 +76,9 @@ export type Meetup = Location & {
   recipient_going_at: string | null;
 };
 export type Appointment = Meetup & {
+  closed_at?: string | null;
+  time_agreed_at?: string | null;
+  time_changes?: { at: string; from: string; to: string }[];
   conversation_id: string;
   declined_at: string | null;
   arrivals: Arrival[];
@@ -118,6 +121,8 @@ export type VoidedBond = {
   void_reason: string | null;
 };
 export type CaseDetail = Omit<CaseRow, "bond"> & {
+  block_events?: { actor: string; blocked: boolean; at: string }[];
+  conversation_arrivals?: (Arrival & { appointment_id: string | null })[] | null;
   appointment_id: string | null;
   from_trade_dispute: boolean;
   bond: Bond | null;
@@ -148,6 +153,7 @@ export type CaseDetail = Omit<CaseRow, "bond"> & {
       at: string;
       type: string;
       text: string | null;
+      sender_only?: boolean;
       image_path: string | null;
     }[];
     consent: { buyer_id: string }[];

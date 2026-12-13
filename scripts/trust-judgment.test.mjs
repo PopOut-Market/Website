@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createRequire } from "node:module";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { createJiti } from "jiti";
@@ -42,4 +43,96 @@ test("sale decisions explain all three outcomes", () => {
   const html = render({ tag: "trade_dispute", sale: { title: "Lamp" } });
   assert.match(html, /Confirmed \/ Unconfirmed/);
   assert.match(html, /Not true → sale stays/);
+});
+
+test("conversation arrivals stay chronological with or without a meetup", () => {
+  // Node renders the real timeline and map container without a CSS loader.
+  const require = createRequire(import.meta.url);
+  const css = require.resolve("leaflet/dist/leaflet.css");
+  require.cache[css] = { exports: {} };
+  const { CaseTimeline } = load("../components/admin/trust-case-timeline.tsx");
+  delete require.cache[css];
+  const at = (hour) => "2026-12-10T0" + hour + ":00:00Z";
+  const check = {
+    user_id: "buyer",
+    checked_at: at(5),
+    accuracy_m: 15,
+    lat: 1,
+    lng: 2,
+    appointment_id: null,
+  };
+  const timeline = (extra) =>
+    renderToStaticMarkup(
+      React.createElement(CaseTimeline, {
+        detail: {
+          created_at: at(4),
+          reasons: ["no_show"],
+          reporter: { id: "seller", nickname: "Seller" },
+          subject: { id: "buyer", nickname: "Buyer" },
+          appointments: [],
+          conversation_arrivals: [check],
+          ...extra,
+        },
+      }),
+    );
+  const evidence = timeline({
+    block_events: [
+      { actor: "seller", at: at(6), blocked: false },
+      { actor: "seller", at: at(2), blocked: true },
+    ],
+    no_show_record: {
+      messages: [
+        { actor: "buyer", at: at(1), type: "text", text: "Before" },
+        { actor: "buyer", at: at(3), type: "text", text: "Here", sender_only: true },
+      ],
+    },
+  });
+  assert.match(evidence, /Before.*Seller.*blocked the other person.*Buyer.*Sender only · Not delivered.*Here.*reported.*checked in.*unblocked the other person/);
+  assert.equal(evidence.split("Sender only").length, 2);
+  assert.match(evidence, /last message .*\(not delivered\)/);
+  const alone = timeline({});
+  assert.match(alone, /reported .*checked in · No linked meetup · ±15 m/);
+  assert.doesNotMatch(alone, /from the spot|no recorded check-in/);
+  const first = {
+    id: "old",
+    proposed_at: at(1),
+    scheduled_at: at(3),
+    status: "closed",
+    closed_at: at(4),
+    lat: 1,
+    lng: 2,
+    arrivals: [check],
+    time_changes: [{ at: at(2), from: at(2), to: at(3) }],
+  };
+  const second = {
+    ...first,
+    id: "new",
+    proposed_at: at(6),
+    scheduled_at: at(7),
+    status: "accepted",
+    closed_at: null,
+    time_changes: [],
+  };
+  const html = timeline({
+    appointment_id: "old",
+    appointments: [second, first],
+    no_show_record: {
+      appointment: first,
+      arrivals: [],
+      messages: [{ at: at(5), actor: "buyer", type: "text", text: "I am here" }],
+    },
+    conversation_arrivals: [
+      { ...check, user_id: "seller", checked_at: at(3), appointment_id: "old" },
+      check,
+    ],
+  });
+  assert.match(
+    html,
+    /changed from .*checked in · Meetup 1 .*closed.*reported .*checked in · No linked meetup · ±15 m.*I am here.*proposed Meetup 2/,
+  );
+  assert.equal((html.match(/from the spot/g) ?? []).length, 1);
+  assert.match(
+    timeline({ appointments: [first], conversation_arrivals: undefined }),
+    /checked in · Meetup 1/,
+  );
 });

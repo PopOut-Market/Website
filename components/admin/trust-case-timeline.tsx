@@ -1,6 +1,12 @@
 "use client";
 import { memo, useState, type ReactNode } from "react";
-import { fmt, panel, type CaseDetail, type Location } from "@/lib/supabase/admin-trust";
+import {
+  fmt,
+  panel,
+  type Arrival,
+  type CaseDetail,
+  type Location,
+} from "@/lib/supabase/admin-trust";
 import { systemMessageLabel } from "./trust-system-message";
 import { reasonLabel } from "./reason-chip";
 import { bondAmount, bondBuyer } from "./trust-case-bond";
@@ -62,19 +68,33 @@ export const CaseTimeline = memo(function CaseTimeline({ detail }: { detail: Cas
     ? detail.appointments.find((a) => a.id === appointmentId)
     : detail.appointments.at(-1);
   const meetup = record?.appointment ?? fallback;
-  if (!meetup) return null;
-  const arrivals = record?.appointment
-    ? record.arrivals.map(({ user, at, ...location }) => ({
-        ...location,
-        user_id: user,
-        checked_at: at,
-      }))
-    : (fallback?.arrivals ?? []);
+  // Older case responses only contain check-ins for the selected appointment.
+  const arrivals: (Arrival & { appointment_id: string | null })[] =
+    detail.conversation_arrivals ??
+    (record?.appointment
+      ? record.arrivals.map(({ user, at, ...location }) => ({
+          ...location,
+          user_id: user,
+          checked_at: at,
+          appointment_id: record.appointment?.id ?? null,
+        }))
+      : (fallback?.arrivals ?? []).map((row) => ({
+          ...row,
+          appointment_id: fallback?.id ?? null,
+        })));
+  if (!meetup && !arrivals.length && !detail.block_events?.length && !record?.messages.length)
+    return null;
   const report = record?.report;
   const reportAt = report?.at ?? detail.created_at;
-  const start = Date.parse(meetup.scheduled_at);
-  const reportStamp = Date.parse(reportAt);
-  const meetDay = dayKey.format(start);
+  const start = meetup ? Date.parse(meetup.scheduled_at) : null;
+  const meetDay = start === null ? null : dayKey.format(start);
+  const history = [...detail.appointments].sort(
+    (a, b) => Date.parse(a.proposed_at) - Date.parse(b.proposed_at),
+  );
+  function reference(id: string) {
+    const index = history.findIndex((a) => a.id === id);
+    return index < 0 ? "Linked meetup" : "Meetup " + (index + 1);
+  }
   const subject = detail.subject;
   function actor(id: string | null) {
     if (id && id === detail.reporter?.id)
@@ -104,51 +124,61 @@ export const CaseTimeline = memo(function CaseTimeline({ detail }: { detail: Cas
     if (at) events.push({ stamp: Date.parse(at), user, text, kind, name });
   }
   const points: MeetupPoint[] = [];
-  const spot = coordinates(meetup);
-  if (spot)
+  const spot = meetup && coordinates(meetup);
+  if (spot && meetup)
     points.push({
       position: spot,
       label: meetup.label || "Meeting point",
       color: "#dc2626",
       meeting: true,
     });
-  add(
-    meetup.proposed_at,
-    meetup.proposer_id,
-    "proposed the meetup",
-    actor(meetup.proposer_id).name || "Proposer",
-  );
-  add(
-    meetup.accepted_at,
-    meetup.recipient_id,
-    "accepted the meetup",
-    actor(meetup.recipient_id).name || "Recipient",
-  );
-  add(
-    fallback?.declined_at,
-    meetup.recipient_id,
-    "declined the meetup",
-    actor(meetup.recipient_id).name || "Recipient",
-  );
-  add(
-    meetup.cancelled_at,
-    meetup.cancelled_by,
-    "cancelled the meetup",
-    actor(meetup.cancelled_by).name || "System or unavailable user",
-  );
-  add(
-    meetup.proposer_going_at,
-    meetup.proposer_id,
-    "tapped “I’m going”",
-    actor(meetup.proposer_id).name || "Proposer",
-  );
-  add(
-    meetup.recipient_going_at,
-    meetup.recipient_id,
-    "tapped “I’m going”",
-    actor(meetup.recipient_id).name || "Recipient",
-  );
-  add(meetup.scheduled_at, null, "Meetup time", undefined, "meetup");
+  for (const a of history) {
+    const title = reference(a.id) + (a.id === detail.appointment_id ? " (reported)" : "");
+    const place = a.label ? " · " + a.label : "";
+    add(
+      a.proposed_at,
+      a.proposer_id,
+      "proposed " + title + place,
+      actor(a.proposer_id).name || "Proposer",
+    );
+    add(
+      a.accepted_at,
+      a.recipient_id,
+      "accepted " + title,
+      actor(a.recipient_id).name || "Recipient",
+    );
+    add(
+      a.declined_at,
+      a.recipient_id,
+      "declined " + title,
+      actor(a.recipient_id).name || "Recipient",
+    );
+    add(
+      a.cancelled_at,
+      a.cancelled_by,
+      "cancelled " + title,
+      actor(a.cancelled_by).name || "System or unavailable user",
+    );
+    add(a.closed_at, null, title + " closed");
+    for (const change of a.time_changes ?? []) {
+      add(change.at, null, title + " changed from " + fmt(change.from) + " to " + fmt(change.to));
+    }
+    if (a.time_agreed_at && !a.time_changes?.length)
+      add(a.time_agreed_at, null, title + " changed to " + fmt(a.scheduled_at));
+    add(
+      a.proposer_going_at,
+      a.proposer_id,
+      "tapped “I’m going” · " + title,
+      actor(a.proposer_id).name || "Proposer",
+    );
+    add(
+      a.recipient_going_at,
+      a.recipient_id,
+      "tapped “I’m going” · " + title,
+      actor(a.recipient_id).name || "Recipient",
+    );
+    add(a.scheduled_at, null, title + " scheduled time · " + a.status + place, undefined, "meetup");
+  }
   const bond = detail.bond;
   if (
     bond &&
@@ -180,12 +210,19 @@ export const CaseTimeline = memo(function CaseTimeline({ detail }: { detail: Cas
   }
   for (const check of arrivals) {
     const point = coordinates(check);
+    const context = check.appointment_id ? reference(check.appointment_id) : "No linked meetup";
+    const accuracy = check.accuracy_m == null ? "" : " · ±" + check.accuracy_m + " m";
     const person = actor(check.user_id);
     const name = person.name || "Unavailable user";
     add(
       check.checked_at,
       check.user_id,
-      "checked in" + (point && spot ? " · " + distance(point, spot) + " m from the spot" : ""),
+      "checked in · " +
+        context +
+        accuracy +
+        (point && spot && check.appointment_id === meetup?.id
+          ? " · " + distance(point, spot) + " m from the spot"
+          : ""),
       name,
     );
     if (point)
@@ -193,18 +230,19 @@ export const CaseTimeline = memo(function CaseTimeline({ detail }: { detail: Cas
         position: point,
         color: person.color,
         accuracy: check.accuracy_m,
-        label:
-          name +
-          " · " +
-          clock.format(Date.parse(check.checked_at)) +
-          (check.accuracy_m == null ? "" : " · ±" + check.accuracy_m + " m"),
+        label: name + " · " + context + " · " + fmt(check.checked_at) + accuracy,
       });
   }
-  const messages =
-    record?.messages.filter((m) => m.type !== "appointment" && Date.parse(m.at) <= reportStamp) ??
-    [];
+  for (const event of detail.block_events ?? []) {
+    add(
+      event.at,
+      event.actor,
+      event.blocked ? "blocked the other person" : "unblocked the other person",
+      actor(event.actor).name,
+    );
+  }
+  const messages = record?.messages.filter((m) => m.type !== "appointment") ?? [];
   for (const m of messages) {
-    if (Date.parse(m.at) < start - 3 * 3600000) continue;
     if (m.type === "system") {
       // The appointment data already supplies the named check-in and going events.
       if (m.text === "__APPOINTMENT_ARRIVED__" || m.text === "__APPOINTMENT_GOING__") continue;
@@ -227,7 +265,7 @@ export const CaseTimeline = memo(function CaseTimeline({ detail }: { detail: Cas
       ) : (
         m.text || m.type
       ),
-      actor(m.actor).name || "System",
+      (actor(m.actor).name || "System") + (m.sender_only ? " · Sender only · Not delivered" : ""),
     );
   }
   const reasons = report?.reasons ?? detail.reasons;
@@ -251,19 +289,25 @@ export const CaseTimeline = memo(function CaseTimeline({ detail }: { detail: Cas
   );
   const summary = [
     subjectChecks.length
-      ? "checked in " + clock.format(Date.parse(subjectChecks[0].checked_at))
-      : "no check-in",
+      ? subjectChecks.length +
+        (subjectChecks.length === 1 ? " check-in" : " check-ins") +
+        " in this chat"
+      : "no recorded check-in in this chat",
   ];
   if (record && subject)
     summary.push(
-      lastMessage ? "no messages after " + clock.format(Date.parse(lastMessage.at)) : "no messages",
+      lastMessage
+        ? "last message " + fmt(lastMessage.at) + (lastMessage.sender_only ? " (not delivered)" : "")
+        : "no messages",
     );
   return (
     <section className={panel}>
       <div>
         <h3 className="font-semibold">What happened</h3>
         <p className="text-sm text-slate-600">
-          Everything around the meetup in one list. Second column is time from the meetup.
+          {meetup
+            ? "Times in the second column are relative to " + reference(meetup.id) + "."
+            : "Conversation check-ins and report time."}
         </p>
       </div>
       {!detail.appointment_id && !record?.appointment && detail.appointments.length > 1 && (
@@ -279,7 +323,7 @@ export const CaseTimeline = memo(function CaseTimeline({ detail }: { detail: Cas
         </label>
       )}
       <div className="grid min-w-0 items-start gap-4 xl:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-        <MeetupMap points={points} />
+        {points.length > 0 && <MeetupMap points={points} />}
         <div className="min-w-0 space-y-2">
           {events.map((event, i) => {
             const date = dayKey.format(event.stamp);
@@ -300,7 +344,7 @@ export const CaseTimeline = memo(function CaseTimeline({ detail }: { detail: Cas
                 >
                   <time className="text-xs tabular-nums">{clock.format(event.stamp)}</time>
                   <span className="text-xs tabular-nums text-slate-500">
-                    {date === meetDay ? offsetLabel(event.stamp - start) : ""}
+                    {start !== null && date === meetDay ? offsetLabel(event.stamp - start) : ""}
                   </span>
                   <span
                     aria-hidden

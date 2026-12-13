@@ -33,6 +33,7 @@ function Person({ p, label }: { p: CaseDetail["subject"]; label: string }) {
 }
 type Msg = {
   id: string;
+  sender_only?: boolean;
   sender_id: string | null;
   content: string | null;
   message_type: string;
@@ -114,6 +115,7 @@ function Chat({ detail }: { detail: CaseDetail }) {
               >
                 <strong>{name}</strong>{" "}
                 <span className="text-xs text-slate-500">{fmt(r.created_at)}</span>
+                {r.sender_only && <div className="text-xs text-slate-500">Sender only · Not delivered</div>}
                 {r.message_type === "image" ? (
                   r.photo ? (
                     <a href={r.photo} target="_blank" rel="noreferrer">
