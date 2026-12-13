@@ -26,9 +26,7 @@ export function reportedNoShowBond(detail: CaseDetail) {
   const bond = detail.bond;
   const buyer = detail.no_show_record?.consent[0]?.buyer_id;
   return bond?.state === "reported" &&
-    (detail.tag === "no_show" ||
-      (detail.tag === "late_cancel" &&
-        detail.no_show_record?.appointment?.cancelled_by !== detail.subject?.id)) &&
+    (detail.tag === "no_show" || detail.tag === "late_cancel") &&
     !detail.from_trade_dispute &&
     (!buyer || buyer === detail.subject?.id)
     ? bond
@@ -42,7 +40,7 @@ export function canCharge(detail: CaseDetail, now: number) {
     Date.parse(bond.deadline) > now &&
     !!bond.capture_before &&
     Date.parse(bond.capture_before) - 5 * 60000 > now &&
-    Date.parse(detail.created_at) >= Date.parse(bond.scheduled_at) - 2 * 3600000 &&
+    Date.parse(detail.created_at) > Date.parse(bond.scheduled_at) - 2 * 3600000 &&
     Date.parse(detail.created_at) < Date.parse(bond.scheduled_at) + 86400000
   );
 }
@@ -83,6 +81,15 @@ export function BondStatus({ detail }: { detail: CaseDetail }) {
       <BondChip cents={bond.amount} />
       Held on {bondBuyer(detail)}’s card · not charged yet
       {bond.deadline && " · decide by " + fmt(bond.deadline) + " or it is released"}
+      {reportedNoShowBond(detail) && (
+        <span>
+          Confirm only if the buyer was responsible. Check who first said they would cancel and
+          when, including any request from the seller. Compare both sides’ messages and check-ins
+          before and after the report. The cancel button, report time or GPS alone cannot establish
+          fault. Distinguish lateness from absence. If the evidence is insufficient, choose
+          Unconfirmed.
+        </span>
+      )}
     </p>
   );
 }

@@ -87,7 +87,10 @@ test("conversation arrivals stay chronological with or without a meetup", () => 
       ],
     },
   });
-  assert.match(evidence, /Before.*Seller.*blocked the other person.*Buyer.*Sender only · Not delivered.*Here.*reported.*checked in.*unblocked the other person/);
+  assert.match(
+    evidence,
+    /Before.*Seller.*blocked the other person.*Buyer.*Sender only · Not delivered.*Here.*reported.*checked in.*unblocked the other person/,
+  );
   assert.equal(evidence.split("Sender only").length, 2);
   assert.match(evidence, /last message .*\(not delivered\)/);
   const alone = timeline({});
@@ -135,4 +138,27 @@ test("conversation arrivals stay chronological with or without a meetup", () => 
     timeline({ appointments: [first], conversation_arrivals: undefined }),
     /checked in · Meetup 1/,
   );
+});
+
+test("buyer tapping cancel still requires review and the same live hold", () => {
+  const { canCharge, reportedNoShowBond } = load("../components/admin/trust-case-bond.tsx");
+  const time = Date.parse("2026-12-10T01:00:00Z");
+  const at = (ms) => new Date(time + ms).toISOString();
+  const detail = {
+    tag: "late_cancel",
+    subject: { id: "b" },
+    created_at: at(-7199000),
+    no_show_record: { consent: [{ buyer_id: "b" }], appointment: { cancelled_by: "b" } },
+    bond: {
+      state: "reported",
+      scheduled_at: at(0),
+      deadline: at(600000),
+      capture_before: at(600000),
+    },
+  };
+  assert.equal(reportedNoShowBond(detail), detail.bond);
+  assert.equal(canCharge(detail, time), true);
+  assert.equal(canCharge({ ...detail, created_at: at(-7200000) }, time), false);
+  assert.equal(canCharge(detail, time + 300000), false);
+  assert.equal(canCharge({ ...detail, subject: { id: "s" } }, time), false);
 });

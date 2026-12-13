@@ -4,7 +4,7 @@ export const depositCopy = {
   en: {
     title: "No-show bonds",
     intro:
-      "If you do not attend or cancel less than 2 hours before the meetup, the seller is paid if they report it.",
+      "Sellers can request a bond on items priced at A$30 or more. It’s 10% of the price, capped at A$10.",
     sections: [
       {
         heading: "When the bond is placed on your card",
@@ -17,16 +17,16 @@ export const depositCopy = {
       {
         heading: "When it is charged",
         bullets: [
-          "If you do not attend or cancel less than 2 hours before the meetup, the seller is paid if they report it.",
-          "The seller must report by 24 hours after the meetup. If the buyer cancels late in the app and the seller reports a late cancellation, payment is automatic after the undo window.",
-          "We review chat and arrival records for other late cancellations and no-shows. A message saying you cannot attend counts as late if sent less than 2 hours before the meetup.",
+          "If the seller reports a late cancellation or no-show, our team reviews it. We charge the bond only if we confirm the buyer was responsible.",
+          "The seller must report before 24 hours have passed since the meetup. A report alone never triggers payment.",
+          "We check who tapped cancel, who first mentioned cancelling in chat and when, and both parties’ arrival records.",
         ],
       },
       {
         heading: "When it is released",
         bullets: [
           "The hold is released automatically if you complete the trade or cancel at least 2 hours before the meetup.",
-          "Cancel at least 2 hours before the meetup to avoid being charged.",
+          "We also release the full hold if you inspect the item but don’t buy it, the seller causes the cancellation, evidence is insufficient or the reporting or review deadline passes without a decision.",
         ],
       },
       {
@@ -48,7 +48,7 @@ export const depositCopy = {
   },
   "zh-Hans": {
     title: "爽约保证金",
-    intro: "如果您未赴约或在距见面不足两小时时取消，卖家举报后将收到保证金。",
+    intro: "交易金额满 A$30 时，卖家可要求支付交易金额的 10% 作为保证金，最高 A$10。",
     sections: [
       {
         heading: "何时冻结款项",
@@ -61,16 +61,16 @@ export const depositCopy = {
       {
         heading: "何时扣款",
         bullets: [
-          "如果您未赴约或在距见面不足两小时时取消，卖家举报后将收到保证金。",
-          "卖家须在约定时间后24小时内举报。买家在应用内临时取消且卖家举报临时取消，撤销期结束后自动扣款。",
-          "其他临时取消和爽约将根据聊天和到达记录审核。在距见面不足两小时时发消息说无法赴约也算临时取消。",
+          "卖家举报临时取消或爽约后，平台人员会审核。仅在确认买家有责任时才会扣款。",
+          "卖家须在约定时间后 24 小时届满前举报。举报不会自动扣款。",
+          "我们会核对谁点击了取消、谁先在聊天中提出取消及其时间，以及双方的到达记录。",
         ],
       },
       {
         heading: "何时解除冻结",
         bullets: [
           "交易完成或至少提前两小时取消，预留款将自动解除。",
-          "至少提前两小时取消不会收取保证金。",
+          "见面验货后未购买、因卖家原因未成交、证据不足或举报或审核超时，均会全额解除冻结。",
         ],
       },
       {
@@ -89,7 +89,7 @@ export const depositCopy = {
   },
   "zh-Hant": {
     title: "爽約保證金",
-    intro: "若您未赴約或在距見面不足兩小時時取消，賣家檢舉後將收到保證金。",
+    intro: "交易金額滿 A$30 時，賣家可要求以交易金額的 10% 作為保證金，最高 A$10。",
     sections: [
       {
         heading: "何時圈存款項",
@@ -102,16 +102,16 @@ export const depositCopy = {
       {
         heading: "何時扣款",
         bullets: [
-          "若您未赴約或在距見面不足兩小時時取消，賣家檢舉後將收到保證金。",
-          "賣家須在約定時間後24小時內檢舉。買家在應用程式內臨時取消且賣家檢舉臨時取消，撤銷期結束後自動扣款。",
-          "其他臨時取消和爽約將根據聊天和抵達紀錄審核。在距見面不足兩小時時傳訊息說無法赴約也算臨時取消。",
+          "賣家檢舉臨時取消或爽約後，平台人員會審核。僅在確認買家有責任時才會扣款。",
+          "賣家須在約定時間後 24 小時屆滿前檢舉。檢舉不會自動扣款。",
+          "我們會核對誰按下取消、誰先在聊天中提出取消及其時間，以及雙方的抵達紀錄。",
         ],
       },
       {
         heading: "何時解除圈存",
         bullets: [
           "交易完成或至少提前兩小時取消，預留款將自動解除。",
-          "至少提前兩小時取消不會收取保證金。",
+          "見面驗貨後未購買、因賣家原因未成交、證據不足、檢舉或審核逾時，均會全額解除預授權。",
         ],
       },
       {
@@ -131,7 +131,7 @@ export const depositCopy = {
   ko: {
     title: "노쇼 보증금",
     intro:
-      "약속에 나오지 않거나 약속까지 2시간이 안 남았을 때 취소하면, 판매자가 신고한 경우 판매자에게 결제됩니다.",
+      "판매자는 A$30 이상 거래에서 거래금액의 10%를 보증금으로 요청할 수 있습니다. 최대 A$10입니다.",
     sections: [
       {
         heading: "카드에 보증금을 거는 시점",
@@ -144,16 +144,16 @@ export const depositCopy = {
       {
         heading: "보증금이 결제되는 경우",
         bullets: [
-          "약속에 나오지 않거나 약속까지 2시간이 안 남았을 때 취소하면, 판매자가 신고한 경우 판매자에게 결제됩니다.",
-          "판매자는 약속 시간부터 24시간 안에 신고해야 합니다. 구매자가 직접 직전에 취소하고 판매자가 직전 취소로 신고하면 별도 심사 없이 결제됩니다.",
-          "그 밖의 노쇼·직전 취소 신고는 채팅과 도착 기록을 검토한 뒤 결정합니다. 약속까지 2시간이 안 남았을 때 채팅으로 불참을 알려도 직전 취소에 해당합니다.",
+          "직전 취소나 노쇼를 판매자가 신고하면 운영자가 심사합니다. 구매자 책임이 확인돼야 보증금이 결제됩니다.",
+          "판매자는 약속 시각부터 24시간이 지나기 전에 신고해야 합니다. 신고만으로 결제되지 않습니다.",
+          "누가 취소 버튼을 눌렀는지와 함께 채팅에서 먼저 취소를 알린 사람과 시각, 양측 도착 기록을 검토합니다.",
         ],
       },
       {
         heading: "보증금이 자동으로 취소되는 경우",
         bullets: [
           "거래를 마치거나 약속 2시간 전까지 취소하면 자동으로 취소됩니다.",
-          "약속 2시간 전까지 취소하면 보증금은 결제되지 않습니다.",
+          "만나서 물건을 확인한 뒤 구매하지 않거나 판매자 사정으로 무산된 경우, 증거가 부족하거나 신고 또는 심사 기한이 지난 경우에도 전액 해제됩니다.",
         ],
       },
       {
@@ -175,8 +175,7 @@ export const depositCopy = {
   },
   ja: {
     title: "無断欠席の保証金",
-    intro:
-      "欠席または待ち合わせまで2時間を切ってからキャンセルした場合、売り手が報告すると保証金が支払われます。",
+    intro: "販売者はA$30以上の取引で代金の10%（上限A$10）を保証金として求められます。",
     sections: [
       {
         heading: "カードの利用枠が確保されるとき",
@@ -189,16 +188,16 @@ export const depositCopy = {
       {
         heading: "請求されるとき",
         bullets: [
-          "欠席または待ち合わせまで2時間を切ってからキャンセルした場合、売り手が報告すると保証金が支払われます。",
-          "売り手の報告期限は予定時刻の24時間後です。買い手がアプリで直前にキャンセルし、売り手が直前キャンセルを報告すると、取り消し期間後に自動で請求されます。",
-          "その他の直前キャンセルや欠席はチャットと到着記録で審査します。待ち合わせまで2時間を切ってから行けないと伝えた場合も直前キャンセルです。",
+          "直前のキャンセルや無断欠席を販売者が報告すると、運営が審査し、購入者の責任が確認された場合のみ保証金を請求します。",
+          "販売者は約束の時刻から24時間が経過する前に報告してください。報告だけでは請求されません。",
+          "キャンセル操作をした人、チャットで最初にキャンセルを伝えた人と時刻、双方の到着記録を確認します。",
         ],
       },
       {
         heading: "利用枠が解放されるとき",
         bullets: [
           "取引が完了した場合や待ち合わせの2時間前までにキャンセルした場合、保留は自動で解除されます。",
-          "待ち合わせの2時間前までにキャンセルすれば保証金は請求されません。",
+          "対面で品物を確認して購入しない場合、販売者都合の場合、証拠不足の場合、報告・審査期限を過ぎた場合も全額解除します。",
         ],
       },
       {
@@ -220,8 +219,7 @@ export const depositCopy = {
   },
   vi: {
     title: "Tiền cọc giữ hẹn",
-    intro:
-      "Nếu quý vị không đến hoặc hủy khi còn chưa đầy hai giờ nữa đến giờ hẹn, người bán sẽ nhận tiền khi báo cáo.",
+    intro: "Với giao dịch từ 30 AUD, người bán có thể yêu cầu đặt cọc 10% giá bán, tối đa 10 AUD.",
     sections: [
       {
         heading: "Khi nào thẻ bị tạm giữ tiền",
@@ -234,16 +232,16 @@ export const depositCopy = {
       {
         heading: "Khi nào quý vị bị trừ tiền",
         bullets: [
-          "Nếu quý vị không đến hoặc hủy khi còn chưa đầy hai giờ nữa đến giờ hẹn, người bán sẽ nhận tiền khi báo cáo.",
-          "Người bán phải báo cáo chậm nhất 24 giờ sau giờ hẹn. Nếu người mua hủy muộn trong ứng dụng và người bán báo hủy muộn, tiền sẽ tự động được thu sau thời gian hoàn tác.",
-          "Các trường hợp khác được xét dựa trên tin nhắn và lịch sử đến nơi. Nhắn không thể đến khi còn chưa đầy hai giờ nữa đến giờ hẹn cũng là hủy muộn.",
+          "Nhân viên xem xét báo cáo của người bán về việc hủy sát giờ hoặc không đến. Chỉ thu tiền cọc khi xác nhận lỗi thuộc về người mua.",
+          "Người bán phải báo trước khi hết 24 giờ kể từ giờ hẹn. Báo cáo không tự động dẫn đến việc thu tiền.",
+          "Chúng tôi xem ai bấm hủy, ai báo hủy trước trong cuộc trò chuyện và lúc nào, cùng hồ sơ đến điểm hẹn của cả hai bên.",
         ],
       },
       {
         heading: "Khi nào khoản tạm giữ được giải tỏa",
         bullets: [
           "Khoản tạm giữ tự động được giải tỏa khi giao dịch hoàn tất hoặc quý vị hủy trước giờ hẹn ít nhất hai giờ.",
-          "Hủy trước giờ hẹn ít nhất hai giờ để không bị thu tiền bảo đảm.",
+          "Toàn bộ tiền tạm giữ cũng được giải tỏa nếu bạn gặp và xem hàng nhưng không mua, do lỗi người bán, không đủ bằng chứng hoặc quá hạn báo cáo hay xét duyệt.",
         ],
       },
       {
@@ -265,8 +263,7 @@ export const depositCopy = {
   },
   fr: {
     title: "Garantie de rendez-vous",
-    intro:
-      "En cas d’absence ou d’annulation moins de deux heures avant le rendez-vous, le vendeur reçoit la garantie s’il le signale.",
+    intro: "Dès 30 A$, le vendeur peut demander une garantie de 10 % du prix, plafonnée à 10 A$.",
     sections: [
       {
         heading: "Quand le montant est bloqué",
@@ -279,16 +276,16 @@ export const depositCopy = {
       {
         heading: "Quand le montant est débité",
         bullets: [
-          "En cas d’absence ou d’annulation moins de deux heures avant le rendez-vous, le vendeur reçoit la garantie s’il le signale.",
-          "Le vendeur a jusqu’à 24 heures après le rendez-vous pour le signaler. Si l’acheteur annule tardivement dans l’application et que le vendeur signale cette annulation, le débit est automatique après le délai d’annulation du signalement.",
-          "Les autres cas sont examinés à partir des messages et des arrivées. Prévenir par message moins de deux heures avant le rendez-vous compte aussi comme une annulation tardive.",
+          "Notre équipe examine toute annulation tardive ou absence signalée par le vendeur. La garantie est débitée uniquement si la responsabilité de l’acheteur est confirmée.",
+          "Le vendeur doit faire le signalement avant la fin des 24 h suivant le rendez-vous. Aucun débit automatique.",
+          "Nous vérifions qui a annulé dans l’application, qui a annoncé l’annulation en premier dans le chat et à quelle heure, ainsi que les arrivées des deux parties.",
         ],
       },
       {
         heading: "Quand le montant est débloqué",
         bullets: [
           "La somme est libérée automatiquement si la vente aboutit ou si vous annulez au moins deux heures à l’avance.",
-          "Annulez au moins deux heures à l’avance pour éviter tout débit.",
+          "La somme est aussi libérée en totalité en cas de refus après inspection sur place, d’annulation imputable au vendeur, de preuves insuffisantes ou de dépassement du délai de signalement ou d’examen.",
         ],
       },
       {
@@ -311,7 +308,7 @@ export const depositCopy = {
   es: {
     title: "Garantías por inasistencia",
     intro:
-      "Si no acude o cancela menos de dos horas antes de la cita, el vendedor recibe la garantía si lo comunica.",
+      "A partir de 30 AUD, el vendedor puede pedir una garantía del 10 % del precio, con un máximo de 10 AUD.",
     sections: [
       {
         heading: "Cuándo se retiene el importe",
@@ -324,16 +321,16 @@ export const depositCopy = {
       {
         heading: "Cuándo se cobra",
         bullets: [
-          "Si no acude o cancela menos de dos horas antes de la cita, el vendedor recibe la garantía si lo comunica.",
-          "El vendedor puede comunicarlo hasta 24 horas después de la cita. Si el comprador cancela tarde en la aplicación y el vendedor comunica la cancelación tardía, el cobro es automático al finalizar el plazo para deshacer.",
-          "En los demás casos se revisan el chat y las llegadas. Avisar por mensaje menos de dos horas antes de la cita también cuenta como cancelación tardía.",
+          "Nuestro equipo revisa las cancelaciones tardías y ausencias que comunica el vendedor. Solo se cobra si se confirma la responsabilidad del comprador.",
+          "El vendedor debe informar antes de que pasen 24 horas desde la cita. El aviso no genera un cobro automático.",
+          "Revisamos quién pulsó cancelar, quién avisó primero por chat y cuándo, y los registros de llegada de ambas partes.",
         ],
       },
       {
         heading: "Cuándo se libera la retención",
         bullets: [
           "La retención se libera automáticamente si se completa la venta o cancela con al menos dos horas de antelación.",
-          "Cancele con al menos dos horas de antelación para evitar el cobro.",
+          "También liberamos toda la retención si no compra tras inspeccionar el artículo en persona, si el vendedor es responsable, si faltan pruebas o si vence el plazo de aviso o revisión.",
         ],
       },
       {
