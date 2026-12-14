@@ -137,8 +137,10 @@ export function VoidedPayment({ bond, detail }: { bond: VoidedBond; detail: Case
       {bond.status === "manual_refund_review" && (
         <>
           <p className="rounded-lg bg-red-50 p-3 text-red-900">
-            Voided after the charge. No money moved automatically. If {bondBuyer(detail)} should get
-            the {bondAmount(bond.amount_cents)} back, refund it in Stripe.
+            Check the final verdict. If it upholds the charge, a change of reason alone does not
+            warrant a refund. If it overturns the charge, PopOut refunds only the remaining balance
+            to {bondBuyer(detail)}’s original card. Check the original bond payment in Stripe for
+            refunds and disputes first. Wait for pending refunds. Do not refund twice.
           </p>
           <p className="break-words">
             <strong>Payment</strong> · {shortId(intent)} / {shortId(charge)} / {shortId(account)}

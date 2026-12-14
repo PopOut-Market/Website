@@ -69,12 +69,16 @@ function Consequences({
           <li>The case goes back to Waiting.</li>
           {chargedAmount != null && (
             <li>
-              <strong>{bondAmount(chargedAmount)} was already charged.</strong> No money moves.
-              Refund it in Stripe if needed.
+              <strong>{bondAmount(chargedAmount)} was already charged.</strong> Wait for the new
+              verdict. PopOut handles the refund only if the review overturns the charge. Check
+              Stripe for refunds and disputes before taking action.
             </li>
           )}
           {bond?.state === "collecting" && !bond.captured_at && !bond.charge_id && (
-            <li>The charge in progress is stopped and the hold released.</li>
+            <li>
+              Check Stripe to see if the charge went through. If it did, wait for the new verdict
+              before considering a refund. Otherwise, the hold will be released.
+            </li>
           )}
         </>
       ) : action === "dismiss" ? (
@@ -94,7 +98,7 @@ function Consequences({
                 <strong>
                   {bondAmount(reportedBond.amount)} is charged to {bondBuyer(detail)}’s card now.
                 </strong>{" "}
-                This can’t be undone automatically.
+                Voiding the verdict alone won’t trigger a refund.
               </li>
             ) : (
               <li>The {bondAmount(reportedBond.amount)} hold is released.</li>

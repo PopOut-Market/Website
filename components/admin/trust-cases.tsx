@@ -318,8 +318,9 @@ function VoidHistory({ detail }: { detail: CaseDetail }) {
             {reopened && bond?.status === "manual_refund_review" && (
               <div className="flex flex-wrap items-center gap-2 rounded-md bg-red-50 px-3 py-1.5 text-red-900">
                 <span>
-                  {bondAmount(bond.amount_cents)} was charged before the void. Refund it in Stripe
-                  if {bondBuyer(detail)} should get it back.
+                  {bondAmount(bond.amount_cents)} was charged. Finish the review first. PopOut
+                  refunds {bondBuyer(detail)} only if the new verdict overturns the charge. Check
+                  Stripe for existing refunds and disputes. Do not refund twice.
                 </span>
                 <StripePaymentLink bond={bond} mode={detail.stripe_mode} />
               </div>
