@@ -3,8 +3,7 @@ import type { Locale } from "@/lib/site-i18n";
 export const depositCopy = {
   en: {
     title: "No-show bonds",
-    intro:
-      "Sellers can request a bond on items priced at A$30 or more. It’s 10% of the price, capped at A$10.",
+    intro: "Sellers can request a fixed A$5 no-show bond for any item, including free giveaways.",
     sections: [
       {
         heading: "When the bond is placed on your card",
@@ -48,7 +47,7 @@ export const depositCopy = {
   },
   "zh-Hans": {
     title: "爽约保证金",
-    intro: "交易金额满 A$30 时，卖家可要求支付交易金额的 10% 作为保证金，最高 A$10。",
+    intro: "无论物品价格多少，包括免费赠送的物品，卖家都可以要求预留固定的 A$5 见面保证金。",
     sections: [
       {
         heading: "何时冻结款项",
@@ -89,7 +88,7 @@ export const depositCopy = {
   },
   "zh-Hant": {
     title: "爽約保證金",
-    intro: "交易金額滿 A$30 時，賣家可要求以交易金額的 10% 作為保證金，最高 A$10。",
+    intro: "無論物品價格多少，包括免費贈送的物品，賣家都可以要求預留固定的 A$5 見面保證金。",
     sections: [
       {
         heading: "何時圈存款項",
@@ -131,7 +130,7 @@ export const depositCopy = {
   ko: {
     title: "노쇼 보증금",
     intro:
-      "판매자는 A$30 이상 거래에서 거래금액의 10%를 보증금으로 요청할 수 있습니다. 최대 A$10입니다.",
+      "판매자는 무료 나눔을 포함한 모든 중고거래 약속에 A$5의 노쇼 보증금을 요청할 수 있습니다.",
     sections: [
       {
         heading: "카드에 보증금을 거는 시점",
@@ -175,7 +174,8 @@ export const depositCopy = {
   },
   ja: {
     title: "無断欠席の保証金",
-    intro: "販売者はA$30以上の取引で代金の10%（上限A$10）を保証金として求められます。",
+    intro:
+      "無料で譲る場合も含め、出品者は商品の価格にかかわらず一律A$5の保証金を求めることができます。",
     sections: [
       {
         heading: "カードの利用枠が確保されるとき",
@@ -219,7 +219,8 @@ export const depositCopy = {
   },
   vi: {
     title: "Tiền cọc giữ hẹn",
-    intro: "Với giao dịch từ 30 AUD, người bán có thể yêu cầu đặt cọc 10% giá bán, tối đa 10 AUD.",
+    intro:
+      "Người bán có thể yêu cầu khoản đặt cọc cố định 5 AUD cho mọi cuộc hẹn, kể cả khi tặng đồ miễn phí.",
     sections: [
       {
         heading: "Khi nào thẻ bị tạm giữ tiền",
@@ -263,7 +264,8 @@ export const depositCopy = {
   },
   fr: {
     title: "Garantie de rendez-vous",
-    intro: "Dès 30 A$, le vendeur peut demander une garantie de 10 % du prix, plafonnée à 10 A$.",
+    intro:
+      "Le vendeur peut demander une garantie fixe de 5 A$ pour tout rendez-vous, même si l’article est gratuit.",
     sections: [
       {
         heading: "Quand le montant est bloqué",
@@ -308,7 +310,7 @@ export const depositCopy = {
   es: {
     title: "Garantías por inasistencia",
     intro:
-      "A partir de 30 AUD, el vendedor puede pedir una garantía del 10 % del precio, con un máximo de 10 AUD.",
+      "El vendedor puede pedir una garantía fija de 5 AUD para cualquier artículo, incluso si se regala.",
     sections: [
       {
         heading: "Cuándo se retiene el importe",
