@@ -83,7 +83,7 @@ function TrustComparison({ copy: c, locale }: { copy: WhyPopoutCopy; locale: Loc
           <div className="why-examples">
             {[
               { score: 462, caption: c.keepsPrice },
-              { score: 214, caption: c.noShows },
+              { score: 233, caption: c.noShows },
             ].map(({ score, caption }) => (
               <figure key={score}>
                 <div className="why-chip">

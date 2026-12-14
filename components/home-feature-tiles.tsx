@@ -74,7 +74,7 @@ export function HomeFeatureTiles() {
           <div key="meters" className="feature-meters">
             {[
               { score: 462, label: c.reliable },
-              { score: 214, label: c.missed },
+              { score: 233, label: c.missed },
             ].map(({ score, label }) => (
               <div key={score}>
                 <HomeTrustChip score={score} />

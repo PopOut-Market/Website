@@ -34,7 +34,7 @@ const english = {
     "Rude or threatening",
   ],
   bondTitle: "A deposit nobody can run off with",
-  bond: "The deposit sits on the buyer's card as a hold, never in the seller's pocket. It's only charged if the buyer doesn't turn up and doesn't say a word.",
+  bond: "The A$5 bond is held on the buyer’s card. The seller receives nothing upfront.",
   help: "How no-show deposits work",
   steps: [
     {
@@ -43,7 +43,7 @@ const english = {
     },
     {
       title: "Held on your card",
-      body: "From the day before. A hold, not a charge, and never sent to the seller.",
+      body: "The hold starts 24 hours before the meetup, or when you accept if it’s sooner.",
     },
     {
       title: "Meetup",
@@ -52,12 +52,12 @@ const english = {
   ],
   outcomes: [
     {
-      title: "You turned up, or cancelled in time",
-      body: "Released. Never charged.",
+      title: "You meet or cancel at least 2 hours ahead",
+      body: "The full hold is released, even if you decide not to buy.",
     },
     {
-      title: "No-show, no word",
-      body: "The seller reports it within 24 hours. We read the chat and arrival records. It goes to the seller.",
+      title: "Late cancellation or no-show",
+      body: "If the seller reports it within 24 hours of the meetup, we review the chat and arrival records. We only charge the bond if we confirm the buyer was responsible.",
     },
   ],
   finalTitle: "Australia runs on secondhand",
@@ -118,7 +118,7 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
       "무례하게 굴거나 위협함",
     ],
     bondTitle: "아무도 들고 튈 수 없는 보증금",
-    bond: "보증금은 구매자의 카드에 잠시 보류됩니다. 판매자에게 바로 가는 돈이 아닙니다. 구매자가 아무 연락 없이 약속에 나오지 않았을 때만 청구됩니다.",
+    bond: "보증금 A$5는 구매자의 카드에 잠시 보류됩니다. 판매자에게 미리 지급되지 않습니다.",
     help: "노쇼 보증금 자세히 보기",
     steps: [
       {
@@ -127,7 +127,7 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
       },
       {
         title: "카드에 금액이 보류됩니다",
-        body: "약속 전날부터 보류됩니다. 결제가 아니며, 판매자에게 보내는 돈도 아닙니다.",
+        body: "약속 24시간 전부터 보류됩니다. 24시간이 남지 않았다면 수락할 때 바로 보류됩니다.",
       },
       {
         title: "약속 당일",
@@ -136,12 +136,12 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
     ],
     outcomes: [
       {
-        title: "약속에 나왔거나 약속 시간 전에 취소했다면",
-        body: "보류가 해제됩니다. 결제되지 않습니다.",
+        title: "만났거나 약속 2시간 전까지 취소했다면",
+        body: "전액 해제됩니다. 만나서 물건을 확인한 뒤 사지 않아도 마찬가지입니다.",
       },
       {
-        title: "연락 없이 나오지 않았다면",
-        body: "판매자가 24시간 안에 신고합니다. 팀이 채팅과 도착 기록을 확인한 뒤 판매자에게 보증금이 지급됩니다.",
+        title: "직전 취소 또는 노쇼",
+        body: "판매자가 약속 시각부터 24시간 안에 신고하면 운영자가 채팅과 도착 기록을 검토합니다. 구매자 책임이 확인될 때만 청구합니다.",
       },
     ],
     finalTitle: "호주는 중고 거래의 나라입니다",
@@ -197,7 +197,7 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
       "态度粗鲁或威胁他人",
     ],
     bondTitle: "没人能卷走的保证金",
-    bond: "保证金只是暂时冻结在买家的卡上，不会进卖家的口袋。只有买家没赴约，也没通知对方，才会扣款。",
+    bond: "5 澳元的保证金暂时冻结在买家的卡上，卖家不会提前收到款项。",
     help: "了解爽约保证金",
     steps: [
       {
@@ -206,7 +206,7 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
       },
       {
         title: "款项冻结在你的卡上",
-        body: "从见面前一天开始。只是冻结，不是扣款，也不会转给卖家。",
+        body: "见面前 24 小时开始冻结。接受预约时若已不足 24 小时，则立即冻结。",
       },
       {
         title: "见面当天",
@@ -215,12 +215,12 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
     ],
     outcomes: [
       {
-        title: "你按约到场，或在约定时间前取消",
-        body: "解除冻结，不会扣款。",
+        title: "按约见面或至少提前 2 小时取消",
+        body: "全额解冻。见面验货后决定不买也一样。",
       },
       {
-        title: "没来，也没通知",
-        body: "卖家在 24 小时内提交报告。我们查看聊天和到场记录后，保证金才会付给卖家。",
+        title: "临时取消或未赴约",
+        body: "卖家在约定时间后 24 小时内举报，我们会核查聊天和到场记录。只有确认责任在买家时才会扣款。",
       },
     ],
     finalTitle: "澳洲是二手交易大国",
@@ -276,7 +276,7 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
       "態度粗魯或威脅他人",
     ],
     bondTitle: "沒人能捲走的保證金",
-    bond: "保證金只是暫時圈存在買家的卡片上，不會進賣家的口袋。只有買家沒赴約，也沒通知對方，才會扣款。",
+    bond: "5 澳元的保證金暫時圈存在買家的卡片上，賣家不會提前收到款項。",
     help: "了解爽約保證金",
     steps: [
       {
@@ -285,7 +285,7 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
       },
       {
         title: "款項圈存在你的卡片上",
-        body: "從見面前一天開始。只是圈存，不是扣款，也不會匯給賣家。",
+        body: "見面前 24 小時開始圈存。接受預約時若已不足 24 小時，則立即圈存。",
       },
       {
         title: "見面當天",
@@ -294,12 +294,12 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
     ],
     outcomes: [
       {
-        title: "你依約到場，或在約定時間前取消",
-        body: "解除圈存，不會扣款。",
+        title: "依約見面或至少提前 2 小時取消",
+        body: "全額解除圈存。見面驗貨後決定不買也一樣。",
       },
       {
-        title: "沒來，也沒通知",
-        body: "賣家在 24 小時內通報。我們查看聊天和到場紀錄後，保證金才會付給賣家。",
+        title: "臨時取消或未赴約",
+        body: "賣家在約定時間後 24 小時內通報，我們會核對聊天和到場紀錄。只有確認責任在買家時才會扣款。",
       },
     ],
     finalTitle: "澳洲是二手交易大國",
@@ -355,7 +355,7 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
       "失礼な態度や脅すような言動",
     ],
     bondTitle: "この保証金なら持ち逃げの心配はありません",
-    bond: "保証金は買い手のカードで仮押さえされます。売り手に渡るわけではありません。請求されるのは、買い手が何も連絡せずに待ち合わせに来なかった場合だけです。",
+    bond: "保証金5豪ドルは買い手のカードで一時的に確保されます。売り手には前払いされません。",
     help: "無断キャンセル保証金の仕組み",
     steps: [
       {
@@ -364,7 +364,7 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
       },
       {
         title: "カードで保証金が仮押さえされます",
-        body: "仮押さえは待ち合わせの前日からです。請求はされず、売り手にお金が渡ることもありません。",
+        body: "待ち合わせの24時間前から確保されます。残り24時間を切っている場合は、承諾時に確保されます。",
       },
       {
         title: "待ち合わせ当日",
@@ -373,12 +373,12 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
     ],
     outcomes: [
       {
-        title: "約束どおりに来た場合、または約束の時間前にキャンセルした場合",
-        body: "仮押さえは解除されます。請求はありません。",
+        title: "会った場合、または2時間前までにキャンセルした場合",
+        body: "全額解除されます。現地で品物を確認して購入を見送っても同じです。",
       },
       {
-        title: "連絡せずに来なかった場合",
-        body: "売り手が24時間以内に報告します。私たちがチャットと到着記録を確認したうえで、保証金が売り手に支払われます。",
+        title: "直前のキャンセルや欠席",
+        body: "待ち合わせ時刻から24時間以内に売り手が報告すると、運営がチャットと到着記録を確認します。買い手に責任があると確認できた場合のみ請求します。",
       },
     ],
     finalTitle: "オーストラリアは、中古が当たり前の国です",
@@ -434,7 +434,7 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
       "Thô lỗ hoặc đe dọa",
     ],
     bondTitle: "Tiền cọc không ai cầm đi mất được",
-    bond: "Tiền cọc chỉ được tạm giữ trên thẻ của người mua, không vào túi người bán. Chỉ khi người mua không đến mà cũng chẳng báo thì mới bị trừ tiền.",
+    bond: "Khoản cọc 5 AUD được tạm giữ trên thẻ của người mua. Người bán chưa nhận tiền.",
     help: "Tìm hiểu về tiền cọc giữ hẹn",
     steps: [
       {
@@ -443,7 +443,7 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
       },
       {
         title: "Tiền tạm giữ trên thẻ",
-        body: "Từ hôm trước ngày hẹn. Đây chỉ là khoản tạm giữ, chưa trừ tiền và không chuyển cho người bán.",
+        body: "Tiền được tạm giữ 24 giờ trước giờ hẹn hoặc ngay khi bạn đồng ý nếu còn dưới 24 giờ.",
       },
       {
         title: "Gặp nhau",
@@ -452,12 +452,12 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
     ],
     outcomes: [
       {
-        title: "Bạn đã đến hoặc đã hủy trước giờ hẹn",
-        body: "Tiền được giải tỏa. Thẻ không bị trừ tiền.",
+        title: "Đến gặp hoặc hủy trước ít nhất 2 tiếng",
+        body: "Toàn bộ tiền cọc được giải tỏa, kể cả khi bạn xem hàng rồi quyết định không mua.",
       },
       {
-        title: "Không đến, cũng chẳng báo",
-        body: "Người bán báo lại trong vòng 24 giờ. Chúng tôi xem đoạn chat và ghi nhận đến nơi rồi mới chuyển tiền cho người bán.",
+        title: "Hủy muộn hoặc không đến",
+        body: "Nếu người bán báo trong vòng 24 giờ kể từ giờ hẹn, chúng tôi sẽ xem tin nhắn và thông tin xác nhận đến nơi. Chỉ trừ tiền cọc khi xác định lỗi thuộc về người mua.",
       },
     ],
     finalTitle: "Ở Úc, đồ cũ là một phần cuộc sống",
@@ -513,7 +513,7 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
       "A été grossier ou menaçant",
     ],
     bondTitle: "Une caution que personne ne peut empocher d’avance",
-    bond: "Le montant de la caution est simplement bloqué sur la carte de l’acheteur. Le vendeur ne reçoit rien à ce stade. La somme n’est débitée que si l’acheteur manque le rendez-vous sans prévenir.",
+    bond: "Les 5 $ AU sont temporairement bloqués sur la carte de l’acheteur. Le vendeur ne reçoit rien à l’avance.",
     help: "Comment fonctionne la caution de rendez-vous",
     steps: [
       {
@@ -522,7 +522,7 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
       },
       {
         title: "Somme bloquée sur votre carte",
-        body: "La somme est bloquée dès la veille du rendez-vous. Rien n’est débité de votre carte ni versé au vendeur.",
+        body: "Le montant est bloqué 24 heures avant le rendez-vous ou dès votre accord s’il reste moins de 24 heures.",
       },
       {
         title: "Le rendez-vous",
@@ -531,12 +531,12 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
     ],
     outcomes: [
       {
-        title: "Vous êtes venu ou avez annulé avant l’heure du rendez-vous",
-        body: "La somme est débloquée. Rien n’est débité.",
+        title: "Vous venez ou annulez au moins 2 heures à l’avance",
+        body: "La totalité de la somme est débloquée, même si vous renoncez à l’achat sur place.",
       },
       {
-        title: "Vous n’êtes pas venu et n’avez pas prévenu",
-        body: "Le vendeur le signale dans les 24 heures. Nous vérifions la conversation et les arrivées enregistrées, puis la somme lui est versée.",
+        title: "Annulation tardive ou absence",
+        body: "Si le vendeur le signale dans les 24 heures suivant l’heure du rendez-vous, nous examinons les messages et les confirmations d’arrivée. La caution est débitée uniquement si la responsabilité de l’acheteur est établie.",
       },
     ],
     finalTitle: "En Australie, l’occasion fait partie de la vie",
@@ -593,7 +593,7 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
       "Fue grosero o amenazante",
     ],
     bondTitle: "Un depósito que nadie se puede llevar",
-    bond: "El depósito queda retenido en la tarjeta de quien compra. No va al bolsillo de quien vende. Solo se cobra si quien compra no se presenta y tampoco avisa.",
+    bond: "Los 5 AUD se retienen temporalmente en la tarjeta de quien compra. Quien vende no recibe el dinero por adelantado.",
     help: "Cómo funcionan los depósitos por inasistencia",
     steps: [
       {
@@ -602,7 +602,7 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
       },
       {
         title: "Se retiene en tu tarjeta",
-        body: "Desde el día anterior. Es una retención, no un cobro, y no se envía a quien vende.",
+        body: "La retención comienza 24 horas antes de la cita o al aceptar si quedan menos de 24 horas.",
       },
       {
         title: "La cita",
@@ -611,12 +611,12 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
     ],
     outcomes: [
       {
-        title: "Acudiste o cancelaste antes de la hora acordada",
-        body: "Se libera la retención. No se te cobra.",
+        title: "Acudes o cancelas con al menos 2 horas de antelación",
+        body: "Se libera la retención completa, incluso si decides no comprar tras revisar el artículo.",
       },
       {
-        title: "No acudiste ni avisaste",
-        body: "Quien vende lo comunica en un plazo de 24 horas. Revisamos el chat y los registros de llegada y se le abona el depósito.",
+        title: "Cancelación tardía o inasistencia",
+        body: "Si quien vende lo comunica en las 24 horas siguientes a la hora de la cita, revisamos los mensajes y los registros de llegada. Solo cobramos la garantía si confirmamos que la responsabilidad es de quien compra.",
       },
     ],
     finalTitle: "En Australia, la segunda mano mueve el día a día",
