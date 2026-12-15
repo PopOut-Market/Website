@@ -1,5 +1,5 @@
 import { isValidShareToken } from "@/lib/share-link/token";
-import { GOOGLE_PLAY_URL } from "@/lib/site-config";
+import { inviteCode, playInstallUrl } from "@/lib/share-link/invite";
 import type { ShareLaunchPlatform } from "@/lib/share-link/user-agent";
 
 /** Native hand-offs depend on the host browser; always retain a web recovery path. */
@@ -13,7 +13,7 @@ const ANDROID_PACKAGE = "au.com.popoutmarket";
 /** Only app-recognized tokens may enter the inline script or intent URL. */
 function normalizeToken(token: string): string | null {
   const normalized = (token ?? "").toLowerCase();
-  return isValidShareToken(normalized) ? normalized : null;
+  return isValidShareToken(normalized) || inviteCode(token) ? normalized : null;
 }
 
 /** iOS custom-scheme target. The browser may refuse it even when installed. */
@@ -23,7 +23,7 @@ export function appSchemeUrl(token: string): string | null {
 }
 
 /** Explicit user gesture only; embedded browsers may ignore intent syntax. */
-export function androidIntentUrl(token: string, fallbackUrl = GOOGLE_PLAY_URL): string | null {
+export function androidIntentUrl(token: string, fallbackUrl = playInstallUrl(token)): string | null {
   const normalized = normalizeToken(token);
   if (!normalized) return null;
 

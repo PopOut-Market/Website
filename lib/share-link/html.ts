@@ -1,3 +1,4 @@
+import type { InviteCard } from "@/lib/share-link/invite";
 import { HANDOFF_COPY } from "@/lib/app-handoff-copy";
 import type { Locale } from "@/lib/site-i18n";
 import {
@@ -54,11 +55,11 @@ type ShareCardFields = {
   imageUrl: string;
 };
 
-function cardFields(preview: SharePreview | null): ShareCardFields {
+function cardFields(preview: SharePreview | null, invite?: InviteCard | null): ShareCardFields {
   if (!preview) {
     return {
-      title: GENERIC_TITLE,
-      description: GENERIC_DESCRIPTION,
+      title: invite?.title ?? GENERIC_TITLE,
+      description: invite?.description ?? GENERIC_DESCRIPTION,
       imageUrl: fallbackShareImageUrl(),
     };
   }
@@ -114,10 +115,10 @@ function metaTags(fields: ShareCardFields, canonicalUrl: string): string {
  * only so a human who somehow reaches this response is not staring at a blank
  * page — crawlers ignore it entirely.
  */
-export function renderShareCrawlerHtml(preview: SharePreview | null, canonicalUrl: string): string {
-  const fields = cardFields(preview);
+export function renderShareCrawlerHtml(preview: SharePreview | null, canonicalUrl: string, invite?: InviteCard | null): string {
+  const fields = cardFields(preview, invite);
   return `<!doctype html>
-<html lang="en">
+<html lang="${invite?.locale ?? "en"}">
   <head>
     ${metaTags(fields, canonicalUrl)}
     <link rel="stylesheet" href="/pop-colors.css" />
@@ -153,6 +154,7 @@ export function renderShareInAppBrowserHtml(
   canonicalUrl: string,
   launch: ShareAppLaunch | null,
   client: {
+    invite?: InviteCard | null;
     device: ShareLaunchPlatform;
     locale?: Locale;
     guide: BrowserGuide;
@@ -161,26 +163,30 @@ export function renderShareInAppBrowserHtml(
     inApp: boolean;
   },
 ): string {
-  const fields = cardFields(preview);
+  const fields = cardFields(preview, client.invite);
   const locale = client.locale ?? "en";
   const copy = HANDOFF_COPY[locale];
 
   const photo = preview?.photoPath
     ? `<img class="cover" src="${escapeHtml(fields.imageUrl)}" alt="" />`
     : "";
-  const summary = preview && formatShareDescription(preview);
+  const summary = client.invite?.description ?? (preview && formatShareDescription(preview));
   const label =
     preview?.kind === "community_post"
       ? "View post in PopOut"
       : preview
         ? "View listing in PopOut"
         : "Open in PopOut";
+  const apple = `<a target="_blank" rel="noopener noreferrer" href="${escapeHtml(APP_STORE_URL)}"><img width="156" height="60" src="${APP_STORE_BADGE_SRC}" alt="Download on the App Store" /></a>`;
+  const play = `<a target="_blank" rel="noopener noreferrer" href="${escapeHtml(client.invite?.playUrl ?? GOOGLE_PLAY_URL)}"><img width="175" height="60" src="${GOOGLE_PLAY_BADGE_SRC}" alt="Get it on Google Play" /></a>`;
   const install =
-    client.device === "ios"
-      ? `<a target="_blank" rel="noopener noreferrer" href="${escapeHtml(APP_STORE_URL)}"><img width="156" height="60" src="${APP_STORE_BADGE_SRC}" alt="Download on the App Store" /></a>`
-      : client.device === "android"
-        ? `<a target="_blank" rel="noopener noreferrer" href="${escapeHtml(GOOGLE_PLAY_URL)}"><img width="175" height="60" src="${GOOGLE_PLAY_BADGE_SRC}" alt="Get it on Google Play" /></a>`
-        : '<a href="/download">Get PopOut</a>';
+    client.device === "ios" ? apple
+      : client.device === "android" ? play
+      : client.invite ? apple + " " + play
+      : '<a href="/download">Get PopOut</a>';
+  const heading = client.invite
+    ? `${escapeHtml(client.invite.label)} <bdi>${escapeHtml(client.invite.code)}</bdi>`
+    : escapeHtml(fields.title);
   const banner =
     client.safari && launch
       ? `<meta name="apple-itunes-app" content="app-id=6761421626, app-argument=${escapeHtml(canonicalUrl)}" />`
@@ -188,9 +194,10 @@ export function renderShareInAppBrowserHtml(
   const action = launch
     ? `<a class="action" href="${escapeHtml(launch.buttonUrl)}">${escapeHtml(locale === "en" ? label : copy.open)}</a>`
     : "";
+  const manual = client.invite && locale === "ko" ? "초대 링크를 선택해서 복사해 주세요." : copy.manual;
   const help =
     client.device !== "none"
-      ? `<section class="recovery"><p>${escapeHtml(copy.hint)}</p><label>${escapeHtml(copy.link)}<input readonly value="${escapeHtml(canonicalUrl)}" /></label><p>${escapeHtml(copy.manual)}</p></section>`
+      ? `<section class="recovery"><p>${escapeHtml(copy.hint)}</p><label>${escapeHtml(client.invite?.link ?? copy.link)}<input readonly value="${escapeHtml(canonicalUrl)}" /></label><p>${escapeHtml(manual)}</p></section>`
       : "";
 
   return `<!doctype html>
@@ -210,6 +217,7 @@ export function renderShareInAppBrowserHtml(
       .details {padding:14px 16px}
       h1 {margin:0;font-size:clamp(20px,5vw,26px);line-height:1.2;overflow-wrap:anywhere;
           display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+      h1 bdi {-webkit-user-select:all;user-select:all}
       .summary {margin:6px 0 0;color:#52504d;overflow-wrap:anywhere}
       .action {margin:16px 0 0;text-align:center}
       a.action {display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;
@@ -230,7 +238,7 @@ export function renderShareInAppBrowserHtml(
     <main>
       <header><img src="${LOGO_SRC}" width="30" height="30" alt="" />PopOut</header>
       <article>${photo}<div class="details">
-        <h1>${escapeHtml(fields.title)}</h1>
+        <h1>${heading}</h1>
         ${summary ? `<p class="summary">${escapeHtml(summary)}</p>` : ""}
       </div></article>
       ${action}

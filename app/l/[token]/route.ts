@@ -10,6 +10,7 @@ import {
   shareCanonicalUrl,
 } from "@/lib/share-link/preview";
 import { renderShareCrawlerHtml, renderShareInAppBrowserHtml } from "@/lib/share-link/html";
+import { inviteCard } from "@/lib/share-link/invite";
 import { APP_STORE_URL, GOOGLE_PLAY_URL } from "@/lib/site-config";
 import { NextResponse, type NextRequest } from "next/server";
 
@@ -63,6 +64,8 @@ export async function GET(
   const guide = shareBrowserGuide(ua);
   const url = new URL(request.url);
   const locale = handoffLocale(url.searchParams.get("lang"));
+  const invite = inviteCard(rawToken, locale);
+  const canLaunch = !!invite || isValidShareToken(token);
   const attempted = url.searchParams.get("open") === "1";
   const device = shareDevice(ua);
   // Reaching this route can mean a blocked hand-off, not an absent app.
@@ -73,18 +76,18 @@ export async function GET(
     device !== "none" &&
     audience !== "crawler" &&
     (audience !== "in-app-browser" || isIosFacebookBrowser(ua)) &&
-    isValidShareToken(token)
+    canLaunch
   ) {
     return new NextResponse(null, {
       status: 302,
-      headers: { ...SHARED_HEADERS, Location: device === "ios" ? APP_STORE_URL : GOOGLE_PLAY_URL },
+      headers: { ...SHARED_HEADERS, Location: device === "ios" ? APP_STORE_URL : (invite?.playUrl ?? GOOGLE_PLAY_URL) },
     });
   }
   // A web request does not tell us whether the app is installed: the browser may
   // have declined the hand-off. They get the listing's own page on
   // this site, which works without the app and offers the download. The middleware
   // adds their language. Crawlers keep the card below, so chat previews still work.
-  if (audience !== "crawler" && !attempted) {
+  if (!invite && audience !== "crawler" && !attempted) {
     const listingId = isHousingShareToken(token) ? null : await resolveSharedListingId(token);
     const listingPage = isHousingShareToken(token)
       ? `/housing/${token.slice(2)}`
@@ -119,7 +122,7 @@ export async function GET(
     device === "ios" &&
     audience !== "crawler" &&
     !attempted &&
-    isValidShareToken(token) &&
+    canLaunch &&
     (request.headers.get("host") ?? url.host) === "www.popoutmarket.com.au"
       ? `https://glittery-queijadas-6dd48c.netlify.app/l/${token}${url.searchParams.has("lang") ? `?lang=${locale}` : ""}`
       : null;
@@ -134,10 +137,10 @@ export async function GET(
   }
   // `fetchSharePreview` returns null for unknown tokens, removed listings,
   // malformed tokens and database errors alike — all render the generic card.
-  const preview = await fetchSharePreview(token);
+  const preview = invite ? null : await fetchSharePreview(token);
   const canonicalUrl = shareCanonicalUrl(token);
 
-  const useHttps = device !== "android" && !attempted && isValidShareToken(token);
+  const useHttps = device !== "android" && !attempted && canLaunch;
   const launch = useHttps
     ? {
         buttonUrl:
@@ -145,12 +148,13 @@ export async function GET(
       }
     : guide || attempted
       ? null
-      : device === "android" && isValidShareToken(token)
+      : device === "android" && canLaunch
         ? { buttonUrl: androidIntentUrl(token, `${canonicalUrl}?open=1&lang=${locale}`)! }
         : shareAppLaunch(token, device);
   const html =
     audience !== "crawler"
       ? renderShareInAppBrowserHtml(preview, canonicalUrl, launch, {
+          invite,
           device,
           locale,
           guide,
@@ -158,7 +162,7 @@ export async function GET(
           safari: audience === "ios" && /Version\/[\d.]+.*Safari\//i.test(ua ?? ""),
           inApp: audience === "in-app-browser",
         })
-      : renderShareCrawlerHtml(preview, canonicalUrl);
+      : renderShareCrawlerHtml(preview, canonicalUrl, invite);
 
   return new NextResponse(html, {
     status: 200,

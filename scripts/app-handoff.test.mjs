@@ -246,3 +246,52 @@ test("a slow successful launch dismisses recovery after it has appeared", (t) =>
   b.tick();
   assert.equal(visible, false);
 });
+
+const { GET: landing } = load("../app/l/[token]/route.ts");
+function invitePage(ua, query = "", token = "i-Qa77") {
+  return landing(new Request("https://www.popoutmarket.com.au/l/" + token + query, {
+    headers: { "user-agent": ua },
+  }), { params: Promise.resolve({ token }) });
+}
+
+test("invite links keep the code on Android, including the Play install referrer", async () => {
+  const android = "Mozilla/5.0 (Linux; Android 15) Chrome/130 Mobile Safari/537.36";
+  const page = await invitePage(android, "?lang=ko");
+  const html = await page.text();
+  assert.doesNotMatch(html, /게시물 링크/);
+  assert.ok(html.includes("초대 코드 <bdi>QA77</bdi>"));
+  assert.match(html, /intent:\/\/l\/i-qa77#/);
+  assert.match(html, /referrer=invite_code%3DQA77/);
+  const fallback = await invitePage(android, "?open=1");
+  assert.equal(fallback.status, 302);
+  const url = new URL(fallback.headers.get("location"));
+  assert.equal(url.hostname, "play.google.com");
+  assert.equal(url.searchParams.get("referrer"), "invite_code=QA77");
+});
+
+test("invite previews and shared browser cards carry all eight languages", async () => {
+  for (const lang of ["en", "ko", "zh-Hans", "zh-Hant", "ja", "vi", "fr", "es"]) {
+    for (const ua of ["facebookexternalhit/1.1", "Mozilla/5.0"]) {
+      const res = await invitePage(ua, "?lang=" + lang);
+      assert.equal(res.status, 200);
+      const body = await res.text();
+      assert.ok(body.includes('<html lang="' + lang + '">'));
+      assert.match(body, /property="og:title" content="[^"]*QA77/);
+      assert.match(body, /<h1[^>]*>[^<]*(?:<bdi>)?QA77/);
+      if (ua === "Mozilla/5.0") {
+        assert.match(body, /apps\.apple\.com/);
+        assert.match(body, /referrer=invite_code%3DQA77/);
+      }
+    }
+  }
+});
+
+test("iOS keeps the invitation across the landing hop and malformed tokens stay generic", async () => {
+  const ios = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Version/18.0 Mobile Safari/604.1";
+  const res = await invitePage(ios, "?lang=fr");
+  assert.equal(res.status, 307);
+  assert.match(res.headers.get("location"), /\/l\/i-qa77\?lang=fr$/);
+  const invalid = await invitePage("Mozilla/5.0 (Linux; Android 15)", "?open=1", "i-qa777");
+  assert.equal(invalid.status, 200);
+  assert.doesNotMatch(await invalid.text(), /referrer=|intent:\/\//);
+});
