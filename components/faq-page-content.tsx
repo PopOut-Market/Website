@@ -42,12 +42,12 @@ function getCopy(locale: string): FaqCopy {
         {
           question: "3) 如何让线下交易更安全？",
           answer:
-            "PopOut 以邻里就近交易为核心，商品都是当面交付。发帖时卖家会从列表里选一个好辨认的公共地点作为见面点，买家在帖子上就能看到。每个账号都通过澳洲手机号和一次性位置校验完成验证，《PopOut Market 规则》以八种语言公开，不登录也能查看。",
+            "卖家发布商品时会选择公共见面地点，你可以在帖子中查看。",
         },
         {
-          question: "4) PopOut 怎么确认用户是真人？",
+          question: "4) PopOut 验证哪些信息？",
           answer:
-            "每个账号都需要用澳洲手机号验证，并做一次性的位置校验来确认你所在的 suburb，校验完位置信息即被丢弃——PopOut 不会保存你的定位轨迹。持续聊天和发帖的用户每 30 天会重新校验一次。任何帖子和消息都可以举报，违规帖子会被限制，被限制方也可以申诉。",
+            "用澳洲手机号注册。发帖或聊天前，请验证所在街区。",
         },
         {
           question: "5) PopOut 只能买卖二手吗？",
@@ -72,7 +72,7 @@ function getCopy(locale: string): FaqCopy {
         {
           question: "9) PopOut 在哪些城市可以用？",
           answer:
-            "墨尔本、悉尼、布里斯班和珀斯。App 里可以在这四个城市之间切换浏览；账号通过澳洲手机号和一次性定位核验，定位只用来确认你所在的区。",
+            "可以在应用中切换墨尔本、悉尼、布里斯班和珀斯。",
         },
         {
           question: "10) 可以在 PopOut 上找房吗？",
@@ -106,12 +106,12 @@ function getCopy(locale: string): FaqCopy {
         {
           question: "3) 如何讓線下交易更安全？",
           answer:
-            "PopOut 以鄰里就近交易為核心，商品都是當面交付。發文時賣家會從清單中挑一個好辨識的公共地點作為見面點，買家在貼文上就能看到。每個帳號都透過澳洲手機號碼與一次性位置驗證完成認證，《PopOut Market 規則》以八種語言公開，未登入也能閱讀。",
+            "賣家刊登商品時會選擇公共見面地點，你可以在貼文中查看。",
         },
         {
-          question: "4) PopOut 怎麼確認使用者是真人？",
+          question: "4) PopOut 驗證哪些資訊？",
           answer:
-            "每個帳號都需要用澳洲手機號碼驗證，並做一次性的位置驗證來確認你所在的 suburb，驗證完位置資訊即被丟棄——PopOut 不會保存你的定位軌跡。持續聊天與發文的使用者每 30 天會重新驗證一次。任何貼文與訊息都可以檢舉，違規貼文會被限制，被限制方也可以申訴。",
+            "用澳洲手機號碼註冊。發文或聊天前，請驗證所在街區。",
         },
         {
           question: "5) PopOut 只能買賣二手嗎？",
@@ -136,7 +136,7 @@ function getCopy(locale: string): FaqCopy {
         {
           question: "9) PopOut 在哪些城市可以使用？",
           answer:
-            "墨爾本、雪梨、布里斯本和珀斯。App 裡可以在這四個城市之間切換瀏覽；帳號以澳洲手機號碼驗證與一次性的位置確認，位置僅用來確認你所在的城區。",
+            "可以在 App 中切換墨爾本、雪梨、布里斯本和珀斯。",
         },
         {
           question: "10) 可以在 PopOut 上找房子嗎？",
@@ -169,12 +169,12 @@ function getCopy(locale: string): FaqCopy {
       {
         question: "3) How does PopOut support safer in-person trades?",
         answer:
-          "PopOut is neighbourhood-first, so trades happen close to home and you hand the item over in person. When you post, you pick a recognisable public place as the meetup spot and the buyer sees it on the listing. Every account is verified with an Australian mobile number and a one-time location check, and the PopOut Market Rules are published in eight languages and readable without an account.",
+          "Sellers choose a public meetup spot when they list an item. You can see it before you arrange a trade.",
       },
       {
-        question: "4) How does PopOut check that people are real?",
+        question: "4) What does PopOut verify?",
         answer:
-          "Every account is verified with an Australian mobile number and a one-time location check that confirms your suburb and is then discarded — PopOut does not keep your location history. The check is repeated every 30 days for people who keep chatting and posting. Listings and messages can be reported, a listing can be restricted, and a restriction can be appealed.",
+          "Sign up with an Australian mobile number. Verify your suburb before posting or chatting.",
       },
       {
         question: "5) Is PopOut only for buying and selling?",
@@ -200,7 +200,7 @@ function getCopy(locale: string): FaqCopy {
       {
         question: "9) Which cities is PopOut open in?",
         answer:
-          "Melbourne, Sydney, Brisbane and Perth. You can switch between the four cities in the app to browse. Your account is verified with an Australian mobile number and a one-time location check, which confirms your suburb only.",
+          "Choose Melbourne, Sydney, Brisbane or Perth in the app.",
       },
       {
         question: "10) Can I find a room or a place to rent on PopOut?",

@@ -142,7 +142,7 @@ export function mobileAppNode() {
       "A public meetup spot chosen when a listing is created and shown to the buyer",
       "A map of shops in Melbourne CBD, each with its address, directions and photo",
       "A neighbourhood feed for local deals, questions, recommendations and wanted posts",
-      "Accounts verified by Australian mobile number and a one-time location check",
+      "Australian mobile signup and suburb verification for posting and chat",
     ],
   };
 }
