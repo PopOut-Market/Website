@@ -115,7 +115,11 @@ function metaTags(fields: ShareCardFields, canonicalUrl: string): string {
  * only so a human who somehow reaches this response is not staring at a blank
  * page — crawlers ignore it entirely.
  */
-export function renderShareCrawlerHtml(preview: SharePreview | null, canonicalUrl: string, invite?: InviteCard | null): string {
+export function renderShareCrawlerHtml(
+  preview: SharePreview | null,
+  canonicalUrl: string,
+  invite?: InviteCard | null,
+): string {
   const fields = cardFields(preview, invite);
   return `<!doctype html>
 <html lang="${invite?.locale ?? "en"}">
@@ -180,10 +184,13 @@ export function renderShareInAppBrowserHtml(
   const apple = `<a target="_blank" rel="noopener noreferrer" href="${escapeHtml(APP_STORE_URL)}"><img width="156" height="60" src="${APP_STORE_BADGE_SRC}" alt="Download on the App Store" /></a>`;
   const play = `<a target="_blank" rel="noopener noreferrer" href="${escapeHtml(client.invite?.playUrl ?? GOOGLE_PLAY_URL)}"><img width="175" height="60" src="${GOOGLE_PLAY_BADGE_SRC}" alt="Get it on Google Play" /></a>`;
   const install =
-    client.device === "ios" ? apple
-      : client.device === "android" ? play
-      : client.invite ? apple + " " + play
-      : '<a href="/download">Get PopOut</a>';
+    client.device === "ios"
+      ? apple
+      : client.device === "android"
+        ? play
+        : client.invite
+          ? apple + " " + play
+          : '<a href="/download">Get PopOut</a>';
   const heading = client.invite
     ? `${escapeHtml(client.invite.label)} <bdi>${escapeHtml(client.invite.code)}</bdi>`
     : escapeHtml(fields.title);
@@ -194,7 +201,8 @@ export function renderShareInAppBrowserHtml(
   const action = launch
     ? `<a class="action" href="${escapeHtml(launch.buttonUrl)}">${escapeHtml(locale === "en" ? label : copy.open)}</a>`
     : "";
-  const manual = client.invite && locale === "ko" ? "초대 링크를 선택해서 복사해 주세요." : copy.manual;
+  const manual =
+    client.invite && locale === "ko" ? "초대 링크를 선택해서 복사해 주세요." : copy.manual;
   const help =
     client.device !== "none"
       ? `<section class="recovery"><p>${escapeHtml(copy.hint)}</p><label>${escapeHtml(client.invite?.link ?? copy.link)}<input readonly value="${escapeHtml(canonicalUrl)}" /></label><p>${escapeHtml(manual)}</p></section>`

@@ -80,7 +80,10 @@ export async function GET(
   ) {
     return new NextResponse(null, {
       status: 302,
-      headers: { ...SHARED_HEADERS, Location: device === "ios" ? APP_STORE_URL : (invite?.playUrl ?? GOOGLE_PLAY_URL) },
+      headers: {
+        ...SHARED_HEADERS,
+        Location: device === "ios" ? APP_STORE_URL : (invite?.playUrl ?? GOOGLE_PLAY_URL),
+      },
     });
   }
   // A web request does not tell us whether the app is installed: the browser may

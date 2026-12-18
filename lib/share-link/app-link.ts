@@ -23,7 +23,10 @@ export function appSchemeUrl(token: string): string | null {
 }
 
 /** Explicit user gesture only; embedded browsers may ignore intent syntax. */
-export function androidIntentUrl(token: string, fallbackUrl = playInstallUrl(token)): string | null {
+export function androidIntentUrl(
+  token: string,
+  fallbackUrl = playInstallUrl(token),
+): string | null {
   const normalized = normalizeToken(token);
   if (!normalized) return null;
 

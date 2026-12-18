@@ -41,13 +41,11 @@ function getCopy(locale: string): FaqCopy {
         },
         {
           question: "3) 如何让线下交易更安全？",
-          answer:
-            "卖家发布商品时会选择公共见面地点，你可以在帖子中查看。",
+          answer: "卖家发布商品时会选择公共见面地点，你可以在帖子中查看。",
         },
         {
           question: "4) PopOut 验证哪些信息？",
-          answer:
-            "用澳洲手机号注册。发帖或聊天前，请验证所在街区。",
+          answer: "用澳洲手机号注册。发帖或聊天前，请验证所在街区。",
         },
         {
           question: "5) PopOut 只能买卖二手吗？",
@@ -71,8 +69,7 @@ function getCopy(locale: string): FaqCopy {
         },
         {
           question: "9) PopOut 在哪些城市可以用？",
-          answer:
-            "可以在应用中切换墨尔本、悉尼、布里斯班和珀斯。",
+          answer: "可以在应用中切换墨尔本、悉尼、布里斯班和珀斯。",
         },
         {
           question: "10) 可以在 PopOut 上找房吗？",
@@ -105,13 +102,11 @@ function getCopy(locale: string): FaqCopy {
         },
         {
           question: "3) 如何讓線下交易更安全？",
-          answer:
-            "賣家刊登商品時會選擇公共見面地點，你可以在貼文中查看。",
+          answer: "賣家刊登商品時會選擇公共見面地點，你可以在貼文中查看。",
         },
         {
           question: "4) PopOut 驗證哪些資訊？",
-          answer:
-            "用澳洲手機號碼註冊。發文或聊天前，請驗證所在街區。",
+          answer: "用澳洲手機號碼註冊。發文或聊天前，請驗證所在街區。",
         },
         {
           question: "5) PopOut 只能買賣二手嗎？",
@@ -135,8 +130,7 @@ function getCopy(locale: string): FaqCopy {
         },
         {
           question: "9) PopOut 在哪些城市可以使用？",
-          answer:
-            "可以在 App 中切換墨爾本、雪梨、布里斯本和珀斯。",
+          answer: "可以在 App 中切換墨爾本、雪梨、布里斯本和珀斯。",
         },
         {
           question: "10) 可以在 PopOut 上找房子嗎？",
@@ -199,8 +193,7 @@ function getCopy(locale: string): FaqCopy {
       },
       {
         question: "9) Which cities is PopOut open in?",
-        answer:
-          "Choose Melbourne, Sydney, Brisbane or Perth in the app.",
+        answer: "Choose Melbourne, Sydney, Brisbane or Perth in the app.",
       },
       {
         question: "10) Can I find a room or a place to rent on PopOut?",

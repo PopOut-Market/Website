@@ -21,15 +21,31 @@ const copy: Record<Locale, [string, string, string]> = {
   "zh-Hant": ["邀請碼", "註冊 PopOut 時請輸入此邀請碼。", "邀請連結"],
   ja: ["招待コード", "PopOut の登録時にこのコードを入力してください。", "招待リンク"],
   vi: ["Mã mời", "Nhập mã này khi đăng ký PopOut.", "Liên kết mời"],
-  fr: ["Code d’invitation", "Saisissez ce code à votre inscription sur PopOut.", "Lien d’invitation"],
-  es: ["Código de invitación", "Introduce este código al registrarte en PopOut.", "Enlace de invitación"],
+  fr: [
+    "Code d’invitation",
+    "Saisissez ce code à votre inscription sur PopOut.",
+    "Lien d’invitation",
+  ],
+  es: [
+    "Código de invitación",
+    "Introduce este código al registrarte en PopOut.",
+    "Enlace de invitación",
+  ],
 };
 
 export function inviteCard(token: string, locale: Locale) {
   const code = inviteCode(token);
   if (!code) return null;
   const [label, description, link] = copy[locale];
-  return { code, label, title: label + " " + code, description, link, locale, playUrl: playInstallUrl(token) };
+  return {
+    code,
+    label,
+    title: label + " " + code,
+    description,
+    link,
+    locale,
+    playUrl: playInstallUrl(token),
+  };
 }
 
 export type InviteCard = NonNullable<ReturnType<typeof inviteCard>>;

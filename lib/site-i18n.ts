@@ -482,7 +482,8 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonGumtreeSection2Body:
       "PopOut supports English, Simplified Chinese, Traditional Chinese, Korean, Japanese, French, Spanish, and Vietnamese across posting and messaging, reducing language friction in a diverse city environment.",
     comparisonGumtreeSection3Title: "3) Verified neighbours, not anonymous accounts",
-    comparisonGumtreeSection3Body: "Sign up with an Australian mobile number. Verify your suburb to post or chat.",
+    comparisonGumtreeSection3Body:
+      "Sign up with an Australian mobile number. Verify your suburb to post or chat.",
     comparisonGumtreeSection4Title: "4) Meeting up in a public place",
     comparisonGumtreeSection4Body:
       "Selling on PopOut means handing the item to a neighbour in person. The seller picks a recognisable public place from a list when they post, and the buyer sees that spot on the listing. There is no postage and no courier step.",
@@ -525,7 +526,8 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonFbSection2Body:
       "PopOut supports English, Simplified Chinese, Traditional Chinese, Korean, Japanese, French, Spanish, and Vietnamese. Posts and chats can be read in each user's preferred language flow.",
     comparisonFbSection3Title: "3) Verified neighbours, not anonymous accounts",
-    comparisonFbSection3Body: "Sign up with an Australian mobile number. Verify your suburb to post or chat.",
+    comparisonFbSection3Body:
+      "Sign up with an Australian mobile number. Verify your suburb to post or chat.",
     comparisonFbSection4Title: "4) Meeting up in a public place",
     comparisonFbSection4Body:
       "Selling on PopOut means handing the item to a neighbour in person. The seller picks a recognisable public place from a list when they post, and the buyer sees that spot on the listing. There is no postage and no courier step.",
@@ -613,7 +615,8 @@ export const COPY: Record<Locale, SiteCopy> = {
       "Community, under Discover, is where neighbourhood life happens: local deals, questions about your area, recommendations, and people looking to buy. The PopOut team keeps posting specials from CBD Asian grocers under Local deals. Write in your language, they read it in theirs.",
     homeCommunityTopics: "Local deals · Ask & News · Local life · Looking to buy · Other",
     homeTrustTitle: "Real neighbours, *not anonymous accounts*",
-    homeTrustSubtitle: "Sign up with an Australian mobile number. Verify your suburb to post or chat.",
+    homeTrustSubtitle:
+      "Sign up with an Australian mobile number. Verify your suburb to post or chat.",
     homeTrustStep1: "Australian mobile number",
     homeTrustStep2: "Suburb verification",
     homeTrustStep3: "Recheck when needed",
@@ -1409,7 +1412,8 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonGumtreeSection2Body:
       "PopOut은 영어, 중국어 간체, 중국어 번체, 한국어, 일본어, 프랑스어, 스페인어, 베트남어를 등록과 메시지에서 지원해, 다양한 도시 환경에서 언어 장벽을 줄여 줍니다.",
     comparisonGumtreeSection3Title: "3) 익명 계정이 아닌, 인증된 이웃",
-    comparisonGumtreeSection3Body: "호주 휴대폰 번호로 가입하고, 글을 쓰거나 채팅할 때 동네를 인증해요.",
+    comparisonGumtreeSection3Body:
+      "호주 휴대폰 번호로 가입하고, 글을 쓰거나 채팅할 때 동네를 인증해요.",
     comparisonGumtreeSection4Title: "4) 만남은 공공장소에서",
     comparisonGumtreeSection4Body:
       "PopOut에서 판매한다는 건 이웃에게 물건을 직접 건네준다는 뜻입니다. 판매자는 게시할 때 목록에서 찾기 쉬운 공공장소를 고르고, 구매자는 게시글에서 그 장소를 확인합니다. 우편 발송도, 택배 단계도 없습니다.",
@@ -1727,7 +1731,8 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonGumtreeSection2Body:
       "PopOut は英語、簡体字中国語、繁体字中国語、韓国語、日本語、フランス語、スペイン語、ベトナム語に出品とメッセージで対応し、多様な都市環境での言語の壁を減らします。",
     comparisonGumtreeSection3Title: "3) 匿名アカウントではなく、認証済みのご近所さん",
-    comparisonGumtreeSection3Body: "オーストラリアの携帯電話番号で登録し、投稿やチャットの前に地域を認証します。",
+    comparisonGumtreeSection3Body:
+      "オーストラリアの携帯電話番号で登録し、投稿やチャットの前に地域を認証します。",
     comparisonGumtreeSection4Title: "4) 受け渡しは公共の場所で",
     comparisonGumtreeSection4Body:
       "PopOut で売るということは、ご近所さんに直接手渡しするということです。出品者は投稿時に、わかりやすい公共の場所をリストから選び、その場所は出品ページで購入希望者にも表示されます。郵送も宅配便も一切ありません。",
@@ -1769,7 +1774,8 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonFbSection2Body:
       "PopOut は英語、簡体字中国語、繁体字中国語、韓国語、日本語、フランス語、スペイン語、ベトナム語に対応しています。投稿やチャットを各ユーザーの好みの言語で読むことができます。",
     comparisonFbSection3Title: "3) 匿名アカウントではなく、認証済みのご近所さん",
-    comparisonFbSection3Body: "オーストラリアの携帯電話番号で登録し、投稿やチャットの前に地域を認証します。",
+    comparisonFbSection3Body:
+      "オーストラリアの携帯電話番号で登録し、投稿やチャットの前に地域を認証します。",
     comparisonFbSection4Title: "4) 受け渡しは公共の場所で",
     comparisonFbSection4Body:
       "PopOut で売るということは、ご近所さんに直接手渡しするということです。出品者は投稿時に、わかりやすい公共の場所をリストから選び、その場所は出品ページで購入希望者にも表示されます。郵送も宅配便も一切ありません。",
@@ -1855,7 +1861,8 @@ export const COPY: Record<Locale, SiteCopy> = {
       "「見つける」の中の「ご近所」は、ご近所の暮らしが集まる場所。お買い得情報、エリアについての質問やお知らせ、暮らしの話題、そして「探しています」の投稿まで。PopOut チームは「ご近所のお得情報」に CBD のアジア食材店のお買い得情報を続けて投稿しています。あなたは自分の言語で書き、相手は自分の言語で読みます。",
     homeCommunityTopics: "お買い得情報 · 質問・お知らせ · 暮らしの話題 · 探しています · その他",
     homeTrustTitle: "*匿名アカウントではなく*、本物のご近所さん",
-    homeTrustSubtitle: "オーストラリアの携帯電話番号で登録し、投稿やチャットの前に地域を認証します。",
+    homeTrustSubtitle:
+      "オーストラリアの携帯電話番号で登録し、投稿やチャットの前に地域を認証します。",
     homeTrustStep1: "オーストラリアの携帯電話番号",
     homeTrustStep2: "地域認証",
     homeTrustStep3: "必要に応じて再認証",
@@ -2044,7 +2051,8 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonGumtreeSection2Body:
       "PopOut hỗ trợ tiếng Anh, tiếng Trung giản thể, tiếng Trung phồn thể, tiếng Hàn, tiếng Nhật, tiếng Pháp, tiếng Tây Ban Nha và tiếng Việt khi đăng tin và nhắn tin, giúp giảm rào cản ngôn ngữ trong một thành phố đa dạng.",
     comparisonGumtreeSection3Title: "3) Hàng xóm đã xác minh, không phải tài khoản ẩn danh",
-    comparisonGumtreeSection3Body: "Đăng ký bằng số di động Úc. Xác minh khu vực trước khi đăng bài hoặc trò chuyện.",
+    comparisonGumtreeSection3Body:
+      "Đăng ký bằng số di động Úc. Xác minh khu vực trước khi đăng bài hoặc trò chuyện.",
     comparisonGumtreeSection4Title: "4) Gặp mặt tại nơi công cộng",
     comparisonGumtreeSection4Body:
       "Bán trên PopOut nghĩa là trao món đồ tận tay hàng xóm. Khi đăng tin, người bán chọn một địa điểm công cộng dễ nhận biết từ danh sách có sẵn, và người mua nhìn thấy điểm hẹn đó ngay trên tin đăng. Không gửi bưu điện, không qua đơn vị vận chuyển.",
@@ -2089,7 +2097,8 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonFbSection2Body:
       "PopOut hỗ trợ tiếng Anh, tiếng Trung giản thể, tiếng Trung phồn thể, tiếng Hàn, tiếng Nhật, tiếng Pháp, tiếng Tây Ban Nha và tiếng Việt. Bài đăng và trò chuyện có thể đọc bằng ngôn ngữ ưa thích của từng người dùng.",
     comparisonFbSection3Title: "3) Hàng xóm đã xác minh, không phải tài khoản ẩn danh",
-    comparisonFbSection3Body: "Đăng ký bằng số di động Úc. Xác minh khu vực trước khi đăng bài hoặc trò chuyện.",
+    comparisonFbSection3Body:
+      "Đăng ký bằng số di động Úc. Xác minh khu vực trước khi đăng bài hoặc trò chuyện.",
     comparisonFbSection4Title: "4) Gặp mặt tại nơi công cộng",
     comparisonFbSection4Body:
       "Bán trên PopOut nghĩa là trao món đồ tận tay hàng xóm. Khi đăng tin, người bán chọn một địa điểm công cộng dễ nhận biết từ danh sách có sẵn, và người mua nhìn thấy điểm hẹn đó ngay trên tin đăng. Không gửi bưu điện, không qua đơn vị vận chuyển.",
@@ -2178,7 +2187,8 @@ export const COPY: Record<Locale, SiteCopy> = {
     homeCommunityTopics:
       "Ưu đãi địa phương · Hỏi đáp & Tin tức · Đời sống khu phố · Cần mua · Khác",
     homeTrustTitle: "Hàng xóm thật, *không phải tài khoản ẩn danh*",
-    homeTrustSubtitle: "Đăng ký bằng số di động Úc. Xác minh khu vực trước khi đăng bài hoặc trò chuyện.",
+    homeTrustSubtitle:
+      "Đăng ký bằng số di động Úc. Xác minh khu vực trước khi đăng bài hoặc trò chuyện.",
     homeTrustStep1: "Số điện thoại di động Úc",
     homeTrustStep2: "Xác minh khu vực",
     homeTrustStep3: "Xác minh lại khi cần",
@@ -2292,14 +2302,16 @@ export const COPY: Record<Locale, SiteCopy> = {
     aboutWhyNeighbourhoodBody:
       "Des recommandations précises basées sur la localisation à Melbourne, Sydney, Brisbane et Perth vous aident à découvrir des pépites près de chez vous. Savoir que le vendeur habite peut‑être la rue suivante donne à chaque échange une confiance visible.",
     aboutWhySafetyTitle: "La sécurité est notre principe fondamental",
-    aboutWhySafetyBody: "Les remises se font dans un lieu public. Vous pouvez signaler les annonces et les messages.",
+    aboutWhySafetyBody:
+      "Les remises se font dans un lieu public. Vous pouvez signaler les annonces et les messages.",
     aboutWhyCommunicationTitle: "Communiquer sans frontières",
     aboutWhyCommunicationBody:
       "La langue ne doit pas être un obstacle. PopOut propose une traduction bilingue en temps réel. Écrivez dans votre langue — l’autre reçoit une traduction automatique. Même si votre anglais n’est pas parfait, vous pouvez échanger et vous faire des amis.",
     aboutPrivacyTitle: "Nous protégeons votre vie privée",
     aboutPrivacyLead: "Chez PopOut, la confidentialité est un droit fondamental.",
     aboutPrivacyMinimalTitle: "Collecte minimale",
-    aboutPrivacyMinimalBody: "Un numéro de mobile australien et un pseudo suffisent pour vous inscrire.",
+    aboutPrivacyMinimalBody:
+      "Un numéro de mobile australien et un pseudo suffisent pour vous inscrire.",
     aboutPrivacyStorageTitle: "Stockage exigeant",
     aboutPrivacyStorageBody:
       "Vos données sensibles sont stockées dans des bases chiffrées, en transit comme au repos.",
@@ -2371,7 +2383,8 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonGumtreeSection2Body:
       "PopOut prend en charge l'anglais, le chinois simplifié, le chinois traditionnel, le coréen, le japonais, le français, l'espagnol et le vietnamien pour la publication et la messagerie, réduisant les frictions linguistiques dans une ville diverse.",
     comparisonGumtreeSection3Title: "3) Des voisins vérifiés, pas des comptes anonymes",
-    comparisonGumtreeSection3Body: "Inscrivez-vous avec un numéro de mobile australien. Vérifiez votre quartier pour publier ou discuter.",
+    comparisonGumtreeSection3Body:
+      "Inscrivez-vous avec un numéro de mobile australien. Vérifiez votre quartier pour publier ou discuter.",
     comparisonGumtreeSection4Title: "4) Une remise en main propre, dans un lieu public",
     comparisonGumtreeSection4Body:
       "Vendre sur PopOut, c'est remettre l'article à un voisin en main propre. Au moment de publier, le vendeur choisit dans une liste un lieu public facile à repérer, et l'acheteur le voit sur l'annonce. Ni envoi postal, ni coursier.",
@@ -2417,7 +2430,8 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonFbSection2Body:
       "PopOut prend en charge l'anglais, le chinois simplifié, le chinois traditionnel, le coréen, le japonais, le français, l'espagnol et le vietnamien. Les annonces et les conversations peuvent être lues dans la langue préférée de chaque utilisateur.",
     comparisonFbSection3Title: "3) Des voisins vérifiés, pas des comptes anonymes",
-    comparisonFbSection3Body: "Inscrivez-vous avec un numéro de mobile australien. Vérifiez votre quartier pour publier ou discuter.",
+    comparisonFbSection3Body:
+      "Inscrivez-vous avec un numéro de mobile australien. Vérifiez votre quartier pour publier ou discuter.",
     comparisonFbSection4Title: "4) Une remise en main propre, dans un lieu public",
     comparisonFbSection4Body:
       "Vendre sur PopOut, c'est remettre l'article à un voisin en main propre. Au moment de publier, le vendeur choisit dans une liste un lieu public facile à repérer, et l'acheteur le voit sur l'annonce. Ni envoi postal, ni coursier.",
@@ -2508,7 +2522,8 @@ export const COPY: Record<Locale, SiteCopy> = {
       "La rubrique Quartier, dans Découvrir, c'est là que se passe la vie du quartier : bons plans, questions sur votre secteur, recommandations et objets recherchés. L'équipe PopOut y publie régulièrement les promos des épiceries asiatiques du CBD, dans Bons plans du quartier. Écrivez dans votre langue, chacun vous lit dans la sienne.",
     homeCommunityTopics: "Bons plans · Questions & actus · Vie du quartier · Je recherche · Autre",
     homeTrustTitle: "De vrais voisins, *pas des comptes anonymes*",
-    homeTrustSubtitle: "Inscrivez-vous avec un numéro de mobile australien. Vérifiez votre quartier pour publier ou discuter.",
+    homeTrustSubtitle:
+      "Inscrivez-vous avec un numéro de mobile australien. Vérifiez votre quartier pour publier ou discuter.",
     homeTrustStep1: "Numéro de mobile australien",
     homeTrustStep2: "Vérification du quartier",
     homeTrustStep3: "Nouvelle vérification si nécessaire",
@@ -2700,7 +2715,8 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonGumtreeSection2Body:
       "PopOut admite inglés, chino simplificado, chino tradicional, coreano, japonés, francés, español y vietnamita al publicar y mensajear, reduciendo las barreras de idioma en una ciudad diversa.",
     comparisonGumtreeSection3Title: "3) Vecinos verificados, no cuentas anónimas",
-    comparisonGumtreeSection3Body: "Regístrate con un número de móvil australiano. Verifica tu barrio para publicar o chatear.",
+    comparisonGumtreeSection3Body:
+      "Regístrate con un número de móvil australiano. Verifica tu barrio para publicar o chatear.",
     comparisonGumtreeSection4Title: "4) El encuentro, siempre en un lugar público",
     comparisonGumtreeSection4Body:
       "Vender en PopOut significa entregar el artículo a un vecino en persona. Al publicar, el vendedor elige de una lista un lugar público reconocible, y el comprador ve ese punto en el anuncio. No hay envío postal ni mensajería.",
@@ -2746,7 +2762,8 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonFbSection2Body:
       "PopOut admite inglés, chino simplificado, chino tradicional, coreano, japonés, francés, español y vietnamita. Las publicaciones y los chats pueden leerse en el idioma preferido de cada usuario.",
     comparisonFbSection3Title: "3) Vecinos verificados, no cuentas anónimas",
-    comparisonFbSection3Body: "Regístrate con un número de móvil australiano. Verifica tu barrio para publicar o chatear.",
+    comparisonFbSection3Body:
+      "Regístrate con un número de móvil australiano. Verifica tu barrio para publicar o chatear.",
     comparisonFbSection4Title: "4) El encuentro, siempre en un lugar público",
     comparisonFbSection4Body:
       "Vender en PopOut significa entregar el artículo a un vecino en persona. Al publicar, el vendedor elige de una lista un lugar público reconocible, y el comprador ve ese punto en el anuncio. No hay envío postal ni mensajería.",
@@ -2839,7 +2856,8 @@ export const COPY: Record<Locale, SiteCopy> = {
     homeCommunityTopics:
       "Ofertas locales · Preguntas y noticias · Vida local · Busco comprar · Otros",
     homeTrustTitle: "Vecinos de verdad, *no cuentas anónimas*",
-    homeTrustSubtitle: "Regístrate con un número de móvil australiano. Verifica tu barrio para publicar o chatear.",
+    homeTrustSubtitle:
+      "Regístrate con un número de móvil australiano. Verifica tu barrio para publicar o chatear.",
     homeTrustStep1: "Número de móvil australiano",
     homeTrustStep2: "Verificación del barrio",
     homeTrustStep3: "Nueva verificación cuando haga falta",

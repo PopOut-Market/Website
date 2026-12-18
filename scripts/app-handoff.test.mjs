@@ -249,9 +249,12 @@ test("a slow successful launch dismisses recovery after it has appeared", (t) =>
 
 const { GET: landing } = load("../app/l/[token]/route.ts");
 function invitePage(ua, query = "", token = "i-Qa77") {
-  return landing(new Request("https://www.popoutmarket.com.au/l/" + token + query, {
-    headers: { "user-agent": ua },
-  }), { params: Promise.resolve({ token }) });
+  return landing(
+    new Request("https://www.popoutmarket.com.au/l/" + token + query, {
+      headers: { "user-agent": ua },
+    }),
+    { params: Promise.resolve({ token }) },
+  );
 }
 
 test("invite links keep the code on Android, including the Play install referrer", async () => {
@@ -287,7 +290,8 @@ test("invite previews and shared browser cards carry all eight languages", async
 });
 
 test("iOS keeps the invitation across the landing hop and malformed tokens stay generic", async () => {
-  const ios = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Version/18.0 Mobile Safari/604.1";
+  const ios =
+    "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Version/18.0 Mobile Safari/604.1";
   const res = await invitePage(ios, "?lang=fr");
   assert.equal(res.status, 307);
   assert.match(res.headers.get("location"), /\/l\/i-qa77\?lang=fr$/);
