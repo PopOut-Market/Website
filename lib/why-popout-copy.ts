@@ -15,7 +15,7 @@ const english = {
   built: "So we built the trust in.",
   trustTitle: "See who keeps their word",
   trust:
-    "Star ratings don't tell you much. Almost everyone's a 4.9, and none of it says whether they'll turn up. So every PopOut neighbour has a Trust Meter instead, starting at 300. Every good trade lifts it. Repeated no-shows drag it down. Everyone can see the score. Changing the agreed price at pickup or treating someone badly can lower it too.",
+    "Your Trust Meter starts at 300. Completing a trade with an accepted in-app meetup or receiving a positive review can raise it. There’s a cap on how much you can earn from the same neighbour. Repeated no-shows, changing the price at pickup or rude behaviour can lower your score.",
   starRatings: "Star ratings",
   everyone: "Everyone's a 4.9.",
   willTheyShow: "Will they turn up? No idea.",
@@ -99,7 +99,7 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
     built: "그래서 믿을 만한 근거를 거래 안에 담았습니다",
     trustTitle: "약속 지키는 사람인지, 미리 보입니다",
     trust:
-      "별점만으로는 알 수 있는 게 별로 없습니다. 거의 다 4.9점인데, 정작 약속 장소에 나올 사람인지는 알 길이 없습니다. 그래서 PopOut에는 별점 대신 신뢰도 (Trust Meter)가 있습니다. 모든 이웃은 300점에서 시작합니다. 좋은 거래를 할 때마다 올라가고, 노쇼가 반복되면 내려갑니다. 약속한 가격을 현장에서 바꾸거나 무례하게 굴어도 점수가 내려갈 수 있습니다. 점수는 누구나 볼 수 있습니다.",
+      "신뢰도(Trust Meter)는 300점에서 시작합니다. 앱에서 약속을 확정하고 거래를 마치거나 좋은 후기를 받으면 올라갈 수 있습니다. 같은 이웃에게서 받을 수 있는 가점에는 한도가 있습니다. 노쇼를 반복하거나 현장에서 가격을 바꾸거나 무례하게 행동하면 점수가 내려갈 수 있습니다.",
     starRatings: "별점",
     everyone: "모두 4.9점",
     willTheyShow: "약속에 나올지는 알 수 없습니다",
@@ -178,7 +178,7 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
     built: "所以，我们把信任做进了交易里。",
     trustTitle: "看看谁说到做到",
     trust:
-      "光看星级，看不出多少门道。几乎人人都是 4.9 分，可谁会按时赴约，星星告诉不了你。所以在 PopOut，每位邻居用的都是靠谱值 (Trust Meter)，从 300 分起。每次愉快交易都会加分，屡次爽约会扣分。见面时临时改价或对人无礼也可能被扣分。所有人都能看到分数。",
+      "靠谱值 (Trust Meter) 从 300 分起。在应用内确认见面并完成交易，或收到好评，都可能加分。来自同一位邻居的加分有上限。多次爽约、当场改价或行为无礼都可能扣分。",
     starRatings: "星级评分",
     everyone: "人人都是 4.9 分。",
     willTheyShow: "会不会赴约？看不出来。",
@@ -257,7 +257,7 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
     built: "所以，我們把信任做進交易裡。",
     trustTitle: "看看誰說到做到",
     trust:
-      "光看星等，看不出多少端倪。幾乎人人都是 4.9 分，卻看不出誰會依約出現。所以在 PopOut，每位鄰居用的都是靠譜值 (Trust Meter)，從 300 分起跳。每次愉快交易都會加分，屢次爽約會扣分。見面時臨時改價或對人無禮也可能被扣分。所有人都能看到分數。",
+      "靠譜值 (Trust Meter) 從 300 分起。在應用程式內確認見面並完成交易，或收到好評，都可能加分。來自同一位鄰居的加分有上限。多次爽約、當場改價或行為無禮都可能扣分。",
     starRatings: "星等評分",
     everyone: "人人都是 4.9 分。",
     willTheyShow: "會不會赴約？看不出來。",
@@ -336,7 +336,7 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
     built: "そこで、相手を信頼できるか判断する手がかりを、取引の仕組みに取り入れました。",
     trustTitle: "約束を守る人がひと目でわかります",
     trust:
-      "星の数だけでは、わからないことがあります。ほとんどの人が星4.9でも、本当に待ち合わせに来てくれるかまではわかりません。そこでPopOutでは、星の代わりに信頼度 (Trust Meter) を使います。誰もが300点からのスタートです。気持ちよく取引するたびに上がり、すっぽかしを繰り返すと下がります。受け渡しの場で約束した金額を変えたり、失礼な態度を取ったりしても点数が下がることがあります。点数は誰でも確認できます。",
+      "信頼度（Trust Meter）は300点から始まります。アプリで待ち合わせを確定して取引を終えたり、良い評価を受けたりすると上がることがあります。同じ相手からの加点には上限があります。無断欠席の繰り返し、受け渡し時の値段変更、失礼な行動で下がることがあります。",
     starRatings: "星の評価",
     everyone: "ほとんどの人が星4.9です",
     willTheyShow: "約束どおり来てくれるかはわかりません",
@@ -415,7 +415,7 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
     built: "Vậy nên chúng tôi đưa chữ tín vào từng giao dịch.",
     trustTitle: "Biết ai là người giữ lời",
     trust:
-      "Mấy ngôi sao chẳng nói lên được bao nhiêu. Gần như ai cũng được 4,9 sao, nhưng nhìn vào đó thì biết ai sẽ đến đúng hẹn? Vì thế, thay cho số sao, mỗi người trên PopOut đều có Độ uy tín (Trust Meter), bắt đầu từ 300 điểm. Mỗi giao dịch suôn sẻ đều giúp tăng điểm. Bùng hẹn nhiều lần sẽ bị trừ điểm. Đổi giá đã chốt khi gặp mặt hoặc cư xử bất lịch sự cũng có thể khiến bạn mất điểm. Ai cũng xem được điểm này.",
+      "Độ uy tín (Trust Meter) bắt đầu ở mức 300. Điểm có thể tăng khi bạn hoàn tất giao dịch đã hẹn gặp trên ứng dụng hoặc nhận đánh giá tốt. Số điểm cộng từ cùng một người có giới hạn. Nhiều lần lỡ hẹn không báo trước, đổi giá lúc giao hàng hoặc cư xử bất lịch sự có thể làm giảm điểm.",
     starRatings: "Điểm đánh giá",
     everyone: "Ai cũng được 4,9 sao.",
     willTheyShow: "Họ có đến không? Chẳng biết được.",
@@ -494,7 +494,7 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
     built: "C’est pour cela que nous vous donnons des repères pour savoir à qui faire confiance.",
     trustTitle: "Voyez qui tient parole",
     trust:
-      "Les étoiles ne disent pas grand-chose. Presque tout le monde a 4,9 sur 5. Comment savoir si la personne viendra au rendez-vous ? Sur PopOut, les étoiles laissent place au niveau de confiance (Trust Meter). Comme tout le monde, vous commencez à 300 points. Chaque échange réussi fait monter le score. Les rendez-vous manqués à répétition le font baisser. Revenir sur le prix convenu au rendez-vous ou manquer de respect peut aussi faire baisser le score. Tout le monde peut le consulter.",
+      "Votre niveau de confiance (Trust Meter) commence à 300. Il peut augmenter si vous concluez une vente après un rendez-vous confirmé dans l’appli ou recevez un avis positif. Les points gagnés avec une même personne sont plafonnés. Les absences répétées, un changement de prix sur place ou un comportement impoli peuvent faire baisser votre score.",
     starRatings: "Notes en étoiles",
     everyone: "Tout le monde a 4,9.",
     willTheyShow: "Viendront-ils au rendez-vous ? Aucune idée.",
@@ -574,7 +574,7 @@ export const whyPopoutCopy: Record<Locale, WhyPopoutCopy> = {
     built: "Por eso hicimos de la confianza parte del trato.",
     trustTitle: "Mira quién cumple su palabra",
     trust:
-      "Las estrellas dicen poco. Casi todo el mundo tiene un 4,9, pero eso no te dice si va a acudir a la cita. Por eso, en vez de estrellas, cada vecino en PopOut tiene un nivel de confianza (Trust Meter) que empieza en 300. Cada buena compraventa suma puntos. Dejar plantados a los demás repetidamente resta puntos. Cambiar el precio acordado al quedar o tratar mal a alguien también puede bajar la puntuación. Cualquiera puede verla.",
+      "Tu nivel de confianza (Trust Meter) empieza en 300. Puede subir al completar una transacción con una cita confirmada en la app o recibir una reseña positiva. Los puntos que puedes ganar con la misma persona tienen un límite. Faltar a varias citas, cambiar el precio en la entrega o tratar mal a alguien puede bajar tu puntuación.",
     starRatings: "Puntuación en estrellas",
     everyone: "Todo el mundo tiene un 4,9.",
     willTheyShow: "¿Acudirá a la cita? Ni idea.",

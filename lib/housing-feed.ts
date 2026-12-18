@@ -60,7 +60,19 @@ export function parseHousingFeed(data: unknown): HousingFeedPage {
     )
       continue;
     const rooms: HousingRoom[] = Array.isArray(row.rooms)
-      ? row.rooms.filter((room) => room && typeof room === "object")
+      ? row.rooms
+          .filter((room) => room && typeof room === "object" && !Array.isArray(room))
+          .map((room: HousingRoom) => ({
+            id: room.id,
+            taken: room.taken,
+            available_from: room.available_from,
+            available_until: room.available_until,
+            rent_cents: room.rent_cents,
+            two_people_ok: room.two_people_ok,
+            couple_rent_cents: room.couple_rent_cents,
+            sharing: room.sharing,
+            bills_included: room.bills_included,
+          }))
       : [];
     items.push({
       id: row.id,

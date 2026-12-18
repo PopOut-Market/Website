@@ -1,3 +1,6 @@
+import { chatPhotos } from "@/lib/supabase/trust-photos";
+import { uuidPattern } from "@/lib/supabase/admin-housing";
+import handbook from "@/lib/trust-handbook.json";
 import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
 import { matchesTrustProject } from "@/lib/supabase/trust-project";
@@ -36,6 +39,7 @@ async function handle(req: Request, ctx: Context, write: boolean) {
   const gate = await requireAdmin(req);
   if (gate instanceof NextResponse) return gate;
   const { operation } = await ctx.params;
+  if (!write && operation === "handbook") return reply(handbook);
   const allowed: Record<string, readonly [string, readonly string[]]> = write ? writes : reads;
   if (!Object.hasOwn(allowed, operation)) return reply({ error: "Unknown operation" }, 404);
   const [name, keys] = allowed[operation];
@@ -54,7 +58,8 @@ async function handle(req: Request, ctx: Context, write: boolean) {
     const v = input[k];
     if (k === "offset") {
       const n = Number(v ?? 0);
-      if (!Number.isSafeInteger(n) || n < 0) return reply({ error: "Invalid page" }, 400);
+      if (!/^[0-9]+$/.test(v ?? "0") || n > 2147483647)
+        return reply({ error: "Invalid page" }, 400);
       args.p_offset = n;
     } else if ((operation === "decide" || operation === "judge") && k === "reason") {
       if (["confirmed", "unconfirmed", "false"].includes(input.outcome)) {
@@ -64,36 +69,62 @@ async function handle(req: Request, ctx: Context, write: boolean) {
         args.p_reason = reason;
       }
     } else {
-      if (typeof v !== "string" || !v.trim() || v.length > 1000)
+      if (
+        typeof v !== "string" ||
+        !v.trim() ||
+        Array.from(k === "reason" ? v.trim() : v).length > 1000
+      )
         return reply({ error: "Missing or invalid " + k }, 400);
-      args["p_" + k] = v;
+      args["p_" + k] = k === "reason" ? v.trim() : v;
     }
   }
+  if (
+    (operation === "messages" && !uuidPattern.test(input.thread)) ||
+    (operation === "rule" && !["warn", "ban", "severe"].includes(input.action)) ||
+    (operation === "account" && !["ban", "unban"].includes(input.action)) ||
+    (["judge", "decide"].includes(operation) &&
+      !["confirmed", "unconfirmed", "false"].includes(input.outcome) &&
+      !(operation === "decide" && ["dismiss", "account_action"].includes(input.outcome)))
+  )
+    return reply({ error: "Invalid action or conversation" }, 400);
+  if (operation === "payment" && !["refund_review", "dispute_review"].includes(input.action))
+    return reply({ error: "Invalid review action" }, 400);
   const url = process.env.EXPO_PUBLIC_SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY;
   if (!url || !key) return reply({ error: "Admin database unavailable" }, 503);
   const db = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
   const { data, error } = await db.rpc(name, args);
-  if (error)
+  if (error) {
+    if (error.code === "42501") return reply({ error: "Admin access denied" }, 403);
+    if (error.code === "P0002") return reply({ error: "Record unavailable" }, 404);
+    if (error.message === "Case has already been judged")
+      return reply({ error: "Case changed. Reload before deciding." }, 409);
+    const known = [
+      "Case changed. Reload before deciding.",
+      "DECISION_REASON_REQUIRED",
+      "PAYMENT_REVIEW_UNAVAILABLE",
+      "Before 3.2.0 — not scored",
+      "Invalid reason reduction",
+      "Answer can still be withdrawn",
+      "No Trust Meter reason",
+      "Decide the bonded report first",
+      "Invalid account action",
+      "Cannot change your own account",
+    ];
     return reply(
-      { error: error.code === "42501" ? "Admin access denied" : error.message },
-      error.code === "42501" ? 403 : write ? 409 : 500,
+      {
+        error:
+          write && known.includes(error.message)
+            ? error.message
+            : "Unable to complete the request. Reload and check the current state.",
+      },
+      write ? 409 : 500,
     );
-  if (operation === "messages" && Array.isArray(data)) {
-    const rows = data as { image_path?: string; [key: string]: unknown }[];
-    const paths = rows.flatMap((r) => (r.image_path ? [r.image_path] : []));
-    const signed = paths.length
-      ? await db.storage.from("chat_images").createSignedUrls(paths, 60)
-      : null;
-    if (signed?.error || signed?.data?.some((item) => item.error || !item.signedUrl))
-      return reply({ error: "Could not load chat photos" }, 502);
-    const urls = new Map(signed?.data?.map((r) => [r.path, r.signedUrl]));
-    return reply(
-      rows.map(({ image_path, ...r }) => ({
-        ...r,
-        photo: image_path ? (urls.get(image_path) ?? null) : null,
-      })),
-    );
+  }
+  if (operation === "messages") {
+    if (!Array.isArray(data)) return reply({ error: "Unable to load messages" }, 502);
+    const rows = await chatPhotos(db, String(args.p_thread), data);
+    return rows ? reply(rows) : reply({ error: "Could not load chat photos" }, 502);
   }
   if (operation === "detail" && data) {
     const stripeKey =
@@ -110,7 +141,7 @@ async function handle(req: Request, ctx: Context, write: boolean) {
     return reply({
       ...data,
       stripe_mode: mode,
-      payments: payments.error ? undefined : payments.data,
+      payments: payments.error || !Array.isArray(payments.data) ? null : payments.data,
     });
   }
   return reply(data);

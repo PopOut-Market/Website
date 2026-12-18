@@ -1,4 +1,10 @@
-import { button, fmt, type CaseDetail, type VoidedBond } from "@/lib/supabase/admin-trust";
+import {
+  button,
+  fmt,
+  type CaseDetail,
+  type VoidedBond,
+  type BondRefund,
+} from "@/lib/supabase/admin-trust";
 
 export const bondAmount = (cents: number, fixed = false) =>
   "A$" +
@@ -115,6 +121,36 @@ export function StripePaymentLink({
   );
 }
 
+export function RefundStatus({ refund, amount }: { refund?: BondRefund | null; amount: number }) {
+  if (!refund)
+    return <p>Refund status unavailable. Verify the original payment in Stripe before acting.</p>;
+  if (refund.status === "none") return <p>Not refunded · Checked {fmt(refund.checked_at)}</p>;
+  return (
+    <div className="space-y-1 text-sm">
+      <p>
+        <strong>
+          {refund.status === "full"
+            ? "Fully refunded"
+            : refund.refunded > 0
+              ? "Partially refunded"
+              : "No refund completed"}
+        </strong>{" "}
+        {bondAmount(refund.refunded, true)} of {bondAmount(amount, true)}
+        {" · "}Checked {fmt(refund.checked_at)}
+      </p>
+      {refund.status === "full" && <p>No further refund is due.</p>}
+      {refund.pending > 0 && (
+        <p>
+          Refund pending · {bondAmount(refund.pending, true)}. Wait for Stripe before taking action.
+        </p>
+      )}
+      {refund.needs_review && (
+        <p>Refund failed, cancelled or requires action. Review the refund in Stripe.</p>
+      )}
+    </div>
+  );
+}
+
 export function VoidedPayment({ bond, detail }: { bond: VoidedBond; detail: CaseDetail }) {
   const { payment_intent_id: intent, charge_id: charge, seller_account: account } = bond;
   const shortId = (id: string | null) =>
@@ -136,12 +172,19 @@ export function VoidedPayment({ bond, detail }: { bond: VoidedBond; detail: Case
       </p>
       {bond.status === "manual_refund_review" && (
         <>
-          <p className="rounded-lg bg-red-50 p-3 text-red-900">
-            Check the final verdict. If it upholds the charge, a change of reason alone does not
-            warrant a refund. If it overturns the charge, PopOut refunds only the remaining balance
-            to {bondBuyer(detail)}’s original card. Check the original bond payment in Stripe for
-            refunds and disputes first. Wait for pending refunds. Do not refund twice.
-          </p>
+          <RefundStatus refund={bond.refund} amount={bond.amount_cents} />
+          {bond.refund?.status !== "full" &&
+            !bond.refund?.pending &&
+            !bond.refund?.needs_review && (
+              <p className="rounded-lg bg-red-50 p-3 text-red-900">
+                {detail.state === "waiting" && "Finish the review first. "}
+                Check the final verdict. If it upholds the charge, a change of reason alone does not
+                warrant a refund. If it overturns the charge, PopOut refunds only the remaining
+                balance to {bondBuyer(detail)}’s original card. Check the original bond payment in
+                Stripe for refunds and disputes first. Wait for pending refunds. Do not refund
+                twice.
+              </p>
+            )}
           <p className="break-words">
             <strong>Payment</strong> · {shortId(intent)} / {shortId(charge)} / {shortId(account)}
           </p>

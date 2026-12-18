@@ -527,10 +527,7 @@ export async function GET(req: Request) {
       },
       generatedAt: new Date().toISOString(),
     });
-  } catch (err) {
-    return NextResponse.json(
-      { error: `Unexpected error: ${err instanceof Error ? err.message : String(err)}` },
-      { status: 500 },
-    );
+  } catch {
+    return NextResponse.json({ error: "Could not load overview." }, { status: 500 });
   }
 }

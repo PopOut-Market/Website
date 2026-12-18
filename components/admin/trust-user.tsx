@@ -61,6 +61,12 @@ function UserChats({ id }: { id: string }) {
           All chats
         </button>
       )}
+      {thread && (
+        <p>
+          Chat history can include sender-only messages. Check delivery visibility in the case
+          before deciding.
+        </p>
+      )}
       {err ||
         rows.map((r) =>
           thread ? (
@@ -146,31 +152,52 @@ export function TrustUser({ id, fromCase }: { id: string; fromCase?: string }) {
       });
     return () => a.abort();
   }, [id, rev, offset]);
+  const [partial, notice] = useState("");
   async function act() {
-    if (!p || busy) return;
+    if (!p || busy || !reason.trim() || Array.from(reason.trim()).length > 1000) return;
     lock(true);
+    fail("");
+    notice("");
+    let attempted = false;
+    let applied = false;
     try {
+      const c = fromCase ? await trustRead<CaseDetail>("detail", { case: fromCase }) : null;
+      if (fromCase && c?.subject?.id !== id)
+        throw Error("Check the case and reported account before proceeding.");
+      attempted = true;
       await trustWrite("account", { subject: id, action: p.banned ? "unban" : "ban", reason });
-      if (fromCase) {
-        const c = await trustRead<CaseDetail>("detail", { case: fromCase });
-        if (c.subject?.id === id && c.state === "waiting" && !c.tag)
-          await trustWrite("decide", {
-            case: fromCase,
-            outcome: "account_action",
-            version: c.version,
-          });
+      applied = true;
+      if (c && c.state === "waiting" && !c.tag) {
+        const result = await trustWrite<{ changed: boolean }>("decide", {
+          case: c.case_key,
+          outcome: "account_action",
+          version: c.version,
+        });
+        if (!result.changed) throw Error("Case changed");
       }
-      arm(false);
-      note("");
-      reload(rev + 1);
     } catch (e) {
-      fail(e instanceof Error ? e.message : "Action failed");
+      if (applied)
+        notice(
+          "Account updated. Case closure was not confirmed. Reload the case before taking further action.",
+        );
+      else if (attempted)
+        notice(
+          "Account update not confirmed. Check the refreshed status and case before retrying.",
+        );
+      else fail(e instanceof Error ? e.message : "Action failed");
     } finally {
+      if (attempted) {
+        arm(false);
+        note("");
+        set(null);
+        reload((value) => value + 1);
+      }
       lock(false);
     }
   }
   return (
     <div className="space-y-4">
+      {partial && <p role="alert">{partial}</p>}
       {err && <p role="alert">{err}</p>}
       {p && p.id === id && (
         <>
@@ -179,7 +206,7 @@ export function TrustUser({ id, fromCase }: { id: string; fromCase?: string }) {
               {p.nickname} · Trust Meter {p.score}
             </h2>
             <p>
-              {p.trades} {p.trades === 1 ? "trade" : "trades"} · Yellow card{" "}
+              {p.trades} {p.trades === 1 ? "trade" : "trades"} · Yellow card at last scoring run{" "}
               {p.warning_used ? "used" : "unused"} · {p.banned ? "Banned" : "Active"}
             </p>
             <button className={button} onClick={() => open(!chat)}>
@@ -191,7 +218,7 @@ export function TrustUser({ id, fromCase }: { id: string; fromCase?: string }) {
                   ? button
                   : "rounded-lg bg-red-700 px-3 py-1.5 text-sm font-semibold text-white hover:bg-red-800"
               }
-              disabled={!trustWritable}
+              disabled={!trustWritable || busy}
               onClick={() => arm(!confirm)}
             >
               {p.banned ? "Unban" : "Ban"}
@@ -204,13 +231,16 @@ export function TrustUser({ id, fromCase }: { id: string; fromCase?: string }) {
                   value={reason}
                   onChange={(e) => note(e.target.value)}
                 />
+                {Array.from(reason.trim()).length > 1000 && (
+                  <p role="alert">Use at most 1,000 characters.</p>
+                )}
                 <button
                   className={
                     p.banned
                       ? button
                       : "rounded-lg bg-red-700 px-3 py-1.5 text-sm font-semibold text-white disabled:opacity-50"
                   }
-                  disabled={!reason.trim() || busy}
+                  disabled={!reason.trim() || Array.from(reason.trim()).length > 1000 || busy}
                   onClick={act}
                 >
                   Confirm {p.banned ? "unban" : "ban"}

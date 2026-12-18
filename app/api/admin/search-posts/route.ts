@@ -176,10 +176,7 @@ export async function GET(req: Request) {
       offset,
       hasMore: rows.length === PAGE_SIZE,
     });
-  } catch (err) {
-    return NextResponse.json(
-      { error: `Search failed: ${err instanceof Error ? err.message : String(err)}` },
-      { status: 500 },
-    );
+  } catch {
+    return NextResponse.json({ error: "Could not load search results." }, { status: 500 });
   }
 }

@@ -91,8 +91,8 @@ export default function UserMapPage() {
 
       {data?.truncated && (
         <div className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-2 text-sm text-amber-800">
-          Some suburb boundaries were cut off by the database row cap — the map is incomplete. The
-          table below is still correct for the suburbs shown.
+          Some suburb boundaries are missing or unavailable. The table below is still correct for
+          the suburbs shown.
         </div>
       )}
 
@@ -105,7 +105,7 @@ export default function UserMapPage() {
         />
         <KpiCard label="Busiest suburb" total={top ? top.name : "—"} loading={loading} />
         <KpiCard
-          label="No suburb yet"
+          label="Not on map"
           total={data ? (data.unassigned + data.outsideServiceArea).toLocaleString() : "—"}
           loading={loading}
         />
@@ -234,7 +234,7 @@ export default function UserMapPage() {
             {data.unassigned.toLocaleString()} user{data.unassigned === 1 ? "" : "s"} have not
             passed a location check yet
             {data.outsideServiceArea > 0
-              ? `, and ${data.outsideServiceArea.toLocaleString()} sit in a suburb that is no longer an active service area`
+              ? `, and ${data.outsideServiceArea.toLocaleString()} have no matching boundary on this map`
               : ""}
             , so they appear in no suburb.
           </>

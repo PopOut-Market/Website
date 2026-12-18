@@ -28,12 +28,23 @@ export async function GET(req: Request) {
   const startDate = url.searchParams.get("start");
   const endDate = url.searchParams.get("end");
 
-  if (!startDate || !endDate) {
-    return NextResponse.json({ error: "Missing start or end query parameter." }, { status: 400 });
+  const validDay = (value: string | null): value is string => {
+    if (!value || !/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(value) || value.startsWith("0000"))
+      return false;
+    const date = new Date(value);
+    return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
+  };
+  if (
+    !validDay(startDate) ||
+    !validDay(endDate) ||
+    startDate > endDate ||
+    endDate === "9999-12-31"
+  ) {
+    return NextResponse.json({ error: "Invalid date range." }, { status: 400 });
   }
-
-  const startISO = `${startDate}T00:00:00.000Z`;
-  const endISO = `${endDate}T23:59:59.999Z`;
+  const startISO = new Date(startDate).toISOString();
+  // PostgreSQL stores microseconds. Include the entire final UTC day.
+  const endISO = new Date(Date.parse(endDate) + 86400000).toISOString();
 
   const sb = createClient(supabaseUrl, serviceRoleKey, {
     auth: { persistSession: false, autoRefreshToken: false },
@@ -46,7 +57,7 @@ export async function GET(req: Request) {
           .from("posts")
           .select("created_at")
           .gte("created_at", startISO)
-          .lte("created_at", endISO)
+          .lt("created_at", endISO)
           .order("id"),
       ),
       fetchAllRows(() =>
@@ -54,7 +65,7 @@ export async function GET(req: Request) {
           .from("post_interests")
           .select("created_at")
           .gte("created_at", startISO)
-          .lte("created_at", endISO)
+          .lt("created_at", endISO)
           .order("post_id")
           .order("user_id"),
       ),
@@ -71,7 +82,7 @@ export async function GET(req: Request) {
           .from("transactions")
           .select("sold_at")
           .gte("sold_at", startISO)
-          .lte("sold_at", endISO)
+          .lt("sold_at", endISO)
           .order("id"),
       ),
       fetchAllRows(() =>
@@ -79,7 +90,7 @@ export async function GET(req: Request) {
           .from("profiles")
           .select("created_at")
           .gte("created_at", startISO)
-          .lte("created_at", endISO)
+          .lt("created_at", endISO)
           .order("id"),
       ),
       fetchAllRows(() =>
@@ -87,7 +98,7 @@ export async function GET(req: Request) {
           .from("posts")
           .select("status")
           .gte("created_at", startISO)
-          .lte("created_at", endISO)
+          .lt("created_at", endISO)
           .order("id"),
       ),
     ]);
@@ -97,7 +108,7 @@ export async function GET(req: Request) {
         .from("messages")
         .select("created_at")
         .gte("created_at", startISO)
-        .lte("created_at", endISO)
+        .lt("created_at", endISO)
         .order("id"),
     );
 
@@ -110,10 +121,7 @@ export async function GET(req: Request) {
       msgRes.error;
 
     if (firstErr) {
-      return NextResponse.json(
-        { error: `Supabase query failed: ${firstErr.message}` },
-        { status: 500 },
-      );
+      return NextResponse.json({ error: "Could not load report." }, { status: 500 });
     }
 
     return NextResponse.json({
@@ -124,12 +132,7 @@ export async function GET(req: Request) {
       allPostStatuses: allStatusRes.data ?? [],
       messages: msgRes.data ?? [],
     });
-  } catch (err) {
-    return NextResponse.json(
-      {
-        error: `Unexpected error: ${err instanceof Error ? err.message : String(err)}`,
-      },
-      { status: 500 },
-    );
+  } catch {
+    return NextResponse.json({ error: "Could not load report." }, { status: 500 });
   }
 }

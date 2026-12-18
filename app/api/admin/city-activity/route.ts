@@ -177,11 +177,8 @@ export async function GET(req: Request) {
       );
     rows.sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
     return NextResponse.json({ rows }, { headers: { "Cache-Control": "private, no-store" } });
-  } catch (error) {
-    console.error(
-      "Admin city activity:",
-      error instanceof Error ? error.message : (error as { message?: string })?.message,
-    );
+  } catch {
+    console.error("Admin city activity query failed");
     return NextResponse.json({ error: "Could not load city activity." }, { status: 500 });
   }
 }

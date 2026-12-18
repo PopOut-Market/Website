@@ -1,3 +1,4 @@
+import { readyStock } from "@/lib/supabase/reward-dashboard";
 import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/supabase/admin-server-auth";
@@ -53,10 +54,7 @@ export async function GET(req: Request) {
       .select("id, retailer, value_cents, coin_cost, sort_order, is_active")
       .order("sort_order", { ascending: true });
     if (productsRes.error) {
-      return NextResponse.json(
-        { error: `Supabase query failed: ${productsRes.error.message || "(empty)"}` },
-        { status: 500 },
-      );
+      return NextResponse.json({ error: "Could not load vouchers." }, { status: 500 });
     }
     type ProductRow = {
       id: string;
@@ -71,35 +69,34 @@ export async function GET(req: Request) {
     // 2. Exact per-product counts. head:true COUNT queries (not row selects), so we
     //    never hit PostgREST's 1000-row cap and never pull a single secret column.
     //    The catalog is a handful of rows, so a few counts each — run in parallel — is cheap.
+    const asOf = new Date().toISOString();
     const products = await Promise.all(
       catalog.map(async (p) => {
         const [totalRes, remainingRes, revealedRes] = await Promise.all([
           sb
             .from("reward_vouchers")
-            .select("*", { count: "exact", head: true })
+            .select("id", { count: "exact", head: true })
             .eq("product_id", p.id),
+          readyStock(sb, p.id, asOf),
           sb
             .from("reward_vouchers")
-            .select("*", { count: "exact", head: true })
-            .eq("product_id", p.id)
-            .eq("status", "available"),
-          sb
-            .from("reward_vouchers")
-            .select("*", { count: "exact", head: true })
+            .select("id", { count: "exact", head: true })
             .eq("product_id", p.id)
             .eq("status", "revealed"),
         ]);
         const err = totalRes.error ?? remainingRes.error ?? revealedRes.error;
         if (err) throw new Error(err.message || "(empty)");
+        if (totalRes.count == null || remainingRes.count == null || revealedRes.count == null)
+          throw Error("Voucher count unavailable");
         return {
           id: p.id,
           retailer: p.retailer,
           valueCents: p.value_cents,
           coinCost: p.coin_cost,
           isActive: p.is_active,
-          total: totalRes.count ?? 0,
-          remaining: remainingRes.count ?? 0,
-          revealed: revealedRes.count ?? 0,
+          total: totalRes.count,
+          remaining: remainingRes.count,
+          revealed: revealedRes.count,
         };
       }),
     );
@@ -112,12 +109,10 @@ export async function GET(req: Request) {
       .select("id, revealed_to, revealed_at, product_id, recipient:profiles!revealed_to(nickname)")
       .eq("status", "revealed")
       .order("revealed_at", { ascending: false })
+      .order("id", { ascending: false })
       .limit(500);
     if (rowsRes.error) {
-      return NextResponse.json(
-        { error: `Supabase query failed: ${rowsRes.error.message || "(empty)"}` },
-        { status: 500 },
-      );
+      return NextResponse.json({ error: "Could not load vouchers." }, { status: 500 });
     }
     type Row = {
       id: string;
@@ -172,10 +167,7 @@ export async function GET(req: Request) {
       recent,
       generatedAt: new Date().toISOString(),
     });
-  } catch (err) {
-    return NextResponse.json(
-      { error: `Unexpected error: ${err instanceof Error ? err.message : String(err)}` },
-      { status: 500 },
-    );
+  } catch {
+    return NextResponse.json({ error: "Could not load vouchers." }, { status: 500 });
   }
 }

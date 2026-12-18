@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 const load = createJiti(import.meta.url, {
   alias: { "@": fileURLToPath(new URL("../", import.meta.url)) },
 });
-const { POST } = load("../app/api/admin/trust/[operation]/route.ts");
+const { GET, POST } = load("../app/api/admin/trust/[operation]/route.ts");
 const projects = {
   staging: "https://yywerlbmbhckfvfoyfif.supabase.co",
   production: "https://qyqshyezyxjkyjaiksim.supabase.co",
@@ -24,6 +24,8 @@ for (const [env, url] of Object.entries(projects)) {
       assert.equal(u.origin, url);
       calls.push(u.pathname);
       if (u.pathname === "/auth/v1/user") return Response.json({ id: "operator" });
+      if (u.pathname === "/rest/v1/profiles")
+        return Response.json([{ id: "operator", is_banned: false, is_deleted: false }]);
       if (u.pathname === "/rest/v1/reward_admins")
         return Response.json(member ? [{ user_id: "operator" }] : []);
       assert.equal(u.pathname, "/rest/v1/rpc/admin_void_trust_verdict");
@@ -47,7 +49,22 @@ for (const [env, url] of Object.entries(projects)) {
       ).status;
     assert.equal(await post(false), 401);
     assert.equal(await post(), 403);
+    const handbook = (auth = true) =>
+      GET(
+        new Request("https://example.invalid", {
+          headers: auth ? { authorization: "Bearer test" } : {},
+        }),
+        { params: Promise.resolve({ operation: "handbook" }) },
+      );
+    assert.equal((await handbook(false)).status, 401);
+    assert.equal((await handbook()).status, 403);
     member = true;
+    const response = await handbook();
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get("cache-control"), "private, no-store");
+    const guide = await response.json();
+    assert.ok(guide.sections.every((section) => section.title && section.paragraphs.length));
+    assert.match(JSON.stringify(guide), /미확인 노쇼 1건 → 내부 300 · 신규 유저/);
     assert.equal(await post(true, { actor: "other" }), 400);
     assert.equal(await post(), 200);
     assert.equal(calls.filter((x) => x.includes("/rpc/")).length, 1);

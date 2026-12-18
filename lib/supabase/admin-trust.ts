@@ -83,7 +83,15 @@ export type Appointment = Meetup & {
   declined_at: string | null;
   arrivals: Arrival[];
 };
+export type BondRefund = {
+  status: "none" | "partial" | "pending" | "review" | "full";
+  refunded: number;
+  pending: number;
+  needs_review: boolean;
+  checked_at: string;
+};
 export type Bond = {
+  refund?: BondRefund | null;
   id: string;
   state: string;
   amount: number;
@@ -108,6 +116,7 @@ export type VoidedVerdict = {
   void_reason: string | null;
 };
 export type VoidedBond = {
+  refund?: BondRefund | null;
   verdict_id: string;
   status: "manual_refund_review" | "settlement_pending" | "not_charged" | "released";
   amount_cents: number;
@@ -126,7 +135,8 @@ export type CaseDetail = Omit<CaseRow, "bond"> & {
   appointment_id: string | null;
   from_trade_dispute: boolean;
   bond: Bond | null;
-  payments?: Array<{
+  // null or absent means unavailable, only [] confirms an empty ledger.
+  payments?: null | Array<{
     id: string;
     at: string;
     state: string;

@@ -100,3 +100,15 @@ test("an upcoming line past its review date fails", () => {
   assert.ok(findProblems("lib/upcoming.ts", src, "2027-01-01").length > 0);
   assert.equal(findProblems("lib/upcoming.ts", src, "2026-12-31").length, 0);
 });
+
+test("restricted goods wording cannot exempt product verification claims", () => {
+  const policy =
+    "Any alcoholic drink, cigarettes, vapes and e-cigarettes, and anything else that needs an ID check to buy.";
+  const file = "lib/rules.ts";
+  assert.equal(flagged(JSON.stringify(policy), file), false);
+  assert.ok(flagged(JSON.stringify(policy)));
+  assert.ok(flagged(JSON.stringify(policy + " PopOut does an ID check."), file));
+  assert.ok(flagged('const a = "We conduct age checks";', file));
+  assert.ok(flagged('const a = "가입할 때 신분 확인을 합니다";', file));
+  assert.ok(flagged('const a = "Housing is coming soon";', file));
+});

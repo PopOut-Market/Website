@@ -121,10 +121,7 @@ export async function GET(req: Request) {
     );
 
     return NextResponse.json({ accounts, generatedAt: new Date().toISOString() });
-  } catch (err) {
-    return NextResponse.json(
-      { error: `Unexpected error: ${err instanceof Error ? err.message : String(err)}` },
-      { status: 500 },
-    );
+  } catch {
+    return NextResponse.json({ error: "Could not load accounts." }, { status: 500 });
   }
 }

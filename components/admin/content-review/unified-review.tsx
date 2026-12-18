@@ -1,4 +1,5 @@
 "use client";
+import { claimReceipt } from "@/lib/supabase/reward-dashboard";
 import { FilterPills } from "@/components/admin/filter-pills";
 
 import Image from "next/image";
@@ -6,6 +7,8 @@ import { useEffect, useState } from "react";
 import { getAdminAuthBrowserClient } from "@/lib/supabase/admin-auth-browser-client";
 import { adminApiFetch } from "@/lib/supabase/admin-fetch";
 import {
+  REWARD_APPROVED_CAP,
+  REWARD_COINS,
   RESTRICTION_REASON_LABELS,
   RESTRICT_REASON_CODES,
   formatAudCents,
@@ -264,15 +267,17 @@ export function UnifiedReview() {
       if (result?.result && !["ok", "already_handled"].includes(result.result))
         throw Error("Post " + result.result + ". Refresh the queue.");
       flash(
-        result?.changed === false || result?.result === "already_handled"
-          ? "Already handled"
-          : keep
-            ? r.domain === "Secondhand"
-              ? result?.credited
-                ? "Kept · coins credited"
-                : "Kept · no coins credited"
-              : "Post kept"
-            : "Post restricted",
+        keep && r.claim
+          ? claimReceipt(r.claim, result)
+          : result?.changed === false || result?.result === "already_handled"
+            ? "Already handled"
+            : keep
+              ? r.domain === "Secondhand"
+                ? result?.credited
+                  ? "Kept · coins credited"
+                  : "Kept · no coins credited"
+                : "Post kept"
+              : "Post restricted",
       );
       ask(false);
       pick("");
@@ -404,10 +409,12 @@ export function UnifiedReview() {
                   {!r.claim
                     ? "No reward claim"
                     : counts && r.owner
-                      ? ((counts[r.owner] || 0) >= 6 ? "No coins at cap" : "Keep pays +10 coins") +
+                      ? ((counts[r.owner] || 0) >= REWARD_APPROVED_CAP
+                          ? "No coins at cap"
+                          : `Keep pays +${REWARD_COINS} coins`) +
                         " · " +
                         (counts[r.owner] || 0) +
-                        " of 6 used"
+                        ` of ${REWARD_APPROVED_CAP} used`
                       : "Coin preview unavailable"}
                 </p>
               )}

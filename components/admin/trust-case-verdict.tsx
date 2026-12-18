@@ -5,6 +5,7 @@ import { button, trustWritable, trustWrite, type CaseDetail } from "@/lib/supaba
 import { reasonLabel } from "./reason-chip";
 import {
   BondStatus,
+  RefundStatus,
   bondAmount,
   bondBuyer,
   canCharge,
@@ -29,6 +30,8 @@ export const verdictLabels = {
   unconfirmed: "Unconfirmed",
   false: "Not true",
 };
+const reversal =
+  "The item returns to For sale. Eligible credit is recalculated and positive reviews are removed. Eligible buyers have 24 hours to answer an existing meetup.";
 const labels = { ...verdictLabels, dismiss: "Dismiss", void: "Void verdict" };
 type Action = keyof typeof labels;
 const colours = {
@@ -56,6 +59,7 @@ function Consequences({
   const bond = detail.bond;
   const reportedBond = reportedNoShowBond(detail);
   const pastCharge = detail.voided_bonds?.find((b) => b.status === "manual_refund_review");
+  const refund = bond?.refund ?? pastCharge?.refund;
   const chargedAmount =
     bond && (bond.state === "charged" || bond.captured_at || bond.charge_id)
       ? bond.amount
@@ -67,13 +71,22 @@ function Consequences({
         <>
           <li>The verdict is removed. The score is recalculated at the next batch.</li>
           <li>The case goes back to Waiting.</li>
-          {chargedAmount != null && (
+          {chargedAmount != null && refund && refund.status !== "none" && (
             <li>
-              <strong>{bondAmount(chargedAmount)} was already charged.</strong> Wait for the new
-              verdict. PopOut handles the refund only if the review overturns the charge. Check
-              Stripe for refunds and disputes before taking action.
+              <RefundStatus amount={chargedAmount} refund={refund} />
             </li>
           )}
+          {chargedAmount != null &&
+            refund?.status !== "full" &&
+            !refund?.pending &&
+            !refund?.needs_review && (
+              <li>
+                <strong>{bondAmount(chargedAmount)} was already charged.</strong> Wait for the new
+                verdict. PopOut handles the refund only if the review overturns the charge. Check
+                automatic processing and Stripe for existing refunds or disputes before taking
+                action.
+              </li>
+            )}
           {bond?.state === "collecting" && !bond.captured_at && !bond.charge_id && (
             <li>
               Check Stripe to see if the charge went through. If it did, wait for the new verdict
@@ -85,23 +98,19 @@ function Consequences({
         <li>The case is closed without a verdict.</li>
       ) : (
         <>
-          {detail.sale && (
-            <li>
-              {action === "false"
-                ? "The sale stays."
-                : "The sale is reverted. Both lose the 0.3 and the buyer can leave a meetup problem."}
-            </li>
-          )}
+          {detail.sale && <li>{action === "false" ? "The sale stays." : reversal}</li>}
           {reportedBond &&
             (action === "confirmed" && charge ? (
               <li>
                 <strong>
-                  {bondAmount(reportedBond.amount)} is charged to {bondBuyer(detail)}’s card now.
+                  Request a charge of {bondAmount(reportedBond.amount)} on {bondBuyer(detail)}’s
+                  card. Check the payment result before confirming collection.
                 </strong>{" "}
-                Voiding the verdict alone won’t trigger a refund.
+                If you void this verdict, wait for the new decision and check for automatic refunds
+                before taking action.
               </li>
             ) : (
-              <li>The {bondAmount(reportedBond.amount)} hold is released.</li>
+              <li>Request release of the {bondAmount(reportedBond.amount)} hold.</li>
             ))}
         </>
       )}
@@ -172,11 +181,12 @@ export function CaseVerdict({
     setBusy(true);
     setError("");
     try {
+      let result: { changed: boolean };
       if (pending === "void") {
         if (!detail.verdict_id) throw new Error(staleMessage);
-        await trustWrite("void", { verdict: detail.verdict_id, reason: reason.trim() });
+        result = await trustWrite("void", { verdict: detail.verdict_id, reason: reason.trim() });
       } else {
-        await trustWrite(tag && tag !== detail.tag ? "judge" : "decide", {
+        result = await trustWrite(tag && tag !== detail.tag ? "judge" : "decide", {
           ...(tag && tag !== detail.tag ? { tag } : {}),
           case: detail.case_key,
           outcome: pending,
@@ -184,6 +194,7 @@ export function CaseVerdict({
           ...(pending === "dismiss" ? {} : { reason: reason.trim() }),
         });
       }
+      if (!result.changed) throw new Error(staleMessage);
       drafts.delete(draftKey);
       onSaved();
     } catch (e) {
@@ -238,7 +249,12 @@ export function CaseVerdict({
               </p>
             </>
           )}
-          {detail.state === "archive" && <p>Before 3.2.0 — not scored</p>}
+          {detail.state === "archive" && (
+            <p>
+              {detail.category === "share_inspection" ? "Rentals inspection" : "Before 3.2.0"} — not
+              scored
+            </p>
+          )}
           {judged && detail.chosen && <p>What happened · {labelFor(detail.chosen)}</p>}
           {judged && detail.rule_action && (
             <section className="space-y-2 rounded-lg bg-red-50 p-3">
@@ -246,8 +262,9 @@ export function CaseVerdict({
               <p>
                 {detail.subject?.nickname} ·{" "}
                 {detail.rule_action.count === 1
-                  ? "1st confirmed rule violation → Warning. A 2nd one bans the account."
-                  : detail.rule_action.count + " confirmed rule violations → Ban account."}
+                  ? "1st confirmed rule violation → Warning. A repeat violation requires a separate ban action."
+                  : detail.rule_action.count +
+                    " confirmed rule violations → Ban account in a separate step."}
               </p>
               {detail.rule_action.action ? (
                 <p>{detail.rule_action.action === "warn" ? "Warning sent" : "Account banned"}</p>
@@ -315,7 +332,7 @@ export function CaseVerdict({
                   : pending === "void"
                     ? "Confirm void"
                     : pending === "confirmed" && charge
-                      ? "Confirm and charge " + amount
+                      ? "Confirm and request charge of " + amount
                       : pending === "dismiss"
                         ? "Confirm dismiss"
                         : "Confirm verdict"}
@@ -343,7 +360,8 @@ export function CaseVerdict({
                         onClick={() => setPending(v)}
                       >
                         {labels[v]}
-                        {charge && (v === "confirmed" ? " · charge " + amount : " · release")}
+                        {charge &&
+                          (v === "confirmed" ? " · request charge of " + amount : " · release")}
                       </button>
                     ))
                 ) : (
@@ -353,9 +371,7 @@ export function CaseVerdict({
                 )}
                 {detail.sale && (
                   <p className="w-full text-sm">
-                    Confirmed / Unconfirmed → sale is reverted, both lose the 0.3,{" "}
-                    {detail.reporter?.nickname || "the buyer"} can leave a meetup problem. Not true
-                    → sale stays.
+                    Confirmed / Unconfirmed → {reversal} Not true → sale stays.
                   </p>
                 )}
               </div>

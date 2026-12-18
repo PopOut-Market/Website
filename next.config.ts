@@ -60,6 +60,10 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      {
+        source: "/api/admin/:path*",
+        headers: [{ key: "Cache-Control", value: "private, no-store" }],
+      },
       // App-association files. Netlify sets these too (see netlify.toml, which
       // additionally exempts them from the apex -> www redirect); these entries
       // give `next dev` / `next start` the same Content-Type so the files can be

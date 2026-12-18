@@ -1,3 +1,4 @@
+import { chatPhotos } from "@/lib/supabase/trust-photos";
 import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/supabase/admin-server-auth";
@@ -13,8 +14,8 @@ export async function GET(req: Request) {
   if (
     !uuidPattern.test(id) ||
     (thread && !uuidPattern.test(thread)) ||
-    !Number.isSafeInteger(offset) ||
-    offset < 0
+    !/^[0-9]+$/.test(q.get("offset") ?? "0") ||
+    offset > 2147483647
   )
     return NextResponse.json({ error: "Invalid chat request" }, { status: 400 });
   const db = createClient(
@@ -46,20 +47,12 @@ export async function GET(req: Request) {
     .order("id")
     .range(offset, offset + 49);
   if (m.error) return NextResponse.json({ error: "Unable to read messages" }, { status: 500 });
-  const paths = m.data.flatMap((x) =>
-    x.message_type === "image" && x.image_path?.startsWith(thread + "/") ? [x.image_path] : [],
-  );
-  const signed = paths.length
-    ? await db.storage.from("chat_images").createSignedUrls(paths, 60)
-    : null;
-  if (signed?.error || signed?.data?.some((item) => item.error || !item.signedUrl))
-    return NextResponse.json({ error: "Unable to load photos" }, { status: 502 });
-  const urls = new Map(signed?.data?.map((x) => [x.path, x.signedUrl]));
+  const rows = await chatPhotos(db, thread, m.data);
+  if (!rows) return NextResponse.json({ error: "Unable to load photos" }, { status: 502 });
   return NextResponse.json(
-    m.data.map(({ image_path, author, ...msg }) => ({
+    rows.map(({ author, ...msg }) => ({
       ...msg,
       nickname: (Array.isArray(author) ? author[0] : author)?.nickname,
-      photo: urls.get(image_path) || null,
     })),
     { headers: { "Cache-Control": "private, no-store" } },
   );

@@ -51,14 +51,15 @@ export default function InvitationsPage() {
         <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Invitations</h1>
         <p className="mt-1 text-sm text-slate-600">
           Top referrers from reward invitations, ranked. Click a row to see exactly who that person
-          invited and which rewards were paid.
+          invited. Paid counts the joining friend’s bonus. The inviter earns coins for up to 10
+          qualifying friends.
         </p>
       </div>
 
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         <KpiCard label="Invitations" total={data?.links.length ?? 0} loading={loading} />
         <KpiCard label="Inviters" total={inviters} loading={loading} />
-        <KpiCard label="Reward paid rate" total={paidRate} loading={loading} />
+        <KpiCard label="Invitee paid rate" total={paidRate} loading={loading} />
         <KpiCard label="Pending (phone-only)" total={data?.pending ?? 0} loading={loading} />
       </div>
 
@@ -69,7 +70,7 @@ export default function InvitationsPage() {
           <>
             <InvitationLeaderboard nodes={data.nodes} links={data.links} />
             <p className="mt-3 text-xs text-slate-500">
-              <span className="font-medium text-slate-600">Paid %</span> = rewards paid ÷ invitees
+              <span className="font-medium text-slate-600">Paid %</span> = invitees paid ÷ invitees
               who joined · <span className="font-medium text-slate-600">Reach</span> = total
               downstream invitees (their invitees&rsquo; invitees…). Click any row to expand that
               referrer&rsquo;s tree.

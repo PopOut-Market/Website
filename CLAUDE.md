@@ -33,7 +33,9 @@ npm run lint     # eslint .
 npm run check:claims  # node:test cases, then banned and pre-announcement phrases in all 8 languages
 ```
 
-The only tests are the claims checker's (`scripts/check-claims.test.mjs`). Otherwise "verifying a change" means `npm run check:claims` and `npm run build` succeed, and/or a manual check in `npm run dev`. The `@/*` path alias maps to the repo root (e.g. `@/lib/...`, `@/components/...`).
+Follow the feature maintenance instructions in [AGENTS.md](AGENTS.md#maintaining-features-across-sessions) for all changes. Look for relevant tests in `scripts/*.test.mjs` and package scripts. Run the affected tests alongside the applicable claims, build and manual checks.
+
+The `@/*` path alias maps to the repo root (e.g. `@/lib/...`, `@/components/...`).
 
 ## Environment variables
 

@@ -70,14 +70,14 @@ export default function VouchersPage() {
       <div>
         <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Vouchers</h1>
         <p className="mt-1 text-sm text-slate-600">
-          Gift-card pool, broken down by product. How many remain, how many were revealed, and who
-          revealed them.
+          Ready stock includes complete cards past their activation time. Total also includes
+          waiting, replaced and void cards.
         </p>
       </div>
 
       {/* Overall roll-up across every product */}
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-        <KpiCard label="Remaining" total={data?.remaining ?? 0} loading={loading} />
+        <KpiCard label="Ready stock" total={data?.remaining ?? 0} loading={loading} />
         <KpiCard label="Revealed" total={data?.revealed ?? 0} loading={loading} />
         <KpiCard label="Total" total={data?.total ?? 0} loading={loading} />
       </div>
@@ -93,7 +93,7 @@ export default function VouchersPage() {
               <thead>
                 <tr className="border-b border-slate-100 text-left text-xs uppercase tracking-wide text-slate-400">
                   <th className="pb-2 font-medium">Product</th>
-                  <th className="pb-2 text-right font-medium">Remaining</th>
+                  <th className="pb-2 text-right font-medium">Ready stock</th>
                   <th className="pb-2 text-right font-medium">Revealed</th>
                   <th className="pb-2 text-right font-medium">Total</th>
                 </tr>
@@ -136,7 +136,9 @@ export default function VouchersPage() {
 
       <div className="grid gap-4 lg:grid-cols-2">
         <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-          <h2 className="mb-4 text-sm font-semibold text-slate-900">Who got vouchers</h2>
+          <h2 className="mb-4 text-sm font-semibold text-slate-900">
+            Recipients · latest 500 reveals
+          </h2>
           {loading ? (
             <div className="h-24 animate-pulse rounded-lg bg-slate-100" />
           ) : data && data.recipients.length > 0 ? (

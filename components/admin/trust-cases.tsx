@@ -23,8 +23,25 @@ import {
   StripePaymentLink,
   VoidedPayment,
   bondAmount,
-  bondBuyer,
+  RefundStatus,
 } from "./trust-case-bond";
+export function CasePayments({ detail, reload }: { detail: CaseDetail; reload: () => void }) {
+  if (!Array.isArray(detail.payments))
+    return (
+      <section className={panel} role="alert">
+        <p>Could not load payment history. Reload the case before assessing payments.</p>
+        <button className={button} onClick={reload}>
+          Reload case
+        </button>
+      </section>
+    );
+  if (detail.payments.length === 0)
+    return <p className={panel}>No payment requests linked to this case.</p>;
+  return detail.payments.map((p) => (
+    <PaymentReview key={p.id} payment={p} detail={detail} reload={reload} />
+  ));
+}
+
 function PaymentReview({
   payment: p,
   detail,
@@ -36,11 +53,18 @@ function PaymentReview({
 }) {
   const [reason, setReason] = useState("");
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState(false);
+  const [error, setError] = useState<"stale" | "failed" | null>(null);
+  const fullyRefunded = p.refunded >= p.amount;
   async function record(action: string) {
-    if (busy || !reason.trim()) return;
+    if (
+      busy ||
+      !reason.trim() ||
+      Array.from(reason.trim()).length > 1000 ||
+      (fullyRefunded && action === "refund_review")
+    )
+      return;
     setBusy(true);
-    setError(false);
+    setError(null);
     try {
       await trustWrite("payment", {
         case: detail.case_key,
@@ -49,8 +73,10 @@ function PaymentReview({
         reason: reason.trim(),
       });
       reload();
-    } catch {
-      setError(true);
+    } catch (e) {
+      setError(
+        e instanceof Error && e.message === "PAYMENT_REVIEW_UNAVAILABLE" ? "stale" : "failed",
+      );
     } finally {
       setBusy(false);
     }
@@ -84,34 +110,47 @@ function PaymentReview({
           · {entry.reason}
         </p>
       ))}
-      {trustWritable && p.state === "paid" && (
+      {error === "stale" && (
+        <p role="alert">
+          Payment status changed. Your review was not saved.{" "}
+          <button className={button} onClick={reload}>
+            Reload case
+          </button>
+        </p>
+      )}
+      {trustWritable && p.state === "paid" && error !== "stale" && (
         <>
           <p>
             Record a review here. An authorised Stripe operator must handle refunds and dispute
             evidence in Stripe.
           </p>
+          {fullyRefunded && <p>Fully refunded. Only dispute reviews are available.</p>}
           <textarea
             aria-label="Payment review reason"
             className="w-full rounded-lg border p-2"
-            maxLength={1000}
             value={reason}
             onChange={(e) => setReason(e.target.value)}
           />
+          {Array.from(reason.trim()).length > 1000 && (
+            <p role="alert">Use at most 1,000 characters.</p>
+          )}
           <button
             className={button}
-            disabled={busy || !reason.trim() || p.refunded === p.amount}
+            disabled={
+              busy || !reason.trim() || Array.from(reason.trim()).length > 1000 || fullyRefunded
+            }
             onClick={() => void record("refund_review")}
           >
             Log refund review
           </button>
           <button
             className={button}
-            disabled={busy || !reason.trim()}
+            disabled={busy || !reason.trim() || Array.from(reason.trim()).length > 1000}
             onClick={() => void record("dispute_review")}
           >
             Log dispute review
           </button>
-          {error && <p role="alert">Could not record the review.</p>}
+          {error === "failed" && <p role="alert">Could not record the review.</p>}
         </>
       )}
     </section>
@@ -315,18 +354,7 @@ function VoidHistory({ detail }: { detail: CaseDetail }) {
                 <strong>Void reason</strong> · {reason ?? "No reason recorded"}
               </p>
             )}
-            {reopened && bond?.status === "manual_refund_review" && (
-              <div className="flex flex-wrap items-center gap-2 rounded-md bg-red-50 px-3 py-1.5 text-red-900">
-                <span>
-                  {bondAmount(bond.amount_cents)} was charged. Finish the review first. PopOut
-                  refunds {bondBuyer(detail)} only if the new verdict overturns the charge. Check
-                  Stripe for existing refunds and disputes. Do not refund twice.
-                </span>
-                <StripePaymentLink bond={bond} mode={detail.stripe_mode} />
-              </div>
-            )}
-            {reopened && bond?.status === "settlement_pending" && <p>Release in progress</p>}
-            {!reopened && bond && <VoidedPayment bond={bond} detail={detail} />}
+            {bond && <VoidedPayment bond={bond} detail={detail} />}
           </div>
         );
       })}
@@ -416,6 +444,10 @@ export function CaseView({
           <ReasonChips codes={d.reasons} source={d.case_key} />
           {d.bond && <BondChip cents={d.bond.amount} />}
         </div>
+        {d.bond?.state === "charged" &&
+          !d.voided_bonds?.some((b) => b.charge_id && b.charge_id === d.bond?.charge_id) && (
+            <RefundStatus amount={d.bond.amount} refund={d.bond.refund} />
+          )}
         {d.note?.trim() && (
           <blockquote className="whitespace-pre-wrap break-words border-l-4 border-slate-300 pl-3">
             {d.note}
@@ -464,9 +496,7 @@ export function CaseView({
         </section>
       )}
       <CaseTimeline detail={d} />
-      {d.payments?.map((p) => (
-        <PaymentReview key={p.id} payment={p} detail={d} reload={() => reload((n) => n + 1)} />
-      ))}
+      <CasePayments detail={d} reload={() => reload((n) => n + 1)} />
       <Chat detail={d} />
       {!reopened && <VoidHistory detail={d} />}
       <div aria-hidden className="h-8" />

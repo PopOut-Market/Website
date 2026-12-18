@@ -128,7 +128,15 @@ function firstRow(data: unknown): unknown {
   return Array.isArray(data) ? data[0] : data;
 }
 
-type ShareLinkRow = { kind: string | null };
+/** A resolver collision or unsafe bigint cannot identify a single destination. */
+export function parseShareTarget(data: unknown): { kind: ShareKind; id: number } | null {
+  if (!Array.isArray(data) || data.length !== 1) return null;
+  const kind = data[0]?.kind;
+  if (kind !== "listing" && kind !== "community_post") return null;
+  const raw: unknown = data[0].target_id;
+  const id = typeof raw === "string" && /^[1-9][0-9]*$/.test(raw) ? Number(raw) : raw;
+  return typeof id === "number" && Number.isSafeInteger(id) && id > 0 ? { kind, id } : null;
+}
 
 /**
  * Which kind of thing a token addresses, or null when it addresses nothing we
@@ -149,11 +157,7 @@ async function resolveShareKind(
 
   if (error) return null;
 
-  const row = firstRow(data);
-  if (typeof row !== "object" || row === null || !("kind" in row)) return null;
-
-  const kind = (row as ShareLinkRow).kind?.trim();
-  return kind === "listing" || kind === "community_post" ? kind : null;
+  return parseShareTarget(data)?.kind ?? null;
 }
 
 async function fetchListingPreview(
@@ -218,7 +222,8 @@ async function fetchHousingPreview(token: string): Promise<HousingSharePreview |
   const data = await getPublicHousingListing(token.slice(2));
   if (!data) return null;
   const suburb = data.suburb;
-  const title = data.kind === "rooms" ? `Room for rent in ${suburb}` : `Whole place for rent in ${suburb}`;
+  const title =
+    data.kind === "rooms" ? `Room for rent in ${suburb}` : `Whole place for rent in ${suburb}`;
   const facts: string[] = [];
   if (data.availability === "taken") facts.push("Taken");
   for (const [count, label] of [
@@ -250,10 +255,8 @@ export async function resolveSharedListingId(token: string): Promise<number | nu
       .rpc("resolve_share_link", { p_share_token: token })
       .abortSignal(AbortSignal.timeout(RPC_TIMEOUT_MS));
     if (error) return null;
-    const row = firstRow(data) as { kind?: string | null; target_id?: number | string | null };
-    if (row?.kind?.trim() !== "listing") return null;
-    const id = Number(row.target_id);
-    return Number.isSafeInteger(id) && id > 0 ? id : null;
+    const target = parseShareTarget(data);
+    return target?.kind === "listing" ? target.id : null;
   } catch {
     return null;
   }
@@ -280,8 +283,8 @@ export async function fetchSharePreview(token: string): Promise<SharePreview | n
     if (!kind) return null;
 
     return kind === "listing"
-      ? fetchListingPreview(supabase, token, deadline)
-      : fetchCommunityPreview(supabase, token, deadline);
+      ? await fetchListingPreview(supabase, token, deadline)
+      : await fetchCommunityPreview(supabase, token, deadline);
   } catch {
     // Timeout, network failure, bad config — degrade to the generic card rather
     // than 500-ing a link that is already sitting in someone's chat thread.

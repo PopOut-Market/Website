@@ -227,7 +227,8 @@ test("share handler HTML, native targets and anonymous photo access", async (t) 
       const response = await request(token, ua);
       assert.equal(response.status, 200);
       const html = await response.text();
-      const title = token === share ? "Room for rent in Carlton" : "Whole place for rent in Carlton";
+      const title =
+        token === share ? "Room for rent in Carlton" : "Whole place for rent in Carlton";
       assert.ok(html.includes(`property="og:title" content="${title}"`));
       assert.match(html, /property="og:description" content="2 bedrooms · 1 bathroom"/);
       assert.ok(html.includes(`/l/${token}/photo"`));
@@ -354,4 +355,74 @@ test("share handler HTML, native targets and anonymous photo access", async (t) 
     else assert.ok(html.includes(`/l/${token}?open=1`));
     assert.deepEqual(calls.slice(-2), ["/rest/v1/rpc/resolve_share_link", "/rest/v1/rpc/" + rpc]);
   }
+});
+
+test("Rental detail localizes only public fields, preserving individual room availability", async (t) => {
+  process.env.EXPO_PUBLIC_SUPABASE_URL = "https://storage.example";
+  process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY = "test-anon";
+  const { getPublicHousingDetail } = load("../lib/supabase/public-housing.ts");
+  const id = share.slice(2);
+  const listing = {
+    id,
+    kind: "rooms",
+    suburb_name: "Carlton",
+    availability: "available",
+    description: "Room",
+    description_translations: { ko: "방" },
+    building: { address: "PRIVATE_ADDRESS" },
+    owner_id: "PRIVATE_OWNER",
+    photos: [{ path: "PRIVATE_PATH", space_id: "A" }],
+    lister: { id: "PRIVATE_ID", public_id: "public-id", nickname: "Host" },
+    rooms: [
+      { id: "A", rent_cents: 20000, taken: true, occupant_id: "PRIVATE_TENANT" },
+      { id: "B", rent_cents: 35000, taken: false, custom_details: ["desk"] },
+    ],
+    custom_text_translations: { ko: { desk: "책상" } },
+  };
+  let row = listing,
+    enabled = true,
+    error = null;
+  const calls = [];
+  t.mock.method(globalThis, "fetch", async (input, init) => {
+    const request = new Request(input, init);
+    const rpc = new URL(request.url).pathname.split("/").pop();
+    if (rpc === "housing_enabled") return Response.json(enabled);
+    const args = await request.json();
+    assert.equal(args.p_id, id);
+    calls.push([rpc, args.p_include_public_id]);
+    if (error && rpc !== "get_housing_detail_v13")
+      return Response.json({ code: error }, { status: 404 });
+    return Response.json(row);
+  });
+  const read = () => getPublicHousingDetail(id, "ko");
+  const result = await read();
+  assert.equal(result.description, "방");
+  assert.equal(result.originalDescription, "Room");
+  assert.deepEqual(
+    result.rooms.map((r) => r.taken),
+    [true, false],
+  );
+  assert.deepEqual(result.rooms[1].customDetails, ["책상"]);
+  assert.equal(result.lister.publicId, "public-id");
+  assert.doesNotMatch(JSON.stringify(result), /PRIVATE_/);
+  for (row of [null, { ...listing, id: rent.slice(2) }, { ...listing, availability: "taken" }]) {
+    assert.equal(await read(), null);
+  }
+  assert.deepEqual(calls.splice(0), Array(4).fill(["get_housing_detail_v15", true]));
+  row = listing;
+  enabled = false;
+  assert.equal(await read(), null);
+  assert.equal(calls.length, 0);
+  enabled = true;
+  error = "42501";
+  await assert.rejects(read, /Could not load housing listing/);
+  assert.deepEqual(calls.splice(0), [["get_housing_detail_v15", true]]);
+  error = "PGRST202";
+  assert.equal((await read()).id, id);
+  assert.deepEqual(calls, [
+    ["get_housing_detail_v15", true],
+    ["get_housing_detail_v15", undefined],
+    ["get_housing_detail_v14", undefined],
+    ["get_housing_detail_v13", undefined],
+  ]);
 });

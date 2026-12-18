@@ -294,7 +294,11 @@ export async function fetchMarketPostDetail(
 ): Promise<{ detail: MarketPostDetail | null; errorMessage: string | null }> {
   try {
     const postId = options.postId.trim();
-    if (!postId) {
+    if (
+      !/^[1-9]\d*$/.test(postId) ||
+      postId.length > 19 ||
+      BigInt(postId) > BigInt("9223372036854775807")
+    ) {
       return { detail: null, errorMessage: null };
     }
 
@@ -310,9 +314,9 @@ export async function fetchMarketPostDetail(
       break;
     }
 
-    const row = Array.isArray(data) ? data[0] : data;
+    const row = Array.isArray(data) ? (data.length === 1 ? data[0] : null) : data;
     // Empty = not found / removed / blocked — treat as a clean 404.
-    if (!row || !isPostDetailRow(row)) {
+    if (!row || !isPostDetailRow(row) || String(row.id) !== postId) {
       return { detail: null, errorMessage: null };
     }
 

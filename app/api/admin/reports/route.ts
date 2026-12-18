@@ -58,7 +58,7 @@ export async function GET(req: Request) {
 
   const firstErr = postRes.error ?? userRes.error;
   if (firstErr) {
-    return NextResponse.json({ error: `Query failed: ${firstErr.message}` }, { status: 500 });
+    return NextResponse.json({ error: "Could not load reports." }, { status: 500 });
   }
 
   const postReports = (postRes.data ?? []) as Array<{
@@ -117,7 +117,7 @@ export async function GET(req: Request) {
       : Promise.resolve({ error: null, data: [] }),
   ]);
   const lookupError = postsData.error ?? profilesData.error ?? housingData.error;
-  if (lookupError) return NextResponse.json({ error: lookupError.message }, { status: 500 });
+  if (lookupError) return NextResponse.json({ error: "Could not load reports." }, { status: 500 });
   const housingRows = housingData.data ?? [];
   const suburbIds = [
     ...new Set(housingRows.flatMap((row) => (row.suburb_id ? [row.suburb_id] : []))),
@@ -125,7 +125,8 @@ export async function GET(req: Request) {
   const suburbs = suburbIds.length
     ? await sb.from("suburbs").select("id,name").in("id", suburbIds)
     : { error: null, data: [] };
-  if (suburbs.error) return NextResponse.json({ error: suburbs.error.message }, { status: 500 });
+  if (suburbs.error)
+    return NextResponse.json({ error: "Could not load reports." }, { status: 500 });
   const suburbNames = new Map((suburbs.data ?? []).map((s) => [String(s.id), s.name]));
   const labels = new Map(
     housingRows.map((row) => [
@@ -211,6 +212,13 @@ export async function PATCH(req: Request) {
     return NextResponse.json({ error: "Invalid JSON body." }, { status: 400 });
   }
 
+  if (
+    !body ||
+    typeof body.id !== "string" ||
+    !/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(body.id) ||
+    (body.admin_notes != null && typeof body.admin_notes !== "string")
+  )
+    return NextResponse.json({ error: "Invalid report." }, { status: 400 });
   const { id, kind, status } = body;
   const admin_notes = body.admin_notes?.trim() || null;
 
@@ -226,11 +234,17 @@ export async function PATCH(req: Request) {
   });
 
   const table = kind === "post" ? "post_reports" : "user_reports";
-  const { error: updateErr } = await sb.from(table).update({ status, admin_notes }).eq("id", id);
+  const { data, error: updateErr } = await sb
+    .from(table)
+    .update({ status, admin_notes })
+    .eq("id", id)
+    .select("id");
 
   if (updateErr) {
-    return NextResponse.json({ error: `Update failed: ${updateErr.message}` }, { status: 500 });
+    return NextResponse.json({ error: "Could not update report." }, { status: 500 });
   }
 
+  if (data?.length !== 1 || data[0].id !== id.toLowerCase())
+    return NextResponse.json({ error: "Report not found." }, { status: 404 });
   return NextResponse.json({ ok: true });
 }

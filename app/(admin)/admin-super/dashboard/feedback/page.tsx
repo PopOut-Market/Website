@@ -6,7 +6,6 @@ import { useEffect, useState } from "react";
 
 type FeedbackRow = {
   id: string;
-  user_id: string | null;
   content: string | null;
   created_at: string;
   nickname: string;
@@ -65,7 +64,7 @@ export default function FeedbackPage() {
 
       <div className="grid grid-cols-2 gap-4">
         <KpiCard label="Total Feedback" total={totalCount} loading={loading} />
-        <KpiCard label="Today" total={todayCount} loading={loading} />
+        <KpiCard label="Today (UTC)" total={todayCount} loading={loading} />
       </div>
 
       <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
@@ -101,7 +100,10 @@ export default function FeedbackPage() {
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-sm font-medium text-slate-800">{row.nickname}</span>
                     <span className="text-xs text-slate-400">
-                      {new Date(row.created_at).toLocaleString()}
+                      {new Date(row.created_at).toLocaleString(undefined, {
+                        timeZone: "UTC",
+                        timeZoneName: "short",
+                      })}
                     </span>
                   </div>
                   <p className="mt-0.5 whitespace-pre-wrap text-sm text-slate-700">

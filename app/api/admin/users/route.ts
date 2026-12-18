@@ -152,10 +152,7 @@ export async function GET(req: Request) {
       subRes.error ??
       invRes.error;
     if (firstErr) {
-      return NextResponse.json(
-        { error: `Supabase query failed: ${firstErr.message || "(empty)"}` },
-        { status: 500 },
-      );
+      return NextResponse.json({ error: "Could not load users." }, { status: 500 });
     }
 
     const suburbName = new Map<number, string>();
@@ -268,10 +265,7 @@ export async function GET(req: Request) {
     });
 
     return NextResponse.json({ users, generatedAt: new Date().toISOString() });
-  } catch (err) {
-    return NextResponse.json(
-      { error: `Unexpected error: ${err instanceof Error ? err.message : String(err)}` },
-      { status: 500 },
-    );
+  } catch {
+    return NextResponse.json({ error: "Could not load users." }, { status: 500 });
   }
 }

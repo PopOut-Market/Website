@@ -246,11 +246,20 @@ function upcomingProblems(rel, source, today) {
   return problems;
 }
 
+// These complete policy sentences describe goods the marketplace excludes.
+// Any product claim or edit to the approved wording still goes through review.
+const restrictedGoods = new Set([
+  "Some things cannot be traded legally, or need an age check or a licence that a neighbourhood marketplace cannot carry out.",
+  "Any alcoholic drink, cigarettes, vapes and e-cigarettes, and anything else that needs an ID check to buy.",
+  "모든 주류, 담배, 전자담배와 액상, 그리고 구매할 때 신분 확인이 필요한 모든 물건.",
+]);
+
 export function findProblems(rel, source, today = new Date().toISOString().slice(0, 10)) {
   const problems = [];
   for (const { text, line } of extractCopy(rel, source)) {
     for (const rule of RULES) {
       if (rule.allowIn?.some((re) => re.test(rel))) continue;
+      if (rule.id === "identity" && rel === "lib/rules.ts" && restrictedGoods.has(text)) continue;
       const match = text.match(rule.pattern);
       if (match) problems.push(`${rel}:${line} [${rule.id}] "${match[0]}" — ${rule.why}`);
     }

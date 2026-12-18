@@ -43,15 +43,29 @@ test("sale decisions explain all three outcomes", () => {
   const html = render({ tag: "trade_dispute", sale: { title: "Lamp" } });
   assert.match(html, /Confirmed \/ Unconfirmed/);
   assert.match(html, /Not true → sale stays/);
+  assert.match(html, /Eligible buyers have 24 hours/);
+  assert.doesNotMatch(html, /lose the 0.3/);
 });
 
-test("conversation arrivals stay chronological with or without a meetup", () => {
+test("archived inspection is distinct from pre-release reports", () => {
+  const html = render({ state: "archive", category: "share_inspection" });
+  assert.match(html, /Rentals inspection/);
+  assert.doesNotMatch(html, /Before 3.2.0/);
+  assert.match(render({ state: "archive", category: "report" }), /Before 3.2.0/);
+});
+
+function loadTimeline() {
   // Node renders the real timeline and map container without a CSS loader.
   const require = createRequire(import.meta.url);
   const css = require.resolve("leaflet/dist/leaflet.css");
   require.cache[css] = { exports: {} };
   const { CaseTimeline } = load("../components/admin/trust-case-timeline.tsx");
   delete require.cache[css];
+  return CaseTimeline;
+}
+
+test("conversation arrivals stay chronological with or without a meetup", () => {
+  const CaseTimeline = loadTimeline();
   const at = (hour) => "2026-12-10T0" + hour + ":00:00Z";
   const check = {
     user_id: "buyer",
@@ -140,25 +154,49 @@ test("conversation arrivals stay chronological with or without a meetup", () => 
   );
 });
 
-test("buyer tapping cancel still requires review and the same live hold", () => {
-  const { canCharge, reportedNoShowBond } = load("../components/admin/trust-case-bond.tsx");
-  const time = Date.parse("2026-12-10T01:00:00Z");
-  const at = (ms) => new Date(time + ms).toISOString();
-  const detail = {
-    tag: "late_cancel",
-    subject: { id: "b" },
-    created_at: at(-7199000),
-    no_show_record: { consent: [{ buyer_id: "b" }], appointment: { cancelled_by: "b" } },
-    bond: {
-      state: "reported",
+for (const [canceller, name] of [
+  ["b", "Buyer"],
+  ["s", "Seller"],
+]) {
+  test(`${name} tapping cancel is separate from the seller report and the verdict`, () => {
+    const { canCharge, reportedNoShowBond } = load("../components/admin/trust-case-bond.tsx");
+    const time = Date.parse("2026-12-10T01:00:00Z");
+    const at = (ms) => new Date(time + ms).toISOString();
+    const appointment = {
+      id: "meeting",
+      proposed_at: at(-10800000),
+      accepted_at: at(-9000000),
       scheduled_at: at(0),
-      deadline: at(600000),
-      capture_before: at(600000),
-    },
-  };
-  assert.equal(reportedNoShowBond(detail), detail.bond);
-  assert.equal(canCharge(detail, time), true);
-  assert.equal(canCharge({ ...detail, created_at: at(-7200000) }, time), false);
-  assert.equal(canCharge(detail, time + 300000), false);
-  assert.equal(canCharge({ ...detail, subject: { id: "s" } }, time), false);
-});
+      status: "cancelled",
+      cancelled_at: at(-7199500),
+      cancelled_by: canceller,
+      arrivals: [],
+    };
+    const detail = {
+      tag: "late_cancel",
+      subject: { id: "b", nickname: "Buyer" },
+      reporter: { id: "s", nickname: "Seller" },
+      reasons: ["late_cancel"],
+      appointment_id: "meeting",
+      created_at: at(-7199000),
+      appointments: [appointment],
+      no_show_record: { consent: [{ buyer_id: "b" }], appointment, arrivals: [], messages: [] },
+      bond: {
+        state: "reported",
+        scheduled_at: at(0),
+        deadline: at(600000),
+        capture_before: at(600000),
+      },
+    };
+    const html = renderToStaticMarkup(React.createElement(loadTimeline(), { detail }));
+    const text = html.replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
+    assert.ok(text.includes(name + " cancelled Meetup 1 (reported)"));
+    assert.ok(text.includes("Seller reported a "));
+    assert.equal(canCharge({ ...detail, bond: { ...detail.bond, state: "held" } }, time), false);
+    assert.equal(reportedNoShowBond(detail), detail.bond);
+    assert.equal(canCharge(detail, time), true);
+    assert.equal(canCharge({ ...detail, created_at: at(-7200000) }, time), false);
+    assert.equal(canCharge(detail, time + 300000), false);
+    assert.equal(canCharge({ ...detail, subject: { id: "s" } }, time), false);
+  });
+}

@@ -2,7 +2,7 @@ import { SellerIcon } from "@/components/seller-icon";
 import { depositCopy } from "@/lib/deposit-copy";
 import { localeFromParams, type LocaleParams } from "@/lib/server-locale";
 import { CONTACT_PHONE, CONTACT_TEL, FOOTER_CONTACT_EMAIL } from "@/lib/site-config";
-import { localizedAlternates } from "@/lib/seo";
+import { localizedAlternates, OG_IMAGE } from "@/lib/seo";
 import { toLocalePath } from "@/lib/site-locale-routing";
 import "@/components/seller-page.css";
 
@@ -12,10 +12,19 @@ export async function generateMetadata({ params }: LocaleParams) {
   const locale = await localeFromParams(params);
   const copy = depositCopy[locale];
   const path = "/help/no-show-bond";
+  const description = copy.intro;
+  const canonical = toLocalePath(path, locale);
   return {
     title: copy.title,
-    description: copy.intro,
-    alternates: { canonical: toLocalePath(path, locale), languages: localizedAlternates(path) },
+    description,
+    openGraph: {
+      title: copy.title,
+      description,
+      url: canonical,
+      type: "website" as const,
+      images: [OG_IMAGE],
+    },
+    alternates: { canonical, languages: localizedAlternates(path) },
   };
 }
 
@@ -63,3 +72,6 @@ export default async function NoShowBondPage({ params }: LocaleParams) {
     </article>
   );
 }
+
+export { localeStaticParams as generateStaticParams } from "@/lib/locale-static-params";
+export const dynamic = "force-static";
