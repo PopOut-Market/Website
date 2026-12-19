@@ -140,7 +140,8 @@ async function handle(req: Request, ctx: Context, write: boolean) {
     });
     return reply({
       ...data,
-      stripe_mode: mode,
+      stripe_mode:
+        mode && matchesTrustProject(mode === "test" ? "staging" : "production", url) ? mode : null,
       payments: payments.error || !Array.isArray(payments.data) ? null : payments.data,
     });
   }

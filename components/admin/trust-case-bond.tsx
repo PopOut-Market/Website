@@ -108,9 +108,15 @@ export function StripePaymentLink({
   mode: CaseDetail["stripe_mode"];
 }) {
   const { payment_intent_id: intent, seller_account: account } = bond;
+  // Direct charges live under Connect. The first dashboard path segment switches
+  // the signed-in account, which a platform operator cannot do for an Express seller.
   const link =
-    mode && account && intent
-      ? `https://dashboard.stripe.com/${encodeURIComponent(account)}/${mode === "test" ? "test/" : ""}payments/${encodeURIComponent(intent)}`
+    (mode === "test" || mode === "live") &&
+    account &&
+    /^acct_[A-Za-z0-9]+$/.test(account) &&
+    intent &&
+    /^pi_[A-Za-z0-9]+$/.test(intent)
+      ? `https://dashboard.stripe.com/${mode === "test" ? "test/" : ""}connect/accounts/${account}/payments/${intent}`
       : null;
   return link ? (
     <a className={button + " inline-block"} href={link} target="_blank" rel="noreferrer">

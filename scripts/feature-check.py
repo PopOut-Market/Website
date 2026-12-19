@@ -459,6 +459,25 @@ def main():
             print('  ERROR:', problem, file=sys.stderr)
         change.read.cache_clear()
         change.files.cache_clear()
+    qa = 'scripts/qa/main.py'
+    staged = args.message or args.staged
+    installed = bool(git('ls-tree', 'HEAD', '--', qa))
+    present = bool(git('ls-files', '--', qa)) if staged else Path(qa).is_file()
+    if staged:
+        files = paths('ls-files', '-z', '--', 'qa/', 'scripts/qa/')
+        needed = {qa, 'qa/areas.json', 'qa/features.tsv', 'qa/paths.tsv',
+                  'scripts/qa/catalog.py', 'scripts/qa/plan.py', 'scripts/qa/evidence.py',
+                  'scripts/qa/report.html', 'scripts/qa/test_qa.py'}
+        if not WEBSITE:
+            needed.add('qa/modules.txt')
+        if files and not needed <= files:
+            sys.exit('Incomplete QA installation in index: ' + ', '.join(sorted(needed - files)))
+    if installed and not present:
+        sys.exit('Missing QA checker: ' + qa)
+    if present:
+        mode = ['--staged'] if staged else sys.argv[1:]
+        if subprocess.run([sys.executable, '-B', qa, *mode]).returncode:
+            sys.exit('QA report failed. See docs/feature-checks.md.')
     if failed:
         sys.exit('Update the owning document and tests together. See docs/feature-checks.md for cross-area links and unchanged behaviour.')
 

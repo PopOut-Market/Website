@@ -71,9 +71,29 @@ test("Stripe links require mode, seller account and intent and preserve the acco
       mode,
       bond: { payment_intent_id: intent, seller_account: account },
     });
-  assert.match(link("test"), /acct_sample\/test\/payments\/pi_sample/);
-  assert.match(link("live"), /acct_sample\/payments\/pi_sample/);
-  for (const html of [link(null), link("test", null), link("test", "pi", null)])
+  for (const [mode, prefix] of [
+    ["test", "test/"],
+    ["live", ""],
+  ]) {
+    const html = link(mode);
+    assert.ok(
+      html.includes(
+        `href="https://dashboard.stripe.com/${prefix}connect/accounts/acct_sample/payments/pi_sample"`,
+      ),
+    );
+    assert.match(html, /target="_blank" rel="noreferrer"/);
+  }
+  for (const html of [
+    link(null),
+    link("unknown"),
+    link("test", null),
+    link("test", "pi_sample", null),
+    link("test", "pi_sample", "acct_x/../another"),
+    link("live", "pi_x?key=1"),
+    link("live", "pi_x_secret_other"),
+    link("test", "ch_sample"),
+    link("live", "pi_sample", "not_an_account"),
+  ])
     assert.doesNotMatch(html, /href=/);
 });
 
@@ -91,11 +111,14 @@ function route(operation, body, authorized = true) {
     params: Promise.resolve({ operation }),
   });
 }
-function backend(t, { member = true, status = 200, payments, message = "stale" } = {}) {
+function backend(
+  t,
+  { member = true, status = 200, payments, message = "stale", expectedProject = project } = {},
+) {
   const calls = [];
   t.mock.method(globalThis, "fetch", async (request, init) => {
     const url = new URL(request.url ?? request);
-    assert.equal(url.origin, project);
+    assert.equal(url.origin, expectedProject);
     if (url.pathname === "/auth/v1/user") return Response.json({ id: "operator" });
     if (url.pathname === "/rest/v1/profiles")
       return Response.json([{ id: "operator", is_banned: false, is_deleted: false }]);
@@ -135,6 +158,39 @@ require.cache[css] = { exports: {} };
 const { CasePayments } = load("../components/admin/trust-cases.tsx");
 delete require.cache[css];
 const casePayments = (data) => render(CasePayments, { detail: data, reload: () => {} });
+test("an inherited live secret cannot send staging reviewers to live payments", async (t) => {
+  backend(t);
+  const previous = process.env.STRIPE_PUBLISHABLE_KEY;
+  try {
+    process.env.STRIPE_SECRET_KEY = "rk_live_fixture";
+    process.env.STRIPE_PUBLISHABLE_KEY = "pk_test_fixture";
+    const d = await (await route("detail")).json();
+    assert.equal(d.stripe_mode, null);
+    assert.equal(d.payments[0].id, input.request);
+    delete process.env.STRIPE_SECRET_KEY;
+    assert.equal((await (await route("detail")).json()).stripe_mode, "test");
+  } finally {
+    process.env.STRIPE_SECRET_KEY = "pk_test_fixture";
+    if (previous === undefined) delete process.env.STRIPE_PUBLISHABLE_KEY;
+    else process.env.STRIPE_PUBLISHABLE_KEY = previous;
+  }
+});
+test("the production project only exposes live Connect links", async (t) => {
+  const production = "https://qyqshyezyxjkyjaiksim.supabase.co";
+  backend(t, { expectedProject: production });
+  try {
+    process.env.NEXT_PUBLIC_SUPABASE_URL = production;
+    process.env.NEXT_PUBLIC_TRUST_ENV = "production";
+    process.env.STRIPE_SECRET_KEY = "rk_live_fixture";
+    assert.equal((await (await route("detail")).json()).stripe_mode, "live");
+    process.env.STRIPE_SECRET_KEY = "pk_test_fixture";
+    assert.equal((await (await route("detail")).json()).stripe_mode, null);
+  } finally {
+    process.env.NEXT_PUBLIC_SUPABASE_URL = project;
+    process.env.NEXT_PUBLIC_TRUST_ENV = "staging";
+    process.env.STRIPE_SECRET_KEY = "pk_test_fixture";
+  }
+});
 for (const options of [{ status: 403 }, { status: 500 }, { payments: null }, { payments: {} }]) {
   test(
     "unavailable payment data keeps the case and offers reload " + JSON.stringify(options),

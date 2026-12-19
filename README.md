@@ -4,6 +4,7 @@
 - [공유 링크와 앱 연결](docs/APP_LINKS.md)
 
 - [운영 도구와 계정·콘텐츠 관리](docs/admin-operations.md)
+- [신뢰도 사건의 안전결제와 보증금 확인](docs/trust-operations.md)
 - [중고거래·Rentals 이의 처리](docs/listing-appeals.md)
 - [회원 피드백](docs/feedback.md)
 - [Change checks](docs/feature-checks.md)

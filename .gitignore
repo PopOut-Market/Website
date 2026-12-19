@@ -41,3 +41,6 @@ WEBSITE-AUDIT-FINDINGS.md
 voucher_*.csv
 *_val*.csv
 supabase/.temp/
+
+# Local QA reports and run history
+/qa-output/
