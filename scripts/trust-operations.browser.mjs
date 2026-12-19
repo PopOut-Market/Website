@@ -180,6 +180,19 @@ export async function checkRefundHistory(page, origin, rows, staging) {
     assert.equal(d.case_key, row.case_key);
     assert.equal(d.subject.id, row.subject);
     assert.equal(d.stripe_mode, "test");
+    if (row.flow === "sale") assert.ok(Array.isArray(d.payments), "Payment data unavailable");
+    const payment =
+      row.flow === "sale"
+        ? d.payments.find((p) => p.id === row.request)
+        : d.voided_bonds?.find((b) => b.refund?.status === "full" && b.amount_cents === 500);
+    const seller = row.flow === "sale" ? payment?.account : payment?.seller_account;
+    const intent = row.flow === "sale" ? payment?.intent : payment?.payment_intent_id;
+    assert.ok(seller && intent, "Missing test payment reference");
+    const href = `https://dashboard.stripe.com/test/connect/accounts/${seller}/payments/${intent}`;
+    const targets = await page
+      .getByRole("link", { name: /Open payment in Stripe/ })
+      .evaluateAll((links) => links.map((link) => link.href));
+    assert.ok(targets.includes(href), "Expected the sandbox Connect payment link");
     if (row.flow === "sale") {
       const p = d.payments.find((p) => p.id === row.request);
       assert.ok(
