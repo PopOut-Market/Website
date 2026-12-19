@@ -17,8 +17,8 @@ discovery aids. The person requesting the change decides product trade-offs.
 3. Run `npm run check:features` in each changed repository. This reads the
    local change from HEAD through the working tree, including untracked files.
    Keep unrelated work separate. Check only your proposed commit with
-   `npm run check:features -- --staged`. Neither command edits files or runs
-   product tests. No result here authorizes staging other work, release or push.
+   `npm run check:features -- --staged`. Both commands refresh ignored QA reports without running
+   product tests or editing tracked files. No result here authorizes staging other work, release or push.
 
 ## What gets checked
 
@@ -139,3 +139,88 @@ Notification opt-in, the chat registration hook, notification-push and shared
 provider modules all belong to `notifications`. Changes to unrelated chat tests
 cannot cover them. See app-v2’s `docs/testing/notifications.md` for execution
 boundaries between automated checks, staging and private device delivery.
+
+## Live QA tree
+
+Open `qa-output/index.html` after `npm run check:features`. Each checkout keeps
+its own ignored report and local observations. Worktree reports read both
+`app-v2` and `Website` when present side by side. Refresh from the checkout
+you are reading. Index and CI reports use only that repository and never load
+local results. They are under `qa-output/staged` and `qa-output/ci`. CI retains
+the HTML and JSON as a feature-impact artifact. No phone or network credentials
+are needed to generate them. The commit hook checks the proposed snapshot.
+CI also checks commit evidence using the existing rules above.
+
+### Keep the inventory current
+
+- The first 196 IDs come from the December 19, 2026 feature survey. The app
+  owns the full tree. Website carries its connected rows. The last column of
+  `qa/features.tsv` records historical observations only, including partial
+  runs. App-only `qa/history.json` preserves dated scope and exceptions.
+  A dash means empty. Never backfill it for new work.
+- New feature directories, functions, routes and owning documents get
+  provisional rows from their slug. An unimplemented guide stays a candidate.
+  Matching module files and colocated tests are detected automatically.
+  When the regression lives outside the new module (such as SQL or a device
+  flow), promote the feature and bind that test explicitly as described below.
+  A similar filename in an unrelated module never establishes coverage.
+  A changed new feature module needs a guide and test. Register an existing
+  function's new implementation explicitly when its guide has a different name.
+- Review the suggested group and evidence. For a permanent capability (including
+  a new behaviour inside an existing file), use a stable `NN.slug` ID in
+  `qa/features.tsv`. Set actual channels from iphone, galaxy, staging, admin,
+  web. Bind the exact paths to IDs in `qa/paths.tsv` using code, docs, tests,
+  device, staging or admin. Use reference only for non-owning material. For a
+  new module promoted to explicit IDs include its directory in the app's
+  `qa/modules.txt`. Keep shared IDs and `qa/areas.json` consistent in both
+  repositories. A deleted or renamed anchor fails the check until reconciled.
+- Review changed files that only matched by area. They select checks but
+  provide no automatic claim of coverage. Unmapped deletions broaden the plan.
+  Update direct dependencies in the third column of `qa/areas.json`. An area
+  number selects the whole area. A full ID selects one flow. Edges are one hop
+  to avoid recursive cycles. Documentation-only changes stay local. Tests,
+  permissions and an operator's decisions still need an implementation review.
+
+### Execute and interpret
+
+- `npm run qa:report` previews the selection without running tests. The default
+  change is HEAD through current files, including untracked files. Use
+  `-- --since <base>` for earlier committed work in this checkout or
+  `-- --file src/features/chat/components/ChatBubble.tsx` for a focused preview.
+  Focused results go to `qa-output/focus`.
+- `npm run qa:affected` runs the selected offline Jest and Website Node files
+  from the local checkouts. Use repeated `--file` or `--feature` to isolate
+  the task. Example from app-v2, `npm run qa:affected -- --feature 13.08`.
+  Inspect additional selected tests in report.json and the owning guide for
+  SQL, device, live, browser and non-Jest checks. Website download preview
+  needs a running local site and `node --test scripts/download-preview.test.mjs`
+  with DOWNLOAD_TEST_BASE_URL pointing to that site. Website download preview
+  needs a running local site and `node --test scripts/download-preview.test.mjs`
+  with DOWNLOAD_TEST_BASE_URL pointing to that site. A missing runner or skipped
+  case leaves an incomplete result. Run full CI separately.
+- For a permitted live check use the app command shown on the row, such as
+  `npm run qa:verify -- test:payments:staging`. This actually runs the existing
+  command. It records only related suite observations. Paired runs can split
+  roles. Only a full two-platform push check credits both phones directly.
+  Shared launchers with ambiguous modes, filtered runs, browser checks and
+  individual scenarios require explicit recording after verification.
+- Example after observing an actual check,
+  `npm run qa:record -- --feature 13.08 --channel iphone --case translate --build 163 --result ok`.
+  Use a non-sensitive case slug and installed build number or deployment SHA,
+  and one of ok, failed, blocked. Record each tested platform separately.
+  Never supply a phone number, user ID, token or screenshot. Use the same
+  case slug when retesting. A standalone test command outside these wrappers
+  does not write QA observations.
+- Only the latest result per feature, check and channel counts. Related
+  source, test and upstream changes expire the result, even after commit.
+  The comparison uses local file contents. An unchanged checkout cannot
+  detect a different installed binary, server state or a deployment.
+  Each newly recorded phone build expires older observations for that
+  platform. A new run without a known build cannot clear a known mismatch. Compare
+  the recorded build and date with the candidate. Missing siblings, missing
+  run history, a different machine or a cleared output directory require new
+  evidence. Historical observations never certify current coverage. Use the
+  release checklist and Full CI on the release commit before shipping.
+
+Run `npm run test:qa` for the isolated workflow regressions. Keep the shared
+scripts and HTML under `scripts/qa` identical across the two checkouts.

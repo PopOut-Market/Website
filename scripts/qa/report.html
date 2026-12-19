@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PopOut · 기능별 검증 현황</title>
+<style>
+:root{--ink:#222;--icon:#333;--muted:#60646a;--line:#e5e7eb;--soft:#f5f6f7;--tag:#fff1e0;--accent:#ad5600}
+body{font:16px/1.55 system-ui,sans-serif;color:var(--ink);max-width:1080px;padding:24px;margin:auto;word-break:keep-all;overflow-wrap:anywhere}
+header,nav,section{padding:16px 0}h1{margin:8px 0;font-size:clamp(26px,4vw,38px);letter-spacing:-.04em}
+small,p,pre{color:var(--muted)}pre{font:13px/1.65 ui-monospace,monospace;white-space:pre-wrap}
+strong{color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px}input,select{font:inherit;color:inherit;border:0;background:var(--soft);padding:12px 16px;border-radius:12px;max-width:100%;min-width:0}input{flex:1;min-width:min(240px,80%)}
+:focus-visible{outline:2px solid var(--icon)}details{border-top:1px solid var(--line)}
+summary{padding:16px 0;cursor:pointer;font-weight:600}details details{margin-left:16px}
+summary small{display:block;margin:4px 0 0 20px;font-weight:400}
+mark{display:inline-block;margin:4px 6px 0 0;background:var(--soft);color:var(--muted);padding:3px 9px;border-radius:12px;font-size:13px}
+mark.warn{background:var(--tag);color:var(--accent)}section{background:var(--soft);padding:16px;border-radius:12px;margin-bottom:16px}
+</style>
+<header>
+<strong>PopOut　/　출시 전 확인</strong>
+<h1>기능별 검증 현황</h1>
+<div id="meta"></div>
+<p>2026년 12월 19일 조사 기록은 과거 관찰로만 표시합니다. 재검사는 관련 파일이 바뀐 항목입니다. 일부 관찰에는 실제로 실행한 경로만 포함됩니다. 배포본과 설치 빌드 일치, 전체 CI와 출시 체크리스트는 별도로 확인하세요.</p>
+</header>
+<section id="counts"></section>
+<nav><input type="search" id="query" placeholder="기능명, 번호, 파일명 검색" aria-label="기능 검색">
+<select id="filter" aria-label="검증 상태"><option value="">전체 기능</option><option value="changed">변경 영향</option><option value="stale">재검사</option><option value="attention">실패·중단</option><option value="gaps">연결 누락</option><option value="open">이번 확인 필요</option><option value="new">자동 발견</option></select>
+<select id="channel" aria-label="환경 선택"><option value="">모든 환경</option></select></nav>
+<p id="result"></p><main></main>
+<script type="application/json" id="data">/*DATA*/</script>
+<script>
+const $=s=>document.querySelector(s),data=JSON.parse($('#data').textContent)
+const channels={offline:'로컬',iphone:'iPhone',galaxy:'Galaxy',staging:'스테이징',admin:'Admin',web:'공개 웹',pair:'기기 조합'}
+const states={tested:'선정 파일 통과',observed:'일부 관찰',attention:'실패·중단',stale:'재검사',historical:'과거 관찰',unknown:'미확인'}
+const kinds={code:'구현',docs:'문서',tests:'자동 검사',support:'영역 공통 검사',device:'기기 경로',staging:'스테이징 경로',admin:'운영 화면'}
+const rows=Object.entries(data.rows)
+function add(el,tag,text,cls=''){const node=document.createElement(tag);node.textContent=text;node.className=cls;el.append(node);return node}
+const meta=Object.entries(data.repos).map(([name,r])=>name+' '+r.head.slice(0,9)+' · 변경 '+r.changes+'개').join('　/　')
+$('#meta').textContent=({'qa-output':'작업 폴더',ci:'CI 비교',staged:'커밋 예정',focus:'선택 범위'}[data.mode])+'　'+meta+(Object.keys(data.repos).length<2?'　한 저장소만 확인':'')
+for(const [name,repo] of Object.entries(data.repos))if(!repo.history)add($('#meta'),'strong','　'+name+' 조사 당시 코드와 비교 불가')
+for(const [t,n] of Object.entries(data.builds||{}))add($('#meta'),'small','　'+channels[t]+' 최근 기록 빌드 '+n)
+const count=f=>rows.filter(([k,r])=>f(r)).length
+const has=(r,v)=>Object.values(r.states).includes(v)
+$('#counts').textContent='등록 '+count(r=>!r.auto)+'　자동 발견 '+count(r=>r.auto)+'　변경 영향 '+data.selected.length+'　재검사 '+count(r=>has(r,'stale'))+'　실패·중단 '+count(r=>has(r,'attention'))+'　로컬 검사 후보 '+data.offline.length+'개 파일'
+const counts=add($('#counts'),'small','')
+for(const [k,v] of Object.entries(channels)){
+ const total=count(r=>!r.auto&&r.states[k])
+ if(k==='pair'&&!total)continue
+ add($('#channel'),'option',v).value=k
+ if(total){
+  const seen=count(r=>!r.auto&&['tested','observed'].includes(r.states[k]))
+  const stale=count(r=>!r.auto&&r.states[k]==='stale')
+  add(counts,'div',v+'　최근 확인 '+seen+' / '+total+'　재검사 '+stale+'　그 외 확인 필요 '+(total-seen-stale))
+ }
+}
+function draw(){
+ const q=$('#query').value.toLowerCase().trim(),c=$('#channel').value,f=$('#filter').value
+ const main=$('main');main.replaceChildren();let n=0
+ for(const [g,title] of Object.entries(data.areas).sort()){
+  const matches=rows.filter(([k,r])=>{
+   if(r.group!==g||c&&!r.states[c])return false
+   const values=c?[r.states[c]]:Object.values(r.states)
+   if(f&&!({changed:data.selected.includes(k),new:r.auto,gaps:r.gaps.length,open:values.some(v=>v!=='tested')}[f]||values.includes(f)))return false
+   return !q||[k,title,r.title,...Object.keys(kinds).flatMap(t=>r[t])].join(' ').toLowerCase().includes(q)
+  })
+  if(!matches.length)continue
+  n+=matches.length
+  const group=add(main,'details','');group.open=!!q||!!f
+  add(group,'summary',g+'　'+title+'　·　'+matches.length)
+  for(const [k,r] of matches){
+   const row=add(group,'details',''),summary=add(row,'summary',k+'　'+r.title)
+   const badges=add(summary,'small','')
+   if(data.selected.includes(k))add(badges,'mark',r.direct.length?'직접 변경':'연결 영향','warn')
+   if(r.gaps.length)add(badges,'mark',r.gaps.map(t=>kinds[t]).join('·')+' 미연결','warn')
+   for(const [t,v] of Object.entries(r.states))add(badges,'mark',channels[t]+' '+states[v],['stale','attention'].includes(v)?'warn':'')
+   row.ontoggle=()=>{
+    if(!row.open||row.children.length>1)return
+    const box=add(row,'section','')
+    if(r.via.length)add(box,'p','함께 확인할 영역　'+r.via.join(', '))
+    if(r.direct.length)add(box,'pre',r.direct.join('\n'))
+    if(r.runs.length)add(box,'pre',r.runs.map(x=>[x.at.slice(0,16)+' UTC',channels[x.channel],x.name,x.build||'',x.status,x.stale?'재검사':''].join(' ')).join('\n'))
+    if(Object.keys(r.survey).length){
+     add(box,'b','2026년 12월 19일 조사 당시 기록')
+     const labels={actual:'기기',stage:'서버 검사 종류',stageText:'서버',web:'공개 웹',admin:'운영 검사 종류',adminNow:'운영',scopeNote:'공개 범위',gap:'추가 확인 제안'}
+     for(const [key,value] of Object.entries(r.survey))add(box,'p',labels[key]+'　'+value)
+    }
+    if(r.tests.includes('web/scripts/download-preview.test.mjs'))add(box,'p','다운로드 미리보기는 Website 서버를 실행한 뒤 별도 확인')
+    const commands=Object.keys(data.commands).filter(t=>data.commands[t].includes(k))
+    if(commands.length)add(box,'pre',commands.map(t=>'npm run qa:verify -- '+t).join('\n'))
+    for(const [t,v] of Object.entries(kinds))if(r[t].length){add(box,'b',v+'　'+r[t].length);add(box,'pre',r[t].join('\n'))}
+   }
+  }
+ }
+ $('#result').textContent=n+'개 항목 · 영역과 기능을 열면 선정 근거와 검사 기록이 나옵니다.'
+}
+$('nav').oninput=draw;draw()
+</script>
+</html>

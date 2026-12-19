@@ -5,6 +5,10 @@
   "scripts": {
     "prepare": "python3 scripts/install-feature-hook.py",
     "check:features": "python3 scripts/feature-check.py",
+    "qa:report": "python3 -B scripts/qa/main.py",
+    "qa:affected": "python3 -B scripts/qa/main.py affected",
+    "qa:record": "python3 -B scripts/qa/main.py record",
+    "test:qa": "python3 -B scripts/qa/test_qa.py",
     "test:features": "python3 scripts/feature-check.test.py",
     "dev": "next dev",
     "build": "next build",

@@ -1,0 +1,54 @@
+id	title	channels	observed_20261219
+04.06	고객 지원·도움말·규칙·외부 링크	iphone,galaxy,staging,web	iphone,galaxy,web
+04.07	피드백 작성·기기 정보 전송	iphone,galaxy,staging	iphone,galaxy,staging
+07.05	공유 링크 생성·앱 열기·콜드 스타트	iphone,galaxy,staging	iphone,galaxy,staging
+09.12	주거 신고·제한·이의·검수	iphone,galaxy,staging	iphone,galaxy,staging
+10.10	글 공유·앱과 외부 링크	iphone,galaxy,staging	iphone,galaxy,staging
+10.11	신고·가림·이의 신청	iphone,galaxy,staging	iphone,galaxy,staging
+11.07	가게 상세·영업시간·갤러리·소식	iphone,galaxy,staging	iphone,galaxy,staging
+12.04	조건·심사·보완·거절·승인 통지	iphone,galaxy,staging	iphone,galaxy,staging
+14.09	신뢰도·가점·첫 훈방·독립 신고	iphone,galaxy,staging	iphone,galaxy,staging
+15.06	조건·노쇼 및 직전 취소 판정·청구	iphone,galaxy,staging	iphone,galaxy,staging
+15.11	조건·청구 재심·환불·중복 방지	iphone,galaxy,staging	iphone,galaxy,staging
+16.01	권한 요청·거절 배너·설정 복귀	iphone,galaxy,staging	iphone,galaxy,staging
+16.02	토큰 등록·기기와 계정 변경	iphone,galaxy,staging	iphone,galaxy,staging
+16.03	알림함·상세·읽음·삭제·미읽음 수	iphone,galaxy,staging	iphone,galaxy,staging
+16.04	알림 종류별 수신 설정	iphone,galaxy,staging	iphone,galaxy,staging
+16.05	앱 사용 중 배너·같은 대화 억제	iphone,galaxy,staging	iphone,galaxy,staging
+16.06	알림 탭·딥링크·접근 불가 대상	iphone,galaxy,staging	iphone,galaxy,staging
+16.07	실제 발송 공급자·재시도·번역 문구	iphone,galaxy,staging	iphone,galaxy,staging
+16.08	약속 알림·끌어올리기·스케줄	iphone,galaxy,staging	iphone,galaxy,staging
+17.02	친구 초대·코드 공유·미지급 안내	iphone,galaxy,staging	iphone,galaxy,staging
+17.03	판매글 미션·인정 기준·검수	iphone,galaxy,staging	iphone,galaxy,staging
+17.05	코인 교환·상품 선택·발급	iphone,galaxy,staging	iphone,galaxy,staging
+17.06	내 지갑·바코드·오프라인 캐시	iphone,galaxy,staging	iphone,galaxy,staging
+18.01	관리자 로그인·세션·권한 검사	staging,admin	staging,admin
+18.02	대시보드 지표·지역 활동·사용자 지도	staging,admin	staging,admin
+18.03	보고서 생성·목록·상세	staging,admin	staging,admin
+18.04	사용자 검색·팀 계정·수신함	staging,admin	staging,admin
+18.05	피드백 수신·조회	staging,admin	staging,admin
+18.06	통합 콘텐츠 검토·작성자와 판매글 검색	staging,admin	staging,admin
+18.07	신고 목록·콘텐츠별 증거와 분류	staging,admin	staging,admin
+18.08	게시물 및 커뮤니티 제한·복구·이의	staging,admin	staging,admin
+18.09	프로필 및 콘텐츠 사진 검수	staging,admin	staging,admin
+18.10	Rentals 신고·증거·이의	staging,admin	staging,admin
+18.11	가게 요청·기존 가게 매칭·심사	staging,admin	staging,admin
+18.12	추천 관계·초대 성과와 보상 이력	staging,admin	staging,admin
+18.13	상품권 관리·발급 현황	staging,admin	staging,admin
+19.01	사건 목록·대화·약속 지도와 증거	staging,admin	staging,admin
+19.02	판정·종결·사유·철회·계정 조치	staging,admin	staging,admin
+19.03	보증금 검토·안전결제 후속 조치	staging,admin	staging,admin
+19.04	사용자 훈방·판정·점수 이력과 모니터	staging,admin	staging,admin
+19.05	관리자 매뉴얼 조회·원본 동기화	staging,admin	staging,admin
+20.01	다국어 홈·서비스 설명·공개 재고	staging,web	staging,web
+20.02	웹 중고거래 탐색·도시·상세	staging,web	staging,web
+20.03	웹 Rentals 피드·상세·도면	staging,web	staging,web
+20.04	공개 판매자 페이지·상품 및 주거 목록	staging,web	staging,web
+20.05	공유 토큰·QR·사진·앱 열기 및 복구	staging,web	staging,web
+20.06	게스트 뷰어·사진·지도·도면·기기별 레이아웃	staging,web	staging,web
+20.07	다운로드 및 메신저 링크 미리보기	staging,web	staging,web
+20.08	비교·지역·카테고리·가이드·검색 최적화	staging,web	staging,web
+20.09	고객 문의 폼·FAQ·노쇼 보증금 안내	staging,web	staging,web
+20.10	개인정보·이용약관·아동 안전·탈퇴 안내	staging,web	staging,web
+21.08	오류 수집·네트워크·민감정보 보호	-	-
+21.10	릴리스·업데이트·회귀 실행 도구	-	-

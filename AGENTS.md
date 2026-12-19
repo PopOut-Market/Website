@@ -10,6 +10,17 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Maintaining features across sessions
 
+On every feature, fix or policy change, use the [live QA tree](docs/feature-checks.md#live-qa-tree)
+without waiting for a reminder. Inspect the affected paths and related roles.
+Run `npm run qa:affected` for the task before handoff. Scope it with repeated
+`--file` or `--feature` when there are unrelated edits. Review the generated
+`qa-output/index.html` and the unmet device, staging, public web and Admin checks.
+Use the documented recording commands for checks actually performed. Keep
+new functions, dependencies, regressions and missing anchors current in the QA
+catalog. Rerun `npm run check:features` after corrections. Report unresolved
+checks and evidence for the actual build. Existing permission and release
+rules apply. Never infer release readiness from the report alone.
+
 Apply this to every Website feature, fix and policy change without waiting
 for a reminder. For questions about existing behaviour, check the same
 sources before answering.
