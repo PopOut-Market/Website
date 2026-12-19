@@ -6,8 +6,8 @@
 
 - POPOUT MARKET PTY LTD
 - ACN 696 464 945
-- Effective Date: 24 October 2026
-- Version: 1.7
+- Effective Date: 19 December 2026
+- Version: 1.8
 
 ---
 
@@ -34,7 +34,7 @@ We may collect the following categories of personal information:
 - Identity and contact information, such as your name, email address and phone number;
 - Account and profile information, including your suburb verification status and profile nickname;
 - Marketplace content, such as listing text, listing images, descriptions and chat messages;
-- Location information, limited to temporary GPS coordinates used to verify your suburb;
+- Location information used to verify your suburb and show nearby distances, and, if you check in, your coordinates, location accuracy and check-in time;
 - Technical information, such as IP address, device identifiers, crash logs and app usage diagnostics; and
 - Communications and support information, including messages you send to us and records of complaints or support requests.
 
@@ -61,11 +61,19 @@ We use Plausible Analytics to count visits to the website. It sets no cookies an
 
 ---
 
-## Location Verification
+## Location Verification and Check-ins
 
 To support a local and trusted marketplace, we request GPS access approximately every 30 days for around 10 seconds to verify your suburb.
 
-The GPS coordinates collected for this purpose are used only for suburb verification and are deleted immediately after verification. We retain your verified suburb name, but we do not track or store your location history.
+We delete the coordinates used for suburb verification immediately after verification and keep your verified suburb name.
+
+Checking in is optional. Sending a message alone does not start a check-in. When you choose to check in, we request a fresh location reading. It may be precise or approximate depending on your device and permissions.
+
+For each successful check-in, we store the coordinates, accuracy and time in a record linked to your account. We use this record to document your arrival and help review meetup reports. The other person may see your arrival time, but we do not share your check-in coordinates or accuracy with them.
+
+Our daily cleanup removes unlinked check-ins once they are 30 days old. For a check-in linked to a Secondhand meetup, we count 30 days from the later of the scheduled meetup and the check-in. For a linked rental inspection, we count 30 days from the scheduled inspection. For Secondhand meetups only, an evaluation or trade dispute tied directly to the appointment can extend this period. We keep the record while that case awaits review and for at least 30 days after the decision. A general user report or a negative trade review alone does not extend it.
+
+For no-show bond decisions, we may keep the account identifier, check-in time and accuracy, without the check-in coordinates, in the decision record after the original location reading is deleted. For a no-show bond dispute, we may send the buyer’s and seller’s check-in times to Stripe as evidence for the card issuer. For an in-app item payment, we may keep a separate arrival summary with the listing details and photos for 180 days from the start of the payment authorisation attempt. The summary records each person’s role, check-in time and, when we can tell, whether they were within 200 metres of the agreed place. It accounts for location accuracy. We do not copy the check-in coordinates into this summary. These evidence records are separate from the original location readings.
 
 ---
 
@@ -76,6 +84,7 @@ We collect, hold and use personal information for purposes including to:
 - provide and operate the PopOut app;
 - create and manage user accounts;
 - verify user identity and suburb location;
+- record arrivals and review reports about meetups when you choose to check in;
 - facilitate local transactions between users;
 - detect, prevent and investigate fraud, misuse and security issues;
 - generate, translate and moderate marketplace content;
@@ -137,6 +146,7 @@ If we become aware of an eligible data breach that is likely to result in seriou
 We retain personal information only for as long as reasonably necessary for our functions and legal obligations. Our current retention practices include:
 
 - Suburb verification logs: membership duration plus 1 year;
+- Original check-in records and separate payment evidence follow the separate retention periods described under Location Verification and Check-ins;
 - Transaction and dispute records: 7 years;
 - Fraud investigation records: 3 years after closure;
 - Chat history: 1 year after exchange; and

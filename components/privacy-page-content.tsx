@@ -30,8 +30,8 @@ export function PrivacyPageContent() {
           <div className="mt-3 space-y-1 text-sm text-gray-600">
             <p>POPOUT MARKET PTY LTD</p>
             <p>ACN 696 464 945</p>
-            <p>Effective Date: 24 October 2026</p>
-            <p>Version: 1.7</p>
+            <p>Effective Date: 19 December 2026</p>
+            <p>Version: 1.8</p>
           </div>
 
           <p className="mt-3 text-xs italic text-gray-600">{t.legalEnglishAuthoritative}</p>
@@ -84,8 +84,8 @@ export function PrivacyPageContent() {
                   messages;
                 </li>
                 <li>
-                  Location information, limited to temporary GPS coordinates used to verify your
-                  suburb;
+                  Location information used to verify your suburb and show nearby distances, and, if
+                  you check in, your coordinates, location accuracy and check-in time;
                 </li>
                 <li>
                   Technical information, such as IP address, device identifiers, crash logs and app
@@ -141,15 +141,46 @@ export function PrivacyPageContent() {
               </p>
             </PrivacySection>
 
-            <PrivacySection title="Location Verification">
+            <PrivacySection title="Location Verification and Check-ins">
               <p>
                 To support a local and trusted marketplace, we request GPS access approximately
                 every 30 days for around 10 seconds to verify your suburb.
               </p>
               <p>
-                The GPS coordinates collected for this purpose are used only for suburb verification
-                and are deleted immediately after verification. We retain your verified suburb name,
-                but we do not track or store your location history.
+                We delete the coordinates used for suburb verification immediately after
+                verification and keep your verified suburb name.
+              </p>
+              <p>
+                Checking in is optional. Sending a message alone does not start a check-in. When you
+                choose to check in, we request a fresh location reading. It may be precise or
+                approximate depending on your device and permissions.
+              </p>
+              <p>
+                For each successful check-in, we store the coordinates, accuracy and time in a
+                record linked to your account. We use this record to document your arrival and help
+                review meetup reports. The other person may see your arrival time, but we do not
+                share your check-in coordinates or accuracy with them.
+              </p>
+              <p>
+                Our daily cleanup removes unlinked check-ins once they are 30 days old. For a
+                check-in linked to a Secondhand meetup, we count 30 days from the later of the
+                scheduled meetup and the check-in. For a linked rental inspection, we count 30 days
+                from the scheduled inspection. For Secondhand meetups only, an evaluation or trade
+                dispute tied directly to the appointment can extend this period. We keep the record
+                while that case awaits review and for at least 30 days after the decision. A general
+                user report or a negative trade review alone does not extend it.
+              </p>
+              <p>
+                For no-show bond decisions, we may keep the account identifier, check-in time and
+                accuracy, without the check-in coordinates, in the decision record after the
+                original location reading is deleted. For a no-show bond dispute, we may send the
+                buyer’s and seller’s check-in times to Stripe as evidence for the card issuer. For
+                an in-app item payment, we may keep a separate arrival summary with the listing
+                details and photos for 180 days from the start of the payment authorisation attempt.
+                The summary records each person’s role, check-in time and, when we can tell, whether
+                they were within 200 metres of the agreed place. It accounts for location accuracy.
+                We do not copy the check-in coordinates into this summary. These evidence records
+                are separate from the original location readings.
               </p>
             </PrivacySection>
 
@@ -159,6 +190,9 @@ export function PrivacyPageContent() {
                 <li>provide and operate the PopOut app;</li>
                 <li>create and manage user accounts;</li>
                 <li>verify user identity and suburb location;</li>
+                <li>
+                  record arrivals and review reports about meetups when you choose to check in;
+                </li>
                 <li>facilitate local transactions between users;</li>
                 <li>detect, prevent and investigate fraud, misuse and security issues;</li>
                 <li>generate, translate and moderate marketplace content;</li>
@@ -264,6 +298,10 @@ export function PrivacyPageContent() {
               </p>
               <ul className="list-disc space-y-1 pl-5">
                 <li>Suburb verification logs: membership duration plus 1 year;</li>
+                <li>
+                  Original check-in records and separate payment evidence follow the separate
+                  retention periods described under Location Verification and Check-ins;
+                </li>
                 <li>Transaction and dispute records: 7 years;</li>
                 <li>Fraud investigation records: 3 years after closure;</li>
                 <li>Chat history: 1 year after exchange; and</li>
