@@ -9,6 +9,15 @@
 
 Keep `main` as Netlify’s production branch and select only `develop` for branch deploys. Netlify supplies `CONTEXT`. Only the production context uses the live crawl rules.
 
+## Lighthouse on release pull requests
+
+Lighthouse checks the production crawl policy on localhost. The GitHub Actions job sets
+`LIGHTHOUSE_CRAWL_POLICY=production` for the build and local server. Leave `CONTEXT` unset
+there so the build needs no production shop data or credentials. Netlify deployments
+always follow their own context. Previews and branch builds must keep both
+`X-Robots-Tag: noindex, nofollow` and the robots.txt block. Run
+`node --test scripts/deploy-indexing.test.mjs` to check both sides.
+
 ## Environment for develop
 
 Use branch-specific values on Netlify. Give the Supabase credentials both Builds and Functions scope. Keep the server key in a server-only variable.

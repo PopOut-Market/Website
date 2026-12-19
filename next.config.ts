@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import { isProductionDeploy } from "./lib/deploy-context";
+import { shouldAllowIndexing } from "./lib/deploy-context";
 
 /** Expo and Next use different public env prefixes; map Expo vars so the browser bundle can read Supabase settings from `.env`. */
 const supabaseUrl =
@@ -80,7 +80,7 @@ const nextConfig: NextConfig = {
       {
         source: "/:path*",
         headers: [
-          ...(isProductionDeploy() ? [] : [{ key: "X-Robots-Tag", value: "noindex, nofollow" }]),
+          ...(shouldAllowIndexing() ? [] : [{ key: "X-Robots-Tag", value: "noindex, nofollow" }]),
           {
             key: "Strict-Transport-Security",
             value: "max-age=63072000; includeSubDomains; preload",

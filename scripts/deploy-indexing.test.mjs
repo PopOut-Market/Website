@@ -9,9 +9,21 @@ const load = createJiti(import.meta.url, {
 const config = await load.import("../next.config.ts", { default: true });
 const robots = await load.import("../app/robots.ts", { default: true });
 
-test("only production publishes crawlable robots rules and omits the blanket noindex header", async () => {
-  const previous = process.env.CONTEXT;
-  try {
+test("only production and its isolated Lighthouse audit allow indexing", async (t) => {
+  const original = process.env;
+  t.after(() => {
+    process.env = original;
+  });
+  for (const [actions, audit, netlify] of [
+    ["true", "production", false],
+    ["true", "", false],
+    ["", "production", false],
+    ["true", "production", true],
+  ]) {
+    process.env = { ...original, GITHUB_ACTIONS: actions, LIGHTHOUSE_CRAWL_POLICY: audit };
+    if (netlify) process.env.NETLIFY = "true";
+    else delete process.env.NETLIFY;
+
     for (const context of [
       undefined,
       "dev",
@@ -28,7 +40,10 @@ test("only production publishes crawlable robots rules and omits the blanket noi
         .find((route) => route.source === "/:path*")
         ?.headers.find(({ key }) => key.toLowerCase() === "x-robots-tag");
       const policy = robots();
-      if (context === "production") {
+      if (
+        context === "production" ||
+        (context === undefined && actions === "true" && audit === "production" && !netlify)
+      ) {
         assert.equal(header, undefined);
         assert.equal(policy.rules.find((rule) => rule.userAgent === "*")?.allow, "/");
         assert.ok(policy.sitemap);
@@ -37,8 +52,5 @@ test("only production publishes crawlable robots rules and omits the blanket noi
         assert.deepEqual(policy, { rules: { userAgent: "*", disallow: "/" } });
       }
     }
-  } finally {
-    if (previous === undefined) delete process.env.CONTEXT;
-    else process.env.CONTEXT = previous;
   }
 });

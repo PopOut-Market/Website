@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { isProductionDeploy } from "@/lib/deploy-context";
+import { shouldAllowIndexing } from "@/lib/deploy-context";
 import { siteUrl } from "@/lib/seo";
 
 /**
@@ -45,7 +45,7 @@ const AI_TRAINING_CRAWLERS = [
 ] as const;
 
 export default function robots(): MetadataRoute.Robots {
-  if (!isProductionDeploy()) return { rules: { userAgent: "*", disallow: "/" } };
+  if (!shouldAllowIndexing()) return { rules: { userAgent: "*", disallow: "/" } };
 
   const base = siteUrl().replace(/\/$/, "");
 
