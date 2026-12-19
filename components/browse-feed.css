@@ -1,0 +1,53 @@
+.browse-heading {
+  min-width: 0;
+  font-size: var(--site-h3);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+
+.browse-feed .rent-card {
+  border: 0;
+  border-radius: 20px;
+}
+
+.browse-map-frame {
+  --control-inset: 6px;
+  --credit-width: min(43%, 240px);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.browse-map-frame::after {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  border: 1px solid rgb(0 0 0 / 10%);
+  border-radius: inherit;
+  content: "";
+  pointer-events: none;
+}
+
+.browse-map-chip {
+  bottom: var(--control-inset);
+  left: var(--control-inset);
+  max-width: calc(100% - var(--credit-width) - 2 * var(--control-inset) - 6px);
+}
+
+/* Keep Leaflet tiles below the banner button and its attribution links above it. */
+.browse-map-preview .leaflet-container {
+  isolation: auto;
+}
+
+.browse-map-preview .leaflet-map-pane {
+  z-index: 0;
+}
+
+.browse-map-frame .leaflet-bottom.leaflet-right {
+  right: var(--control-inset);
+  bottom: var(--control-inset);
+  max-width: var(--credit-width);
+}

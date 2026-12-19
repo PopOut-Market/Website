@@ -69,7 +69,6 @@ export function ListingAppealCard({
   onUnauthorized: () => void;
 }) {
   const [declining, setDeclining] = useState(false);
-  const [note, setNote] = useState("");
   const [busy, setBusy] = useState<null | "uphold" | "decline">(null);
   const [err, setErr] = useState<string | null>(null);
 
@@ -92,7 +91,8 @@ export function ListingAppealCard({
         : sb.rpc("admin_resolve_appeal", {
             p_appeal_id: appeal.appeal_id,
             p_uphold: uphold,
-            p_note: note.trim() || null,
+            // The RPC accepts this legacy argument but does not store a decline note.
+            p_note: null,
           }));
       if (rpcError) {
         if (isNotAuthorized(rpcError)) {
@@ -105,8 +105,21 @@ export function ListingAppealCard({
       }
       // Success → parent removes this card (component unmounts). `changed:false`
       // means it was already resolved/superseded — just refresh by removing it.
-      const result = unwrapRpc<{ changed?: boolean }>(data);
-      const alreadyResolved = result?.changed === false;
+      const result = unwrapRpc<{ changed?: boolean; appeal_id?: number; uphold?: boolean }>(data);
+      // Rentals can return just { changed: false } for a stale decision.
+      if (
+        (Array.isArray(data) && data.length !== 1) ||
+        typeof result?.changed !== "boolean" ||
+        (result.appeal_id !== undefined && result.appeal_id !== appeal.appeal_id) ||
+        (result.changed && (result.appeal_id !== appeal.appeal_id || result.uphold !== uphold))
+      ) {
+        setErr(
+          "Could not confirm the decision. Reload the appeals queue to check the current status.",
+        );
+        setBusy(null);
+        return;
+      }
+      const alreadyResolved = !result.changed;
       onResolved(
         appeal.appeal_id,
         alreadyResolved
@@ -279,25 +292,6 @@ export function ListingAppealCard({
                   Declining keeps the listing restricted. The seller is notified and{" "}
                   <span className="font-semibold">cannot appeal again</span>.
                 </p>
-                {!housingId && (
-                  <div>
-                    <label
-                      htmlFor={`decline-note-${appeal.appeal_id}`}
-                      className="mb-1 block text-xs font-medium text-slate-700"
-                    >
-                      Internal note (optional — never shown to the seller)
-                    </label>
-                    <textarea
-                      id={`decline-note-${appeal.appeal_id}`}
-                      value={note}
-                      onChange={(e) => setNote(e.target.value)}
-                      rows={2}
-                      disabled={busy !== null}
-                      placeholder="Operator-only note…"
-                      className="w-full rounded-lg border border-slate-300 px-3 py-2 text-base sm:text-sm outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-200 disabled:opacity-50"
-                    />
-                  </div>
-                )}
                 <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"

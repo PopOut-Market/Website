@@ -1,9 +1,14 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { marketCity, type MarketCity, type MarketCityId } from "@/lib/market-cities";
-import { useMarketCity } from "@/lib/market-city-store";
+import {
+  DEFAULT_MARKET_CITY,
+  isMarketCityId,
+  marketCity,
+  type MarketCity,
+  type MarketCityId,
+} from "@/lib/market-cities";
+import { hasUnknownSavedCity, setMarketCity, useMarketCity } from "@/lib/market-city-store";
 import { SUBURB_COORDS } from "@/lib/market-map";
 import { marketSuburbDbId } from "@/lib/market-suburb-ids";
 import { DEFAULT_MARKET_SUBURB, MARKET_SUBURBS, type MarketSuburb } from "@/lib/site-suburbs";
@@ -61,12 +66,18 @@ function readPicks(): Picks {
       unknown
     >;
     for (const [city, suburb] of Object.entries(stored)) {
-      if (isSuburb(suburb)) picks[city as MarketCityId] = suburb;
+      if (isMarketCityId(city) && isSuburb(suburb)) picks[city] = suburb;
     }
     if (!picks.melbourne) {
       const legacy = window.localStorage.getItem(LEGACY_STORAGE_KEY);
       const match = legacy ? matchSuburbByName(MELBOURNE_SEED, legacy) : null;
       if (match) picks.melbourne = match;
+    }
+    if (
+      hasUnknownSavedCity() &&
+      !isMarketCityId(new URLSearchParams(window.location.search).get("city"))
+    ) {
+      delete picks[DEFAULT_MARKET_CITY];
     }
   } catch {
     /* private mode or a malformed value: start fresh */
@@ -82,10 +93,22 @@ function writePicks(picks: Picks) {
   }
 }
 
+const cityLists = new Map<MarketCityId, Promise<ActiveSuburb[]>>();
+
+export async function loadCitySuburbs(cityId: MarketCityId) {
+  const cached = cityLists.get(cityId);
+  if (cached) return cached;
+  const request = fetchCitySuburbs(getSupabaseBrowserClient(), cityId).catch((error: unknown) => {
+    cityLists.delete(cityId);
+    throw error;
+  });
+  cityLists.set(cityId, request);
+  return request;
+}
+
 export type CityArea = ReturnType<typeof useCityArea>;
 
 export function useCityArea() {
-  const searchParams = useSearchParams();
   const cityId = useMarketCity();
   const city = marketCity(cityId);
 
@@ -94,11 +117,12 @@ export function useCityArea() {
   });
   const [picks, setPicks] = useState<Picks>({});
   /** A `?area=` link is honoured once, for the city it opened. */
-  const areaParam = useRef(searchParams.get("area"));
+  const areaParam = useRef<string | null>(null);
 
   // Stored picks are read after mount, so a server render and the first client
   // render agree. Declared first: the effects below build on what it restores.
   useEffect(() => {
+    areaParam.current = new URLSearchParams(window.location.search).get("area");
     const stored = readPicks();
     setPicks((current) => ({ ...stored, ...current }));
   }, []);
@@ -128,7 +152,7 @@ export function useCityArea() {
     if (!isSupabaseBrowserConfigured() || (lists[cityId] && lists[cityId] !== MELBOURNE_SEED))
       return;
     let cancelled = false;
-    fetchCitySuburbs(getSupabaseBrowserClient(), cityId)
+    loadCitySuburbs(cityId)
       .then((list) => {
         if (cancelled || list.length === 0) return;
         setLists((current) => ({ ...current, [cityId]: list }));
@@ -139,7 +163,7 @@ export function useCityArea() {
           const live = stored && list.find((s) => s.id === stored.id);
           const settled =
             wanted ?? live ?? list.find((s) => s.id === city.defaultSuburb.id) ?? cityDefault(city);
-          if (stored && settled.id === stored.id && settled.center) return current;
+          if (stored === settled) return current;
           const next = { ...current, [cityId]: settled };
           writePicks(next);
           return next;
@@ -153,13 +177,23 @@ export function useCityArea() {
     };
   }, [cityId, city, lists]);
 
-  const choose = useCallback((suburb: ActiveSuburb) => pick(cityId, suburb), [pick, cityId]);
+  const choose = (forCity: MarketCityId, suburb: ActiveSuburb) => {
+    areaParam.current = null;
+    pick(forCity, suburb);
+    setMarketCity(forCity);
+  };
+
+  // Storage supplies a candidate ID only. The city list supplies the name and
+  // coordinates, so stale or foreign suburbs never reach a heading, map or feed.
+  const selectedFor = (id: MarketCityId, list = lists[id]) =>
+    list?.find((suburb) => suburb.id === picks[id]?.id) ?? cityDefault(marketCity(id));
 
   return {
     cityId,
     city,
-    selected: picks[cityId] ?? cityDefault(city),
+    selected: selectedFor(cityId),
     suburbs: lists[cityId] ?? [cityDefault(city)],
+    selectedFor,
     choose,
   };
 }

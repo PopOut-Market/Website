@@ -31,7 +31,6 @@ export type SiteCopy = {
   topDownload: string;
   topLanguage: string;
   languageModalTitle: string;
-  languageModalHint: string;
   downloadLine: string;
   homeAria: string;
   appStoreAlt: string;
@@ -50,7 +49,9 @@ export type SiteCopy = {
   marketAreaPickerAria: string;
   marketAreaCloseAria: string;
   marketPostNoImageAria: string;
+  homePriceFree: string;
   marketBadgeNew: string;
+  marketBadgeToday: string;
   marketKmShort: string;
   marketDemoSeller: string;
   marketFeedListAria: string;
@@ -65,10 +66,7 @@ export type SiteCopy = {
   marketLocationDeniedHint: string;
   marketLocationUnsupportedHint: string;
   marketLocationRetry: string;
-  marketPaginationAria: string;
-  marketPagePrev: string;
-  marketPageNext: string;
-  marketPageNumberAria: string;
+  marketShowMore: string;
   marketPostBack: string;
   marketPostBackAria: string;
   marketPostNotFoundTitle: string;
@@ -139,7 +137,6 @@ export type SiteCopy = {
   aboutFeedbackLead: string;
   aboutSupportEmail: string;
   legalEnglishAuthoritative: string;
-  languageModalCloseAria: string;
   contactBack: string;
   contactHint: string;
   contactTitlePlaceholder: string;
@@ -149,6 +146,8 @@ export type SiteCopy = {
   contactSuccess: string;
   contactErrorRequired: string;
   contactErrorFallback: string;
+  whyNav: string;
+  faqNav: string;
   faqTitle: string;
   faqIntro: string;
   faqDisclaimerTitle: string;
@@ -255,31 +254,18 @@ export type SiteCopy = {
     heroMiddle: string;
     heroAccent: string;
     secondhand: string;
+    rentalsLabel: string;
     roomNav: string;
     roomTitle: string;
     download: string;
-    /** Words before the typed city in the hero accent line: "就在", "in ". */
-    heroCityLead: string;
-    /** Typed one after another after heroCityLead. Korean and Japanese carry their particle. */
-    heroCityNames: string[];
-    secondPoints: string[];
-    roomPoints: string[];
     trustLabel: string;
-    trustStart: string;
-    trustAccent: string;
-    trustEnd?: string;
-    trustBody: string | string[];
-    nick: string;
-    captions: string[];
+    headlineLead: string;
+    headlineAccent: string;
+    comparisonTitle: string;
+    whyLink: string;
+    browse: string;
     close: string;
 
-    explore: string;
-    phoneCommunity: string;
-    items: string[];
-    free: string;
-    justListed: string;
-    privateRoom: string;
-    roomDates: string[];
     week: string;
     meetup: string;
     meetupTime: string;
@@ -292,9 +278,7 @@ export type SiteCopy = {
   heroBrowseCta: string;
   homeMarketTitle: string;
   homeMarketSubtitle: string;
-  homeMarketBrowseAll: string;
-  /** The homepage room-share panel's link to the rent listings page, /housing. */
-  homeHousingBrowseAll: string;
+
   homeMarketFilterAll: string;
   homeMarketFilterGiveaway: string;
   homeMarketFilterUnder20: string;
@@ -330,7 +314,6 @@ export const COPY: Record<Locale, SiteCopy> = {
     topDownload: "Download",
     topLanguage: "Language",
     languageModalTitle: "Choose your language",
-    languageModalHint: "PopOut supports local communities in multiple languages.",
     downloadLine: "Download the PopOut app for iOS or Android",
     homeAria: "PopOut home",
     appStoreAlt: "Download on the App Store",
@@ -346,7 +329,9 @@ export const COPY: Record<Locale, SiteCopy> = {
     marketAreaPickerAria: "Change area",
     marketAreaCloseAria: "Close",
     marketPostNoImageAria: "No photo yet",
+    homePriceFree: "FREE",
     marketBadgeNew: "Just listed",
+    marketBadgeToday: "Today",
     marketKmShort: "km",
     marketDemoSeller: "Seller",
     marketFeedListAria: "Listings in this area",
@@ -355,7 +340,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       "These are example items for browsing the layout. Your real listings will show here once the catalog is connected.",
     marketSupabaseLoadError: "We couldn’t load listings right now. Please try again in a moment.",
     marketSupabaseRetry: "Try again",
-    marketSupabaseEmpty: "No listings in this area yet.",
+    marketSupabaseEmpty: "No listings in this area yet",
     marketSupabaseLoadingAria: "Loading listings",
     marketNearbyNotice: "No listings in {suburb} yet, showing nearby",
     marketLocationDeniedHint:
@@ -363,10 +348,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     marketLocationUnsupportedHint:
       "This browser does not support location, so distances cannot be shown.",
     marketLocationRetry: "Ask for location again",
-    marketPaginationAria: "Listing pages",
-    marketPagePrev: "Previous",
-    marketPageNext: "Next",
-    marketPageNumberAria: "Page {page}",
+    marketShowMore: "Show more",
     marketPostBack: "Back",
     marketPostBackAria: "Back to Market",
     marketPostNotFoundTitle: "Listing not found",
@@ -422,22 +404,19 @@ export const COPY: Record<Locale, SiteCopy> = {
     aboutWhyNeighbourhoodBody:
       "Precise location-based recommendations in Melbourne, Sydney, Brisbane and Perth help you discover hidden gems right on your doorstep. Knowing the seller might live on the next street over gives every transaction a foundation of trust you can see.",
     aboutWhySafetyTitle: "Safety Is Our Core Principle",
-    aboutWhySafetyBody:
-      "Your safety comes first. Every PopOut account is verified with an Australian mobile number and a one-time location check that confirms your suburb and is then discarded. Meetups happen in public places the seller picks when they post, and the PopOut Market Rules are published in eight languages and readable without an account. Anything can be reported, and a restricted listing can be appealed.",
+    aboutWhySafetyBody: "Meet in a public place. You can report listings and messages.",
     aboutWhyCommunicationTitle: "Communication Without Borders",
     aboutWhyCommunicationBody:
       "Language should never be a barrier to connection. PopOut features a powerful real-time bilingual translation system. Chat in your native language — the other person receives an automatic translation. Even if your English isn't perfect, you can trade freely and make like-minded friends here.",
     aboutPrivacyTitle: "We Protect Your Privacy",
     aboutPrivacyLead: "At PopOut, we treat privacy as a fundamental right.",
     aboutPrivacyMinimalTitle: "Minimal Data Collection",
-    aboutPrivacyMinimalBody:
-      "A PopOut account needs a verified Australian mobile number, a verified suburb, and a nickname you choose. There is no email address, no password and no legal name on a PopOut account.",
+    aboutPrivacyMinimalBody: "Sign up with an Australian mobile number and a nickname.",
     aboutPrivacyStorageTitle: "High-Standard Storage",
     aboutPrivacyStorageBody:
       "Your sensitive data is stored in encrypted databases, in transit and at rest.",
-    aboutPrivacyNoTracesTitle: "No Traces Left",
-    aboutPrivacyNoTracesBody:
-      "We don't track or retain your location history — GPS is used only briefly to verify your suburb and is then deleted. Explore with peace of mind.",
+    aboutPrivacyNoTracesTitle: "Suburb verification",
+    aboutPrivacyNoTracesBody: "We use your location to check your suburb.",
     aboutPrivacyLinkMore: "More detailed privacy information",
     aboutVisionTitle: "Our Vision",
     aboutVisionP1:
@@ -451,7 +430,6 @@ export const COPY: Record<Locale, SiteCopy> = {
       "We're always evolving. If you have any ideas, or simply want to say hello, feel free to reach out:",
     aboutSupportEmail: "contact@popoutmarket.com.au",
     legalEnglishAuthoritative: "The English version of this document is authoritative.",
-    languageModalCloseAria: "Close language picker",
     contactBack: "Back Home",
     contactHint: "Tell us your question or partnership request and we will reply by email.",
     contactTitlePlaceholder: "Enter a short title",
@@ -461,6 +439,8 @@ export const COPY: Record<Locale, SiteCopy> = {
     contactSuccess: "Sent successfully. We will get back to you soon.",
     contactErrorRequired: "Please fill in both Title and Main.",
     contactErrorFallback: "Unable to send right now. Please try again.",
+    whyNav: "Why we built PopOut",
+    faqNav: "FAQ",
     faqTitle: "PopOut FAQ",
     faqIntro:
       "These eight FAQs explain how PopOut supports faster posting, multilingual communication, safer transactions, and graduation season selling in Melbourne.",
@@ -503,7 +483,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       "PopOut supports English, Simplified Chinese, Traditional Chinese, Korean, Japanese, French, Spanish, and Vietnamese across posting and messaging, reducing language friction in a diverse city environment.",
     comparisonGumtreeSection3Title: "3) Verified neighbours, not anonymous accounts",
     comparisonGumtreeSection3Body:
-      "Every PopOut account is verified with an Australian mobile number and a one-time location check, repeated every 30 days for people who keep chatting and posting. The check confirms the suburb only; GPS is not stored. The PopOut Market Rules are published in eight languages and readable without an account.",
+      "Sign up with an Australian mobile number. Verify your suburb to post or chat.",
     comparisonGumtreeSection4Title: "4) Meeting up in a public place",
     comparisonGumtreeSection4Body:
       "Selling on PopOut means handing the item to a neighbour in person. The seller picks a recognisable public place from a list when they post, and the buyer sees that spot on the listing. There is no postage and no courier step.",
@@ -518,8 +498,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonGumtreeFeature2Other:
       "Cross-language communication often depends on user-side translation",
     comparisonGumtreeFeature3Title: "Account verification",
-    comparisonGumtreeFeature3Popout:
-      "Australian mobile number plus a one-time location check, re-checked every 30 days",
+    comparisonGumtreeFeature3Popout: "Australian mobile number and suburb verification",
     comparisonGumtreeFeature3Other: "Typically an email or social sign-in, with no location check",
     comparisonGumtreeFeature4Title: "Where the handover happens",
     comparisonGumtreeFeature4Popout:
@@ -534,7 +513,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonGumtreeCard2Title: "Multilingual Trade",
     comparisonGumtreeCard2Body: "Supports key cross-language transaction flows",
     comparisonGumtreeCard3Title: "Verified neighbours",
-    comparisonGumtreeCard3Body: "Australian mobile number plus a one-time location check",
+    comparisonGumtreeCard3Body: "Australian mobile number and suburb verification",
     comparisonFbH1: "PopOut vs Facebook Marketplace: Experience Comparison",
     comparisonFbLead:
       "This article compares practical workflow differences in listing setup, multilingual communication, and account verification. The intent is to help users choose a marketplace flow that fits everyday needs.",
@@ -548,7 +527,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       "PopOut supports English, Simplified Chinese, Traditional Chinese, Korean, Japanese, French, Spanish, and Vietnamese. Posts and chats can be read in each user's preferred language flow.",
     comparisonFbSection3Title: "3) Verified neighbours, not anonymous accounts",
     comparisonFbSection3Body:
-      "Every PopOut account is verified with an Australian mobile number and a one-time location check, repeated every 30 days for people who keep chatting and posting. The check confirms the suburb only; GPS is not stored. Listings and messages can be reported, and a restricted listing can be appealed once.",
+      "Sign up with an Australian mobile number. Verify your suburb to post or chat.",
     comparisonFbSection4Title: "4) Meeting up in a public place",
     comparisonFbSection4Body:
       "Selling on PopOut means handing the item to a neighbour in person. The seller picks a recognisable public place from a list when they post, and the buyer sees that spot on the listing. There is no postage and no courier step.",
@@ -563,8 +542,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       "Post and chat content can be understood across supported languages",
     comparisonFbFeature2Other: "Cross-language communication often depends on self-translation",
     comparisonFbFeature3Title: "Account verification",
-    comparisonFbFeature3Popout:
-      "Australian mobile number plus a one-time location check, re-checked every 30 days",
+    comparisonFbFeature3Popout: "Australian mobile number and suburb verification",
     comparisonFbFeature3Other: "Typically an existing social account, with no location check",
     comparisonFbFeature4Title: "Where the handover happens",
     comparisonFbFeature4Popout:
@@ -578,55 +556,36 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonFbCard2Title: "Live Translation",
     comparisonFbCard2Body: "Smoother cross-language posts and chat",
     comparisonFbCard3Title: "Verified neighbours",
-    comparisonFbCard3Body: "Australian mobile number plus a one-time location check",
+    comparisonFbCard3Body: "Australian mobile number and suburb verification",
     housing: {
-      rooms: "Room share",
-      entire: "Entire home",
-      empty: "There are no housing listings to show right now.",
+      rooms: "Room",
+      entire: "Whole place",
+      empty: "There are no rooms or whole places to show right now",
       bedrooms: "Bedrooms",
       bathrooms: "Bathrooms",
       weeklyRent: "Weekly rent",
       noRent: "Rent not listed",
       openInApp: "View in the PopOut app",
-      unavailable: "This housing listing is unavailable.",
-      loadError: "We couldn’t load this housing listing.",
+      unavailable: "This housing listing is unavailable",
+      loadError: "We couldn’t load this housing listing",
     },
     home: {
       heroStart: "Secondhand &",
-      heroMiddle: "room share",
+      heroMiddle: "rooms",
       heroAccent: "near you",
       secondhand: "Secondhand",
-      roomNav: "Room share",
-      roomTitle: "Room share & rent",
+      rentalsLabel: "Rentals",
+      roomNav: "Rooms",
+      roomTitle: "Rooms",
       download: "Free download",
-      heroCityLead: "in ",
-      heroCityNames: ["Melbourne", "Sydney", "Brisbane", "Perth"],
-      secondPoints: [
-        "Everyone here actually lives here",
-        "Know they'll show up before you leave the house",
-        "See what your neighbours are letting go of",
-      ],
-      roomPoints: [
-        "Never pay just to say hi",
-        "Skip the endless scroll. Find your room in seconds",
-        "Real locals only. Your bond stays yours",
-      ],
       trustLabel: "Trust\nMeter",
-      trustStart: "Know who you're dealing with, ",
-      trustAccent: "before you meet",
-      trustBody:
-        "Everyone on PopOut has a Trust Meter. Keep your word and it climbs. Flake, lowball at the door or ghost, and it drops.",
-      nick: "No-show Nick",
-      captions: ["Stood people up", "Turns up, trades smoothly", "Never missed a meetup"],
-      close: "Designed for people who show up.",
+      headlineLead: "The Aussie marketplace where people ",
+      headlineAccent: "actually show up",
+      comparisonTitle: "Buy, sell and rent without the worry",
+      whyLink: "Why we built PopOut",
+      browse: "Browse",
+      close: "Get PopOut for free",
 
-      explore: "Explore",
-      phoneCommunity: "Community",
-      items: ["IKEA desk chair", '43" 4K TV', "Monstera", "City bike"],
-      free: "Free",
-      justListed: "Just listed",
-      privateRoom: "Private room",
-      roomDates: ["From 15 Dec", "Available now"],
       week: "/wk",
       meetup: "Meetup set",
       meetupTime: "Sat 2:00pm · Carlton",
@@ -635,15 +594,13 @@ export const COPY: Record<Locale, SiteCopy> = {
     heroTitle: "Everything happening in {suburb}",
     heroLead:
       "PopOut is the neighbourhood app for Melbourne, Sydney, Brisbane and Perth, made by PopOut Market. Buy and sell second-hand with verified neighbours nearby, find a room in a share house or a whole place to rent, catch local deals, and ask your neighbours anything — each of you writing in your own language.",
-    heroTrustLine:
-      "Verified by an Australian mobile number and a one-time location check. Free on iOS and Android. Live in {count} Melbourne suburbs.",
+    heroTrustLine: "Free on iOS and Android. Live in {count} Melbourne suburbs.",
     heroGetAppCta: "Get the app",
     heroBrowseCta: "Browse second-hand near you",
     homeMarketTitle: "Buy and sell second-hand with *neighbours nearby*",
     homeMarketSubtitle:
       "Every listing comes from someone who lives near you, and you hand it over in person. Filter by Giveaway or Under $20, or browse by category.",
-    homeMarketBrowseAll: "Browse all listings",
-    homeHousingBrowseAll: "Browse all rentals",
+
     homeMarketFilterAll: "All",
     homeMarketFilterGiveaway: "Giveaway",
     homeMarketFilterUnder20: "Under $20",
@@ -659,10 +616,10 @@ export const COPY: Record<Locale, SiteCopy> = {
     homeCommunityTopics: "Local deals · Ask & News · Local life · Looking to buy · Other",
     homeTrustTitle: "Real neighbours, *not anonymous accounts*",
     homeTrustSubtitle:
-      "Every account is verified with an Australian mobile number and a one-time location check that confirms your suburb and is then discarded, re-checked every 30 days. The PopOut Market Rules are published in eight languages and readable without an account, and anything can be reported, restricted and appealed.",
+      "Sign up with an Australian mobile number. Verify your suburb to post or chat.",
     homeTrustStep1: "Australian mobile number",
-    homeTrustStep2: "One-time location check",
-    homeTrustStep3: "Re-checked every 30 days",
+    homeTrustStep2: "Suburb verification",
+    homeTrustStep3: "Recheck when needed",
     topicDeals: "What neighbours have found on sale at shops nearby.",
     topicAsk: "Questions about the area, and what is going on in it.",
     topicLife: "Recommendations and everyday know-how from people who live here.",
@@ -681,7 +638,6 @@ export const COPY: Record<Locale, SiteCopy> = {
     topDownload: "下载",
     topLanguage: "语言",
     languageModalTitle: "选择你的语言",
-    languageModalHint: "PopOut 以多语言连接本地社区。",
     downloadLine: "下载 PopOut 应用，支持 iOS 和 Android",
     homeAria: "PopOut 首页",
     appStoreAlt: "在 App Store 下载",
@@ -697,7 +653,9 @@ export const COPY: Record<Locale, SiteCopy> = {
     marketAreaPickerAria: "更改区域",
     marketAreaCloseAria: "关闭",
     marketPostNoImageAria: "暂无照片",
+    homePriceFree: "免费",
     marketBadgeNew: "刚发布",
+    marketBadgeToday: "今天",
     marketKmShort: "公里",
     marketDemoSeller: "卖家",
     marketFeedListAria: "本区域商品列表",
@@ -706,16 +664,13 @@ export const COPY: Record<Locale, SiteCopy> = {
       "当前为示例内容，仅用于展示页面布局；正式商品接入后会自动显示在这里。",
     marketSupabaseLoadError: "暂时无法加载商品，请稍后再试。",
     marketSupabaseRetry: "重试",
-    marketSupabaseEmpty: "该区域暂时没有上架商品。",
+    marketSupabaseEmpty: "该区域暂时没有上架商品",
     marketSupabaseLoadingAria: "正在加载列表",
     marketNearbyNotice: "{suburb}暂时没有商品，正在显示附近的商品",
     marketLocationDeniedHint: "在浏览器中允许位置权限后，可显示到见面地点的直线距离。",
     marketLocationUnsupportedHint: "当前浏览器不支持定位，无法显示距离。",
     marketLocationRetry: "再次请求位置",
-    marketPaginationAria: "商品分页",
-    marketPagePrev: "上一页",
-    marketPageNext: "下一页",
-    marketPageNumberAria: "第 {page} 页",
+    marketShowMore: "查看更多",
     marketPostBack: "返回",
     marketPostBackAria: "返回市集",
     marketPostNotFoundTitle: "找不到该商品",
@@ -769,21 +724,18 @@ export const COPY: Record<Locale, SiteCopy> = {
     aboutWhyNeighbourhoodBody:
       "基于墨尔本、悉尼、布里斯班和珀斯精准的地理位置推荐，帮你发现家门口的好物。知道卖家可能就住在隔壁街，让每一次交易都多一份看得见的信任。",
     aboutWhySafetyTitle: "安全，是我们的核心理念",
-    aboutWhySafetyBody:
-      "你的安全高于一切。每个 PopOut 账号都要通过澳洲手机号验证和一次性定位核验，定位只用来确认你所在的城区，确认后立即丢弃。见面地点由卖家在发布商品时从公共场所中选定；《PopOut Market 社区规则》以八种语言发布，不注册也能查看。任何内容都可以举报，被限制的商品也可以申诉。",
+    aboutWhySafetyBody: "请在公共场所见面。你可以举报帖子和消息。",
     aboutWhyCommunicationTitle: "沟通，再无国界",
     aboutWhyCommunicationBody:
       "语言不该成为连接的障碍。PopOut 配备强大的实时双语翻译系统。用你的母语聊天——对方会收到自动翻译。即使英语还不够流利，你也可以在这里自由交易、结识志同道合的朋友。",
     aboutPrivacyTitle: "我们守护您的隐私",
     aboutPrivacyLead: "在 PopOut，我们视隐私为基本权利。",
     aboutPrivacyMinimalTitle: "极简数据采集",
-    aboutPrivacyMinimalBody:
-      "一个 PopOut 账号只需要三样东西：通过验证的澳洲手机号、通过核验的所在城区，以及你自己取的昵称。账号里没有邮箱、没有密码，也没有真实姓名。",
+    aboutPrivacyMinimalBody: "用澳洲手机号和昵称注册。",
     aboutPrivacyStorageTitle: "高标准存储",
     aboutPrivacyStorageBody: "你的敏感数据存放在加密数据库中（传输与存储均加密）。",
-    aboutPrivacyNoTracesTitle: "不留痕迹",
-    aboutPrivacyNoTracesBody:
-      "我们不会追踪或保留你的位置历史——GPS 仅用于短暂验证你所在的城区，之后即删除。请放心探索。",
+    aboutPrivacyNoTracesTitle: "街区验证",
+    aboutPrivacyNoTracesBody: "我们使用你的位置确认所在街区。",
     aboutPrivacyLinkMore: "更多详细的隐私介绍",
     aboutVisionTitle: "我们的愿景",
     aboutVisionP1:
@@ -795,7 +747,6 @@ export const COPY: Record<Locale, SiteCopy> = {
     aboutFeedbackLead: "我们始终在进化。如果你有任何想法，或仅仅是想和我们打个招呼，请随时联络：",
     aboutSupportEmail: "contact@popoutmarket.com.au",
     legalEnglishAuthoritative: "本文件以英文版本为准。",
-    languageModalCloseAria: "关闭语言选择",
     contactBack: "返回首页",
     contactHint: "留下你的问题或合作需求，我们会尽快通过邮箱回复。",
     contactTitlePlaceholder: "请输入标题",
@@ -805,6 +756,8 @@ export const COPY: Record<Locale, SiteCopy> = {
     contactSuccess: "已发送成功，我们会尽快回复你。",
     contactErrorRequired: "请先填写 Title 和 Main。",
     contactErrorFallback: "发送失败，请稍后重试。",
+    whyNav: "PopOut 的初衷",
+    faqNav: "FAQ",
     faqTitle: "PopOut 常见问题",
     faqIntro:
       "这里整理了用户最常问的 8 个问题，帮助你快速理解 PopOut 在发帖效率、多语言沟通、交易安全与毕业季出货上的核心能力。",
@@ -844,8 +797,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonGumtreeSection2Body:
       "用户使用英语、简体中文、繁体中文、韩语、日语、法语、西班牙语、越南语输入后，可在帖子和聊天场景中按不同语言实时理解，降低沟通误解与等待成本。",
     comparisonGumtreeSection3Title: "3) 认证过的邻居，不是匿名账号",
-    comparisonGumtreeSection3Body:
-      "每个 PopOut 账号都要通过澳洲手机号验证和一次性定位核验；只要你还在继续聊天和发帖，每 30 天会重新核验一次。核验只确认你所在的城区，不会保存 GPS 记录。《PopOut Market 社区规则》以八种语言发布，不注册也能查看。",
+    comparisonGumtreeSection3Body: "用澳洲手机号注册。发帖或聊天前，请验证所在街区。",
     comparisonGumtreeSection4Title: "4) 在公共场所当面交易",
     comparisonGumtreeSection4Body:
       "在 PopOut 卖东西，就是把物品当面交到邻居手上。卖家发布时会从列表里选一个好找的公共场所，买家在商品页上就能看到这个地点。没有邮寄，也没有快递环节。",
@@ -859,7 +811,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonGumtreeFeature2Popout: "多语言输入与阅读链路一体化，覆盖发帖和聊天场景",
     comparisonGumtreeFeature2Other: "常见方式是用户自行切换语言或外部翻译",
     comparisonGumtreeFeature3Title: "账号验证方式",
-    comparisonGumtreeFeature3Popout: "澳洲手机号 + 一次性定位核验，每 30 天重新核验一次",
+    comparisonGumtreeFeature3Popout: "澳洲手机号和街区验证",
     comparisonGumtreeFeature3Other: "通常是邮箱或社交账号登录，没有定位核验",
     comparisonGumtreeFeature4Title: "交易在哪里完成",
     comparisonGumtreeFeature4Popout: "发布商品时就选好公共见面地点，并展示给买家",
@@ -873,7 +825,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonGumtreeCard2Title: "多语言交易",
     comparisonGumtreeCard2Body: "覆盖主要跨语言买卖场景",
     comparisonGumtreeCard3Title: "认证过的邻居",
-    comparisonGumtreeCard3Body: "澳洲手机号 + 一次性定位核验",
+    comparisonGumtreeCard3Body: "澳洲手机号和街区验证",
     comparisonFbH1: "PopOut vs Facebook Marketplace：功能体验对比",
     comparisonFbLead:
       "本文对比发布设置、多语言沟通和账号验证在实际使用流程中的差异，旨在帮助用户选择更契合日常需求的交易流程。",
@@ -886,8 +838,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonFbSection2Body:
       "PopOut 支持英语、简体中文、繁体中文、韩语、日语、法语、西班牙语、越南语的输入与理解。帖子与聊天可以按用户语言实时展示，适合墨尔本多语言社区场景。",
     comparisonFbSection3Title: "3) 认证过的邻居，不是匿名账号",
-    comparisonFbSection3Body:
-      "每个 PopOut 账号都要通过澳洲手机号验证和一次性定位核验；只要你还在继续聊天和发帖，每 30 天会重新核验一次。核验只确认你所在的城区，不会保存 GPS 记录。商品和消息都可以举报，被限制的商品还有一次申诉机会。",
+    comparisonFbSection3Body: "用澳洲手机号注册。发帖或聊天前，请验证所在街区。",
     comparisonFbSection4Title: "4) 在公共场所当面交易",
     comparisonFbSection4Body:
       "在 PopOut 卖东西，就是把物品当面交到邻居手上。卖家发布时会从列表里选一个好找的公共场所，买家在商品页上就能看到这个地点。没有邮寄，也没有快递环节。",
@@ -901,7 +852,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonFbFeature2Popout: "帖子和聊天支持多语言实时理解与呈现",
     comparisonFbFeature2Other: "多语言沟通一般依赖用户自行翻译",
     comparisonFbFeature3Title: "账号验证方式",
-    comparisonFbFeature3Popout: "澳洲手机号 + 一次性定位核验，每 30 天重新核验一次",
+    comparisonFbFeature3Popout: "澳洲手机号和街区验证",
     comparisonFbFeature3Other: "通常沿用已有的社交账号，没有定位核验",
     comparisonFbFeature4Title: "交易在哪里完成",
     comparisonFbFeature4Popout: "发布商品时就选好公共见面地点，并展示给买家",
@@ -914,61 +865,36 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonFbCard2Title: "实时翻译沟通",
     comparisonFbCard2Body: "多语言帖子与聊天更顺畅",
     comparisonFbCard3Title: "认证过的邻居",
-    comparisonFbCard3Body: "澳洲手机号 + 一次性定位核验",
+    comparisonFbCard3Body: "澳洲手机号和街区验证",
     housing: {
       rooms: "合租",
       entire: "整租",
-      empty: "目前没有可展示的房源。",
+      empty: "目前没有可展示的房源",
       bedrooms: "卧室",
       bathrooms: "卫生间",
       weeklyRent: "每周租金",
       noRent: "暂未提供租金",
       openInApp: "在 PopOut App 查看房源",
-      unavailable: "这条房源暂时无法查看。",
-      loadError: "房源加载失败，请再试一次。",
+      unavailable: "这条房源暂时无法查看",
+      loadError: "房源加载失败，请再试一次",
     },
     home: {
       heroStart: "淘二手，",
       heroMiddle: "找合租，",
       heroAccent: "就在你附近",
       secondhand: "二手交易",
+      rentalsLabel: "租房",
       roomNav: "合租",
       roomTitle: "合租和整租",
       download: "免费下载",
-      heroCityLead: "就在",
-      heroCityNames: ["墨尔本", "悉尼", "布里斯班", "珀斯"],
-      secondPoints: [
-        "这里都是完成街区认证的真实邻居",
-        "放鸽子、没礼貌的邻居，靠谱值会下降",
-        "先从离你最近的好物逛起",
-      ],
-      roomPoints: [
-        "不用啃长篇帖子，房源信息一目了然",
-        "不收任何费用，也没有手续费",
-        "想骗押金的骗子，进不来",
-      ],
       trustLabel: "靠谱值",
-      trustStart: "见面前，先看",
-      trustAccent: "靠谱值",
-      trustBody: [
-        "靠谱值（Trust Meter）",
-        "显示这位邻居",
-        "靠不靠谱。",
-        "守约就涨，",
-        "放鸽子或者",
-        "当面砍价就掉。",
-      ],
-      nick: "Nick",
-      captions: ["放鸽子，还当面改价", "总是准时赴约", "从没失过约"],
-      close: "靠谱的邻居，都在这里",
+      headlineLead: "不怕放鸽子、不怕被骗的",
+      headlineAccent: "澳洲交易平台",
+      comparisonTitle: "为什么可以放心",
+      whyLink: "我们为什么做 PopOut",
+      browse: "逛逛",
+      close: "免费下载 PopOut",
 
-      explore: "逛一逛",
-      phoneCommunity: "社区",
-      items: ["宜家书桌椅", "43 英寸 4K 电视", "龟背竹", "城市自行车"],
-      free: "免费",
-      justListed: "刚刚发布",
-      privateRoom: "独立卧室",
-      roomDates: ["12月15日起", "可立即入住"],
       week: "/周",
       meetup: "见面约好了",
       meetupTime: "周六下午 2 点 · Carlton",
@@ -977,15 +903,13 @@ export const COPY: Record<Locale, SiteCopy> = {
     heroTitle: "{suburb} 的大小事",
     heroLead:
       "PopOut 是 PopOut Market 为墨尔本、悉尼、布里斯班和珀斯打造的邻里生活 App：和身边通过认证的邻居买卖二手好物，找合租房间或整租房源，看附近的优惠，还能随时向邻居提问——你用你的语言写，对方用他的语言读。",
-    heroTrustLine:
-      "澳洲手机号 + 一次性定位核验完成认证。iOS 与 Android 免费下载。已覆盖墨尔本 {count} 个城区。",
+    heroTrustLine: "iOS 与 Android 免费下载。已覆盖墨尔本 {count} 个城区。",
     heroGetAppCta: "下载 App",
     heroBrowseCta: "看看附近的二手好物",
     homeMarketTitle: "和*身边的邻居*买卖二手好物",
     homeMarketSubtitle:
       "每一件商品都来自住在你附近的人，交易全部当面完成。可以按「免费送」或「$20 以内」筛选，也可以按分类慢慢逛。",
-    homeMarketBrowseAll: "浏览全部商品",
-    homeHousingBrowseAll: "浏览全部房源",
+
     homeMarketFilterAll: "全部",
     homeMarketFilterGiveaway: "免费送",
     homeMarketFilterUnder20: "$20 以内",
@@ -998,11 +922,10 @@ export const COPY: Record<Locale, SiteCopy> = {
       "「发现」里的「社区」汇集了邻里生活的一切：本地优惠、关于你所在城区的提问、生活推荐，还有正在求购的邻居。PopOut 团队会在「邻里优惠」里持续更新 CBD 亚洲超市的特价。你用你的语言写，他们用自己的语言读。",
     homeCommunityTopics: "本地优惠 · 提问与资讯 · 本地生活 · 求购 · 其他",
     homeTrustTitle: "真实的邻居，*不是匿名账号*",
-    homeTrustSubtitle:
-      "每个账号都要通过澳洲手机号验证和一次性定位核验：定位只用来确认你所在的城区，确认后立即丢弃，每 30 天重新核验一次。《PopOut Market 社区规则》以八种语言发布，不注册也能查看；任何内容都可以举报、限制，也都可以申诉。",
+    homeTrustSubtitle: "用澳洲手机号注册。发帖或聊天前，请验证所在街区。",
     homeTrustStep1: "澳洲手机号",
-    homeTrustStep2: "一次性定位核验",
-    homeTrustStep3: "每 30 天重新核验一次",
+    homeTrustStep2: "街区验证",
+    homeTrustStep3: "按需重新验证",
     topicDeals: "邻居在附近店铺发现的打折好价。",
     topicAsk: "关于所在城区的提问，和这里正在发生的事。",
     topicLife: "住在这里的人分享的推荐和生活经验。",
@@ -1021,7 +944,6 @@ export const COPY: Record<Locale, SiteCopy> = {
     topDownload: "下載",
     topLanguage: "語言",
     languageModalTitle: "選擇你的語言",
-    languageModalHint: "PopOut 以多語言連結在地社群。",
     downloadLine: "下載 PopOut 應用，支援 iOS 與 Android",
     homeAria: "PopOut 首頁",
     appStoreAlt: "在 App Store 下載",
@@ -1037,7 +959,9 @@ export const COPY: Record<Locale, SiteCopy> = {
     marketAreaPickerAria: "變更區域",
     marketAreaCloseAria: "關閉",
     marketPostNoImageAria: "暫無照片",
+    homePriceFree: "免費",
     marketBadgeNew: "剛刊登",
+    marketBadgeToday: "今天",
     marketKmShort: "公里",
     marketDemoSeller: "賣家",
     marketFeedListAria: "本區商品列表",
@@ -1045,16 +969,13 @@ export const COPY: Record<Locale, SiteCopy> = {
     marketSupabaseNotConfiguredBody: "目前為範例內容，僅供預覽版面；正式商品接上後會顯示於此。",
     marketSupabaseLoadError: "暫時無法載入列表，請稍後再試。",
     marketSupabaseRetry: "再試一次",
-    marketSupabaseEmpty: "此區域尚無刊登項目。",
+    marketSupabaseEmpty: "此區域尚無刊登項目",
     marketSupabaseLoadingAria: "載入列表中",
     marketNearbyNotice: "{suburb}尚無刊登項目，正在顯示附近的商品",
     marketLocationDeniedHint: "請在瀏覽器允許位置，以顯示到面交點的直線距離。",
     marketLocationUnsupportedHint: "此瀏覽器不支援定位，無法顯示距離。",
     marketLocationRetry: "再次要求位置",
-    marketPaginationAria: "商品分頁",
-    marketPagePrev: "上一頁",
-    marketPageNext: "下一頁",
-    marketPageNumberAria: "第 {page} 頁",
+    marketShowMore: "查看更多",
     marketPostBack: "返回",
     marketPostBackAria: "返回市集",
     marketPostNotFoundTitle: "找不到刊登",
@@ -1108,21 +1029,18 @@ export const COPY: Record<Locale, SiteCopy> = {
     aboutWhyNeighbourhoodBody:
       "基於墨爾本、雪梨、布里斯本和珀斯精準的地理位置推薦，幫你發現家門口的好物。知道賣家可能就住在隔壁街，讓每一次交易都多一份看得見的信任。",
     aboutWhySafetyTitle: "安全，是我們的核心理念",
-    aboutWhySafetyBody:
-      "你的安全高於一切。每個 PopOut 帳號都需要通過澳洲手機號碼驗證，並完成一次性的位置確認——位置僅用來確認你所在的城區，確認後隨即刪除，之後每 30 天再確認一次。面交地點由賣家在刊登時挑選，都是公共場所；PopOut Market 使用守則以八種語言公開，不需帳號也能閱讀。任何內容都可以檢舉，刊登被限制時也可以提出申訴。",
+    aboutWhySafetyBody: "請在公共場所見面。你可以檢舉貼文和訊息。",
     aboutWhyCommunicationTitle: "溝通，再無國界",
     aboutWhyCommunicationBody:
       "語言不該成為連結的障礙。PopOut 配備強大的即時雙語翻譯系統。用你的母語聊天——對方會收到自動翻譯。即使英文還不夠流利，你也可以在這裡自由交易、結識志同道合的朋友。",
     aboutPrivacyTitle: "我們守護您的隱私",
     aboutPrivacyLead: "在 PopOut，我們視隱私為基本權利。",
     aboutPrivacyMinimalTitle: "極簡資料採集",
-    aboutPrivacyMinimalBody:
-      "一個 PopOut 帳號只需要一組已驗證的澳洲手機號碼、一個已驗證的所在城區，以及一個你自己取的暱稱。帳號上沒有電子郵件、沒有密碼，也沒有你的法定姓名。",
+    aboutPrivacyMinimalBody: "用澳洲手機號碼和暱稱註冊。",
     aboutPrivacyStorageTitle: "高標準儲存",
     aboutPrivacyStorageBody: "你的敏感資料存放在加密資料庫中（傳輸與儲存均加密）。",
-    aboutPrivacyNoTracesTitle: "不留痕跡",
-    aboutPrivacyNoTracesBody:
-      "我們不會追蹤或保留你的位置歷史——GPS 僅用於短暫驗證你所在的城區，之後即刪除。請放心探索。",
+    aboutPrivacyNoTracesTitle: "街區驗證",
+    aboutPrivacyNoTracesBody: "我們使用你的位置確認所在街區。",
     aboutPrivacyLinkMore: "更多詳細的隱私介紹",
     aboutVisionTitle: "我們的願景",
     aboutVisionP1:
@@ -1134,7 +1052,6 @@ export const COPY: Record<Locale, SiteCopy> = {
     aboutFeedbackLead: "我們始終在進化。如果你有任何想法，或僅僅是想和我們打個招呼，請隨時聯絡：",
     aboutSupportEmail: "contact@popoutmarket.com.au",
     legalEnglishAuthoritative: "本文件以英文版本為準。",
-    languageModalCloseAria: "關閉語言選擇",
     contactBack: "返回首頁",
     contactHint: "留下你的問題或合作需求，我們會盡快透過信箱回覆。",
     contactTitlePlaceholder: "請輸入標題",
@@ -1144,6 +1061,8 @@ export const COPY: Record<Locale, SiteCopy> = {
     contactSuccess: "已成功送出，我們會盡快回覆你。",
     contactErrorRequired: "請先填寫 Title 與 Main。",
     contactErrorFallback: "送出失敗，請稍後再試。",
+    whyNav: "PopOut 的初衷",
+    faqNav: "FAQ",
     faqTitle: "PopOut 常見問題",
     faqIntro:
       "這裡整理了 8 個最常見問題，幫助你快速理解 PopOut 在發文效率、多語言溝通、交易安全與畢業季出貨上的核心能力。",
@@ -1183,8 +1102,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonGumtreeSection2Body:
       "支援英語、簡中、繁中、韓語、日語、法語、西班牙語、越南語。貼文與聊天可依不同語言即時理解，降低溝通落差。",
     comparisonGumtreeSection3Title: "3) 經過驗證的鄰居，而非匿名帳號",
-    comparisonGumtreeSection3Body:
-      "每個 PopOut 帳號都需要通過澳洲手機號碼驗證與一次性的位置確認；持續聊天與發文的使用者每 30 天會再確認一次。位置只用來確認城區，不會保存 GPS 紀錄。PopOut Market 使用守則以八種語言公開，不需帳號也能閱讀。",
+    comparisonGumtreeSection3Body: "用澳洲手機號碼註冊。發文或聊天前，請驗證所在街區。",
     comparisonGumtreeSection4Title: "4) 在公共場所當面完成交付",
     comparisonGumtreeSection4Body:
       "在 PopOut 賣東西，就是親手把物品交給鄰居。賣家刊登時會從清單中挑選一處好認的公共場所，買家在刊登頁上就能看到這個地點。沒有郵寄，也沒有快遞環節。",
@@ -1197,7 +1115,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonGumtreeFeature2Popout: "發文與聊天具備多語言理解流程",
     comparisonGumtreeFeature2Other: "常需使用者自行翻譯或切換語言",
     comparisonGumtreeFeature3Title: "帳號驗證",
-    comparisonGumtreeFeature3Popout: "澳洲手機號碼加上一次性位置確認，每 30 天重新確認",
+    comparisonGumtreeFeature3Popout: "澳洲手機號碼和街區驗證",
     comparisonGumtreeFeature3Other: "通常以電子郵件或社群帳號登入，沒有位置確認",
     comparisonGumtreeFeature4Title: "面交地點如何決定",
     comparisonGumtreeFeature4Popout: "刊登時就選定公共面交地點，並顯示給買家",
@@ -1211,7 +1129,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonGumtreeCard2Title: "多語言交易",
     comparisonGumtreeCard2Body: "覆蓋主要跨語買賣場景",
     comparisonGumtreeCard3Title: "經驗證的鄰居",
-    comparisonGumtreeCard3Body: "澳洲手機號碼加上一次性位置確認",
+    comparisonGumtreeCard3Body: "澳洲手機號碼和街區驗證",
     comparisonFbH1: "PopOut vs Facebook Marketplace：功能體驗比較",
     comparisonFbLead:
       "本文比較刊登設定、多語溝通，以及帳號驗證在實務操作流程上的差異，目的是協助使用者選擇真正貼合日常需求的交易流程。",
@@ -1224,8 +1142,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonFbSection2Body:
       "PopOut 支援英語、簡中、繁中、韓語、日語、法語、西班牙語、越南語。貼文與聊天可依使用者語言即時呈現，適合墨爾本多語社群。",
     comparisonFbSection3Title: "3) 經過驗證的鄰居，而非匿名帳號",
-    comparisonFbSection3Body:
-      "每個 PopOut 帳號都需要通過澳洲手機號碼驗證與一次性的位置確認；持續聊天與發文的使用者每 30 天會再確認一次。位置只用來確認城區，不會保存 GPS 紀錄。刊登與訊息都可以檢舉，刊登被限制時也可以提出一次申訴。",
+    comparisonFbSection3Body: "用澳洲手機號碼註冊。發文或聊天前，請驗證所在街區。",
     comparisonFbSection4Title: "4) 在公共場所當面完成交付",
     comparisonFbSection4Body:
       "在 PopOut 賣東西，就是親手把物品交給鄰居。賣家刊登時會從清單中挑選一處好認的公共場所，買家在刊登頁上就能看到這個地點。沒有郵寄，也沒有快遞環節。",
@@ -1238,7 +1155,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonFbFeature2Popout: "貼文與聊天支援多語言即時理解與呈現",
     comparisonFbFeature2Other: "多語溝通常仰賴使用者自行翻譯",
     comparisonFbFeature3Title: "帳號驗證",
-    comparisonFbFeature3Popout: "澳洲手機號碼加上一次性位置確認，每 30 天重新確認",
+    comparisonFbFeature3Popout: "澳洲手機號碼和街區驗證",
     comparisonFbFeature3Other: "通常沿用既有的社群帳號，沒有位置確認",
     comparisonFbFeature4Title: "面交地點如何決定",
     comparisonFbFeature4Popout: "刊登時就選定公共面交地點，並顯示給買家",
@@ -1251,61 +1168,36 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonFbCard2Title: "即時翻譯溝通",
     comparisonFbCard2Body: "多語貼文與聊天更順暢",
     comparisonFbCard3Title: "經驗證的鄰居",
-    comparisonFbCard3Body: "澳洲手機號碼加上一次性位置確認",
+    comparisonFbCard3Body: "澳洲手機號碼和街區驗證",
     housing: {
       rooms: "合租",
       entire: "整租",
-      empty: "目前沒有可顯示的房源。",
+      empty: "目前沒有可顯示的房源",
       bedrooms: "臥室",
       bathrooms: "衛浴",
       weeklyRent: "每週租金",
       noRent: "尚未提供租金",
       openInApp: "在 PopOut App 查看房源",
-      unavailable: "這筆房源暫時無法查看。",
-      loadError: "房源載入失敗，請再試一次。",
+      unavailable: "這筆房源暫時無法查看",
+      loadError: "房源載入失敗，請再試一次",
     },
     home: {
       heroStart: "逛二手、",
       heroMiddle: "找合租，",
       heroAccent: "就在你附近",
       secondhand: "二手交易",
+      rentalsLabel: "租屋",
       roomNav: "合租",
       roomTitle: "合租與整租",
       download: "免費下載",
-      heroCityLead: "就在",
-      heroCityNames: ["墨爾本", "雪梨", "布里斯本", "珀斯"],
-      secondPoints: [
-        "這裡都是通過社區驗證的鄰居",
-        "放鴿子、沒禮貌，靠譜值就會下降",
-        "從離你最近的好物開始逛",
-      ],
-      roomPoints: [
-        "房源重點一目了然，不用翻長文",
-        "完全免費，也不收手續費",
-        "想騙押金的人會被擋下來",
-      ],
       trustLabel: "靠譜值",
-      trustStart: "見面前，先看",
-      trustAccent: "靠譜值",
-      trustBody: [
-        "靠譜值（Trust Meter）",
-        "顯示這位鄰居",
-        "靠不靠譜。",
-        "守約就漲，",
-        "放鴿子或",
-        "當面砍價就掉。",
-      ],
-      nick: "Nick",
-      captions: ["放鴿子，還當場改價", "總是準時赴約", "從來沒失約過"],
-      close: "守約的鄰居，都在這裡",
+      headlineLead: "不怕放鴿子、不怕被騙的",
+      headlineAccent: "澳洲交易平台",
+      comparisonTitle: "為什麼可以放心",
+      whyLink: "我們為什麼做 PopOut",
+      browse: "逛逛",
+      close: "免費下載 PopOut",
 
-      explore: "逛一逛",
-      phoneCommunity: "社區",
-      items: ["IKEA 書桌椅", "43 吋 4K 電視", "龜背芋", "城市單車"],
-      free: "免費",
-      justListed: "剛剛刊登",
-      privateRoom: "獨立房間",
-      roomDates: ["12 月 15 日起", "可立即入住"],
       week: "/週",
       meetup: "見面約好了",
       meetupTime: "週六下午 2 點 · Carlton",
@@ -1314,15 +1206,13 @@ export const COPY: Record<Locale, SiteCopy> = {
     heroTitle: "{suburb} 正在發生的事",
     heroLead:
       "PopOut 是 PopOut Market 專為墨爾本、雪梨、布里斯本和珀斯打造的社區生活 App。和附近經過驗證的鄰居買賣二手好物，找合租房間或整層出租的房源，看附近的優惠，還能向鄰居打聽任何事——各自用自己的語言就好。",
-    heroTrustLine:
-      "以澳洲手機號碼與一次性位置確認完成驗證。iOS 與 Android 免費下載。已上線墨爾本 {count} 個區域。",
+    heroTrustLine: "iOS 與 Android 免費下載。已上線墨爾本 {count} 個區域。",
     heroGetAppCta: "下載 App",
     heroBrowseCta: "瀏覽附近的二手好物",
     homeMarketTitle: "和*附近的鄰居*買賣二手好物",
     homeMarketSubtitle:
       "每一則刊登都來自住在你附近的人，物品由雙方親手面交。可以用「免費贈送」或「$20 以下」快速篩選，也可以依分類瀏覽。",
-    homeMarketBrowseAll: "瀏覽全部刊登",
-    homeHousingBrowseAll: "瀏覽全部房源",
+
     homeMarketFilterAll: "全部",
     homeMarketFilterGiveaway: "免費贈送",
     homeMarketFilterUnder20: "$20 以下",
@@ -1335,11 +1225,10 @@ export const COPY: Record<Locale, SiteCopy> = {
       "「探索」裡的「社區」就是鄰里生活的所在：在地優惠、社區大小事、私房推薦，還有正在徵求物品的鄰居。PopOut 團隊會在「鄰里優惠」持續更新 CBD 亞洲超市的特價。你用你的語言寫，他們用自己的語言讀。",
     homeCommunityTopics: "在地優惠 · 提問與消息 · 在地生活 · 徵求物品 · 其他",
     homeTrustTitle: "真實的鄰居，*不是匿名帳號*",
-    homeTrustSubtitle:
-      "每個帳號都需要通過澳洲手機號碼驗證，以及一次性的位置確認——僅用來確認你所在的城區，確認後隨即刪除，之後每 30 天再確認一次。PopOut Market 使用守則以八種語言公開，不需帳號也能閱讀；任何內容都可以檢舉、限制與申訴。",
+    homeTrustSubtitle: "用澳洲手機號碼註冊。發文或聊天前，請驗證所在街區。",
     homeTrustStep1: "澳洲手機號碼",
-    homeTrustStep2: "一次性位置確認",
-    homeTrustStep3: "每 30 天重新確認",
+    homeTrustStep2: "街區驗證",
+    homeTrustStep3: "視需要重新驗證",
     topicDeals: "鄰居在附近店家發現的優惠。",
     topicAsk: "關於這一區的提問，以及正在發生的事。",
     topicLife: "來自在地居民的推薦與生活訣竅。",
@@ -1358,7 +1247,6 @@ export const COPY: Record<Locale, SiteCopy> = {
     topDownload: "다운로드",
     topLanguage: "언어",
     languageModalTitle: "언어 선택",
-    languageModalHint: "PopOut은 다양한 언어로 지역 커뮤니티를 연결합니다.",
     downloadLine: "iOS 및 Android용 PopOut 앱을 다운로드하세요",
     homeAria: "PopOut 홈",
     appStoreAlt: "App Store에서 다운로드",
@@ -1374,7 +1262,9 @@ export const COPY: Record<Locale, SiteCopy> = {
     marketAreaPickerAria: "지역 변경",
     marketAreaCloseAria: "닫기",
     marketPostNoImageAria: "사진 없음",
+    homePriceFree: "무료",
     marketBadgeNew: "방금 등록",
+    marketBadgeToday: "오늘",
     marketKmShort: "km",
     marketDemoSeller: "판매자",
     marketFeedListAria: "이 지역 상품 목록",
@@ -1383,7 +1273,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       "레이아웃 미리보기용 예시입니다. 실제 상품이 연결되면 여기에 표시됩니다.",
     marketSupabaseLoadError: "목록을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.",
     marketSupabaseRetry: "다시 시도",
-    marketSupabaseEmpty: "이 지역에 아직 게시물이 없습니다.",
+    marketSupabaseEmpty: "이 지역에 아직 게시물이 없습니다",
     marketSupabaseLoadingAria: "목록 불러오는 중",
     marketNearbyNotice: "{suburb}에는 아직 상품이 없어 근처 상품을 보여드려요",
     marketLocationDeniedHint:
@@ -1391,10 +1281,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     marketLocationUnsupportedHint:
       "이 브라우저는 위치 정보를 지원하지 않아 거리를 표시할 수 없습니다.",
     marketLocationRetry: "위치 다시 요청",
-    marketPaginationAria: "상품 목록 페이지",
-    marketPagePrev: "이전",
-    marketPageNext: "다음",
-    marketPageNumberAria: "{page}페이지",
+    marketShowMore: "더 보기",
     marketPostBack: "뒤로",
     marketPostBackAria: "마켓으로 돌아가기",
     marketPostNotFoundTitle: "게시글을 찾을 수 없습니다",
@@ -1448,22 +1335,19 @@ export const COPY: Record<Locale, SiteCopy> = {
     aboutWhyNeighbourhoodBody:
       "멜버른·시드니·브리즈번·퍼스 기반의 정확한 위치 추천으로 집 앞에서 보물 같은 물건을 발견하세요. 판매자가 바로 옆 거리에 살 수 있다는 걸 알면, 모든 거래에 눈에 보이는 신뢰가 생깁니다.",
     aboutWhySafetyTitle: "안전이 우리의 핵심 원칙",
-    aboutWhySafetyBody:
-      "당신의 안전이 최우선입니다. 모든 PopOut 계정은 호주 휴대폰 번호와 한 번의 위치 확인으로 인증합니다. 위치 정보는 거주 지역만 확인한 뒤 바로 삭제됩니다. 만남은 판매자가 게시할 때 직접 고른 공공장소에서 이루어지고, PopOut Market 이용 규칙은 8개 언어로 공개되어 계정 없이도 읽을 수 있습니다. 무엇이든 신고할 수 있고, 제한된 게시글은 이의를 제기할 수 있습니다.",
+    aboutWhySafetyBody: "공공장소에서 만나세요. 게시글과 메시지는 신고할 수 있습니다.",
     aboutWhyCommunicationTitle: "국경 없는 소통",
     aboutWhyCommunicationBody:
       "언어는 연결의 장벽이 되어서는 안 됩니다. PopOut에는 강력한 실시간 이중 언어 번역이 있습니다. 모국어로 채팅하면 상대에게는 자동으로 번역됩니다. 영어가 완벽하지 않아도 자유롭게 거래하고 마음이 맞는 친구를 만나세요.",
     aboutPrivacyTitle: "개인정보를 지킵니다",
     aboutPrivacyLead: "PopOut에서는 개인정보를 기본권으로 대합니다.",
     aboutPrivacyMinimalTitle: "최소 수집",
-    aboutPrivacyMinimalBody:
-      "PopOut 계정에는 인증된 호주 휴대폰 번호, 인증된 거주 지역, 그리고 직접 정한 닉네임만 있으면 됩니다. 이메일 주소도, 비밀번호도, 실명도 필요하지 않습니다.",
+    aboutPrivacyMinimalBody: "호주 휴대폰 번호와 닉네임으로 가입합니다.",
     aboutPrivacyStorageTitle: "높은 수준의 저장",
     aboutPrivacyStorageBody:
       "민감한 데이터는 전송 구간과 저장 모두 암호화된 데이터베이스에 보관됩니다.",
-    aboutPrivacyNoTracesTitle: "흔적 없음",
-    aboutPrivacyNoTracesBody:
-      "위치 기록을 추적하거나 보관하지 않습니다. GPS는 거주 지역(서버브) 확인을 위해 잠깐만 사용된 뒤 삭제됩니다. 안심하고 이용하세요.",
+    aboutPrivacyNoTracesTitle: "동네 인증",
+    aboutPrivacyNoTracesBody: "현재 위치로 동네를 확인합니다.",
     aboutPrivacyLinkMore: "자세한 개인정보 안내",
     aboutVisionTitle: "비전",
     aboutVisionP1:
@@ -1477,7 +1361,6 @@ export const COPY: Record<Locale, SiteCopy> = {
       "우리는 끊임없이 발전합니다. 아이디어가 있거나 인사만 하고 싶어도 언제든 연락 주세요:",
     aboutSupportEmail: "contact@popoutmarket.com.au",
     legalEnglishAuthoritative: "이 문서는 영어 버전이 기준입니다.",
-    languageModalCloseAria: "언어 선택 닫기",
     contactBack: "홈으로 돌아가기",
     contactHint: "문의 사항이나 제휴 요청을 남겨 주시면 이메일로 회신해 드립니다.",
     contactTitlePlaceholder: "제목을 입력하세요",
@@ -1487,6 +1370,8 @@ export const COPY: Record<Locale, SiteCopy> = {
     contactSuccess: "전송되었습니다. 곧 답변드리겠습니다.",
     contactErrorRequired: "제목과 내용을 모두 입력해 주세요.",
     contactErrorFallback: "지금은 전송할 수 없습니다. 다시 시도해 주세요.",
+    whyNav: "PopOut을 만든 이유",
+    faqNav: "FAQ",
     faqTitle: "PopOut 자주 묻는 질문",
     faqIntro:
       "이 여덟 가지 FAQ는 PopOut이 멜버른에서 더 빠른 게시, 다국어 소통, 더 안전한 거래, 졸업 시즌 판매를 어떻게 지원하는지 설명합니다.",
@@ -1528,7 +1413,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       "PopOut은 영어, 중국어 간체, 중국어 번체, 한국어, 일본어, 프랑스어, 스페인어, 베트남어를 등록과 메시지에서 지원해, 다양한 도시 환경에서 언어 장벽을 줄여 줍니다.",
     comparisonGumtreeSection3Title: "3) 익명 계정이 아닌, 인증된 이웃",
     comparisonGumtreeSection3Body:
-      "모든 PopOut 계정은 호주 휴대폰 번호와 한 번의 위치 확인으로 인증하며, 계속 대화하고 게시하는 사용자는 30일마다 다시 확인합니다. 이 확인은 거주 지역만 파악할 뿐 GPS 기록은 저장하지 않습니다. PopOut Market 이용 규칙은 8개 언어로 공개되어 계정 없이도 읽을 수 있습니다.",
+      "호주 휴대폰 번호로 가입하고, 글을 쓰거나 채팅할 때 동네를 인증해요.",
     comparisonGumtreeSection4Title: "4) 만남은 공공장소에서",
     comparisonGumtreeSection4Body:
       "PopOut에서 판매한다는 건 이웃에게 물건을 직접 건네준다는 뜻입니다. 판매자는 게시할 때 목록에서 찾기 쉬운 공공장소를 고르고, 구매자는 게시글에서 그 장소를 확인합니다. 우편 발송도, 택배 단계도 없습니다.",
@@ -1542,7 +1427,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonGumtreeFeature2Popout: "게시물과 채팅 전반에서 다국어 이해 지원",
     comparisonGumtreeFeature2Other: "언어 간 소통은 보통 사용자가 직접 번역해야 함",
     comparisonGumtreeFeature3Title: "계정 인증",
-    comparisonGumtreeFeature3Popout: "호주 휴대폰 번호와 한 번의 위치 확인, 30일마다 재확인",
+    comparisonGumtreeFeature3Popout: "호주 휴대폰 번호와 동네 인증",
     comparisonGumtreeFeature3Other: "대체로 이메일이나 소셜 로그인만 하며 위치 확인은 없음",
     comparisonGumtreeFeature4Title: "물건을 건네는 장소",
     comparisonGumtreeFeature4Popout: "등록할 때 공공장소 만남 지점을 골라 구매자에게 표시",
@@ -1556,7 +1441,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonGumtreeCard2Title: "다국어 거래",
     comparisonGumtreeCard2Body: "주요 언어 간 거래 흐름을 지원합니다",
     comparisonGumtreeCard3Title: "인증된 이웃",
-    comparisonGumtreeCard3Body: "호주 휴대폰 번호와 한 번의 위치 확인",
+    comparisonGumtreeCard3Body: "호주 휴대폰 번호와 동네 인증",
     comparisonFbH1: "PopOut vs Facebook Marketplace: 사용 경험 비교",
     comparisonFbLead:
       "이 글은 등록 설정, 다국어 소통, 계정 인증에서 나타나는 실질적인 사용 흐름의 차이를 비교합니다. 일상적인 필요에 맞는 마켓플레이스 사용 흐름을 선택하시는 데 도움을 드리는 것이 목적입니다.",
@@ -1569,8 +1454,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonFbSection2Body:
       "PopOut은 영어, 중국어 간체, 중국어 번체, 한국어, 일본어, 프랑스어, 스페인어, 베트남어를 지원합니다. 게시물과 채팅을 각 사용자가 선호하는 언어로 읽을 수 있습니다.",
     comparisonFbSection3Title: "3) 익명 계정이 아닌, 인증된 이웃",
-    comparisonFbSection3Body:
-      "모든 PopOut 계정은 호주 휴대폰 번호와 한 번의 위치 확인으로 인증하며, 계속 대화하고 게시하는 사용자는 30일마다 다시 확인합니다. 이 확인은 거주 지역만 파악할 뿐 GPS 기록은 저장하지 않습니다. 게시글과 메시지는 언제든 신고할 수 있고, 제한된 게시글은 한 번 이의를 제기할 수 있습니다.",
+    comparisonFbSection3Body: "호주 휴대폰 번호로 가입하고, 글을 쓰거나 채팅할 때 동네를 인증해요.",
     comparisonFbSection4Title: "4) 만남은 공공장소에서",
     comparisonFbSection4Body:
       "PopOut에서 판매한다는 건 이웃에게 물건을 직접 건네준다는 뜻입니다. 판매자는 게시할 때 목록에서 찾기 쉬운 공공장소를 고르고, 구매자는 게시글에서 그 장소를 확인합니다. 우편 발송도, 택배 단계도 없습니다.",
@@ -1584,7 +1468,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonFbFeature2Popout: "지원 언어 전반에서 게시물과 채팅 내용을 이해 가능",
     comparisonFbFeature2Other: "언어 간 소통은 보통 직접 번역에 의존",
     comparisonFbFeature3Title: "계정 인증",
-    comparisonFbFeature3Popout: "호주 휴대폰 번호와 한 번의 위치 확인, 30일마다 재확인",
+    comparisonFbFeature3Popout: "호주 휴대폰 번호와 동네 인증",
     comparisonFbFeature3Other: "대체로 기존 소셜 계정으로 가입하며 위치 확인은 없음",
     comparisonFbFeature4Title: "물건을 건네는 장소",
     comparisonFbFeature4Popout: "등록할 때 공공장소 만남 지점을 골라 구매자에게 표시",
@@ -1597,60 +1481,36 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonFbCard2Title: "실시간 번역",
     comparisonFbCard2Body: "언어 간 게시물과 채팅이 더 매끄럽게",
     comparisonFbCard3Title: "인증된 이웃",
-    comparisonFbCard3Body: "호주 휴대폰 번호와 한 번의 위치 확인",
+    comparisonFbCard3Body: "호주 휴대폰 번호와 동네 인증",
     housing: {
       rooms: "쉐어",
       entire: "집 전체",
-      empty: "지금은 표시할 매물이 없어요.",
+      empty: "지금은 표시할 매물이 없어요",
       bedrooms: "침실",
       bathrooms: "욕실",
       weeklyRent: "주당 임대료",
       noRent: "임대료 미등록",
       openInApp: "PopOut 앱에서 매물 보기",
-      unavailable: "지금은 이 매물을 볼 수 없어요.",
-      loadError: "매물을 불러오지 못했어요. 다시 시도해 주세요.",
+      unavailable: "지금은 이 매물을 볼 수 없어요",
+      loadError: "매물을 불러오지 못했어요. 다시 시도해 주세요",
     },
     home: {
       heroStart: "중고거래도",
       heroMiddle: "쉐어 구하기도",
       heroAccent: "우리 동네에서",
       secondhand: "중고거래",
+      rentalsLabel: "쉐어·렌트",
       roomNav: "쉐어",
       roomTitle: "쉐어 & 렌트",
       download: "무료 다운로드",
-      heroCityLead: "",
-      heroCityNames: ["멜버른에서", "시드니에서", "브리즈번에서", "퍼스에서"],
-      secondPoints: [
-        "동네 인증을 마친 진짜 이웃들만 모여있어요",
-        "노쇼하거나 매너없는 이웃은 신뢰도가 낮아져요",
-        "내 근처 가까운 거리의 물건들부터 구경해요",
-      ],
-      roomPoints: [
-        "복잡한 글 대신 정리된 포스트로 방 정보가 한눈에 보여요",
-        "아무런 비용도 수수료도 없어요",
-        "보증금 노리는 사기꾼은 걸러져요",
-      ],
       trustLabel: "신뢰도",
-      trustStart: "만나기 전에 ",
-      trustAccent: "신뢰도",
-      trustEnd: "부터 확인해요",
-      trustBody:
-        "신뢰도(Trust Meter)는 믿을 수 있는 이웃인지 보여주는 점수예요. 약속을 잘 지키면 올라가고, 노쇼하거나 현장에서 가격을 바꾸거나 하면 내려가요.",
-      nick: "Nick",
-      captions: [
-        "약속에 안 나오고, 현장에서 가격을 바꿔요",
-        "약속 시간을 잘 지켜요",
-        "약속을 한 번도 어긴 적 없어요",
-      ],
-      close: "약속 잘 지키는 이웃들이 모이는 곳",
+      headlineLead: "노쇼 걱정, 사기 걱정 ",
+      headlineAccent: "없는 호주 장터",
+      comparisonTitle: "걱정 없는 이유",
+      whyLink: "PopOut을 만든 이유",
+      browse: "둘러보기",
+      close: "PopOut, 무료로 다운로드하기",
 
-      explore: "둘러보기",
-      phoneCommunity: "동네생활",
-      items: ["이케아 책상 의자", "43인치 4K TV", "몬스테라", "시티 자전거"],
-      free: "무료",
-      justListed: "방금 올라옴",
-      privateRoom: "개인실",
-      roomDates: ["12월 15일부터", "바로 입주 가능"],
       week: "/주",
       meetup: "약속 확정",
       meetupTime: "토요일 오후 2시 · Carlton",
@@ -1659,15 +1519,13 @@ export const COPY: Record<Locale, SiteCopy> = {
     heroTitle: "{suburb}에서 지금 일어나는 일",
     heroLead:
       "PopOut은 PopOut Market이 만든 멜버른·시드니·브리즈번·퍼스의 동네 생활 앱입니다. 가까이 사는 인증된 이웃과 중고를 사고팔고, 쉐어룸이나 집 전체 렌트를 구하고, 동네 할인 정보를 보고, 이웃에게 무엇이든 물어보세요 — 각자 자기 언어로 쓰면 됩니다.",
-    heroTrustLine:
-      "호주 휴대폰 번호와 한 번의 위치 확인으로 인증합니다. iOS와 Android에서 무료. 멜버른 {count}개 지역에서 이용할 수 있습니다.",
+    heroTrustLine: "iOS와 Android에서 무료. 멜버른 {count}개 지역에서 이용할 수 있습니다.",
     heroGetAppCta: "앱 다운로드",
     heroBrowseCta: "내 주변 중고 상품 둘러보기",
     homeMarketTitle: "*가까운 이웃*과 중고를 사고파세요",
     homeMarketSubtitle:
       "모든 상품은 가까이 사는 이웃이 올린 것이고, 물건은 직접 만나서 건넵니다. 무료 나눔이나 $20 이하로 걸러 보거나 카테고리별로 둘러보세요.",
-    homeMarketBrowseAll: "전체 보기",
-    homeHousingBrowseAll: "전체 매물 보기",
+
     homeMarketFilterAll: "전체",
     homeMarketFilterGiveaway: "무료 나눔",
     homeMarketFilterUnder20: "$20 이하",
@@ -1682,11 +1540,10 @@ export const COPY: Record<Locale, SiteCopy> = {
       "'둘러보기' 안의 '동네 생활'에는 동네 할인 정보, 우리 동네에 대한 궁금증, 추천, 그리고 물건을 구하는 사람들이 모입니다. PopOut 팀은 '동네 할인'에 CBD 아시안 마트 할인 정보를 꾸준히 올립니다. 내 언어로 쓰면 상대는 자기 언어로 읽습니다.",
     homeCommunityTopics: "동네 할인 · 질문과 소식 · 동네 생활 · 삽니다 · 기타",
     homeTrustTitle: "익명 계정이 아니라 *진짜 이웃*입니다",
-    homeTrustSubtitle:
-      "모든 계정은 호주 휴대폰 번호와 한 번의 위치 확인으로 인증합니다. 위치 정보는 거주 지역만 확인한 뒤 바로 삭제되고, 30일마다 다시 확인합니다. PopOut Market 이용 규칙은 8개 언어로 공개되어 계정 없이도 읽을 수 있으며, 무엇이든 신고하고 제한할 수 있고 이의도 제기할 수 있습니다.",
+    homeTrustSubtitle: "호주 휴대폰 번호로 가입하고, 글을 쓰거나 채팅할 때 동네를 인증해요.",
     homeTrustStep1: "호주 휴대폰 번호",
-    homeTrustStep2: "한 번의 위치 확인",
-    homeTrustStep3: "30일마다 재확인",
+    homeTrustStep2: "동네 인증",
+    homeTrustStep3: "필요할 때 다시 인증",
     topicDeals: "이웃이 근처 가게에서 찾은 할인 소식.",
     topicAsk: "동네에 대한 궁금증과 지금 일어나는 일.",
     topicLife: "여기 사는 사람들의 추천과 생활 요령.",
@@ -1705,7 +1562,6 @@ export const COPY: Record<Locale, SiteCopy> = {
     topDownload: "ダウンロード",
     topLanguage: "言語",
     languageModalTitle: "言語を選択",
-    languageModalHint: "PopOut は多言語で地域コミュニティをつなぎます。",
     downloadLine: "iOS / Android 向け PopOut アプリをダウンロード",
     homeAria: "PopOut ホーム",
     appStoreAlt: "App Storeでダウンロード",
@@ -1721,7 +1577,9 @@ export const COPY: Record<Locale, SiteCopy> = {
     marketAreaPickerAria: "エリアを変更",
     marketAreaCloseAria: "閉じる",
     marketPostNoImageAria: "写真なし",
+    homePriceFree: "無料",
     marketBadgeNew: "新着",
+    marketBadgeToday: "今日",
     marketKmShort: "km",
     marketDemoSeller: "出品者",
     marketFeedListAria: "このエリアの商品一覧",
@@ -1730,7 +1588,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       "レイアウト確認用の例です。本番の商品データがつながるとここに表示されます。",
     marketSupabaseLoadError: "一覧を読み込めませんでした。しばらくしてからもう一度お試しください。",
     marketSupabaseRetry: "再試行",
-    marketSupabaseEmpty: "このエリアにはまだ出品がありません。",
+    marketSupabaseEmpty: "このエリアにはまだ出品がありません",
     marketSupabaseLoadingAria: "一覧を読み込み中",
     marketNearbyNotice: "{suburb}にはまだ出品がありません、近くの商品を表示しています",
     marketLocationDeniedHint:
@@ -1738,10 +1596,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     marketLocationUnsupportedHint:
       "このブラウザは位置情報に対応していないため、距離を表示できません。",
     marketLocationRetry: "位置情報を再リクエスト",
-    marketPaginationAria: "商品一覧のページ送り",
-    marketPagePrev: "前へ",
-    marketPageNext: "次へ",
-    marketPageNumberAria: "{page}ページ目",
+    marketShowMore: "もっと見る",
     marketPostBack: "戻る",
     marketPostBackAria: "マーケットに戻る",
     marketPostNotFoundTitle: "出品が見つかりません",
@@ -1798,22 +1653,19 @@ export const COPY: Record<Locale, SiteCopy> = {
     aboutWhyNeighbourhoodBody:
       "メルボルン、シドニー、ブリスベン、パースでの位置情報に基づくおすすめで、家のすぐそばの掘り出し物を見つけられます。売り手が隣の通りに住んでいるかもしれないと分かれば、取引に目に見える信頼が生まれます。",
     aboutWhySafetyTitle: "安全が私たちの核",
-    aboutWhySafetyBody:
-      "あなたの安全が最優先です。PopOut のアカウントはすべて、オーストラリアの携帯電話番号と、お住まいのサバーブを確認したらすぐに破棄される一度きりの位置情報チェックで認証されます。受け渡しは、出品時に出品者が選んだ公共の場所で行います。PopOut Market のルールは8言語で公開されており、アカウントがなくても読めます。気になることはいつでも通報でき、制限された出品には異議を申し立てられます。",
+    aboutWhySafetyBody: "公共の場所で会いましょう。投稿やメッセージは通報できます。",
     aboutWhyCommunicationTitle: "国境のないコミュニケーション",
     aboutWhyCommunicationBody:
       "言語がつながりの障壁になるべきではありません。PopOutには強力なリアルタイム二言語翻訳があります。母語でチャットすれば、相手には自動翻訳が届きます。英語が完璧でなくても、自由に取引し、気の合う友だちを作れます。",
     aboutPrivacyTitle: "プライバシーを守ります",
     aboutPrivacyLead: "PopOutではプライバシーを基本権として扱います。",
     aboutPrivacyMinimalTitle: "最小限のデータ収集",
-    aboutPrivacyMinimalBody:
-      "PopOut のアカウントに必要なのは、認証済みのオーストラリアの携帯電話番号、確認済みのサバーブ、そしてご自身で決めたニックネームだけです。メールアドレスもパスワードも、本名も登録しません。",
+    aboutPrivacyMinimalBody: "オーストラリアの携帯電話番号とニックネームで登録できます。",
     aboutPrivacyStorageTitle: "高水準の保管",
     aboutPrivacyStorageBody:
       "機微なデータは、通信時も保存時も暗号化されたデータベースに保管されます。",
-    aboutPrivacyNoTracesTitle: "痕跡を残さない",
-    aboutPrivacyNoTracesBody:
-      "位置情報の履歴を追跡・保存することはありません。GPSはお住まいのサバーブ確認のために短時間だけ使用し、その後削除します。安心してご利用ください。",
+    aboutPrivacyNoTracesTitle: "地域認証",
+    aboutPrivacyNoTracesBody: "現在地から地域を確認します。",
     aboutPrivacyLinkMore: "プライバシーの詳細",
     aboutVisionTitle: "ビジョン",
     aboutVisionP1:
@@ -1827,7 +1679,6 @@ export const COPY: Record<Locale, SiteCopy> = {
       "私たちは常に進化しています。アイデアや、ご挨拶だけでもお気軽にご連絡ください:",
     aboutSupportEmail: "contact@popoutmarket.com.au",
     legalEnglishAuthoritative: "本書類は英語版を正文とします。",
-    languageModalCloseAria: "言語選択を閉じる",
     contactBack: "ホームに戻る",
     contactHint: "ご質問や提携のご相談をお寄せください。メールにて返信いたします。",
     contactTitlePlaceholder: "タイトルを入力",
@@ -1837,6 +1688,8 @@ export const COPY: Record<Locale, SiteCopy> = {
     contactSuccess: "送信が完了しました。追ってご連絡いたします。",
     contactErrorRequired: "タイトルと内容の両方を入力してください。",
     contactErrorFallback: "現在送信できません。もう一度お試しください。",
+    whyNav: "PopOutを作った理由",
+    faqNav: "FAQ",
     faqTitle: "PopOut よくある質問",
     faqIntro:
       "この8つのFAQでは、PopOutがメルボルンでの素早い出品、多言語コミュニケーション、より安全な取引、卒業シーズンの販売をどのように支えるかを説明します。",
@@ -1879,7 +1732,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       "PopOut は英語、簡体字中国語、繁体字中国語、韓国語、日本語、フランス語、スペイン語、ベトナム語に出品とメッセージで対応し、多様な都市環境での言語の壁を減らします。",
     comparisonGumtreeSection3Title: "3) 匿名アカウントではなく、認証済みのご近所さん",
     comparisonGumtreeSection3Body:
-      "PopOut のアカウントはすべて、オーストラリアの携帯電話番号と一度きりの位置情報チェックで認証されます。チャットや出品を続けている方には、30日ごとに再確認が行われます。確認するのはサバーブだけで、GPS の情報が保存されることはありません。PopOut Market のルールは8言語で公開されており、アカウントがなくても読めます。",
+      "オーストラリアの携帯電話番号で登録し、投稿やチャットの前に地域を認証します。",
     comparisonGumtreeSection4Title: "4) 受け渡しは公共の場所で",
     comparisonGumtreeSection4Body:
       "PopOut で売るということは、ご近所さんに直接手渡しするということです。出品者は投稿時に、わかりやすい公共の場所をリストから選び、その場所は出品ページで購入希望者にも表示されます。郵送も宅配便も一切ありません。",
@@ -1893,8 +1746,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonGumtreeFeature2Popout: "投稿とチャットの両方で多言語に対応",
     comparisonGumtreeFeature2Other: "言語をまたぐやり取りはユーザー側の翻訳に頼りがち",
     comparisonGumtreeFeature3Title: "アカウント認証",
-    comparisonGumtreeFeature3Popout:
-      "オーストラリアの携帯電話番号と一度きりの位置情報チェック、30日ごとに再確認",
+    comparisonGumtreeFeature3Popout: "オーストラリアの携帯電話番号と地域認証",
     comparisonGumtreeFeature3Other:
       "通常はメールまたはSNSアカウントでのログインのみで、位置情報の確認はなし",
     comparisonGumtreeFeature4Title: "受け渡しが行われる場所",
@@ -1909,7 +1761,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonGumtreeCard2Title: "多言語での取引",
     comparisonGumtreeCard2Body: "主要な多言語取引の流れに対応",
     comparisonGumtreeCard3Title: "認証済みのご近所さん",
-    comparisonGumtreeCard3Body: "オーストラリアの携帯電話番号と一度きりの位置情報チェック",
+    comparisonGumtreeCard3Body: "オーストラリアの携帯電話番号と地域認証",
     comparisonFbH1: "PopOut vs Facebook Marketplace：使用体験の比較",
     comparisonFbLead:
       "この記事では、出品設定、多言語コミュニケーション、アカウント認証における実際のワークフローの違いを比較します。日々のニーズに合ったマーケットプレイスの選び方をサポートすることを目的としています。",
@@ -1923,7 +1775,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       "PopOut は英語、簡体字中国語、繁体字中国語、韓国語、日本語、フランス語、スペイン語、ベトナム語に対応しています。投稿やチャットを各ユーザーの好みの言語で読むことができます。",
     comparisonFbSection3Title: "3) 匿名アカウントではなく、認証済みのご近所さん",
     comparisonFbSection3Body:
-      "PopOut のアカウントはすべて、オーストラリアの携帯電話番号と一度きりの位置情報チェックで認証されます。チャットや出品を続けている方には、30日ごとに再確認が行われます。確認するのはサバーブだけで、GPS の情報が保存されることはありません。出品もメッセージも通報でき、制限された出品には一度だけ異議を申し立てられます。",
+      "オーストラリアの携帯電話番号で登録し、投稿やチャットの前に地域を認証します。",
     comparisonFbSection4Title: "4) 受け渡しは公共の場所で",
     comparisonFbSection4Body:
       "PopOut で売るということは、ご近所さんに直接手渡しするということです。出品者は投稿時に、わかりやすい公共の場所をリストから選び、その場所は出品ページで購入希望者にも表示されます。郵送も宅配便も一切ありません。",
@@ -1937,8 +1789,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonFbFeature2Popout: "対応言語をまたいで投稿やチャットの内容を理解できる",
     comparisonFbFeature2Other: "言語をまたぐやり取りは自分での翻訳に頼りがち",
     comparisonFbFeature3Title: "アカウント認証",
-    comparisonFbFeature3Popout:
-      "オーストラリアの携帯電話番号と一度きりの位置情報チェック、30日ごとに再確認",
+    comparisonFbFeature3Popout: "オーストラリアの携帯電話番号と地域認証",
     comparisonFbFeature3Other: "通常は既存のSNSアカウントを利用するのみで、位置情報の確認はなし",
     comparisonFbFeature4Title: "受け渡しが行われる場所",
     comparisonFbFeature4Popout: "出品時に公共の受け渡し場所を選び、購入希望者にも表示される",
@@ -1951,69 +1802,36 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonFbCard2Title: "リアルタイム翻訳",
     comparisonFbCard2Body: "言語をまたぐ投稿やチャットがよりスムーズに",
     comparisonFbCard3Title: "認証済みのご近所さん",
-    comparisonFbCard3Body: "オーストラリアの携帯電話番号と一度きりの位置情報チェック",
+    comparisonFbCard3Body: "オーストラリアの携帯電話番号と地域認証",
     housing: {
       rooms: "シェア",
       entire: "住まい全体",
-      empty: "現在、表示できる物件はありません。",
+      empty: "現在、表示できる物件はありません",
       bedrooms: "寝室",
       bathrooms: "バスルーム",
       weeklyRent: "週あたりの家賃",
       noRent: "家賃の記載なし",
       openInApp: "PopOut アプリで物件を見る",
-      unavailable: "この物件は現在表示できません。",
-      loadError: "物件を読み込めませんでした。",
+      unavailable: "この物件は現在表示できません",
+      loadError: "物件を読み込めませんでした",
     },
     home: {
       heroStart: "中古品も",
       heroMiddle: "シェアする部屋も",
       heroAccent: "ご近所で",
       secondhand: "中古品",
+      rentalsLabel: "シェア・賃貸",
       roomNav: "シェア",
       roomTitle: "シェア・賃貸",
       download: "無料ダウンロード",
-      heroCityLead: "",
-      heroCityNames: ["メルボルンで", "シドニーで", "ブリスベンで", "パースで"],
-      secondPoints: [
-        "地域認証を済ませた\u200bご近所さんだけ",
-        "すっぽかしたり\u200b失礼な態度を取ったりすると、\u200b信頼度が下がります",
-        "近くにある出品から\u200b見てみましょう",
-      ],
-      roomPoints: [
-        "長い投稿を読まなくても、\u200b部屋の情報がひと目でわかります",
-        "利用料も手数料も\u200bかかりません",
-        "敷金をだまし取ろうとする人は\u200b排除されます",
-      ],
       trustLabel: "信頼度",
-      trustStart: "会う前に",
-      trustAccent: "信頼度",
-      trustEnd: "をチェック",
-      trustBody: [
-        "信頼度（Trust Meter）は、",
-        "相手が",
-        "信頼できるかを",
-        "示すスコアです。",
-        "約束を守ると上がり、",
-        "待ち合わせに来なかったり、",
-        "その場で",
-        "値段を変えたりすると",
-        "下がります。",
-      ],
-      nick: "Nick",
-      captions: [
-        "約束に来なかったり、\u200bその場で値段を変えたりします",
-        "約束の時間を守ります",
-        "一度も約束を\u200b破ったことがありません",
-      ],
-      close: "約束を守る\u200bご近所さんが\u200b集まる場所",
+      headlineLead: "約束したら、",
+      headlineAccent: "ちゃんと会える豪州のマーケット",
+      comparisonTitle: "安心して取引できる理由",
+      whyLink: "PopOutを作った理由",
+      browse: "一覧へ",
+      close: "PopOutを無料でダウンロード",
 
-      explore: "もっと見る",
-      phoneCommunity: "コミュニティ",
-      items: ["イケアの\u200bデスクチェア", "43型4Kテレビ", "モンステラ", "シティサイクル"],
-      free: "無料",
-      justListed: "新着",
-      privateRoom: "個室",
-      roomDates: ["12月15日から", "即入居可"],
       week: "/週",
       meetup: "待ち合わせ決定",
       meetupTime: "土曜午後2時 · Carlton",
@@ -2022,15 +1840,13 @@ export const COPY: Record<Locale, SiteCopy> = {
     heroTitle: "{suburb}で、いま起きていること",
     heroLead:
       "PopOut は、PopOut Market がつくったメルボルン、シドニー、ブリスベン、パースのご近所アプリです。認証済みの近所の人と中古品を売り買いしたり、シェアハウスの部屋や一軒まるごとの賃貸を探したり、近くのお得な情報を見たり、ご近所さんに何でも聞いてみたり——しかも、それぞれが自分の言語で書けば伝わります。",
-    heroTrustLine:
-      "オーストラリアの携帯電話番号と一度きりの位置情報チェックで認証。iOS / Android で無料。メルボルンの{count}の地域で利用できます。",
+    heroTrustLine: "iOS / Android で無料。メルボルンの{count}の地域で利用できます。",
     heroGetAppCta: "アプリを入手",
     heroBrowseCta: "近くの中古品を見る",
     homeMarketTitle: "*すぐ近くのご近所さん*と中古品を売り買い",
     homeMarketSubtitle:
       "出品しているのは、みんな近所に住んでいる人。受け渡しは直接手渡しです。「あげます」や「$20以下」で絞り込んだり、カテゴリから探したりできます。",
-    homeMarketBrowseAll: "すべての出品を見る",
-    homeHousingBrowseAll: "すべての物件を見る",
+
     homeMarketFilterAll: "すべて",
     homeMarketFilterGiveaway: "あげます",
     homeMarketFilterUnder20: "$20以下",
@@ -2046,10 +1862,10 @@ export const COPY: Record<Locale, SiteCopy> = {
     homeCommunityTopics: "お買い得情報 · 質問・お知らせ · 暮らしの話題 · 探しています · その他",
     homeTrustTitle: "*匿名アカウントではなく*、本物のご近所さん",
     homeTrustSubtitle:
-      "アカウントはすべて、オーストラリアの携帯電話番号と、お住まいのサバーブを確認したらすぐに破棄される一度きりの位置情報チェックで認証され、30日ごとに再確認されます。PopOut Market のルールは8言語で公開されていてアカウントがなくても読め、気になることはいつでも通報でき、出品の制限や異議申し立ての仕組みも整っています。",
+      "オーストラリアの携帯電話番号で登録し、投稿やチャットの前に地域を認証します。",
     homeTrustStep1: "オーストラリアの携帯電話番号",
-    homeTrustStep2: "一度きりの位置情報チェック",
-    homeTrustStep3: "30日ごとに再確認",
+    homeTrustStep2: "地域認証",
+    homeTrustStep3: "必要に応じて再認証",
     topicDeals: "ご近所さんが近くのお店で見つけたお買い得。",
     topicAsk: "エリアについての質問と、いま起きていること。",
     topicLife: "ここに住む人のおすすめと、日々の知恵。",
@@ -2068,7 +1884,6 @@ export const COPY: Record<Locale, SiteCopy> = {
     topDownload: "Tải xuống",
     topLanguage: "Ngôn ngữ",
     languageModalTitle: "Chọn ngôn ngữ của bạn",
-    languageModalHint: "PopOut hỗ trợ cộng đồng địa phương với nhiều ngôn ngữ.",
     downloadLine: "Tải ứng dụng PopOut cho iOS và Android",
     homeAria: "Trang chủ PopOut",
     appStoreAlt: "Tải trên App Store",
@@ -2084,7 +1899,9 @@ export const COPY: Record<Locale, SiteCopy> = {
     marketAreaPickerAria: "Đổi khu vực",
     marketAreaCloseAria: "Đóng",
     marketPostNoImageAria: "Chưa có ảnh",
+    homePriceFree: "MIỄN PHÍ",
     marketBadgeNew: "Mới đăng",
+    marketBadgeToday: "Hôm nay",
     marketKmShort: "km",
     marketDemoSeller: "Người bán",
     marketFeedListAria: "Danh sách trong khu vực",
@@ -2093,7 +1910,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       "Đây là nội dung ví dụ để xem giao diện. Khi kết nối dữ liệu thật, tin sẽ hiển thị tại đây.",
     marketSupabaseLoadError: "Không tải được danh sách. Vui lòng thử lại sau.",
     marketSupabaseRetry: "Thử lại",
-    marketSupabaseEmpty: "Khu vực này chưa có tin đăng.",
+    marketSupabaseEmpty: "Khu vực này chưa có tin đăng",
     marketSupabaseLoadingAria: "Đang tải danh sách",
     marketNearbyNotice: "Chưa có tin đăng ở {suburb}, đang hiển thị khu vực lân cận",
     marketLocationDeniedHint:
@@ -2101,10 +1918,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     marketLocationUnsupportedHint:
       "Trình duyệt này không hỗ trợ định vị nên không thể hiển thị khoảng cách.",
     marketLocationRetry: "Yêu cầu vị trí lại",
-    marketPaginationAria: "Các trang tin đăng",
-    marketPagePrev: "Trước",
-    marketPageNext: "Sau",
-    marketPageNumberAria: "Trang {page}",
+    marketShowMore: "Xem thêm",
     marketPostBack: "Quay lại",
     marketPostBackAria: "Quay lại chợ",
     marketPostNotFoundTitle: "Không tìm thấy tin",
@@ -2159,22 +1973,19 @@ export const COPY: Record<Locale, SiteCopy> = {
     aboutWhyNeighbourhoodBody:
       "Gợi ý theo vị trí chính xác tại Melbourne, Sydney, Brisbane và Perth giúp bạn khám phá món hời ngay trước cửa. Biết người bán có thể ở ngay phố bên cạnh tạo nền tảng tin cậy cho mỗi giao dịch.",
     aboutWhySafetyTitle: "An toàn là nguyên tắc cốt lõi",
-    aboutWhySafetyBody:
-      "Sự an toàn của bạn được đặt lên hàng đầu. Mọi tài khoản PopOut đều được xác minh bằng số điện thoại di động Úc cùng một lần kiểm tra vị trí duy nhất — chỉ để xác nhận khu vực (suburb) của bạn rồi xóa ngay. Việc gặp mặt diễn ra tại địa điểm công cộng do người bán chọn khi đăng tin, và Quy tắc PopOut Market được công bố bằng tám ngôn ngữ, ai cũng đọc được mà không cần tài khoản. Mọi nội dung đều có thể được báo cáo, và tin đăng bị hạn chế có thể khiếu nại.",
+    aboutWhySafetyBody: "Hãy gặp nhau ở nơi công cộng. Bạn có thể báo cáo bài đăng và tin nhắn.",
     aboutWhyCommunicationTitle: "Kết nối không biên giới",
     aboutWhyCommunicationBody:
       "Ngôn ngữ không nên là rào cản. PopOut có dịch song ngữ thời gian thực mạnh. Trò chuyện bằng tiếng mẹ đẻ — đối phương nhận bản dịch tự động. Dù tiếng Anh chưa hoàn hảo, bạn vẫn có thể giao dịch tự do và kết bạn.",
     aboutPrivacyTitle: "Chúng tôi bảo vệ quyền riêng tư",
     aboutPrivacyLead: "Tại PopOut, quyền riêng tư là quyền cơ bản.",
     aboutPrivacyMinimalTitle: "Thu thập tối thiểu",
-    aboutPrivacyMinimalBody:
-      "Một tài khoản PopOut chỉ cần số điện thoại di động Úc đã xác minh, khu vực (suburb) đã xác minh và một biệt danh do bạn tự chọn. Tài khoản PopOut không có địa chỉ email, không có mật khẩu và không có tên thật trên giấy tờ.",
+    aboutPrivacyMinimalBody: "Đăng ký bằng số di động Úc và biệt danh.",
     aboutPrivacyStorageTitle: "Lưu trữ tiêu chuẩn cao",
     aboutPrivacyStorageBody:
       "Dữ liệu nhạy cảm được lưu trong cơ sở dữ liệu mã hóa, cả khi truyền và khi lưu trữ.",
-    aboutPrivacyNoTracesTitle: "Không lưu dấu vết",
-    aboutPrivacyNoTracesBody:
-      "Chúng tôi không theo dõi hay lưu giữ lịch sử vị trí của bạn — GPS chỉ được dùng trong giây lát để xác minh khu vực (suburb) của bạn rồi xóa ngay. Hãy khám phá với an tâm.",
+    aboutPrivacyNoTracesTitle: "Xác minh khu vực",
+    aboutPrivacyNoTracesBody: "Chúng tôi dùng vị trí để xác minh khu vực của bạn.",
     aboutPrivacyLinkMore: "Thông tin chi tiết về quyền riêng tư",
     aboutVisionTitle: "Tầm nhìn",
     aboutVisionP1:
@@ -2188,7 +1999,6 @@ export const COPY: Record<Locale, SiteCopy> = {
       "Chúng tôi luôn phát triển. Nếu bạn có ý tưởng hoặc chỉ muốn chào hỏi, hãy liên hệ:",
     aboutSupportEmail: "contact@popoutmarket.com.au",
     legalEnglishAuthoritative: "Bản tiếng Anh của tài liệu này là bản có hiệu lực.",
-    languageModalCloseAria: "Đóng bộ chọn ngôn ngữ",
     contactBack: "Về trang chủ",
     contactHint: "Hãy để lại câu hỏi hoặc đề nghị hợp tác, chúng tôi sẽ phản hồi qua email.",
     contactTitlePlaceholder: "Nhập tiêu đề ngắn",
@@ -2198,6 +2008,8 @@ export const COPY: Record<Locale, SiteCopy> = {
     contactSuccess: "Đã gửi thành công. Chúng tôi sẽ phản hồi bạn sớm.",
     contactErrorRequired: "Vui lòng điền cả Tiêu đề và Nội dung.",
     contactErrorFallback: "Hiện không thể gửi. Vui lòng thử lại.",
+    whyNav: "Vì sao chúng tôi làm PopOut",
+    faqNav: "FAQ",
     faqTitle: "Câu hỏi thường gặp về PopOut",
     faqIntro:
       "Tám câu hỏi thường gặp này giải thích cách PopOut hỗ trợ đăng tin nhanh hơn, giao tiếp đa ngôn ngữ, giao dịch an toàn hơn và bán đồ mùa tốt nghiệp tại Melbourne.",
@@ -2240,7 +2052,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       "PopOut hỗ trợ tiếng Anh, tiếng Trung giản thể, tiếng Trung phồn thể, tiếng Hàn, tiếng Nhật, tiếng Pháp, tiếng Tây Ban Nha và tiếng Việt khi đăng tin và nhắn tin, giúp giảm rào cản ngôn ngữ trong một thành phố đa dạng.",
     comparisonGumtreeSection3Title: "3) Hàng xóm đã xác minh, không phải tài khoản ẩn danh",
     comparisonGumtreeSection3Body:
-      "Mọi tài khoản PopOut đều được xác minh bằng số điện thoại di động Úc cùng một lần kiểm tra vị trí duy nhất, và được kiểm tra lại mỗi 30 ngày với những người tiếp tục nhắn tin và đăng tin. Lần kiểm tra này chỉ xác nhận khu vực (suburb); dữ liệu GPS không được lưu lại. Quy tắc PopOut Market được công bố bằng tám ngôn ngữ và ai cũng đọc được mà không cần tài khoản.",
+      "Đăng ký bằng số di động Úc. Xác minh khu vực trước khi đăng bài hoặc trò chuyện.",
     comparisonGumtreeSection4Title: "4) Gặp mặt tại nơi công cộng",
     comparisonGumtreeSection4Body:
       "Bán trên PopOut nghĩa là trao món đồ tận tay hàng xóm. Khi đăng tin, người bán chọn một địa điểm công cộng dễ nhận biết từ danh sách có sẵn, và người mua nhìn thấy điểm hẹn đó ngay trên tin đăng. Không gửi bưu điện, không qua đơn vị vận chuyển.",
@@ -2256,8 +2068,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonGumtreeFeature2Other:
       "Giao tiếp khác ngôn ngữ thường phụ thuộc vào việc người dùng tự dịch",
     comparisonGumtreeFeature3Title: "Xác minh tài khoản",
-    comparisonGumtreeFeature3Popout:
-      "Số điện thoại di động Úc cùng một lần kiểm tra vị trí duy nhất, kiểm tra lại mỗi 30 ngày",
+    comparisonGumtreeFeature3Popout: "Số di động Úc và xác minh khu vực",
     comparisonGumtreeFeature3Other:
       "Thường chỉ đăng nhập bằng email hoặc mạng xã hội, không kiểm tra vị trí",
     comparisonGumtreeFeature4Title: "Nơi trao món đồ",
@@ -2273,7 +2084,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonGumtreeCard2Title: "Giao dịch đa ngôn ngữ",
     comparisonGumtreeCard2Body: "Hỗ trợ các luồng giao dịch khác ngôn ngữ chính",
     comparisonGumtreeCard3Title: "Hàng xóm đã xác minh",
-    comparisonGumtreeCard3Body: "Số điện thoại di động Úc cùng một lần kiểm tra vị trí duy nhất",
+    comparisonGumtreeCard3Body: "Số di động Úc và xác minh khu vực",
     comparisonFbH1: "PopOut vs Facebook Marketplace: So sánh trải nghiệm",
     comparisonFbLead:
       "Bài viết này so sánh những khác biệt thực tế trong quy trình đăng tin, giao tiếp đa ngôn ngữ và cách xác minh tài khoản. Mục đích là giúp người dùng chọn được một quy trình mua bán phù hợp với nhu cầu hằng ngày.",
@@ -2287,7 +2098,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       "PopOut hỗ trợ tiếng Anh, tiếng Trung giản thể, tiếng Trung phồn thể, tiếng Hàn, tiếng Nhật, tiếng Pháp, tiếng Tây Ban Nha và tiếng Việt. Bài đăng và trò chuyện có thể đọc bằng ngôn ngữ ưa thích của từng người dùng.",
     comparisonFbSection3Title: "3) Hàng xóm đã xác minh, không phải tài khoản ẩn danh",
     comparisonFbSection3Body:
-      "Mọi tài khoản PopOut đều được xác minh bằng số điện thoại di động Úc cùng một lần kiểm tra vị trí duy nhất, và được kiểm tra lại mỗi 30 ngày với những người tiếp tục nhắn tin và đăng tin. Lần kiểm tra này chỉ xác nhận khu vực (suburb); dữ liệu GPS không được lưu lại. Bạn có thể báo cáo tin đăng và tin nhắn, còn tin đăng bị hạn chế có thể khiếu nại một lần.",
+      "Đăng ký bằng số di động Úc. Xác minh khu vực trước khi đăng bài hoặc trò chuyện.",
     comparisonFbSection4Title: "4) Gặp mặt tại nơi công cộng",
     comparisonFbSection4Body:
       "Bán trên PopOut nghĩa là trao món đồ tận tay hàng xóm. Khi đăng tin, người bán chọn một địa điểm công cộng dễ nhận biết từ danh sách có sẵn, và người mua nhìn thấy điểm hẹn đó ngay trên tin đăng. Không gửi bưu điện, không qua đơn vị vận chuyển.",
@@ -2302,8 +2113,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       "Nội dung bài đăng và trò chuyện có thể hiểu được qua các ngôn ngữ được hỗ trợ",
     comparisonFbFeature2Other: "Giao tiếp khác ngôn ngữ thường phụ thuộc vào việc tự dịch",
     comparisonFbFeature3Title: "Xác minh tài khoản",
-    comparisonFbFeature3Popout:
-      "Số điện thoại di động Úc cùng một lần kiểm tra vị trí duy nhất, kiểm tra lại mỗi 30 ngày",
+    comparisonFbFeature3Popout: "Số di động Úc và xác minh khu vực",
     comparisonFbFeature3Other: "Thường dùng sẵn một tài khoản mạng xã hội, không kiểm tra vị trí",
     comparisonFbFeature4Title: "Nơi trao món đồ",
     comparisonFbFeature4Popout:
@@ -2317,59 +2127,36 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonFbCard2Title: "Dịch trực tiếp",
     comparisonFbCard2Body: "Bài đăng và trò chuyện khác ngôn ngữ mượt mà hơn",
     comparisonFbCard3Title: "Hàng xóm đã xác minh",
-    comparisonFbCard3Body: "Số điện thoại di động Úc cùng một lần kiểm tra vị trí duy nhất",
+    comparisonFbCard3Body: "Số di động Úc và xác minh khu vực",
     housing: {
       rooms: "Ở ghép",
       entire: "Thuê nguyên căn",
-      empty: "Hiện chưa có tin cho thuê nào để hiển thị.",
+      empty: "Hiện chưa có tin cho thuê nào để hiển thị",
       bedrooms: "Phòng ngủ",
       bathrooms: "Phòng tắm",
       weeklyRent: "Tiền thuê mỗi tuần",
       noRent: "Chưa có giá thuê",
       openInApp: "Xem tin trong ứng dụng PopOut",
-      unavailable: "Hiện không xem được tin cho thuê này.",
-      loadError: "Không tải được tin cho thuê này.",
+      unavailable: "Hiện không xem được tin cho thuê này",
+      loadError: "Không tải được tin cho thuê này",
     },
     home: {
       heroStart: "Đồ cũ và",
       heroMiddle: "phòng ở ghép",
       heroAccent: "ngay gần bạn",
       secondhand: "Đồ cũ",
+      rentalsLabel: "Thuê nhà",
       roomNav: "Ở ghép",
       roomTitle: "Ở ghép và thuê nhà",
       download: "Tải miễn phí",
-      heroCityLead: "ngay tại ",
-      heroCityNames: ["Melbourne", "Sydney", "Brisbane", "Perth"],
-      secondPoints: [
-        "Ai ở đây cũng là hàng xóm đã xác minh khu vực sinh sống",
-        "Ai cho người khác leo cây hoặc cư xử bất lịch sự sẽ bị giảm độ uy tín",
-        "Xem những món đồ ở gần bạn nhất trước",
-      ],
-      roomPoints: [
-        "Tin đăng có sẵn từng mục, nhìn qua là nắm được thông tin phòng",
-        "Không mất phí sử dụng hay phí giao dịch",
-        "Người tìm cách lừa lấy tiền cọc sẽ bị chặn",
-      ],
       trustLabel: "Độ uy tín",
-      trustStart: "Trước khi gặp, hãy xem ",
-      trustAccent: "độ uy tín",
-      trustBody:
-        "Độ uy tín (Trust Meter) cho biết bạn có thể tin người hàng xóm đó đến đâu. Điểm tăng khi họ giữ lời và giảm khi họ lỡ hẹn hoặc đổi giá ngay lúc gặp.",
-      nick: "Nick",
-      captions: [
-        "Hay lỡ hẹn, đến lúc gặp lại đổi giá",
-        "Luôn đến đúng giờ hẹn",
-        "Chưa từng thất hứa",
-      ],
-      close: "Nơi những người hàng xóm giữ lời tìm đến nhau",
+      headlineLead: "Chợ Úc nơi mọi người ",
+      headlineAccent: "đến như đã hẹn",
+      comparisonTitle: "Mua bán, thuê nhà không lo lắng",
+      whyLink: "Vì sao chúng tôi làm PopOut",
+      browse: "Xem thêm",
+      close: "Tải PopOut miễn phí",
 
-      explore: "Khám phá",
-      phoneCommunity: "Cộng đồng",
-      items: ["Ghế bàn làm việc IKEA", "TV 4K 43 inch", "Cây trầu bà lá xẻ", "Xe đạp phố"],
-      free: "Miễn phí",
-      justListed: "Vừa đăng",
-      privateRoom: "Phòng riêng",
-      roomDates: ["Từ 15/12", "Vào ở ngay"],
       week: "/tuần",
       meetup: "Đã chốt lịch gặp",
       meetupTime: "14:00 thứ Bảy · Carlton",
@@ -2378,15 +2165,13 @@ export const COPY: Record<Locale, SiteCopy> = {
     heroTitle: "Mọi chuyện ở {suburb}",
     heroLead:
       "PopOut là ứng dụng khu phố dành cho Melbourne, Sydney, Brisbane và Perth do PopOut Market phát triển. Mua bán đồ cũ với hàng xóm đã xác minh quanh đây, tìm phòng ở ghép hoặc nguyên căn để thuê, xem ưu đãi quanh đây, và hỏi hàng xóm bất cứ điều gì — mỗi người cứ viết bằng ngôn ngữ của mình.",
-    heroTrustLine:
-      "Xác minh bằng số điện thoại di động Úc và một lần kiểm tra vị trí duy nhất. Miễn phí trên iOS và Android. Đã có mặt tại {count} khu vực ở Melbourne.",
+    heroTrustLine: "Miễn phí trên iOS và Android. Đã có mặt tại {count} khu vực ở Melbourne.",
     heroGetAppCta: "Tải ứng dụng",
     heroBrowseCta: "Xem đồ cũ gần bạn",
     homeMarketTitle: "Mua bán đồ cũ cùng *hàng xóm quanh đây*",
     homeMarketSubtitle:
       "Mỗi tin đăng đều đến từ một người sống gần bạn, và món đồ được trao tận tay. Lọc theo Cho tặng hoặc Dưới $20, hoặc xem theo danh mục.",
-    homeMarketBrowseAll: "Xem tất cả tin đăng",
-    homeHousingBrowseAll: "Xem tất cả nhà cho thuê",
+
     homeMarketFilterAll: "Tất cả",
     homeMarketFilterGiveaway: "Cho tặng",
     homeMarketFilterUnder20: "Dưới $20",
@@ -2403,10 +2188,10 @@ export const COPY: Record<Locale, SiteCopy> = {
       "Ưu đãi địa phương · Hỏi đáp & Tin tức · Đời sống khu phố · Cần mua · Khác",
     homeTrustTitle: "Hàng xóm thật, *không phải tài khoản ẩn danh*",
     homeTrustSubtitle:
-      "Mọi tài khoản đều được xác minh bằng số điện thoại di động Úc và một lần kiểm tra vị trí duy nhất — chỉ để xác nhận khu vực (suburb) của bạn rồi xóa ngay, và được kiểm tra lại mỗi 30 ngày. Quy tắc PopOut Market được công bố bằng tám ngôn ngữ, ai cũng đọc được mà không cần tài khoản; mọi nội dung đều có thể được báo cáo, hạn chế và khiếu nại.",
+      "Đăng ký bằng số di động Úc. Xác minh khu vực trước khi đăng bài hoặc trò chuyện.",
     homeTrustStep1: "Số điện thoại di động Úc",
-    homeTrustStep2: "Một lần kiểm tra vị trí duy nhất",
-    homeTrustStep3: "Kiểm tra lại mỗi 30 ngày",
+    homeTrustStep2: "Xác minh khu vực",
+    homeTrustStep3: "Xác minh lại khi cần",
     topicDeals: "Những gì hàng xóm thấy đang giảm giá ở tiệm gần nhà.",
     topicAsk: "Câu hỏi về khu bạn ở, và những gì đang diễn ra ở đó.",
     topicLife: "Gợi ý và kinh nghiệm hằng ngày từ người sống ở đây.",
@@ -2425,7 +2210,6 @@ export const COPY: Record<Locale, SiteCopy> = {
     topDownload: "Télécharger",
     topLanguage: "Langue",
     languageModalTitle: "Choisissez votre langue",
-    languageModalHint: "PopOut soutient les communautés locales en plusieurs langues.",
     downloadLine: "Téléchargez l'application PopOut pour iOS et Android",
     homeAria: "Accueil PopOut",
     appStoreAlt: "Télécharger sur l'App Store",
@@ -2441,7 +2225,9 @@ export const COPY: Record<Locale, SiteCopy> = {
     marketAreaPickerAria: "Changer de zone",
     marketAreaCloseAria: "Fermer",
     marketPostNoImageAria: "Pas encore de photo",
+    homePriceFree: "GRATUIT",
     marketBadgeNew: "Nouveau",
+    marketBadgeToday: "Aujourd'hui",
     marketKmShort: "km",
     marketDemoSeller: "Vendeur",
     marketFeedListAria: "Annonces dans la zone",
@@ -2451,7 +2237,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     marketSupabaseLoadError:
       "Impossible de charger les annonces pour le moment. Réessayez dans un instant.",
     marketSupabaseRetry: "Réessayer",
-    marketSupabaseEmpty: "Aucune annonce dans cette zone pour le moment.",
+    marketSupabaseEmpty: "Aucune annonce dans cette zone pour le moment",
     marketSupabaseLoadingAria: "Chargement des annonces",
     marketNearbyNotice: "Aucune annonce à {suburb} pour l’instant, affichage des environs",
     marketLocationDeniedHint:
@@ -2459,10 +2245,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     marketLocationUnsupportedHint:
       "Ce navigateur ne prend pas en charge la géolocalisation, la distance ne peut pas s’afficher.",
     marketLocationRetry: "Redemander la position",
-    marketPaginationAria: "Pages d’annonces",
-    marketPagePrev: "Précédent",
-    marketPageNext: "Suivant",
-    marketPageNumberAria: "Page {page}",
+    marketShowMore: "Voir plus",
     marketPostBack: "Retour",
     marketPostBackAria: "Retour au marché",
     marketPostNotFoundTitle: "Annonce introuvable",
@@ -2520,7 +2303,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       "Des recommandations précises basées sur la localisation à Melbourne, Sydney, Brisbane et Perth vous aident à découvrir des pépites près de chez vous. Savoir que le vendeur habite peut‑être la rue suivante donne à chaque échange une confiance visible.",
     aboutWhySafetyTitle: "La sécurité est notre principe fondamental",
     aboutWhySafetyBody:
-      "Votre sécurité passe avant tout. Chaque compte PopOut est vérifié par un numéro de mobile australien et un contrôle de localisation ponctuel : il confirme votre quartier, puis la position est supprimée. Les remises se font dans un lieu public choisi par le vendeur au moment de la publication, et les Règles de PopOut Market sont publiées en huit langues et consultables sans compte. Tout peut être signalé, et une annonce restreinte peut faire l’objet d’un recours.",
+      "Les remises se font dans un lieu public. Vous pouvez signaler les annonces et les messages.",
     aboutWhyCommunicationTitle: "Communiquer sans frontières",
     aboutWhyCommunicationBody:
       "La langue ne doit pas être un obstacle. PopOut propose une traduction bilingue en temps réel. Écrivez dans votre langue — l’autre reçoit une traduction automatique. Même si votre anglais n’est pas parfait, vous pouvez échanger et vous faire des amis.",
@@ -2528,13 +2311,12 @@ export const COPY: Record<Locale, SiteCopy> = {
     aboutPrivacyLead: "Chez PopOut, la confidentialité est un droit fondamental.",
     aboutPrivacyMinimalTitle: "Collecte minimale",
     aboutPrivacyMinimalBody:
-      "Un compte PopOut demande un numéro de mobile australien vérifié, un quartier vérifié et un pseudo que vous choisissez. Aucune adresse e-mail, aucun mot de passe et aucun nom légal ne figurent sur un compte PopOut.",
+      "Un numéro de mobile australien et un pseudo suffisent pour vous inscrire.",
     aboutPrivacyStorageTitle: "Stockage exigeant",
     aboutPrivacyStorageBody:
       "Vos données sensibles sont stockées dans des bases chiffrées, en transit comme au repos.",
-    aboutPrivacyNoTracesTitle: "Aucune trace",
-    aboutPrivacyNoTracesBody:
-      "Nous ne suivons ni ne conservons votre historique de localisation : le GPS sert uniquement, brièvement, à vérifier votre quartier (suburb), puis il est supprimé. Explorez l’appli en toute sérénité.",
+    aboutPrivacyNoTracesTitle: "Vérification du quartier",
+    aboutPrivacyNoTracesBody: "Votre position permet de vérifier votre quartier.",
     aboutPrivacyLinkMore: "Plus d’informations sur la confidentialité",
     aboutVisionTitle: "Notre vision",
     aboutVisionP1:
@@ -2548,7 +2330,6 @@ export const COPY: Record<Locale, SiteCopy> = {
       "Nous évoluons en permanence. Pour toute idée ou simplement pour dire bonjour, écrivez‑nous :",
     aboutSupportEmail: "contact@popoutmarket.com.au",
     legalEnglishAuthoritative: "La version anglaise de ce document fait foi.",
-    languageModalCloseAria: "Fermer le sélecteur de langue",
     contactBack: "Retour à l’accueil",
     contactHint:
       "Indiquez votre question ou votre demande de partenariat, nous vous répondrons par e-mail.",
@@ -2559,6 +2340,8 @@ export const COPY: Record<Locale, SiteCopy> = {
     contactSuccess: "Envoyé avec succès. Nous vous répondrons bientôt.",
     contactErrorRequired: "Veuillez remplir le titre et le message.",
     contactErrorFallback: "Impossible d’envoyer pour le moment. Veuillez réessayer.",
+    whyNav: "Pourquoi nous avons créé PopOut",
+    faqNav: "FAQ",
     faqTitle: "FAQ PopOut",
     faqIntro:
       "Ces huit questions fréquentes expliquent comment PopOut facilite la publication rapide, la communication multilingue, des transactions plus sûres et les ventes de fin d’études à Melbourne.",
@@ -2601,7 +2384,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       "PopOut prend en charge l'anglais, le chinois simplifié, le chinois traditionnel, le coréen, le japonais, le français, l'espagnol et le vietnamien pour la publication et la messagerie, réduisant les frictions linguistiques dans une ville diverse.",
     comparisonGumtreeSection3Title: "3) Des voisins vérifiés, pas des comptes anonymes",
     comparisonGumtreeSection3Body:
-      "Chaque compte PopOut est vérifié par un numéro de mobile australien et un contrôle de localisation ponctuel, renouvelé tous les 30 jours pour celles et ceux qui continuent à discuter et à publier. Ce contrôle confirme uniquement le quartier ; aucune donnée GPS n'est conservée. Les Règles de PopOut Market sont publiées en huit langues et consultables sans compte.",
+      "Inscrivez-vous avec un numéro de mobile australien. Vérifiez votre quartier pour publier ou discuter.",
     comparisonGumtreeSection4Title: "4) Une remise en main propre, dans un lieu public",
     comparisonGumtreeSection4Body:
       "Vendre sur PopOut, c'est remettre l'article à un voisin en main propre. Au moment de publier, le vendeur choisit dans une liste un lieu public facile à repérer, et l'acheteur le voit sur l'annonce. Ni envoi postal, ni coursier.",
@@ -2617,8 +2400,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonGumtreeFeature2Other:
       "La communication entre langues dépend souvent de la traduction par l'utilisateur",
     comparisonGumtreeFeature3Title: "Vérification du compte",
-    comparisonGumtreeFeature3Popout:
-      "Numéro de mobile australien et contrôle de localisation ponctuel, renouvelé tous les 30 jours",
+    comparisonGumtreeFeature3Popout: "Numéro de mobile australien et vérification du quartier",
     comparisonGumtreeFeature3Other:
       "En général, une inscription par e-mail ou via un réseau social, sans contrôle de localisation",
     comparisonGumtreeFeature4Title: "Lieu de la remise",
@@ -2635,7 +2417,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonGumtreeCard2Body:
       "Prend en charge les principaux parcours de transaction multilingues",
     comparisonGumtreeCard3Title: "Voisins vérifiés",
-    comparisonGumtreeCard3Body: "Numéro de mobile australien et contrôle de localisation ponctuel",
+    comparisonGumtreeCard3Body: "Numéro de mobile australien et vérification du quartier",
     comparisonFbH1: "PopOut vs Facebook Marketplace : comparaison de l'expérience",
     comparisonFbLead:
       "Cet article compare les différences pratiques de flux de travail dans la création d'annonces, la communication multilingue et la vérification des comptes. L'objectif est d'aider les utilisateurs à choisir un flux de marketplace adapté à leurs besoins quotidiens.",
@@ -2649,7 +2431,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       "PopOut prend en charge l'anglais, le chinois simplifié, le chinois traditionnel, le coréen, le japonais, le français, l'espagnol et le vietnamien. Les annonces et les conversations peuvent être lues dans la langue préférée de chaque utilisateur.",
     comparisonFbSection3Title: "3) Des voisins vérifiés, pas des comptes anonymes",
     comparisonFbSection3Body:
-      "Chaque compte PopOut est vérifié par un numéro de mobile australien et un contrôle de localisation ponctuel, renouvelé tous les 30 jours pour celles et ceux qui continuent à discuter et à publier. Ce contrôle confirme uniquement le quartier ; aucune donnée GPS n'est conservée. Les annonces et les messages peuvent être signalés, et une annonce restreinte peut faire l'objet d'un recours, une seule fois.",
+      "Inscrivez-vous avec un numéro de mobile australien. Vérifiez votre quartier pour publier ou discuter.",
     comparisonFbSection4Title: "4) Une remise en main propre, dans un lieu public",
     comparisonFbSection4Body:
       "Vendre sur PopOut, c'est remettre l'article à un voisin en main propre. Au moment de publier, le vendeur choisit dans une liste un lieu public facile à repérer, et l'acheteur le voit sur l'annonce. Ni envoi postal, ni coursier.",
@@ -2666,8 +2448,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       "Le contenu des annonces et des conversations est compréhensible dans les langues prises en charge",
     comparisonFbFeature2Other: "La communication entre langues dépend souvent de l'auto-traduction",
     comparisonFbFeature3Title: "Vérification du compte",
-    comparisonFbFeature3Popout:
-      "Numéro de mobile australien et contrôle de localisation ponctuel, renouvelé tous les 30 jours",
+    comparisonFbFeature3Popout: "Numéro de mobile australien et vérification du quartier",
     comparisonFbFeature3Other:
       "En général, un compte de réseau social existant, sans contrôle de localisation",
     comparisonFbFeature4Title: "Lieu de la remise",
@@ -2682,59 +2463,36 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonFbCard2Title: "Traduction en direct",
     comparisonFbCard2Body: "Annonces et conversations entre langues plus fluides",
     comparisonFbCard3Title: "Voisins vérifiés",
-    comparisonFbCard3Body: "Numéro de mobile australien et contrôle de localisation ponctuel",
+    comparisonFbCard3Body: "Numéro de mobile australien et vérification du quartier",
     housing: {
       rooms: "Colocation",
       entire: "Logement entier",
-      empty: "Aucune annonce de logement à afficher pour le moment.",
+      empty: "Aucune annonce de logement à afficher pour le moment",
       bedrooms: "Chambres",
       bathrooms: "Salles de bains",
       weeklyRent: "Loyer par semaine",
       noRent: "Loyer non indiqué",
       openInApp: "Voir l’annonce dans l’appli PopOut",
-      unavailable: "Cette annonce de logement est indisponible.",
-      loadError: "Impossible de charger cette annonce.",
+      unavailable: "Cette annonce de logement est indisponible",
+      loadError: "Impossible de charger cette annonce",
     },
     home: {
       heroStart: "Occasions et",
       heroMiddle: "colocations",
       heroAccent: "près de chez vous",
       secondhand: "Occasions",
+      rentalsLabel: "Location",
       roomNav: "Colocation",
       roomTitle: "Colocation et location",
       download: "Télécharger gratuitement",
-      heroCityLead: "à ",
-      heroCityNames: ["Melbourne", "Sydney", "Brisbane", "Perth"],
-      secondPoints: [
-        "Tous les voisins ont fait vérifier qu’ils habitent le quartier",
-        "Poser un lapin ou se montrer impoli fait baisser le niveau de confiance",
-        "Découvrez d’abord les articles les plus proches de chez vous",
-      ],
-      roomPoints: [
-        "Les annonces vont à l’essentiel : les infos sur le logement se lisent en un coup d’œil",
-        "Aucun frais d’utilisation, aucune commission",
-        "Les escrocs qui cherchent à empocher la caution sont écartés",
-      ],
       trustLabel: "Niveau de\nconfiance",
-      trustStart: "Avant le rendez-vous, vérifiez le ",
-      trustAccent: "niveau de confiance",
-      trustBody:
-        "Le niveau de confiance (Trust Meter) indique si vous pouvez compter sur votre voisin. Il monte quand la personne tient parole et baisse si elle manque le rendez-vous ou change le prix sur place.",
-      nick: "Nick",
-      captions: [
-        "Manque ses rendez-vous et change le prix sur place",
-        "Arrive à l’heure convenue",
-        "A toujours tenu parole",
-      ],
-      close: "Ici, on se retrouve entre voisins qui tiennent parole",
+      headlineLead: "Le marché australien où les gens ",
+      headlineAccent: "viennent vraiment au rendez-vous",
+      comparisonTitle: "Acheter, vendre et louer sans souci",
+      whyLink: "Pourquoi nous avons créé PopOut",
+      browse: "Parcourir",
+      close: "Téléchargez PopOut gratuitement",
 
-      explore: "Explorer",
-      phoneCommunity: "Quartier",
-      items: ["Chaise de bureau IKEA", "TV 4K 43 pouces", "Monstera", "Vélo de ville"],
-      free: "Gratuit",
-      justListed: "Nouveau",
-      privateRoom: "Chambre privée",
-      roomDates: ["Dès le 15 déc.", "Disponible de suite"],
       week: "/sem.",
       meetup: "Rendez-vous fixé",
       meetupTime: "Samedi 14 h · Carlton",
@@ -2743,15 +2501,13 @@ export const COPY: Record<Locale, SiteCopy> = {
     heroTitle: "Tout ce qui se passe à {suburb}",
     heroLead:
       "PopOut, c'est l'appli de quartier de Melbourne, Sydney, Brisbane et Perth, créée par PopOut Market. Achetez et vendez d'occasion avec des voisins vérifiés près de chez vous, trouvez une chambre en colocation ou un logement entier à louer, repérez les bons plans du coin, et posez toutes vos questions à vos voisins — chacun écrivant dans sa propre langue.",
-    heroTrustLine:
-      "Vérification par numéro de mobile australien et contrôle de localisation ponctuel. Gratuit sur iOS et Android. Disponible dans {count} quartiers de Melbourne.",
+    heroTrustLine: "Gratuit sur iOS et Android. Disponible dans {count} quartiers de Melbourne.",
     heroGetAppCta: "Télécharger l'appli",
     heroBrowseCta: "Voir les articles d'occasion près de chez vous",
     homeMarketTitle: "Achetez et vendez d'occasion *entre voisins*",
     homeMarketSubtitle:
       "Chaque annonce vient de quelqu'un qui habite près de chez vous, et la remise se fait en main propre. Filtrez par « À donner » ou « Moins de 20 $ », ou parcourez par catégorie.",
-    homeMarketBrowseAll: "Voir toutes les annonces",
-    homeHousingBrowseAll: "Voir toutes les locations",
+
     homeMarketFilterAll: "Tout",
     homeMarketFilterGiveaway: "À donner",
     homeMarketFilterUnder20: "Moins de 20 $",
@@ -2767,10 +2523,10 @@ export const COPY: Record<Locale, SiteCopy> = {
     homeCommunityTopics: "Bons plans · Questions & actus · Vie du quartier · Je recherche · Autre",
     homeTrustTitle: "De vrais voisins, *pas des comptes anonymes*",
     homeTrustSubtitle:
-      "Chaque compte est vérifié par un numéro de mobile australien et un contrôle de localisation ponctuel : il confirme votre quartier, puis la position est supprimée ; le contrôle est renouvelé tous les 30 jours. Les Règles de PopOut Market sont publiées en huit langues et consultables sans compte, et tout peut être signalé, restreint, puis contesté.",
+      "Inscrivez-vous avec un numéro de mobile australien. Vérifiez votre quartier pour publier ou discuter.",
     homeTrustStep1: "Numéro de mobile australien",
-    homeTrustStep2: "Contrôle de localisation ponctuel",
-    homeTrustStep3: "Renouvelé tous les 30 jours",
+    homeTrustStep2: "Vérification du quartier",
+    homeTrustStep3: "Nouvelle vérification si nécessaire",
     topicDeals: "Les promos repérées par des voisins dans les commerces du coin.",
     topicAsk: "Des questions sur le quartier, et ce qui s'y passe.",
     topicLife: "Recommandations et astuces du quotidien, par ceux qui vivent ici.",
@@ -2789,7 +2545,6 @@ export const COPY: Record<Locale, SiteCopy> = {
     topDownload: "Descargar",
     topLanguage: "Idioma",
     languageModalTitle: "Elige tu idioma",
-    languageModalHint: "PopOut conecta comunidades locales en varios idiomas.",
     downloadLine: "Descarga la app PopOut para iOS y Android",
     homeAria: "Inicio de PopOut",
     appStoreAlt: "Descargar en App Store",
@@ -2805,7 +2560,9 @@ export const COPY: Record<Locale, SiteCopy> = {
     marketAreaPickerAria: "Cambiar zona",
     marketAreaCloseAria: "Cerrar",
     marketPostNoImageAria: "Sin foto por ahora",
+    homePriceFree: "GRATIS",
     marketBadgeNew: "Recién publicado",
+    marketBadgeToday: "Hoy",
     marketKmShort: "km",
     marketDemoSeller: "Vendedor",
     marketFeedListAria: "Anuncios en la zona",
@@ -2815,7 +2572,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     marketSupabaseLoadError:
       "No se pudieron cargar los anuncios ahora. Inténtalo de nuevo en un momento.",
     marketSupabaseRetry: "Reintentar",
-    marketSupabaseEmpty: "Aún no hay anuncios en esta zona.",
+    marketSupabaseEmpty: "Aún no hay anuncios en esta zona",
     marketSupabaseLoadingAria: "Cargando anuncios",
     marketNearbyNotice: "Aún no hay anuncios en {suburb}, mostrando alrededores",
     marketLocationDeniedHint:
@@ -2823,10 +2580,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     marketLocationUnsupportedHint:
       "Este navegador no admite ubicación, así que no se pueden mostrar las distancias.",
     marketLocationRetry: "Volver a pedir ubicación",
-    marketPaginationAria: "Páginas de anuncios",
-    marketPagePrev: "Anterior",
-    marketPageNext: "Siguiente",
-    marketPageNumberAria: "Página {page}",
+    marketShowMore: "Ver más",
     marketPostBack: "Volver",
     marketPostBackAria: "Volver al mercado",
     marketPostNotFoundTitle: "Anuncio no encontrado",
@@ -2882,22 +2636,19 @@ export const COPY: Record<Locale, SiteCopy> = {
     aboutWhyNeighbourhoodBody:
       "Recomendaciones precisas por ubicación en Melbourne, Sídney, Brisbane y Perth te ayudan a descubrir joyas a la vuelta de la esquina. Saber que el vendedor puede vivir en la calle de al lado da a cada intercambio una confianza visible.",
     aboutWhySafetyTitle: "La seguridad es nuestro principio central",
-    aboutWhySafetyBody:
-      "Tu seguridad es lo primero. Cada cuenta de PopOut se verifica con un número de móvil australiano y una única comprobación de ubicación que confirma tu barrio y después se descarta. Los encuentros se hacen en lugares públicos que elige el vendedor al publicar, y las Normas de PopOut Market están publicadas en ocho idiomas y se pueden leer sin tener cuenta. Todo se puede denunciar, y un anuncio restringido se puede apelar.",
+    aboutWhySafetyBody: "Queda en un lugar público. Puedes denunciar anuncios y mensajes.",
     aboutWhyCommunicationTitle: "Comunicación sin fronteras",
     aboutWhyCommunicationBody:
       "El idioma no debe ser una barrera. PopOut ofrece traducción bilingüe en tiempo real. Escribe en tu lengua — la otra persona recibe traducción automática. Aunque tu inglés no sea perfecto, puedes comerciar con libertad y hacer amigos.",
     aboutPrivacyTitle: "Protegemos tu privacidad",
     aboutPrivacyLead: "En PopOut, la privacidad es un derecho fundamental.",
     aboutPrivacyMinimalTitle: "Recopilación mínima",
-    aboutPrivacyMinimalBody:
-      "Una cuenta de PopOut necesita un número de móvil australiano verificado, un barrio verificado y un apodo que eliges tú. En una cuenta de PopOut no hay dirección de correo, ni contraseña, ni nombre legal.",
+    aboutPrivacyMinimalBody: "Regístrate con un número de móvil australiano y un apodo.",
     aboutPrivacyStorageTitle: "Almacenamiento de alto nivel",
     aboutPrivacyStorageBody:
       "Tus datos sensibles se guardan en bases de datos cifradas, tanto en tránsito como en reposo.",
-    aboutPrivacyNoTracesTitle: "Sin rastros",
-    aboutPrivacyNoTracesBody:
-      "No rastreamos ni conservamos tu historial de ubicación: el GPS solo se usa brevemente para verificar tu barrio (suburb) y luego se elimina. Explora con tranquilidad.",
+    aboutPrivacyNoTracesTitle: "Verificación del barrio",
+    aboutPrivacyNoTracesBody: "Usamos tu ubicación para verificar tu barrio.",
     aboutPrivacyLinkMore: "Más información sobre privacidad",
     aboutVisionTitle: "Nuestra visión",
     aboutVisionP1:
@@ -2911,7 +2662,6 @@ export const COPY: Record<Locale, SiteCopy> = {
       "Seguimos evolucionando. Si tienes ideas o solo quieres saludar, escríbenos:",
     aboutSupportEmail: "contact@popoutmarket.com.au",
     legalEnglishAuthoritative: "La versión en inglés de este documento es la auténtica.",
-    languageModalCloseAria: "Cerrar el selector de idioma",
     contactBack: "Volver al inicio",
     contactHint:
       "Cuéntanos tu pregunta o solicitud de colaboración y te responderemos por correo electrónico.",
@@ -2922,6 +2672,8 @@ export const COPY: Record<Locale, SiteCopy> = {
     contactSuccess: "Enviado correctamente. Te responderemos pronto.",
     contactErrorRequired: "Completa el título y el mensaje.",
     contactErrorFallback: "No se pudo enviar ahora. Inténtalo de nuevo.",
+    whyNav: "Por qué creamos PopOut",
+    faqNav: "FAQ",
     faqTitle: "Preguntas frecuentes de PopOut",
     faqIntro:
       "Estas ocho preguntas frecuentes explican cómo PopOut facilita publicar más rápido, la comunicación multilingüe, transacciones más seguras y las ventas de temporada de graduación en Melbourne.",
@@ -2964,7 +2716,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       "PopOut admite inglés, chino simplificado, chino tradicional, coreano, japonés, francés, español y vietnamita al publicar y mensajear, reduciendo las barreras de idioma en una ciudad diversa.",
     comparisonGumtreeSection3Title: "3) Vecinos verificados, no cuentas anónimas",
     comparisonGumtreeSection3Body:
-      "Cada cuenta de PopOut se verifica con un número de móvil australiano y una única comprobación de ubicación, que se repite cada 30 días para quienes siguen chateando y publicando. La comprobación solo confirma el barrio; el GPS no se guarda. Las Normas de PopOut Market están publicadas en ocho idiomas y se pueden leer sin tener cuenta.",
+      "Regístrate con un número de móvil australiano. Verifica tu barrio para publicar o chatear.",
     comparisonGumtreeSection4Title: "4) El encuentro, siempre en un lugar público",
     comparisonGumtreeSection4Body:
       "Vender en PopOut significa entregar el artículo a un vecino en persona. Al publicar, el vendedor elige de una lista un lugar público reconocible, y el comprador ve ese punto en el anuncio. No hay envío postal ni mensajería.",
@@ -2981,8 +2733,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonGumtreeFeature2Other:
       "La comunicación entre idiomas suele depender de la traducción del propio usuario",
     comparisonGumtreeFeature3Title: "Verificación de la cuenta",
-    comparisonGumtreeFeature3Popout:
-      "Número de móvil australiano y una única comprobación de ubicación, que se repite cada 30 días",
+    comparisonGumtreeFeature3Popout: "Número de móvil australiano y verificación del barrio",
     comparisonGumtreeFeature3Other:
       "Normalmente un correo o un inicio de sesión con redes sociales, sin comprobación de ubicación",
     comparisonGumtreeFeature4Title: "Dónde se hace la entrega",
@@ -2998,7 +2749,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonGumtreeCard2Title: "Comercio multilingüe",
     comparisonGumtreeCard2Body: "Admite los principales flujos de transacción entre idiomas",
     comparisonGumtreeCard3Title: "Vecinos verificados",
-    comparisonGumtreeCard3Body: "Número de móvil australiano y una única comprobación de ubicación",
+    comparisonGumtreeCard3Body: "Número de móvil australiano y verificación del barrio",
     comparisonFbH1: "PopOut vs Facebook Marketplace: comparación de la experiencia",
     comparisonFbLead:
       "Este artículo compara las diferencias prácticas de flujo de trabajo en la creación de anuncios, la comunicación multilingüe y la verificación de cuentas. La intención es ayudar a los usuarios a elegir un marketplace cuyo flujo de trabajo se adapte a sus necesidades cotidianas.",
@@ -3012,7 +2763,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       "PopOut admite inglés, chino simplificado, chino tradicional, coreano, japonés, francés, español y vietnamita. Las publicaciones y los chats pueden leerse en el idioma preferido de cada usuario.",
     comparisonFbSection3Title: "3) Vecinos verificados, no cuentas anónimas",
     comparisonFbSection3Body:
-      "Cada cuenta de PopOut se verifica con un número de móvil australiano y una única comprobación de ubicación, que se repite cada 30 días para quienes siguen chateando y publicando. La comprobación solo confirma el barrio; el GPS no se guarda. Los anuncios y los mensajes se pueden denunciar, y un anuncio restringido se puede apelar una vez.",
+      "Regístrate con un número de móvil australiano. Verifica tu barrio para publicar o chatear.",
     comparisonFbSection4Title: "4) El encuentro, siempre en un lugar público",
     comparisonFbSection4Body:
       "Vender en PopOut significa entregar el artículo a un vecino en persona. Al publicar, el vendedor elige de una lista un lugar público reconocible, y el comprador ve ese punto en el anuncio. No hay envío postal ni mensajería.",
@@ -3030,8 +2781,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonFbFeature2Other:
       "La comunicación entre idiomas suele depender de la traducción propia",
     comparisonFbFeature3Title: "Verificación de la cuenta",
-    comparisonFbFeature3Popout:
-      "Número de móvil australiano y una única comprobación de ubicación, que se repite cada 30 días",
+    comparisonFbFeature3Popout: "Número de móvil australiano y verificación del barrio",
     comparisonFbFeature3Other:
       "Normalmente una cuenta de redes sociales ya existente, sin comprobación de ubicación",
     comparisonFbFeature4Title: "Dónde se hace la entrega",
@@ -3046,59 +2796,36 @@ export const COPY: Record<Locale, SiteCopy> = {
     comparisonFbCard2Title: "Traducción en vivo",
     comparisonFbCard2Body: "Publicaciones y chats entre idiomas más fluidos",
     comparisonFbCard3Title: "Vecinos verificados",
-    comparisonFbCard3Body: "Número de móvil australiano y una única comprobación de ubicación",
+    comparisonFbCard3Body: "Número de móvil australiano y verificación del barrio",
     housing: {
       rooms: "Piso compartido",
       entire: "Vivienda entera",
-      empty: "No hay anuncios de vivienda para mostrar por ahora.",
+      empty: "No hay anuncios de vivienda para mostrar por ahora",
       bedrooms: "Dormitorios",
       bathrooms: "Baños",
       weeklyRent: "Alquiler semanal",
       noRent: "Precio no indicado",
       openInApp: "Ver el anuncio en la app PopOut",
-      unavailable: "Este anuncio de vivienda no está disponible.",
-      loadError: "No se ha podido cargar este anuncio.",
+      unavailable: "Este anuncio de vivienda no está disponible",
+      loadError: "No se ha podido cargar este anuncio",
     },
     home: {
       heroStart: "Segunda mano y",
       heroMiddle: "pisos compartidos",
       heroAccent: "cerca de ti",
       secondhand: "Segunda mano",
+      rentalsLabel: "Alquiler",
       roomNav: "Compartir",
       roomTitle: "Compartir y alquilar",
       download: "Descarga gratis",
-      heroCityLead: "en ",
-      heroCityNames: ["Melbourne", "Sídney", "Brisbane", "Perth"],
-      secondPoints: [
-        "Todos los vecinos han verificado que viven en el barrio",
-        "Dar plantón o tratar mal a alguien baja el nivel de confianza",
-        "Empieza por los artículos que tienes más cerca",
-      ],
-      roomPoints: [
-        "Los anuncios están organizados para que veas lo esencial de la vivienda de un vistazo",
-        "Es gratis y no se cobran comisiones",
-        "Se bloquea a quienes intentan estafar con la fianza",
-      ],
       trustLabel: "Nivel de\nconfianza",
-      trustStart: "Antes de quedar, mira el ",
-      trustAccent: "nivel de confianza",
-      trustBody:
-        "El nivel de confianza (Trust Meter) te indica si puedes fiarte de tu vecino. Sube cuando cumple su palabra y baja si falta a la cita o cambia el precio en el momento.",
-      nick: "Nick",
-      captions: [
-        "Da plantón y cambia el precio en persona",
-        "Llega a la hora acordada",
-        "Nunca ha faltado a su palabra",
-      ],
-      close: "Aquí se reúnen los vecinos que cumplen su palabra",
+      headlineLead: "El mercado australiano donde la gente ",
+      headlineAccent: "sí acude a la cita",
+      comparisonTitle: "Compra, vende y alquila sin preocupaciones",
+      whyLink: "Por qué creamos PopOut",
+      browse: "Explorar",
+      close: "Descarga PopOut gratis",
 
-      explore: "Explorar",
-      phoneCommunity: "Comunidad",
-      items: ["Silla de escritorio IKEA", "Televisor 4K de 43 pulgadas", "Monstera", "Bici urbana"],
-      free: "Gratis",
-      justListed: "Recién publicado",
-      privateRoom: "Habitación privada",
-      roomDates: ["Desde el 15 dic.", "Disponible ya"],
       week: "/sem.",
       meetup: "Cita confirmada",
       meetupTime: "Sábado 14:00 · Carlton",
@@ -3107,15 +2834,13 @@ export const COPY: Record<Locale, SiteCopy> = {
     heroTitle: "Todo lo que pasa en {suburb}",
     heroLead:
       "PopOut es la app de barrio de Melbourne, Sídney, Brisbane y Perth, creada por PopOut Market. Compra y vende de segunda mano con vecinos verificados cerca de ti, encuentra una habitación en piso compartido o una vivienda entera en alquiler, descubre ofertas del barrio y pregunta a tus vecinos lo que quieras — cada uno escribiendo en su propio idioma.",
-    heroTrustLine:
-      "Verificación con número de móvil australiano y una única comprobación de ubicación. Gratis en iOS y Android. Ya disponible en {count} barrios de Melbourne.",
+    heroTrustLine: "Gratis en iOS y Android. Ya disponible en {count} barrios de Melbourne.",
     heroGetAppCta: "Descargar la app",
     heroBrowseCta: "Ver artículos de segunda mano cerca de ti",
     homeMarketTitle: "Compra y vende de segunda mano con *vecinos cerca de ti*",
     homeMarketSubtitle:
       "Cada anuncio es de alguien que vive cerca y la entrega es siempre en persona. Filtra por Regalo o Menos de $20, o explora por categoría.",
-    homeMarketBrowseAll: "Ver todos los anuncios",
-    homeHousingBrowseAll: "Ver todos los alquileres",
+
     homeMarketFilterAll: "Todos",
     homeMarketFilterGiveaway: "Regalo",
     homeMarketFilterUnder20: "Menos de $20",
@@ -3132,10 +2857,10 @@ export const COPY: Record<Locale, SiteCopy> = {
       "Ofertas locales · Preguntas y noticias · Vida local · Busco comprar · Otros",
     homeTrustTitle: "Vecinos de verdad, *no cuentas anónimas*",
     homeTrustSubtitle:
-      "Cada cuenta se verifica con un número de móvil australiano y una única comprobación de ubicación que confirma tu barrio y después se descarta, y se repite cada 30 días. Las Normas de PopOut Market están publicadas en ocho idiomas y se pueden leer sin tener cuenta; todo se puede denunciar, restringir y apelar.",
+      "Regístrate con un número de móvil australiano. Verifica tu barrio para publicar o chatear.",
     homeTrustStep1: "Número de móvil australiano",
-    homeTrustStep2: "Una única comprobación de ubicación",
-    homeTrustStep3: "Se repite cada 30 días",
+    homeTrustStep2: "Verificación del barrio",
+    homeTrustStep3: "Nueva verificación cuando haga falta",
     topicDeals: "Lo que los vecinos encuentran en oferta en tiendas cercanas.",
     topicAsk: "Preguntas sobre la zona y lo que pasa en ella.",
     topicLife: "Recomendaciones y consejos del día a día de quien vive aquí.",

@@ -107,7 +107,7 @@ export function BilingualText({
               aria-pressed={!showEnglish}
               className={`px-2.5 py-1 text-xs font-medium transition ${
                 !showEnglish
-                  ? "bg-slate-900 text-white"
+                  ? "bg-pop-selected text-white"
                   : "bg-white text-slate-600 hover:bg-slate-50"
               }`}
             >
@@ -119,7 +119,7 @@ export function BilingualText({
               aria-pressed={showEnglish}
               className={`px-2.5 py-1 text-xs font-medium transition ${
                 showEnglish
-                  ? "bg-slate-900 text-white"
+                  ? "bg-pop-selected text-white"
                   : "bg-white text-slate-600 hover:bg-slate-50"
               }`}
             >

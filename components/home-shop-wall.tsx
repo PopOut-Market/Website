@@ -86,7 +86,7 @@ export function HomeShopWall({
               ) : null}
             </div>
             <figcaption className="mt-2">
-              <p className="line-clamp-2 text-[0.8rem] font-semibold leading-snug text-black">
+              <p className="line-clamp-2 text-[0.8rem] font-semibold leading-snug text-pop-ink">
                 {shop.name}
               </p>
               <p className="mt-0.5 line-clamp-2 text-[0.7rem] leading-snug text-black/60">

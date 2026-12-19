@@ -98,7 +98,7 @@ export function AdminSidebar({ open, onClose }: { open: boolean; onClose: () => 
                   onClick={onClose}
                   className={`mb-0.5 flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition ${
                     isActive(item.href)
-                      ? "bg-slate-900 text-white"
+                      ? "bg-pop-selected text-white"
                       : "text-slate-700 hover:bg-slate-100"
                   }`}
                 >

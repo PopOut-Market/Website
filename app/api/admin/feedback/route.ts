@@ -33,7 +33,7 @@ export async function GET(req: Request) {
   });
 
   const todayISO = new Date();
-  todayISO.setHours(0, 0, 0, 0);
+  todayISO.setUTCHours(0, 0, 0, 0);
 
   const [
     { count: total, error: totalError },
@@ -44,17 +44,19 @@ export async function GET(req: Request) {
     sb
       .from("user_feedback")
       .select("*", { count: "exact", head: true })
-      .gte("created_at", todayISO.toISOString()),
+      .gte("created_at", todayISO.toISOString())
+      .lt("created_at", new Date(todayISO.getTime() + 86400000).toISOString()),
     sb
       .from("user_feedback")
       .select("id, user_id, body, app_version, os_name, os_version, locale, created_at")
       .order("created_at", { ascending: false })
+      .order("id", { ascending: false })
       .limit(200),
   ]);
 
   const error = totalError ?? todayError ?? rowsError;
-  if (error) {
-    return NextResponse.json({ error: `Query failed: ${error.message}` }, { status: 500 });
+  if (error || total == null || today == null || !data) {
+    return NextResponse.json({ error: "Could not load feedback." }, { status: 500 });
   }
 
   const records = (data ?? []) as FeedbackRecord[];
@@ -76,7 +78,6 @@ export async function GET(req: Request) {
 
   const rows = records.map((r) => ({
     id: r.id,
-    user_id: r.user_id,
     content: r.body,
     created_at: r.created_at,
     nickname: (r.user_id && nameMap.get(r.user_id)) || "Unknown",
@@ -87,8 +88,8 @@ export async function GET(req: Request) {
   }));
 
   return NextResponse.json({
-    total: total ?? 0,
-    today: today ?? 0,
+    total,
+    today,
     rows,
   });
 }

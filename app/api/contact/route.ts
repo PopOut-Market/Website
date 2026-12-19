@@ -1,3 +1,4 @@
+import { LOCALES } from "@/lib/site-i18n";
 import { FOOTER_CONTACT_EMAIL } from "@/lib/site-config";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { NextRequest, NextResponse } from "next/server";
@@ -39,17 +40,22 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Invalid JSON payload." }, { status: 400 });
   }
 
-  const body = (payload ?? {}) as {
-    email?: string;
-    title?: string;
-    main?: string;
-    locale?: string;
-  };
-
-  const email = (body.email ?? "").trim();
-  const title = (body.title ?? "").trim();
-  const main = (body.main ?? "").trim();
-  const locale = (body.locale ?? "").trim();
+  const body = payload as Record<string, unknown> | null;
+  if (
+    typeof body?.email !== "string" ||
+    typeof body.title !== "string" ||
+    typeof body.main !== "string" ||
+    (body.locale != null && typeof body.locale !== "string")
+  ) {
+    return NextResponse.json({ ok: false }, { status: 400 });
+  }
+  const email = body.email.trim();
+  const title = body.title.trim();
+  const main = body.main.trim();
+  const locale = body.locale?.trim() ?? "";
+  if (/[\r\n]/.test(title) || (locale && !LOCALES.some(({ code }) => code === locale))) {
+    return NextResponse.json({ ok: false }, { status: 400 });
+  }
 
   if (!title || !main) {
     return NextResponse.json({ error: "Title and Main are required." }, { status: 400 });
@@ -69,10 +75,7 @@ export async function POST(req: NextRequest) {
   const receiver = env("CONTACT_RECEIVER_EMAIL") || FOOTER_CONTACT_EMAIL;
 
   if (!smtpHost || !smtpPort || !smtpUser || !smtpPass) {
-    return NextResponse.json(
-      { error: "Email service is not configured on server." },
-      { status: 500 },
-    );
+    return NextResponse.json({ ok: false }, { status: 500 });
   }
 
   const transport = nodemailer.createTransport({
@@ -116,8 +119,8 @@ export async function POST(req: NextRequest) {
         <p>${escapeHtml(main).replaceAll("\n", "<br />")}</p>
       `,
     });
-  } catch (mailError) {
-    console.error("[contact] sendMail failed", mailError);
+  } catch {
+    console.error("[contact] sendMail failed");
     return NextResponse.json({ ok: false }, { status: 502 });
   }
 

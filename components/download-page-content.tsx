@@ -99,16 +99,15 @@ export default function DownloadPageContent({
           </details>
         </div>
         <figure className="dl-scan">
+          <figcaption>
+            <h2>{copy.scan}</h2>
+          </figcaption>
           <img
             src={`/images/download/qr-${localeSegment(locale)}.svg`}
             alt={copy.qrAlt}
             width="246"
             height="246"
           />
-          <figcaption>
-            <h2>{copy.scan}</h2>
-            <p>{copy.scanHelp}</p>
-          </figcaption>
         </figure>
       </main>
     </div>

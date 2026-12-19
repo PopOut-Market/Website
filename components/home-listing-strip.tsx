@@ -1,7 +1,6 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
+import { MarketProductCard } from "./market-product-card";
 import { useSiteShell } from "@/components/site-chrome-context";
 import type { FeedListing } from "@/lib/supabase/server-feed";
 import { suburbDisplayName } from "@/lib/suburb-display";
@@ -18,13 +17,7 @@ import { suburbDisplayName } from "@/lib/suburb-display";
  * Titles are user-submitted, so each card carries `rel="nofollow"` on its link
  * and the listing pages themselves are `noindex, follow`.
  */
-export function HomeListingStrip({
-  listings,
-  priceLabels,
-}: {
-  listings: FeedListing[];
-  priceLabels: string[];
-}) {
+export function HomeListingStrip({ listings }: { listings: FeedListing[] }) {
   const { localizePath, t } = useSiteShell();
 
   if (listings.length === 0) {
@@ -34,42 +27,18 @@ export function HomeListingStrip({
 
   return (
     <ul
-      className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6"
+      className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6"
       aria-label={t.marketFeedListAria}
     >
-      {listings.map((listing, i) => (
+      {listings.map((listing) => (
         <li key={listing.id}>
-          <Link
+          <MarketProductCard
+            product={listing}
+            regionLabel={listing.suburbName && suburbDisplayName(listing.suburbName)}
             href={localizePath(`/market/p/${encodeURIComponent(listing.id)}`)}
-            rel="nofollow"
-            className="group block overflow-hidden rounded-2xl border border-black/5 bg-white shadow-card transition-colors hover:border-brand-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
-          >
-            <div
-              className="relative flex aspect-square w-full items-center justify-center overflow-hidden bg-surface-raised"
-              aria-label={listing.imageUrl ? undefined : t.marketPostNoImageAria}
-            >
-              {listing.imageUrl ? (
-                <Image
-                  src={listing.imageUrl}
-                  alt=""
-                  fill
-                  sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 180px"
-                  className="object-cover"
-                />
-              ) : null}
-            </div>
-            <div className="flex flex-col gap-0.5 p-2.5">
-              <p className="line-clamp-2 min-h-[2.75em] text-[0.8rem] font-semibold leading-snug text-black sm:text-sm">
-                {listing.title}
-              </p>
-              <p className="text-sm font-bold tabular-nums text-black">{priceLabels[i]}</p>
-              {listing.suburbName ? (
-                <p className="truncate text-[0.7rem] text-black/60">
-                  {suburbDisplayName(listing.suburbName)}
-                </p>
-              ) : null}
-            </div>
-          </Link>
+            nofollow
+            sizes="(max-width:640px) 48vw, (max-width:1024px) 30vw, 180px"
+          />
         </li>
       ))}
     </ul>

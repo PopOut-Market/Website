@@ -7,7 +7,6 @@ import { useSiteShell } from "@/components/site-chrome-context";
 import { isGuideLocale } from "@/lib/grocery-guide-copy";
 import { MARKET_CATEGORIES } from "@/lib/market-categories";
 import { MELBOURNE_REGIONS } from "@/lib/melbourne-regions";
-import { INNER_MAX, SHELL_X } from "@/lib/site-config";
 import {
   COMPARISON_PAGES,
   EXPLORE_COPY,
@@ -31,14 +30,14 @@ import { suburbSeoPath } from "@/lib/suburb-seo-pages";
  */
 
 const PILL =
-  "inline-flex items-center rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-medium text-black/75 transition-colors hover:border-brand-500 hover:text-brand-700 sm:text-base";
+  "inline-flex items-center rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-semibold text-black/75 transition-colors hover:border-brand-500 hover:text-brand-700 sm:text-base";
 
 type PageLink = { path: string; label: string };
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="mt-10">
-      <h2 className="text-xl font-semibold tracking-tight text-black sm:text-2xl">{title}</h2>
+    <section className="mt-12">
+      <h2 className="site-title text-pop-ink">{title}</h2>
       <div className="mt-4">{children}</div>
     </section>
   );
@@ -71,25 +70,21 @@ export function ExplorePageContent() {
   ];
 
   return (
-    <div className={`${SHELL_X} flex min-h-0 flex-1 flex-col pb-16 pt-8 sm:pb-24 sm:pt-10`}>
-      <div className={INNER_MAX}>
+    <div className="flex min-h-0 flex-1 flex-col pb-12 pt-8 sm:pb-24 sm:pt-12">
+      <div className="site-container site-prose">
         <BackNavLink href={localizePath("/")}>{t.footerBackHome}</BackNavLink>
 
-        <h1 className="mt-8 text-balance text-3xl font-bold tracking-tight text-black sm:text-4xl">
-          {copy.h1}
-        </h1>
-        <p className="mt-5 max-w-3xl text-base leading-relaxed text-black/65 sm:text-lg">
-          {copy.intro}
-        </p>
+        <h1 className="site-h3 mt-8 text-balance text-pop-ink">{copy.h1}</h1>
+        <p className="site-body mt-6  text-black/65">{copy.intro}</p>
 
         <Section title={copy.cities}>
           <ul className="grid gap-3 sm:grid-cols-2">
             {cityPages(locale).map((city) => (
               <li
                 key={city.id}
-                className="rounded-2xl border border-black/5 bg-white p-4 shadow-card sm:p-5"
+                className="rounded-2xl border border-black/5 bg-white p-4 shadow-card sm:p-6"
               >
-                <p className="text-lg font-semibold text-black">{city.name}</p>
+                <p className="site-body font-semibold text-pop-ink">{city.name}</p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   <Link href={localizePath(city.market)} className={PILL}>
                     {t.home.secondhand}
@@ -105,7 +100,7 @@ export function ExplorePageContent() {
 
         <Section title={copy.areas}>
           <Pills links={[{ path: "/melbourne-suburbs", label: suburbHubLabel(locale) }]} />
-          <h3 className="mt-6 text-base font-semibold text-black/80">{regionsLabel(locale)}</h3>
+          <h3 className="site-title mt-6 text-black/80">{regionsLabel(locale)}</h3>
           <div className="mt-3">
             <Pills
               links={MELBOURNE_REGIONS.map((region) => ({
@@ -114,7 +109,7 @@ export function ExplorePageContent() {
               }))}
             />
           </div>
-          <h3 className="mt-6 text-base font-semibold text-black/80">{suburbsLabel[locale]}</h3>
+          <h3 className="site-title mt-6 text-black/80">{suburbsLabel[locale]}</h3>
           <div className="mt-3">
             <Pills
               links={MARKET_SUBURBS.map((suburb) => ({

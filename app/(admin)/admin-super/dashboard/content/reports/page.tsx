@@ -1,4 +1,5 @@
 "use client";
+import { CommunityReportEvidence } from "@/components/admin/content-report-evidence";
 import { ReasonChip } from "@/components/admin/reason-chip";
 import { FilterPills } from "@/components/admin/filter-pills";
 
@@ -180,7 +181,8 @@ export default function Reports() {
                 )}
               </strong>
               <p>
-                {x.domain} · {x.target_kind} · {fmt(x.created_at)}
+                {x.domain === "Housing" ? "Rooms" : x.domain} · {x.target_kind} ·{" "}
+                {fmt(x.created_at)}
               </p>
             </button>
           ))}
@@ -195,7 +197,11 @@ export default function Reports() {
               />{" "}
               · {r.status}
             </p>
-            <p className="whitespace-pre-wrap">{r.details || r.body}</p>
+            {r.domain === "Community" ? (
+              <CommunityReportEvidence report={r} />
+            ) : (
+              <p className="whitespace-pre-wrap">{r.details || r.body}</p>
+            )}
             {r.domain === "Housing" && r.target_id && (
               <HousingReport key={r.id} id={r.target_id} reportId={r.id} />
             )}

@@ -5,7 +5,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     <SectionTabs
       title="Trust & Safety"
       base="/admin-super/dashboard/trust"
-      tabs={{ cases: "Cases", users: "Users", monitor: "Monitor" }}
+      tabs={{ cases: "Cases", users: "Users", monitor: "Monitor", handbook: "운영 매뉴얼" }}
     >
       {children}
     </SectionTabs>

@@ -18,12 +18,23 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
 
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
+
+      - name: Feature documents and regression evidence
+        env:
+          FEATURE_BASE: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
+          FEATURE_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          npm run test:features
+          npm run check:features -- --ci
 
       - name: Install dependencies
         run: npm ci
@@ -36,6 +47,23 @@ jobs:
 
       - name: Product claims (all eight languages)
         run: npm run check:claims
+
+      - name: Rentals public visibility and operator decisions
+        run: node --test scripts/housing-moderation.test.mjs
+
+      - name: Community report evidence and operator decisions
+        run: node --test scripts/community-moderation.test.mjs
+      - name: Admin access, counts, reports and feedback
+        run: node --test scripts/admin-operations.test.mjs scripts/feedback.test.mjs
+
+      - name: Shop directory matching and verification
+        run: node --test scripts/shop-guide.test.mjs scripts/shop-ownership.test.mjs scripts/notifications.test.mjs scripts/rewards.test.mjs scripts/unified-review.test.mjs
+
+      - name: Trust decisions and admin access
+        run: node --test scripts/trust-judgment.test.mjs scripts/trust-policy.test.mjs scripts/trust-payments.test.mjs scripts/trust-operations.test.mjs
+
+      - name: Public pages, guest privacy and native links
+        run: npm run check:public
 
       - name: Lint CSS (Stylelint)
         run: npm run lint:css
@@ -117,6 +145,9 @@ jobs:
         run: |
           npm start &
           npx --yes wait-on http://localhost:3000 --timeout 60000
+
+      - name: Check home, introduction, bond help and rules in all eight locales
+        run: npm run check:public:routes -- --built
 
       - name: Check download link preview images
         run: node --test scripts/download-preview.test.mjs

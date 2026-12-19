@@ -27,9 +27,9 @@ test("report targets preserve post titles and distinguish Housing UUIDs", () => 
     labels = new Map([[id, housingTitle(listing)]]);
   assert.equal(reportTarget(42, null, titles, labels), "Desk");
   assert.equal(reportTarget(12, null, titles, labels), "Post #12");
-  assert.equal(reportTarget(null, id, titles, labels), "Share · Carlton");
-  assert.equal(housingTitle({ ...listing, kind: "entire" }), "Rent · Carlton");
-  assert.equal(housingTitle({ ...listing, suburb: null }), "Share · " + id);
+  assert.equal(reportTarget(null, id, titles, labels), "Room · Carlton");
+  assert.equal(housingTitle({ ...listing, kind: "entire" }), "Whole place · Carlton");
+  assert.equal(housingTitle({ ...listing, suburb: null }), "Room · " + id);
   assert.equal(reportTarget(null, id, titles, new Map()), "Housing listing · " + id);
 });
 test("render report-time evidence, changes, legacy reports and deleted listings", () => {
@@ -143,19 +143,24 @@ test("Reports GET enriches each target independently and Housing triage patches 
       reward_admins: [{ user_id: id }],
       post_reports: [
         { ...record, id: "r1", post_id: 42, housing_listing_id: null },
-        { ...record, id: "r2", post_id: null, housing_listing_id: id },
+        {
+          ...record,
+          id: "00000000-0000-4000-8000-000000000002",
+          post_id: null,
+          housing_listing_id: id,
+        },
       ],
       user_reports: [],
       posts: [{ id: 42, raw_title: "Desk" }],
       housing_listings: [{ id, kind: "entire", suburb_id: "3" }],
       suburbs: [{ id: 3, name: "Carlton" }],
-      profiles: [{ id, nickname: "Sam" }],
+      profiles: [{ id, nickname: "Sam", is_banned: false, is_deleted: false }],
     };
     if (req.method === "PATCH") {
       assert.equal(table, "post_reports");
-      assert.equal(url.searchParams.get("id"), "eq.r2");
+      assert.equal(url.searchParams.get("id"), "eq.00000000-0000-4000-8000-000000000002");
       assert.deepEqual(await req.json(), { status: "reviewed", admin_notes: "Checked" });
-      return new Response(null, { status: 204 });
+      return Response.json([{ id: "00000000-0000-4000-8000-000000000002" }]);
     }
     assert.ok(table in fixtures, table);
     return Response.json(fixtures[table]);
@@ -165,9 +170,9 @@ test("Reports GET enriches each target independently and Housing triage patches 
   assert.equal(response.status, 200);
   const { rows } = await response.json();
   assert.equal(rows.find((r) => r.id === "r1").target, "Desk");
-  const housing = rows.find((r) => r.id === "r2");
+  const housing = rows.find((r) => r.id === "00000000-0000-4000-8000-000000000002");
   assert.equal(housing.kind, "post");
-  assert.equal(housing.target, "Rent · Carlton");
+  assert.equal(housing.target, "Whole place · Carlton");
   assert.equal(housing.housingListingId, id);
   assert.equal(requests.find((r) => r.table === "posts").url.searchParams.get("id"), "in.(42)");
   assert.match(
@@ -191,4 +196,60 @@ test("Reports GET enriches each target independently and Housing triage patches 
     ).status,
     200,
   );
+});
+
+test("Content reports use the operator's session and Housing report version for a decision", async (t) => {
+  const { POST } = load("../app/api/admin/content-reports/route.ts");
+  for (const [key, value] of Object.entries({
+    EXPO_PUBLIC_SUPABASE_URL: "https://moderation.example",
+    EXPO_PUBLIC_SUPABASE_ANON_KEY: "public-test-key",
+    SUPABASE_SERVICE_ROLE_KEY: "server-test-key",
+  })) {
+    const old = process.env[key];
+    process.env[key] = value;
+    t.after(() => {
+      if (old === undefined) delete process.env[key];
+      else process.env[key] = old;
+    });
+  }
+  let allowed = true,
+    failure = null;
+  const calls = [];
+  t.mock.method(globalThis, "fetch", async (input, init) => {
+    const req = new Request(input, init);
+    const target = new URL(req.url).pathname.split("/").pop();
+    if (target === "user") return Response.json({ id });
+    if (target === "profiles") return Response.json([{ id, is_deleted: false, is_banned: false }]);
+    if (target === "reward_admins") return Response.json(allowed ? [{ user_id: id }] : []);
+    assert.equal(target, "admin_decide_content_report");
+    assert.equal(req.headers.get("authorization"), "Bearer test-session");
+    assert.equal(req.headers.get("apikey"), "public-test-key");
+    calls.push(await req.json());
+    return failure
+      ? Response.json({ code: failure, message: "refused" }, { status: 400 })
+      : Response.json(true);
+  });
+  const decide = (action) =>
+    POST(
+      new Request("https://example.test/api/admin/content-reports", {
+        method: "POST",
+        headers: { authorization: "Bearer test-session" },
+        body: JSON.stringify({ id, domain: "Housing", action, reason: "spam", version: "v1" }),
+      }),
+    );
+  assert.equal((await decide("reinstate")).status, 400);
+  allowed = false;
+  assert.equal((await decide("restrict")).status, 403);
+  assert.deepEqual(calls, []);
+  allowed = true;
+  assert.deepEqual(await (await decide("restrict")).json(), { changed: true });
+  assert.deepEqual(calls, [
+    { p_domain: "Housing", p_id: id, p_action: "restrict", p_reason: "spam", p_version: "v1" },
+  ]);
+  failure = "42501";
+  assert.equal((await decide("restrict")).status, 403);
+  failure = "P0001";
+  assert.equal((await decide("dismiss")).status, 409);
+  assert.equal(calls.length, 3);
+  assert.equal(calls.at(-1).p_action, "dismiss");
 });

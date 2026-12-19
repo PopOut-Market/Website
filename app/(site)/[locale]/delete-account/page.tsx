@@ -8,8 +8,8 @@ export const metadata: Metadata = {
 
 export default function DeleteAccountPage() {
   return (
-    <main className="p-6">
-      <p className="text-sm leading-relaxed text-gray-900">
+    <main className="site-container site-prose py-6">
+      <p className="site-body text-gray-900">
         To delete your account, open the PopOut app and go to Profile → Manage account → Delete
         account. If you no longer have access to the app, email us at{" "}
         <a className="underline" href="mailto:contact@popoutmarket.com.au">

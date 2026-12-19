@@ -11,9 +11,8 @@ import { useEffect, useState } from "react";
  *
  * ## THE ICON BLACKLIST — this must survive code review
  *
- * The copy is load-bearing: *an Australian mobile number and a one-time location
- * check that confirms your suburb and is then discarded, re-checked every 30
- * days.* It is **not** an identity check, an ID check, a background check, an age
+ * Show Australian mobile verification, a suburb check and rechecking when needed.
+ * This is not an identity check, an ID check, a background check, an age
  * check, or student verification, and the picture must not say otherwise.
  *
  * **Banned icons:** shield, shield-with-tick, badge, rosette, ID card, passport,
@@ -24,8 +23,7 @@ import { useEffect, useState } from "react";
  * **Banned words** anywhere in this section — copy, `alt`, `aria-label`, commit
  * message, translator brief: identity check, ID check, background check, age
  * check, student verification, Safety Zone, any scam or fraud statistic, any
- * percentage. Location is described only as confirming the suburb and then being
- * discarded — never stored, tracked or retained.
+ * percentage. The pin represents suburb verification.
  *
  * **Allowed:** a mobile handset outline; a *plain* map pin (never a pin with a
  * slash, which reads as "location blocked"); a circular arrow.
@@ -71,13 +69,7 @@ function CircularArrowIcon() {
 }
 
 /**
- * Step 2's one-shot beat, and the most communicative 300ms on the page.
- *
- * A solid pin crossfades into an empty dashed outline once, a second after the
- * section arrives, and stays that way. It is a literal picture of "confirms your
- * suburb and is then discarded" — which is why, under reduced motion, the
- * DISCARDED state is what gets rendered. This state carries meaning rather than
- * decoration, so the meaningful end state is what everyone should see.
+ * With reduced motion, show the final dashed pin without the transition.
  */
 function LocationCheckIcon({ discarded }: { discarded: boolean }) {
   const fade = `opacity 300ms ${EASE_OUT}`;
@@ -162,7 +154,7 @@ export function HomeTrustChain({ show }: { show: boolean }) {
             >
               {step.icon}
             </span>
-            <p className="text-sm font-semibold text-black sm:mt-3 sm:text-base">{step.label}</p>
+            <p className="text-sm font-semibold text-pop-ink sm:mt-3 sm:text-base">{step.label}</p>
           </Reveal>
         ))}
       </ol>

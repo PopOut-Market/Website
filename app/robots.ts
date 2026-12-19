@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { shouldAllowIndexing } from "@/lib/deploy-context";
 import { siteUrl } from "@/lib/seo";
 
 /**
@@ -44,6 +45,8 @@ const AI_TRAINING_CRAWLERS = [
 ] as const;
 
 export default function robots(): MetadataRoute.Robots {
+  if (!shouldAllowIndexing()) return { rules: { userAgent: "*", disallow: "/" } };
+
   const base = siteUrl().replace(/\/$/, "");
 
   // NOTE: `/_next` is deliberately NOT disallowed.

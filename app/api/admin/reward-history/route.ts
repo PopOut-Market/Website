@@ -84,7 +84,7 @@ export async function GET(req: Request) {
     // hard money figures ("N paid across M sellers").
     const paid = await paidCountsByOwner(sb);
     if (!paid.ok) {
-      return NextResponse.json({ error: `Supabase query failed: ${paid.error}` }, { status: 500 });
+      return NextResponse.json({ error: "Could not load reward history." }, { status: 500 });
     }
     const perOwner = new Map<string, number>(Object.entries(paid.data.counts));
     const totalApproved = paid.data.total;
@@ -102,10 +102,7 @@ export async function GET(req: Request) {
       .order("decided_at", { ascending: false, nullsFirst: false })
       .limit(LIMIT);
     if (rowsErr) {
-      return NextResponse.json(
-        { error: `Supabase query failed: ${rowsErr.message || "(empty)"}` },
-        { status: 500 },
-      );
+      return NextResponse.json({ error: "Could not load reward history." }, { status: 500 });
     }
 
     type Row = Record<string, unknown> & {
@@ -170,10 +167,7 @@ export async function GET(req: Request) {
       summary: { totalApproved, sellersApproved, perSeller },
       generatedAt: new Date().toISOString(),
     });
-  } catch (err) {
-    return NextResponse.json(
-      { error: `Unexpected error: ${err instanceof Error ? err.message : String(err)}` },
-      { status: 500 },
-    );
+  } catch {
+    return NextResponse.json({ error: "Could not load reward history." }, { status: 500 });
   }
 }

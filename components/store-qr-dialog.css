@@ -72,6 +72,10 @@
   margin-top: 28px;
 }
 
+.store-qr-card h2 + .store-qr-codes {
+  margin-top: 12px;
+}
+
 .store-qr[data-count="1"] .store-qr-codes {
   grid-template-columns: minmax(0, 1fr);
 }

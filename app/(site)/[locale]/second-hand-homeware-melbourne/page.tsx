@@ -1,17 +1,17 @@
+import { MARKET_PAGE_SIZE } from "@/lib/market-product";
 import { CategoryPageContent } from "@/components/category-page-content";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-jsonld";
 import { categoryByPath, categoryCopy } from "@/lib/market-categories";
 import { localeFromParams, type LocaleParams } from "@/lib/server-locale";
 import { localizedAlternates, SITE_ORIGIN, OG_IMAGE } from "@/lib/seo";
 import { toLocalePath } from "@/lib/site-locale-routing";
-import { fetchFeedListings, formatPriceLabel } from "@/lib/supabase/server-feed";
+import { fetchFeedListingPage } from "@/lib/supabase/server-feed";
 import { COPY } from "@/lib/site-i18n";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { dateModifiedFor } from "@/lib/content-dates";
 
 const PATH = "/second-hand-homeware-melbourne";
-const LISTING_COUNT = 24;
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
   const locale = await localeFromParams(params);
@@ -42,15 +42,14 @@ export default async function Page({ params }: LocaleParams) {
 
   const t = COPY[locale];
   const copy = categoryCopy(category, locale);
-  const listings = await fetchFeedListings({
+  const feed = await fetchFeedListingPage({
     locale,
-    limit: LISTING_COUNT,
+    limit: MARKET_PAGE_SIZE + 1,
+    includeReserved: true,
     categoryTopId: category.topId,
   });
-  const priceLabels = listings.map((l) =>
-    formatPriceLabel(locale, l.priceCents, t.homeMarketFilterGiveaway),
-  );
 
+  const listings = feed?.slice(0, 24) ?? []; // Keep the existing structured-data inventory.
   const canonical = `${SITE_ORIGIN}${toLocalePath(PATH, locale)}`;
   const jsonLd = {
     "@context": "https://schema.org",
@@ -80,7 +79,10 @@ export default async function Page({ params }: LocaleParams) {
                   "@type": "Offer",
                   price: (l.priceCents / 100).toFixed(2),
                   priceCurrency: "AUD",
-                  availability: "https://schema.org/InStock",
+                  availability:
+                    l.status === "reserved"
+                      ? "https://schema.org/OutOfStock"
+                      : "https://schema.org/InStock",
                 },
               },
             })),
@@ -103,7 +105,7 @@ export default async function Page({ params }: LocaleParams) {
         ]}
         locale={locale}
       />
-      <CategoryPageContent category={category} listings={listings} priceLabels={priceLabels} />
+      <CategoryPageContent category={category} listings={feed} />
     </>
   );
 }

@@ -1,3 +1,4 @@
+import { invitationRows } from "@/lib/supabase/reward-dashboard";
 import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/supabase/admin-server-auth";
@@ -45,18 +46,10 @@ export async function GET(req: Request) {
   });
 
   try {
-    const { data, error } = await sb
-      .from("reward_invitations")
-      .select(
-        "inviter_id, invitee_id, paid, created_at, inviter:profiles!inviter_id(nickname), invitee:profiles!invitee_id(nickname)",
-      )
-      .order("created_at", { ascending: true });
+    const { data, error } = await invitationRows(sb);
 
     if (error) {
-      return NextResponse.json(
-        { error: `Supabase query failed: ${error.message || "(empty)"}` },
-        { status: 500 },
-      );
+      return NextResponse.json({ error: "Could not load invitations." }, { status: 500 });
     }
 
     type Node = { id: string; label: string; invites: number; invited: number };
@@ -91,10 +84,7 @@ export async function GET(req: Request) {
       pending,
       generatedAt: new Date().toISOString(),
     });
-  } catch (err) {
-    return NextResponse.json(
-      { error: `Unexpected error: ${err instanceof Error ? err.message : String(err)}` },
-      { status: 500 },
-    );
+  } catch {
+    return NextResponse.json({ error: "Could not load invitations." }, { status: 500 });
   }
 }

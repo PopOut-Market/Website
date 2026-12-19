@@ -1,3 +1,4 @@
+import type { InviteCard } from "@/lib/share-link/invite";
 import { HANDOFF_COPY } from "@/lib/app-handoff-copy";
 import type { Locale } from "@/lib/site-i18n";
 import {
@@ -54,11 +55,11 @@ type ShareCardFields = {
   imageUrl: string;
 };
 
-function cardFields(preview: SharePreview | null): ShareCardFields {
+function cardFields(preview: SharePreview | null, invite?: InviteCard | null): ShareCardFields {
   if (!preview) {
     return {
-      title: GENERIC_TITLE,
-      description: GENERIC_DESCRIPTION,
+      title: invite?.title ?? GENERIC_TITLE,
+      description: invite?.description ?? GENERIC_DESCRIPTION,
       imageUrl: fallbackShareImageUrl(),
     };
   }
@@ -114,14 +115,19 @@ function metaTags(fields: ShareCardFields, canonicalUrl: string): string {
  * only so a human who somehow reaches this response is not staring at a blank
  * page — crawlers ignore it entirely.
  */
-export function renderShareCrawlerHtml(preview: SharePreview | null, canonicalUrl: string): string {
-  const fields = cardFields(preview);
+export function renderShareCrawlerHtml(
+  preview: SharePreview | null,
+  canonicalUrl: string,
+  invite?: InviteCard | null,
+): string {
+  const fields = cardFields(preview, invite);
   return `<!doctype html>
-<html lang="en">
+<html lang="${invite?.locale ?? "en"}">
   <head>
     ${metaTags(fields, canonicalUrl)}
+    <link rel="stylesheet" href="/pop-colors.css" />
   </head>
-  <body style="margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#fff;color:#111827;">
+  <body style="margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#fff;color:var(--pop-ink);">
     <main style="max-width:640px;margin:0 auto;padding:48px 24px;text-align:center;">
       <h1 style="font-size:20px;font-weight:700;margin:0 0 8px;">${escapeHtml(fields.title)}</h1>
       <p style="font-size:15px;color:#4b5563;margin:0 0 24px;">${escapeHtml(fields.description)}</p>
@@ -152,6 +158,7 @@ export function renderShareInAppBrowserHtml(
   canonicalUrl: string,
   launch: ShareAppLaunch | null,
   client: {
+    invite?: InviteCard | null;
     device: ShareLaunchPlatform;
     locale?: Locale;
     guide: BrowserGuide;
@@ -160,26 +167,33 @@ export function renderShareInAppBrowserHtml(
     inApp: boolean;
   },
 ): string {
-  const fields = cardFields(preview);
+  const fields = cardFields(preview, client.invite);
   const locale = client.locale ?? "en";
   const copy = HANDOFF_COPY[locale];
 
   const photo = preview?.photoPath
     ? `<img class="cover" src="${escapeHtml(fields.imageUrl)}" alt="" />`
     : "";
-  const summary = preview && formatShareDescription(preview);
+  const summary = client.invite?.description ?? (preview && formatShareDescription(preview));
   const label =
     preview?.kind === "community_post"
       ? "View post in PopOut"
       : preview
         ? "View listing in PopOut"
         : "Open in PopOut";
+  const apple = `<a target="_blank" rel="noopener noreferrer" href="${escapeHtml(APP_STORE_URL)}"><img width="156" height="60" src="${APP_STORE_BADGE_SRC}" alt="Download on the App Store" /></a>`;
+  const play = `<a target="_blank" rel="noopener noreferrer" href="${escapeHtml(client.invite?.playUrl ?? GOOGLE_PLAY_URL)}"><img width="175" height="60" src="${GOOGLE_PLAY_BADGE_SRC}" alt="Get it on Google Play" /></a>`;
   const install =
     client.device === "ios"
-      ? `<a target="_blank" rel="noopener noreferrer" href="${escapeHtml(APP_STORE_URL)}"><img width="156" height="60" src="${APP_STORE_BADGE_SRC}" alt="Download on the App Store" /></a>`
+      ? apple
       : client.device === "android"
-        ? `<a target="_blank" rel="noopener noreferrer" href="${escapeHtml(GOOGLE_PLAY_URL)}"><img width="175" height="60" src="${GOOGLE_PLAY_BADGE_SRC}" alt="Get it on Google Play" /></a>`
-        : '<a href="/download">Get PopOut</a>';
+        ? play
+        : client.invite
+          ? apple + " " + play
+          : '<a href="/download">Get PopOut</a>';
+  const heading = client.invite
+    ? `${escapeHtml(client.invite.label)} <bdi>${escapeHtml(client.invite.code)}</bdi>`
+    : escapeHtml(fields.title);
   const banner =
     client.safari && launch
       ? `<meta name="apple-itunes-app" content="app-id=6761421626, app-argument=${escapeHtml(canonicalUrl)}" />`
@@ -187,19 +201,22 @@ export function renderShareInAppBrowserHtml(
   const action = launch
     ? `<a class="action" href="${escapeHtml(launch.buttonUrl)}">${escapeHtml(locale === "en" ? label : copy.open)}</a>`
     : "";
+  const manual =
+    client.invite && locale === "ko" ? "초대 링크를 선택해서 복사해 주세요." : copy.manual;
   const help =
     client.device !== "none"
-      ? `<section class="recovery"><p>${escapeHtml(copy.hint)}</p><label>${escapeHtml(copy.link)}<input readonly value="${escapeHtml(canonicalUrl)}" /></label><p>${escapeHtml(copy.manual)}</p></section>`
+      ? `<section class="recovery"><p>${escapeHtml(copy.hint)}</p><label>${escapeHtml(client.invite?.link ?? copy.link)}<input readonly value="${escapeHtml(canonicalUrl)}" /></label><p>${escapeHtml(manual)}</p></section>`
       : "";
 
   return `<!doctype html>
 <html lang="${locale}">
   <head>
     ${metaTags(fields, canonicalUrl)}
+    <link rel="stylesheet" href="/pop-colors.css" />
     ${banner}
     <style>
       * {box-sizing:border-box}
-      body {margin:0;background:#f3f3f3;color:#222222;font:16px/1.45 system-ui,sans-serif}
+      body {margin:0;background:#f3f3f3;color:var(--pop-ink);font:16px/1.45 system-ui,sans-serif}
       main {width:min(100%,440px);margin:auto;padding:clamp(12px,3vh,28px) 16px 24px}
       header {display:flex;gap:8px;align-items:center;margin-bottom:16px;font-weight:700}
       header img {border-radius:8px}
@@ -208,26 +225,28 @@ export function renderShareInAppBrowserHtml(
       .details {padding:14px 16px}
       h1 {margin:0;font-size:clamp(20px,5vw,26px);line-height:1.2;overflow-wrap:anywhere;
           display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+      h1 bdi {-webkit-user-select:all;user-select:all}
       .summary {margin:6px 0 0;color:#52504d;overflow-wrap:anywhere}
       .action {margin:16px 0 0;text-align:center}
       a.action {display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;
           padding:8px 16px;border-radius:16px;background:#ff8c00;color:white;
           font-weight:700;text-decoration:none}
       a.action:active {transform:scale(.97)}
+      a.action[aria-disabled="true"] {opacity:.5}
       p.guide {text-align:center;font-size:14px;color:#52504d}
       footer {margin-top:8px;text-align:center}
       footer a {display:inline-flex;align-items:center;justify-content:center;min-height:48px;color:inherit}
       footer img {display:block}
       .recovery {margin-top:16px}
       .recovery input {display:block;width:100%;font:inherit;color:inherit;padding:8px;border:0;border-radius:8px}
-      .recovery input:focus-visible {outline:2px solid #333;outline-offset:2px}
+      .recovery input:focus-visible {outline:2px solid var(--pop-selected);outline-offset:2px}
     </style>
   </head>
   <body>
     <main>
       <header><img src="${LOGO_SRC}" width="30" height="30" alt="" />PopOut</header>
       <article>${photo}<div class="details">
-        <h1>${escapeHtml(fields.title)}</h1>
+        <h1>${heading}</h1>
         ${summary ? `<p class="summary">${escapeHtml(summary)}</p>` : ""}
       </div></article>
       ${action}

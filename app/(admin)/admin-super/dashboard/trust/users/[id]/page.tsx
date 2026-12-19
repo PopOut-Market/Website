@@ -6,5 +6,7 @@ export default async function Page({
   params: Promise<{ id: string }>;
   searchParams: Promise<{ case?: string }>;
 }) {
-  return <TrustUser id={(await params).id} fromCase={(await searchParams).case} />;
+  const { id } = await params;
+  const fromCase = (await searchParams).case;
+  return <TrustUser key={id + "/" + (fromCase ?? "")} id={id} fromCase={fromCase} />;
 }

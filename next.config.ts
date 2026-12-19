@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { shouldAllowIndexing } from "./lib/deploy-context";
 
 /** Expo and Next use different public env prefixes; map Expo vars so the browser bundle can read Supabase settings from `.env`. */
 const supabaseUrl =
@@ -7,6 +8,7 @@ const supabaseAnonKey =
   process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "";
 
 const nextConfig: NextConfig = {
+  experimental: { globalNotFound: true },
   // Pin the Turbopack workspace root to this app. A stray package-lock.json in a
   // parent/home directory makes Next 16 infer the wrong root and fail to resolve
   // `tailwindcss` from the CSS `@import`. This forces the correct project root.
@@ -58,6 +60,10 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      {
+        source: "/api/admin/:path*",
+        headers: [{ key: "Cache-Control", value: "private, no-store" }],
+      },
       // App-association files. Netlify sets these too (see netlify.toml, which
       // additionally exempts them from the apex -> www redirect); these entries
       // give `next dev` / `next start` the same Content-Type so the files can be
@@ -74,6 +80,7 @@ const nextConfig: NextConfig = {
       {
         source: "/:path*",
         headers: [
+          ...(shouldAllowIndexing() ? [] : [{ key: "X-Robots-Tag", value: "noindex, nofollow" }]),
           {
             key: "Strict-Transport-Security",
             value: "max-age=63072000; includeSubDomains; preload",

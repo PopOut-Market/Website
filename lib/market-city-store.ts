@@ -18,6 +18,11 @@ const STORAGE_KEY = "popout-market-city";
 const listeners = new Set<() => void>();
 let current: MarketCityId | null = null;
 
+export function hasUnknownSavedCity() {
+  const stored = window.localStorage.getItem(STORAGE_KEY);
+  return stored !== null && !isMarketCityId(stored);
+}
+
 function initialCity(): MarketCityId {
   try {
     const params = new URLSearchParams(window.location.search);
@@ -45,13 +50,13 @@ function subscribe(listener: () => void) {
 }
 
 export function setMarketCity(id: MarketCityId) {
-  if (current === id) return;
-  current = id;
   try {
     window.localStorage.setItem(STORAGE_KEY, id);
   } catch {
     /* ignore */
   }
+  if (current === id) return;
+  current = id;
   listeners.forEach((listener) => listener());
 }
 

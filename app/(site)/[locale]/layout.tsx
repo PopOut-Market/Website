@@ -32,14 +32,14 @@ export const metadata: Metadata = {
     images: [OG_IMAGE],
     title: "PopOut Market",
     description:
-      "The neighbourhood app for Melbourne, Sydney, Brisbane and Perth — second-hand and room shares from verified neighbours nearby, local deals, and neighbourhood questions answered in eight languages.",
+      "The neighbourhood app for Melbourne, Sydney, Brisbane and Perth — second-hand and rooms for rent from verified neighbours nearby, local deals, and neighbourhood questions answered in eight languages.",
   },
   twitter: {
     card: "summary_large_image",
     images: [OG_IMAGE.url],
     title: "PopOut Market",
     description:
-      "The neighbourhood app for Melbourne, Sydney, Brisbane and Perth — second-hand and room shares from verified neighbours nearby, local deals, and neighbourhood questions answered in eight languages.",
+      "The neighbourhood app for Melbourne, Sydney, Brisbane and Perth — second-hand and rooms for rent from verified neighbours nearby, local deals, and neighbourhood questions answered in eight languages.",
   },
 };
 

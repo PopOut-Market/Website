@@ -109,10 +109,7 @@ export async function GET(req: Request) {
 
     if (suburbError) throw new Error(suburbError.message);
     if (profRes.error) {
-      return NextResponse.json(
-        { error: `Supabase query failed: ${profRes.error.message || "(empty)"}` },
-        { status: 500 },
-      );
+      return NextResponse.json({ error: "Could not load user counts." }, { status: 500 });
     }
 
     const profiles = (profRes.data ?? []) as ProfileRow[];
@@ -141,10 +138,10 @@ export async function GET(req: Request) {
       }))
       .filter((s) => s.geometry !== null);
 
-    // Users whose suburb is set but is no longer an active service area — they
+    // Users with a suburb but no drawable boundary — they
     // exist in the totals yet have nothing to paint, so say so rather than let
     // the map's numbers quietly disagree with User management.
-    const mapped = new Set(boundaries.map((b) => b.id));
+    const mapped = new Set(suburbs.map((b) => b.id));
     let outsideServiceArea = 0;
     for (const [id, n] of userCount) if (!mapped.has(id)) outsideServiceArea += n;
 
@@ -156,13 +153,10 @@ export async function GET(req: Request) {
       // PostgREST truncates any single response at 1000 rows and says nothing,
       // and a `Range` header is ignored on an RPC call — so the only way to know
       // the boundary list is complete is to compare it against a real count.
-      truncated: typeof activeSuburbCount === "number" && boundaries.length < activeSuburbCount,
+      truncated: activeSuburbCount == null || suburbs.length < activeSuburbCount,
       generatedAt: new Date().toISOString(),
     });
-  } catch (err) {
-    return NextResponse.json(
-      { error: `Unexpected error: ${err instanceof Error ? err.message : String(err)}` },
-      { status: 500 },
-    );
+  } catch {
+    return NextResponse.json({ error: "Could not load suburb map." }, { status: 500 });
   }
 }

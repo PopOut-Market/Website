@@ -38,13 +38,17 @@ async function handle(req: Request, write: boolean) {
             p_version: b.version || null,
           });
     return r.error
-      ? reply({ error: r.error.message }, r.error.code === "42501" ? 403 : 409)
+      ? reply(
+          { error: "Could not apply this decision. Refresh and check the report." },
+          r.error.code === "42501" ? 403 : 409,
+        )
       : reply({ changed: r.data });
   }
   const offset = Number(new URL(req.url).searchParams.get("offset") || 0);
   if (!Number.isSafeInteger(offset) || offset < 0) return reply({ error: "Invalid page" }, 400);
   const r = await db.rpc("admin_content_reports", { p_offset: offset });
-  if (r.error) return reply({ error: r.error.message }, r.error.code === "42501" ? 403 : 500);
+  if (r.error)
+    return reply({ error: "Could not load reports." }, r.error.code === "42501" ? 403 : 500);
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY;
   if (!serviceKey) return reply({ error: "Evidence storage unavailable" }, 503);
   const storage = createClient(url, serviceKey, { auth: { persistSession: false } }).storage;

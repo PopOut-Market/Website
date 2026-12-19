@@ -55,9 +55,14 @@ export function AdminLoginForm({
     const normalized = toFullPhone(phone);
     // Stop before the verified staging test-OTP configuration expires: never
     // let this test convenience fall through to an actual SMS afterward.
-    const stagingTestPhone = isLocalStaging() && normalized === "+61400000000" &&
+    const stagingTestPhone =
+      isLocalStaging() &&
+      normalized === "+61400000000" &&
       Date.now() < Date.parse("2027-06-01T00:00:00Z");
-    if (!stagingTestPhone && !ALLOWED_PHONES.includes(normalized as (typeof ALLOWED_PHONES)[number])) {
+    if (
+      !stagingTestPhone &&
+      !ALLOWED_PHONES.includes(normalized as (typeof ALLOWED_PHONES)[number])
+    ) {
       setErrorText("This phone number is not authorized for admin access.");
       return;
     }
@@ -174,7 +179,7 @@ export function AdminLoginForm({
             <button
               type="submit"
               disabled={!configured || submitting}
-              className="inline-flex w-full items-center justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-black disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex w-full items-center justify-center rounded-xl bg-pop-selected px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-pop-ink disabled:cursor-not-allowed disabled:opacity-50"
             >
               {submitting ? "Sending code..." : "Send code"}
             </button>
@@ -220,7 +225,7 @@ export function AdminLoginForm({
             <button
               type="submit"
               disabled={!configured || submitting}
-              className="inline-flex w-full items-center justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-black disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex w-full items-center justify-center rounded-xl bg-pop-selected px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-pop-ink disabled:cursor-not-allowed disabled:opacity-50"
             >
               {submitting ? "Verifying..." : "Verify & sign in"}
             </button>

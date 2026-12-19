@@ -4,7 +4,7 @@ import {
   getAdminAuthBrowserClient,
   isAdminAuthConfigured,
 } from "@/lib/supabase/admin-auth-browser-client";
-import { adminApiFetch } from "@/lib/supabase/admin-fetch";
+
 import { useRouter } from "next/navigation";
 import {
   createContext,
@@ -43,39 +43,75 @@ export function AdminAuthGuard({ children }: { children: ReactNode }) {
     }
 
     const sb = getAdminAuthBrowserClient();
-    let mounted = true;
+    let currentToken: string | undefined;
+    let pending: AbortController | undefined;
+    let verifiedId: string | undefined;
 
-    sb.auth.getUser().then(async ({ data, error }) => {
-      if (!mounted) return;
-      if (error || !data.user?.id) {
-        router.replace("/admin-super/admin-login");
-        return;
-      }
-      // Authentication alone is not enough — confirm the user is an authorized
-      // admin server-side. A signed-in non-admin must not see the dashboard.
-      const res = await adminApiFetch("/api/admin/me").catch(() => null);
-      if (!mounted) return;
-      if (!res || !res.ok) {
-        // scope: "local" ends only this browser's session. A global sign-out
-        // would revoke every session on the account (e.g. the admin's PopOut
-        // mobile app), which must never happen from the admin website.
-        await sb.auth.signOut({ scope: "local" }).catch(() => {});
-        router.replace("/admin-super/admin-login");
-        return;
-      }
-      // Phone-OTP admins have no email; fall back to phone, then user id.
-      setIdentity(data.user.phone ?? data.user.email ?? data.user.id);
-      setChecking(false);
-    });
-
+    // Bind the probe to this exact session. A late response from a previous
+    // account must neither restore its dashboard nor sign out the next account.
     const { data: sub } = sb.auth.onAuthStateChange((_, session) => {
+      if (session && currentToken === session.access_token) return;
+      pending?.abort();
+      currentToken = session?.access_token;
+      if (!session || verifiedId !== session.user.id) {
+        verifiedId = undefined;
+        setIdentity(null);
+        setChecking(true);
+      }
       if (!session) {
         router.replace("/admin-super/admin-login");
+        return;
       }
+
+      const controller = new AbortController();
+      pending = controller;
+      const { signal } = controller;
+      const verify = async () => {
+        const request = new AbortController();
+        const timeout = window.setTimeout(() => request.abort(), 15000);
+        signal.addEventListener("abort", () => request.abort(), { once: true });
+        try {
+          const res = await fetch("/api/admin/me", {
+            headers: { Authorization: `Bearer ${session.access_token}` },
+            cache: "no-store",
+            signal: request.signal,
+          });
+          if (signal.aborted) return;
+          if (res.status === 401 || res.status === 403) {
+            setIdentity(null);
+            setChecking(true);
+            await sb.auth.signOut({ scope: "local" }).catch(() => {});
+            if (!signal.aborted) router.replace("/admin-super/admin-login");
+            return;
+          }
+          if (!res.ok) throw new Error();
+          const me = await res.json();
+          if (signal.aborted) return;
+          if (me.userId !== session.user.id) {
+            verifiedId = undefined;
+            throw new Error();
+          }
+          verifiedId = me.userId;
+          setIdentity(me.phone ?? session.user.email ?? me.userId);
+          setAuthError(null);
+        } catch {
+          // Keep same-user drafts through transient refresh failures. Every API
+          // request still revalidates access. Explicit denials always close it.
+          if (signal.aborted || verifiedId === session.user.id) return;
+          verifiedId = undefined;
+          currentToken = undefined;
+          setIdentity(null);
+          setAuthError("Could not verify access. Please try again.");
+        } finally {
+          window.clearTimeout(timeout);
+        }
+        setChecking(false);
+      };
+      void verify();
     });
 
     return () => {
-      mounted = false;
+      pending?.abort();
       sub.subscription.unsubscribe();
     };
   }, [configured, router]);
@@ -106,7 +142,7 @@ export function AdminAuthGuard({ children }: { children: ReactNode }) {
         <button
           type="button"
           onClick={() => window.location.reload()}
-          className="rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-slate-700"
+          className="rounded-xl bg-pop-selected px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-slate-700"
         >
           Try again
         </button>

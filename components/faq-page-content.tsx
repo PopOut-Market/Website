@@ -1,8 +1,6 @@
 "use client";
 
 import { useSiteShell } from "@/components/site-chrome-context";
-import { INNER_MAX, SHELL_X } from "@/lib/site-config";
-import { BackNavLink } from "@/components/back-nav-link";
 import Link from "next/link";
 import { dateModifiedFor } from "@/lib/content-dates";
 import { UpdatedOn } from "@/components/updated-on";
@@ -13,20 +11,17 @@ type FaqItem = {
 };
 
 type FaqCopy = {
-  eyebrow: string;
   title: string;
   intro: string;
   disclaimerTitle: string;
   disclaimerBody: string;
   faqs: FaqItem[];
-  backHome: string;
   comparisonCta: string;
 };
 
 function getCopy(locale: string): FaqCopy {
   if (locale === "zh-Hans") {
     return {
-      eyebrow: "FAQ",
       title: "PopOut 常见问题",
       intro:
         "这里整理了用户最常问的 10 个问题，帮助你快速理解 PopOut 在发帖效率、多语言沟通、交易安全、毕业季出货，以及开放城市和找房上的情况。",
@@ -46,13 +41,11 @@ function getCopy(locale: string): FaqCopy {
         },
         {
           question: "3) 如何让线下交易更安全？",
-          answer:
-            "PopOut 以邻里就近交易为核心，商品都是当面交付。发帖时卖家会从列表里选一个好辨认的公共地点作为见面点，买家在帖子上就能看到。每个账号都通过澳洲手机号和一次性位置校验完成验证，《PopOut Market 规则》以八种语言公开，不登录也能查看。",
+          answer: "卖家发布商品时会选择公共见面地点，你可以在帖子中查看。",
         },
         {
-          question: "4) PopOut 怎么确认用户是真人？",
-          answer:
-            "每个账号都需要用澳洲手机号验证，并做一次性的位置校验来确认你所在的 suburb，校验完位置信息即被丢弃——PopOut 不会保存你的定位轨迹。持续聊天和发帖的用户每 30 天会重新校验一次。任何帖子和消息都可以举报，违规帖子会被限制，被限制方也可以申诉。",
+          question: "4) PopOut 验证哪些信息？",
+          answer: "用澳洲手机号注册。发帖或聊天前，请验证所在街区。",
         },
         {
           question: "5) PopOut 只能买卖二手吗？",
@@ -76,8 +69,7 @@ function getCopy(locale: string): FaqCopy {
         },
         {
           question: "9) PopOut 在哪些城市可以用？",
-          answer:
-            "墨尔本、悉尼、布里斯班和珀斯。App 里可以在这四个城市之间切换浏览；账号通过澳洲手机号和一次性定位核验，定位只用来确认你所在的区。",
+          answer: "可以在应用中切换墨尔本、悉尼、布里斯班和珀斯。",
         },
         {
           question: "10) 可以在 PopOut 上找房吗？",
@@ -85,14 +77,12 @@ function getCopy(locale: string): FaqCopy {
             "可以。在 App 的「找房」里，大家会发布合租房间或整租房源，每条都写明每周租金和所在区，想租就直接在 App 里联系发布人。这个网站的租房页面也能浏览这些房源。",
         },
       ],
-      backHome: "返回首页",
       comparisonCta: "查看与其他平台对比",
     };
   }
 
   if (locale === "zh-Hant") {
     return {
-      eyebrow: "FAQ",
       title: "PopOut 常見問題",
       intro:
         "這裡整理了 10 個最常見問題，幫助你快速理解 PopOut 在發文效率、多語言溝通、交易安全、畢業季出貨，以及開放城市與找房上的情況。",
@@ -112,13 +102,11 @@ function getCopy(locale: string): FaqCopy {
         },
         {
           question: "3) 如何讓線下交易更安全？",
-          answer:
-            "PopOut 以鄰里就近交易為核心，商品都是當面交付。發文時賣家會從清單中挑一個好辨識的公共地點作為見面點，買家在貼文上就能看到。每個帳號都透過澳洲手機號碼與一次性位置驗證完成認證，《PopOut Market 規則》以八種語言公開，未登入也能閱讀。",
+          answer: "賣家刊登商品時會選擇公共見面地點，你可以在貼文中查看。",
         },
         {
-          question: "4) PopOut 怎麼確認使用者是真人？",
-          answer:
-            "每個帳號都需要用澳洲手機號碼驗證，並做一次性的位置驗證來確認你所在的 suburb，驗證完位置資訊即被丟棄——PopOut 不會保存你的定位軌跡。持續聊天與發文的使用者每 30 天會重新驗證一次。任何貼文與訊息都可以檢舉，違規貼文會被限制，被限制方也可以申訴。",
+          question: "4) PopOut 驗證哪些資訊？",
+          answer: "用澳洲手機號碼註冊。發文或聊天前，請驗證所在街區。",
         },
         {
           question: "5) PopOut 只能買賣二手嗎？",
@@ -142,8 +130,7 @@ function getCopy(locale: string): FaqCopy {
         },
         {
           question: "9) PopOut 在哪些城市可以使用？",
-          answer:
-            "墨爾本、雪梨、布里斯本和珀斯。App 裡可以在這四個城市之間切換瀏覽；帳號以澳洲手機號碼驗證與一次性的位置確認，位置僅用來確認你所在的城區。",
+          answer: "可以在 App 中切換墨爾本、雪梨、布里斯本和珀斯。",
         },
         {
           question: "10) 可以在 PopOut 上找房子嗎？",
@@ -151,13 +138,11 @@ function getCopy(locale: string): FaqCopy {
             "可以。在 App 的「租屋」裡，大家會刊登合租房間或整層出租的房源，每則都寫明每週租金和所在區，想租就直接在 App 裡聯絡刊登者。這個網站的租屋頁面也能瀏覽這些房源。",
         },
       ],
-      backHome: "返回首頁",
       comparisonCta: "查看與其他平台比較",
     };
   }
 
   return {
-    eyebrow: "FAQ",
     title: "PopOut FAQ",
     intro:
       "These ten FAQs explain how PopOut supports faster posting, multilingual communication, safer transactions and graduation-season selling, which cities it is open in, and how to find a room or a place to rent.",
@@ -178,12 +163,12 @@ function getCopy(locale: string): FaqCopy {
       {
         question: "3) How does PopOut support safer in-person trades?",
         answer:
-          "PopOut is neighbourhood-first, so trades happen close to home and you hand the item over in person. When you post, you pick a recognisable public place as the meetup spot and the buyer sees it on the listing. Every account is verified with an Australian mobile number and a one-time location check, and the PopOut Market Rules are published in eight languages and readable without an account.",
+          "Sellers choose a public meetup spot when they list an item. You can see it before you arrange a trade.",
       },
       {
-        question: "4) How does PopOut check that people are real?",
+        question: "4) What does PopOut verify?",
         answer:
-          "Every account is verified with an Australian mobile number and a one-time location check that confirms your suburb and is then discarded — PopOut does not keep your location history. The check is repeated every 30 days for people who keep chatting and posting. Listings and messages can be reported, a listing can be restricted, and a restriction can be appealed.",
+          "Sign up with an Australian mobile number. Verify your suburb before posting or chatting.",
       },
       {
         question: "5) Is PopOut only for buying and selling?",
@@ -208,16 +193,14 @@ function getCopy(locale: string): FaqCopy {
       },
       {
         question: "9) Which cities is PopOut open in?",
-        answer:
-          "Melbourne, Sydney, Brisbane and Perth. You can switch between the four cities in the app to browse. Your account is verified with an Australian mobile number and a one-time location check, which confirms your suburb only.",
+        answer: "Choose Melbourne, Sydney, Brisbane or Perth in the app.",
       },
       {
         question: "10) Can I find a room or a place to rent on PopOut?",
         answer:
-          "Yes. In Housing, people list a room in a share house or a whole place for rent. Every listing shows the weekly rent and the suburb, and you message the person who listed it in the app. You can also browse the listings on this website's rentals page.",
+          "Yes. In Rooms, people list a room in a share house or a whole place for rent. Every listing shows the weekly rent and the suburb, and you message the person who listed it in the app. You can also browse the listings on this website's Rooms page.",
       },
     ],
-    backHome: "Back to home",
     comparisonCta: "Compare with other markets",
   };
 }
@@ -233,40 +216,27 @@ export function FaqPageContent() {
   // them is gone.
 
   return (
-    <section className={`${SHELL_X} flex flex-1 flex-col py-10`}>
-      <div className={`${INNER_MAX} max-w-4xl`}>
-        <div className="mb-4">
-          <BackNavLink href={localizePath("/")}>{t.footerBackHome}</BackNavLink>
-        </div>
-
-        <article className="overflow-hidden rounded-2xl border border-black/5 bg-white shadow-card">
-          <div className="px-5 py-8 sm:px-10 sm:py-12">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gray-400">
-              {copy.eyebrow}
-            </p>
-            <h1 className="mt-3 text-balance text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl md:text-[2rem] md:leading-snug">
-              {t.faqTitle}
-            </h1>
+    <section className="flex flex-1 flex-col bg-surface-raised py-12 mobile:pt-6">
+      <div className="site-container site-prose">
+        <article>
+          <h1 className="site-h3 text-balance text-gray-900">{t.faqTitle}</h1>
+          <div className="mt-4">
             <UpdatedOn iso={dateModifiedFor("/faq")} locale={locale} />
-            <p className="mt-4 text-[15px] leading-relaxed text-gray-600 sm:text-base">
-              {t.faqIntro}
-            </p>
+            <p className="site-body mt-4 text-gray-600">{t.faqIntro}</p>
 
-            <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-5">
-              <h2 className="text-sm font-semibold uppercase tracking-wide text-amber-700">
-                {t.faqDisclaimerTitle}
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-amber-900">{t.faqDisclaimerBody}</p>
+            <div className="mt-6 rounded-(--site-radius-block) bg-white p-(--site-panel-inset)">
+              <h2 className="site-title text-gray-800">{t.faqDisclaimerTitle}</h2>
+              <p className="site-body mt-2 text-gray-700">{t.faqDisclaimerBody}</p>
             </div>
 
             <div className="mt-8 space-y-4">
               {copy.faqs.map((item) => (
                 <article
                   key={item.question}
-                  className="rounded-2xl border border-black/5 bg-white p-5 shadow-soft"
+                  className="rounded-(--site-radius-block) bg-white p-(--site-panel-inset)"
                 >
-                  <h2 className="text-base font-semibold text-gray-900">{item.question}</h2>
-                  <p className="mt-2 text-sm leading-relaxed text-gray-700">{item.answer}</p>
+                  <h2 className="site-title text-gray-900">{item.question}</h2>
+                  <p className="site-body mt-2 text-gray-700">{item.answer}</p>
                 </article>
               ))}
             </div>
@@ -274,7 +244,7 @@ export function FaqPageContent() {
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
                 href={localizePath("/comparison")}
-                className="inline-flex items-center rounded-xl border border-black/5 bg-white px-4 py-2 text-sm font-semibold text-gray-900 shadow-sm transition hover:border-brand-500"
+                className="site-meta inline-flex items-center rounded-(--site-radius-button) border border-black/5 bg-white px-4 py-2 font-semibold text-gray-900 shadow-sm transition hover:border-brand-500"
               >
                 {t.faqComparisonCta}
               </Link>

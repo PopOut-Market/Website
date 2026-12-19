@@ -89,7 +89,14 @@ export function HomeTrustChip({
       >
         <span className={label.includes("\n") ? "tl two-line" : "tl"}>{label}</span>
         {!newUserLabel && (
-          <b className="ts" style={{ color }}>
+          <b
+            className="ts"
+            style={{
+              color: low
+                ? `color-mix(in srgb, ${color} var(--trust-low-score-ink-strength, 100%), black)`
+                : color,
+            }}
+          >
             {score}
           </b>
         )}

@@ -1,6 +1,6 @@
-import { availableHousingRents, rentList, type HousingKind } from "@/lib/housing-rent";
+import { toListing, type FeedListing, type HomeFeedRow } from "@/lib/feed-listing";
+import { availableHousingRents } from "@/lib/housing-rent";
 import { parseHousingFeed, type HousingFeedPage } from "@/lib/housing-feed";
-import { getPostImageUrl } from "@/lib/supabase/post-image-url";
 import type { Locale } from "@/lib/site-i18n";
 
 /**
@@ -40,27 +40,7 @@ const HOME_FEED_FILTER = "for_you";
  */
 const DEFAULT_ANCHOR_SUBURB_ID = 244;
 
-export type FeedListing = {
-  id: string;
-  title: string;
-  priceCents: number;
-  suburbName: string | null;
-  categorySlug: string | null;
-  imageUrl: string | null;
-  createdAt: string | null;
-};
-
-type HomeFeedRow = {
-  id: number | string;
-  title: string | null;
-  price_cents: number | null;
-  suburb_name: string | null;
-  category_slug: string | null;
-  thumbnail_path: string | null;
-  updated_at: string | null;
-  created_at: string | null;
-  status: string | null;
-};
+export type { FeedListing } from "@/lib/feed-listing";
 
 function supabaseUrl(): string {
   return (process.env.EXPO_PUBLIC_SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL ?? "")
@@ -128,26 +108,12 @@ async function getRpc<T>(
   return Array.isArray(rows) ? rows : null;
 }
 
-function toListing(raw: HomeFeedRow): FeedListing | null {
-  const id = raw?.id;
-  const title = (raw?.title ?? "").toString().trim();
-  if (id === undefined || id === null || !title) return null;
-  return {
-    id: String(id),
-    title,
-    priceCents: typeof raw.price_cents === "number" ? raw.price_cents : 0,
-    suburbName: raw.suburb_name?.toString().trim() || null,
-    categorySlug: raw.category_slug?.toString().trim() || null,
-    imageUrl: getPostImageUrl(raw.thumbnail_path, raw.updated_at),
-    createdAt: raw.created_at ?? null,
-  };
-}
-
 export type FeedQuery = {
   locale: Locale;
   limit: number;
   /** `categories.id` of a TOP-LEVEL category (`in_v2 = true`, `parent_id is null`). */
   categoryTopId?: number;
+  includeReserved?: boolean;
   /** Ranking anchor. Does NOT scope the result to that suburb — see the note above. */
   anchorSuburbId?: number;
   /** Seconds. Listings turn over fast, so an hour is already generous. */
@@ -164,7 +130,7 @@ export type FeedQuery = {
  * the *result* instead lets the pages prerender and revalidate on a timer, which
  * is what `export const revalidate` on each route is asking for.
  */
-export async function fetchFeedListings(query: FeedQuery): Promise<FeedListing[]> {
+export async function fetchFeedListingPage(query: FeedQuery): Promise<FeedListing[] | null> {
   const {
     locale,
     limit,
@@ -188,35 +154,26 @@ export async function fetchFeedListings(query: FeedQuery): Promise<FeedListing[]
     revalidate,
   );
 
-  if (!rows) return [];
+  if (!rows) return null;
 
   return rows
-    .filter((r) => !r.status || r.status === "available")
+    .filter(
+      (r) =>
+        !r.status || r.status === "available" || (query.includeReserved && r.status === "reserved"),
+    )
     .map(toListing)
     .filter((l): l is FeedListing => l !== null)
     .slice(0, limit);
 }
 
-export type HomeHousingListing = {
-  id: string;
-  kind: HousingKind;
-  suburb: string;
-  price: string;
-};
+export async function fetchFeedListings(query: FeedQuery): Promise<FeedListing[]> {
+  return (await fetchFeedListingPage(query)) ?? [];
+}
 
 type HousingFeedRow = {
-  id: string;
-  kind: HousingKind;
   suburb_id: number;
   availability: string;
-  photos: { path: string }[];
-  rooms: {
-    taken: boolean;
-    available_until?: string;
-    rent_cents: number;
-    two_people_ok?: boolean;
-    couple_rent_cents?: number;
-  }[];
+  photos?: { path?: string }[];
 };
 
 async function fetchHousingRows() {
@@ -283,24 +240,15 @@ export async function fetchMelbourneHomeListings(locale: Locale, limit: number) 
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Australia/Melbourne" }).format(
     new Date(),
   );
-  const rooms = housing
-    .flatMap<HomeHousingListing>((row) => {
-      const suburb = suburbById.get(row.suburb_id);
-      if (
-        !suburb ||
-        row.availability !== "available" ||
-        !row.photos?.[0]?.path ||
-        (row.kind !== "rooms" && row.kind !== "entire")
-      )
-        return [];
-      // Each room's single rent as its own fixed figure, never a range (lib/housing-rent.ts).
-      // The couple's rent is on the listing's page, labelled.
-      const rent = availableHousingRents(row.kind, row.rooms ?? [], today);
-      if (!rent?.single.length) return [];
-      const price = rentList(rent.single, (cents) => formatPriceLabel("en", cents, ""), 2);
-      return [{ id: row.id, kind: row.kind, suburb, price }];
-    })
-    .slice(0, limit);
+  const available = housing.filter(
+    (row) =>
+      row?.availability === "available" && row.photos?.[0]?.path && suburbById.has(row.suburb_id),
+  );
+  const rooms = parseHousingFeed({
+    items: available.map((row) => ({ ...row, suburb_name: suburbById.get(row.suburb_id) })),
+  })
+    .items.filter((item) => availableHousingRents(item.kind, item.rooms, today)?.single.length)
+    .slice(0, 2);
   return { listings, rooms };
 }
 

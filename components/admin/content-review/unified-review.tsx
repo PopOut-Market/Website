@@ -1,4 +1,5 @@
 "use client";
+import { claimReceipt } from "@/lib/supabase/reward-dashboard";
 import { FilterPills } from "@/components/admin/filter-pills";
 
 import Image from "next/image";
@@ -6,6 +7,8 @@ import { useEffect, useState } from "react";
 import { getAdminAuthBrowserClient } from "@/lib/supabase/admin-auth-browser-client";
 import { adminApiFetch } from "@/lib/supabase/admin-fetch";
 import {
+  REWARD_APPROVED_CAP,
+  REWARD_COINS,
   RESTRICTION_REASON_LABELS,
   RESTRICT_REASON_CODES,
   formatAudCents,
@@ -264,15 +267,17 @@ export function UnifiedReview() {
       if (result?.result && !["ok", "already_handled"].includes(result.result))
         throw Error("Post " + result.result + ". Refresh the queue.");
       flash(
-        result?.changed === false || result?.result === "already_handled"
-          ? "Already handled"
-          : keep
-            ? r.domain === "Secondhand"
-              ? result?.credited
-                ? "Kept · coins credited"
-                : "Kept · no coins credited"
-              : "Post kept"
-            : "Post restricted",
+        keep && r.claim
+          ? claimReceipt(r.claim, result)
+          : result?.changed === false || result?.result === "already_handled"
+            ? "Already handled"
+            : keep
+              ? r.domain === "Secondhand"
+                ? result?.credited
+                  ? "Kept · coins credited"
+                  : "Kept · no coins credited"
+                : "Post kept"
+              : "Post restricted",
       );
       ask(false);
       pick("");
@@ -306,7 +311,7 @@ export function UnifiedReview() {
               <button
                 key={d}
                 disabled={busy}
-                className="rounded-full bg-slate-100 px-3 py-1 text-sm text-slate-700 aria-pressed:bg-slate-900 aria-pressed:text-white"
+                className="rounded-full bg-slate-100 px-3 py-1 text-sm text-slate-700 aria-pressed:bg-pop-selected aria-pressed:text-white"
                 aria-pressed={d === domain}
                 onClick={() => {
                   filter(d);
@@ -315,7 +320,8 @@ export function UnifiedReview() {
                   pick("");
                 }}
               >
-                {d} {loading ? "" : rows.filter((x) => d === "All" || x.domain === d).length}
+                {d === "Housing" ? "Rooms" : d}{" "}
+                {loading ? "" : rows.filter((x) => d === "All" || x.domain === d).length}
               </button>
             ))}
           </div>
@@ -344,7 +350,7 @@ export function UnifiedReview() {
               <span>
                 <strong>{x.title}</strong>
                 <span className="block text-sm text-slate-600">
-                  {x.domain} · {x.price && x.price + " · "}
+                  {x.domain === "Housing" ? "Rooms" : x.domain} · {x.price && x.price + " · "}
                   {x.name || (x.domain === "Housing" ? "New listing" : "Unknown author")}
                 </span>
               </span>
@@ -355,7 +361,8 @@ export function UnifiedReview() {
           <article className="space-y-4">
             <section className={panel}>
               <p>
-                {r.domain} · Posted {visibleAuthor?.posted ? fmt(visibleAuthor.posted) : "—"}
+                {r.domain === "Housing" ? "Rooms" : r.domain} · Posted{" "}
+                {visibleAuthor?.posted ? fmt(visibleAuthor.posted) : "—"}
               </p>
               <h2 className="text-xl font-semibold">{r.title}</h2>
               {r.price && <strong>{r.price}</strong>}
@@ -402,10 +409,12 @@ export function UnifiedReview() {
                   {!r.claim
                     ? "No reward claim"
                     : counts && r.owner
-                      ? ((counts[r.owner] || 0) >= 6 ? "No coins at cap" : "Keep pays +10 coins") +
+                      ? ((counts[r.owner] || 0) >= REWARD_APPROVED_CAP
+                          ? "No coins at cap"
+                          : `Keep pays +${REWARD_COINS} coins`) +
                         " · " +
                         (counts[r.owner] || 0) +
-                        " of 6 used"
+                        ` of ${REWARD_APPROVED_CAP} used`
                       : "Coin preview unavailable"}
                 </p>
               )}

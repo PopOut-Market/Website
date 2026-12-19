@@ -118,7 +118,6 @@ export function StoreQrDialog({
           </svg>
         </button>
         <h2 id="store-qr-title">{copy.scan}</h2>
-        <p>{copy.scanHelp}</p>
         <div className="store-qr-codes">
           {shown.map((store) => (
             <figure key={store.id}>

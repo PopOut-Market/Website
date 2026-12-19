@@ -428,7 +428,7 @@ function CommunityCard({
                 type="button"
                 onClick={leaveAlone}
                 disabled={busy !== null}
-                className="inline-flex items-center justify-center rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:opacity-50"
+                className="inline-flex items-center justify-center rounded-lg bg-pop-selected px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:opacity-50"
               >
                 {busy === "leave" ? "Leaving…" : "Leave alone"}
               </button>

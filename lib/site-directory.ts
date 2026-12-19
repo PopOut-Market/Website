@@ -172,7 +172,7 @@ export const EXPLORE_COPY: Record<Locale, ExploreCopy> = {
   en: {
     h1: "Cities, areas and guides",
     intro:
-      "Everything on this site in one place: second-hand and room shares in each city, Melbourne by area and by category, our guides, and how PopOut compares with other apps.",
+      "Everything on this site in one place: second-hand and rooms for rent in each city, Melbourne by area and by category, our guides, and how PopOut compares with other apps.",
     cities: "By city",
     areas: "Melbourne by area",
     guides: "Guides",

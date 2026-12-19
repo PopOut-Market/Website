@@ -1,11 +1,13 @@
 # Listing share links (`/l/<token>`) and app association
 
+[Public site checks](public-site-market-housing.md) · [Mobile contract](https://github.com/PopOut-Market/app-v2/blob/develop/docs/features/sharing-app-contract.md)
+
 ## What ships where
 
 | Piece                      | File                                            | Status                            |
 | -------------------------- | ----------------------------------------------- | --------------------------------- |
 | Share landing route        | `app/l/[token]/route.ts`                        | works now, independent of the app |
-| Share data + formatting    | `lib/share-link/preview.ts`                     | listings + community posts        |
+| Share data + formatting    | `lib/share-link/preview.ts`                     | listings, Community and Rentals   |
 | User-Agent classification  | `lib/share-link/user-agent.ts`                  |                                   |
 | Card + in-app-browser HTML | `lib/share-link/html.ts`                        |                                   |
 | App hand-off URL builders  | `lib/share-link/app-link.ts`                    |                                   |
@@ -64,11 +66,21 @@ Universal Links match on the URL that was _tapped_, and iOS does not re-evaluate
 after a redirect. Apex links already sitting in chat threads
 (`https://popoutmarket.com.au/l/<token>`, shared by earlier app builds) will
 therefore never deep-link into the app even once it is installed — they 301 to
-www and land on the `/l` route, which sends the visitor to the store. That is a
-graceful outcome, not a break, but it means only newly-shared www links open the
-app directly.
+www and land on the `/l` route, which follows the browser flow below. Use www for direct OS association.
 
 ## Route behaviour
+
+For opaque addresses, lowercase the 24 hex digits before lookup. Only one row
+with a supported kind and a positive safe integer may choose a destination.
+A rejected preview fetch also produces a generic crawler card. Keep housing
+UUIDs and invite codes in their own namespaces. Test the canonical QR payload,
+store recovery and an unknown link before release.
+
+The live association check compares parsed JSON with both repository files
+in addition to the HTTP status, media type and absence of redirects. It checks
+the iOS team and path and requires Android URL handling with a nonempty signing
+fingerprint list. Separately compare the installed Play certificate and test
+a real handoff from another app. Never add development keys to production.
 
 The ordinary shared link preserves the post preview and opens its web detail page
 for marketplace and housing posts. Community posts use the hand-off page.

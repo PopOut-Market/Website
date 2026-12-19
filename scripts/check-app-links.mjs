@@ -16,6 +16,7 @@
  */
 
 import { readFileSync } from "node:fs";
+import { checkApple, checkAndroid, checkDeployed } from "./app-links-contract.mjs";
 import { join } from "node:path";
 
 const ROOT = process.cwd();
@@ -37,9 +38,6 @@ const REQUIRED_HOST = "https://www.popoutmarket.com.au";
 const INFO_HOST = "https://popoutmarket.com.au";
 const PATHS = ["/.well-known/apple-app-site-association", "/.well-known/assetlinks.json"];
 
-const APPLE_TEAM_ID_PATTERN = /^[A-Z0-9]{10}$/;
-const SHA256_FINGERPRINT_PATTERN = /^(?:[A-F0-9]{2}:){31}[A-F0-9]{2}$/;
-
 let failed = false;
 
 function fail(message) {
@@ -60,72 +58,13 @@ function readJson(path) {
   }
 }
 
-console.log("apple-app-site-association");
-const aasa = readJson(AASA_PATH);
-if (aasa) {
-  const details = aasa?.applinks?.details;
-  if (!Array.isArray(details) || details.length === 0) {
-    fail("applinks.details is missing or empty");
-  } else {
-    for (const detail of details) {
-      const appId = String(detail.appID ?? "");
-      const [teamId, ...bundleParts] = appId.split(".");
-      const bundleId = bundleParts.join(".");
-
-      if (appId.includes("REPLACE_ME")) {
-        fail(
-          `appID still holds a placeholder (${appId}). Apple Developer -> Membership -> Team ID (10 chars).`,
-        );
-      } else if (!APPLE_TEAM_ID_PATTERN.test(teamId)) {
-        fail(`appID team prefix "${teamId}" is not a 10-character Apple Team ID`);
-      } else {
-        pass(`appID ${appId}`);
-      }
-
-      if (bundleId !== "au.com.popoutmarket") {
-        fail(`bundle id is "${bundleId}", expected "au.com.popoutmarket"`);
-      }
-      const paths = detail.paths ?? detail.components;
-      if (JSON.stringify(paths) !== JSON.stringify(["/l/*"])) {
-        fail(
-          `paths is ${JSON.stringify(paths)}, expected ["/l/*"] so only share links open the app`,
-        );
-      } else {
-        pass('paths ["/l/*"]');
-      }
-    }
-  }
-}
-
-console.log("assetlinks.json");
-const assetlinks = readJson(ASSETLINKS_PATH);
-if (assetlinks) {
-  if (!Array.isArray(assetlinks) || assetlinks.length === 0) {
-    fail("assetlinks.json must be a non-empty array");
-  } else {
-    for (const entry of assetlinks) {
-      const target = entry?.target ?? {};
-      if (target.namespace !== "android_app") {
-        fail(`target.namespace is "${target.namespace}", expected "android_app"`);
-      }
-      if (target.package_name !== "au.com.popoutmarket") {
-        fail(`target.package_name is "${target.package_name}", expected "au.com.popoutmarket"`);
-      }
-      const fingerprints = target.sha256_cert_fingerprints ?? [];
-      for (const fingerprint of fingerprints) {
-        if (String(fingerprint).includes("REPLACE_ME")) {
-          fail(
-            "sha256_cert_fingerprints still holds a placeholder. Play Console -> Setup -> App integrity -> App signing key certificate (the APP SIGNING key, NOT the upload key).",
-          );
-        } else if (!SHA256_FINGERPRINT_PATTERN.test(String(fingerprint))) {
-          fail(
-            `fingerprint "${fingerprint}" is not 32 uppercase hex byte pairs separated by colons`,
-          );
-        } else {
-          pass(`fingerprint ${String(fingerprint).slice(0, 17)}...`);
-        }
-      }
-    }
+const files = [readJson(AASA_PATH), readJson(ASSETLINKS_PATH)];
+for (const [index, check] of [checkApple, checkAndroid].entries()) {
+  try {
+    check(files[index]);
+    pass(PATHS[index]);
+  } catch (error) {
+    fail(error.message);
   }
 }
 
@@ -134,15 +73,16 @@ if (process.argv.includes("--live")) {
   for (const path of PATHS) {
     const url = `${REQUIRED_HOST}${path}`;
     try {
-      const response = await fetch(url, { redirect: "manual" });
+      const response = await fetch(url, { redirect: "manual", signal: AbortSignal.timeout(10000) });
       const contentType = response.headers.get("content-type") ?? "(none)";
       if (response.status !== 200) {
         fail(
           `${url} -> ${response.status} ${response.headers.get("location") ?? ""} (must be 200 with no redirect; Apple/Google do not follow redirects)`,
         );
-      } else if (!contentType.includes("application/json")) {
+      } else if (contentType.split(";")[0].trim().toLowerCase() !== "application/json") {
         fail(`${url} -> 200 but Content-Type is "${contentType}", expected application/json`);
       } else {
+        checkDeployed(files[PATHS.indexOf(path)], await response.json());
         pass(`${url} -> 200 ${contentType}`);
       }
     } catch (error) {
@@ -154,7 +94,7 @@ if (process.argv.includes("--live")) {
   for (const path of PATHS) {
     const url = `${INFO_HOST}${path}`;
     try {
-      const response = await fetch(url, { redirect: "manual" });
+      const response = await fetch(url, { redirect: "manual", signal: AbortSignal.timeout(10000) });
       const location = response.headers.get("location");
       console.log(`  info  ${url} -> ${response.status}${location ? ` ${location}` : ""}`);
     } catch (error) {

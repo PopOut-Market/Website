@@ -4,7 +4,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 const linkClassName =
-  "inline-flex h-9 max-w-full items-center gap-2 rounded-xl border border-black/10 bg-surface-base px-3 text-sm font-semibold text-black transition-colors hover:border-brand-500";
+  "inline-flex h-9 max-w-full items-center gap-2 rounded-xl border border-black/10 bg-surface-base px-3 text-sm font-semibold text-pop-ink transition-colors hover:border-brand-500";
 
 function BackChevron() {
   return (

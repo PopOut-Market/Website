@@ -1,5 +1,6 @@
 "use client";
 
+import { APP_PIN_HTML, APP_PIN_ANCHOR } from "./meetup-pin";
 import "leaflet/dist/leaflet.css";
 import type * as Leaflet from "leaflet";
 import {
@@ -33,11 +34,6 @@ const MELBOURNE_FALLBACK: [number, number] = [-37.8136, 144.9631];
 const INITIAL_ZOOM = 13;
 const MARKER_ZOOM = 16; // street-level framing when a pin is shown
 
-// The app's meet-up pin (app-v2 src/ui/meetupPinGeometry.ts): a 35.4 x 48 teardrop,
-// brand fill, white outline, a light inner dot, a soft shadow. Its tip is the anchor.
-const APP_PIN_HTML = `<svg width="35.4" height="48" viewBox="-2 -2 48 65" xmlns="http://www.w3.org/2000/svg" style="overflow:visible;filter:drop-shadow(0 1px 1px rgb(0 0 0/.2)) drop-shadow(0 3px 6px rgb(0 0 0/.18))"><path d="M22,58 C22,46 2,35 2,20 A20,20 0 1 1 42,20 C42,35 22,46 22,58z" fill="${MARKER_COLOR}" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round"/><circle cx="22" cy="20" r="7.5" fill="#F9F9F9"/></svg>`;
-const APP_PIN_ANCHOR: [number, number] = [17.7, 44.3];
-
 type SuburbBoundaryMapProps = {
   /** `public.suburbs.id` — drives the boundary RPC. */
   suburbId: number;
@@ -47,6 +43,9 @@ type SuburbBoundaryMapProps = {
   marker?: [number, number] | null;
   /** Full pan/zoom (modal). Default is a static framed preview (banner). */
   interactive?: boolean;
+  showZoomControl?: boolean;
+  onPickPoint?: (lat: number, lng: number) => void;
+  zoomLabels?: { zoomIn: string; zoomOut: string };
   /**
    * "app" draws the listing screen's map as the app does: its own pin and no suburb
    * outline when there is a meet-up point, otherwise only a dashed outline, no fill.
@@ -61,10 +60,17 @@ export function SuburbBoundaryMap({
   center,
   marker,
   interactive = false,
+  showZoomControl = true,
+  onPickPoint,
+  zoomLabels,
   variant,
   className,
   title,
 }: SuburbBoundaryMapProps) {
+  const pickRef = useRef(onPickPoint);
+  useEffect(() => {
+    pickRef.current = onPickPoint;
+  }, [onPickPoint]);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<Leaflet.Map | null>(null);
   const boundaryRef = useRef<Leaflet.GeoJSON | null>(null);
@@ -92,7 +98,7 @@ export function SuburbBoundaryMap({
         mapRef.current = L.map(containerRef.current, {
           center: initialCenter,
           zoom: initialZoom,
-          zoomControl: interactive,
+          zoomControl: false,
           dragging: interactive,
           scrollWheelZoom: interactive,
           doubleClickZoom: interactive,
@@ -100,12 +106,38 @@ export function SuburbBoundaryMap({
           boxZoom: interactive,
           keyboard: interactive,
         });
+        mapRef.current.on("click", (event: Leaflet.LeafletMouseEvent) =>
+          pickRef.current?.(event.latlng.lat, event.latlng.lng),
+        );
         L.tileLayer(TILE_URL, {
           attribution: TILE_ATTRIBUTION,
           maxZoom: TILE_MAX_ZOOM,
         }).addTo(mapRef.current);
       }
       const map = mapRef.current;
+      // The feed moves this same map between the banner and the full-size dialog.
+      const handlers = [
+        map.dragging,
+        map.scrollWheelZoom,
+        map.doubleClickZoom,
+        map.touchZoom,
+        map.boxZoom,
+        map.keyboard,
+      ];
+      for (const handler of handlers) {
+        if (interactive) handler.enable();
+        else handler.disable();
+      }
+      if (interactive && showZoomControl) {
+        map.zoomControl ??= L.control.zoom(
+          zoomLabels ? { zoomInTitle: zoomLabels.zoomIn, zoomOutTitle: zoomLabels.zoomOut } : {},
+        );
+        if (!map.zoomControl.getContainer()?.isConnected) map.zoomControl.addTo(map);
+      } else {
+        map.zoomControl?.remove();
+      }
+      map.invalidateSize({ pan: false });
+
       // Fixed zoom (not getZoom()) so a suburb whose boundary is slow/missing isn't
       // framed at the previous suburb's fitted zoom; fitBounds overrides when it loads.
       map.setView(initialCenter, initialZoom);
@@ -190,7 +222,7 @@ export function SuburbBoundaryMap({
     // `center` is intentionally omitted: it only seeds initial framing, and the
     // boundary's fitBounds overrides it — re-running on centroid changes for the
     // same suburb would refetch the same boundary needlessly.
-  }, [suburbId, interactive, markerLat, markerLng, variant]);
+  }, [suburbId, interactive, showZoomControl, zoomLabels, markerLat, markerLng, variant]);
 
   // Tear the map down only on real unmount (survives suburb changes above).
   useEffect(() => {

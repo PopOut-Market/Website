@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import type { Locale } from "@/lib/site-i18n";
+import { COPY, type Locale } from "@/lib/site-i18n";
+import { CITY_HEADING_TEMPLATE, CITY_NAMES } from "@/lib/market-cities";
 import { localizedAlternates, siteUrl, OG_IMAGE } from "@/lib/seo";
 import { toLocalePath } from "@/lib/site-locale-routing";
 
@@ -30,6 +31,46 @@ type SeoEntry = {
 //   GET /rest/v1/suburbs?select=id&is_active=eq.true   (Prefer: count=exact)
 // and update all 8 strings together if the count ever falls below the floor.
 const SEO_COPY: Record<string, Partial<Record<Locale, SeoEntry>>> = {
+  "/why-popout": {
+    en: {
+      title: "Why PopOut | PopOut Market",
+      description:
+        "See how PopOut’s Trust Meter and no-show deposits help neighbours buy and sell secondhand with confidence.",
+    },
+    ko: {
+      title: "왜 PopOut일까? | PopOut Market",
+      description:
+        "동네 중고 거래에서 누구를 믿을지, 신뢰도와 노쇼 보증금이 어떻게 도움이 되는지 알아보자.",
+    },
+    "zh-Hans": {
+      title: "为什么选 PopOut | PopOut Market",
+      description: "看看靠谱值和爽约保证金怎样帮邻居们放心见面、买卖二手好物。",
+    },
+    "zh-Hant": {
+      title: "為什麼選 PopOut | PopOut Market",
+      description: "看看靠譜值和爽約保證金，怎麼幫鄰居安心見面、買賣二手好物。",
+    },
+    ja: {
+      title: "PopOutを選ぶ理由 | PopOut Market",
+      description:
+        "信頼度と無断キャンセル保証金が、ご近所での中古品の受け渡しにどう役立つかを紹介します。",
+    },
+    vi: {
+      title: "Vì sao chọn PopOut? | PopOut Market",
+      description:
+        "Độ uy tín và tiền cọc giữ hẹn giúp bạn yên tâm hơn khi mua bán đồ cũ trong khu phố.",
+    },
+    fr: {
+      title: "Pourquoi PopOut ? | PopOut Market",
+      description:
+        "Découvrez comment le niveau de confiance et les cautions de rendez-vous facilitent les échanges d’occasion entre voisins.",
+    },
+    es: {
+      title: "¿Por qué PopOut? | PopOut Market",
+      description:
+        "Descubre cómo el nivel de confianza y los depósitos por inasistencia ayudan a comprar y vender de segunda mano entre vecinos.",
+    },
+  },
   "/": {
     es: {
       title: "PopOut Market | App de segunda mano y habitaciones en Australia",
@@ -59,7 +100,7 @@ const SEO_COPY: Record<string, Partial<Record<Locale, SeoEntry>>> = {
     en: {
       title: "PopOut Market | Australia Second-Hand Marketplace & Room Rentals",
       description:
-        "PopOut Market is the neighbourhood app for buying and selling second-hand and finding a room share or a whole place to rent, open in more than 2,300 suburbs across Melbourne, Sydney, Brisbane and Perth. Browse by suburb, chat in 8 languages, and deal with verified neighbours nearby.",
+        "PopOut Market is the neighbourhood app for buying and selling second-hand and finding a room or a whole place to rent, open in more than 2,300 suburbs across Melbourne, Sydney, Brisbane and Perth. Browse by suburb, chat in 8 languages, and deal with verified neighbours nearby.",
       keywords: [
         "Australia second hand app",
         "Australia second hand marketplace",
@@ -115,6 +156,17 @@ const SEO_COPY: Record<string, Partial<Record<Locale, SeoEntry>>> = {
     },
   },
   "/market": {
+    ...Object.fromEntries(
+      (["zh-Hant", "ja", "vi", "fr", "es"] as const).map((locale) => [
+        locale,
+        {
+          title:
+            CITY_HEADING_TEMPLATE[locale].replace("{city}", CITY_NAMES[locale].melbourne) +
+            " | PopOut Market",
+          description: COPY[locale].homeMarketSubtitle,
+        },
+      ]),
+    ),
     en: {
       title: "Melbourne, Australia Second-Hand Market | PopOut Market",
       description:
@@ -158,15 +210,11 @@ const SEO_COPY: Record<string, Partial<Record<Locale, SeoEntry>>> = {
       ],
     },
   },
-  // The rent listings page. Its heading is the title before "|", split at the
-  // city's name for the city switch (market-city-heading.tsx), and the intro is
-  // the description with the chosen city in Melbourne's place: keep "Melbourne"
-  // (in the locale's spelling) in both. Claims stay to what every card shows.
   "/housing": {
     en: {
-      title: "Room Share & Rentals in Melbourne, Australia | PopOut Market",
+      title: "Rooms and Whole Places for Rent in Melbourne, Australia | PopOut Market",
       description:
-        "Browse room shares and whole homes for rent in Melbourne, Australia, by suburb, with the weekly rent on every listing. Message the lister in the PopOut app.",
+        "Browse rooms and whole places for rent in Melbourne, Australia, by suburb, with the weekly rent on every listing. Message the lister in the PopOut app.",
     },
     "zh-Hans": {
       title: "澳洲墨尔本合租和整租 | PopOut Market",
@@ -319,7 +367,7 @@ const SEO_COPY: Record<string, Partial<Record<Locale, SeoEntry>>> = {
     en: {
       title: "Explore PopOut Market | Cities, Melbourne Areas, Categories and Guides",
       description:
-        "Every page on the PopOut Market site in one place: second-hand and room shares in Melbourne, Sydney, Brisbane and Perth, Melbourne's areas and suburbs, second-hand categories, guides and comparisons.",
+        "Every page on the PopOut Market site in one place: second-hand and rooms for rent in Melbourne, Sydney, Brisbane and Perth, Melbourne's areas and suburbs, second-hand categories, guides and comparisons.",
     },
     "zh-Hans": {
       title: "探索 PopOut Market | 城市、墨尔本区域、分类和指南",

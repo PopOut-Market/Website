@@ -18,7 +18,7 @@ import { fillStats } from "@/lib/site-stats";
  */
 export function SiteFacts({
   locale,
-  className = "mt-4 text-base leading-relaxed text-gray-700",
+  className = "mt-4 text-base leading-6 text-gray-700",
 }: {
   locale: Locale;
   className?: string;

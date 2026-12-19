@@ -107,7 +107,8 @@ export async function GET(req: Request) {
         .select(POST_COLS)
         .eq("id", postId)
         .maybeSingle();
-      if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+      if (error)
+        return NextResponse.json({ error: "Could not load report details." }, { status: 500 });
       const names = await nameOf([(post as PostRow | null)?.seller_id ?? null]);
       const p = post as PostRow | null;
       return NextResponse.json({
@@ -122,7 +123,8 @@ export async function GET(req: Request) {
         .select("id, post_id, buyer_id, seller_id")
         .eq("id", conversationId)
         .maybeSingle();
-      if (convErr) return NextResponse.json({ error: convErr.message }, { status: 500 });
+      if (convErr)
+        return NextResponse.json({ error: "Could not load report details." }, { status: 500 });
       const c = conv as {
         id: string;
         post_id: number | null;
@@ -190,10 +192,7 @@ export async function GET(req: Request) {
     }
 
     return NextResponse.json({ error: "Provide postId or conversationId." }, { status: 400 });
-  } catch (err) {
-    return NextResponse.json(
-      { error: `Unexpected error: ${err instanceof Error ? err.message : String(err)}` },
-      { status: 500 },
-    );
+  } catch {
+    return NextResponse.json({ error: "Could not load report details." }, { status: 500 });
   }
 }

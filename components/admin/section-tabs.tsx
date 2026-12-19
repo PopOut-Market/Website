@@ -27,7 +27,7 @@ export function SectionTabs({
               key={slug}
               href={href}
               aria-current={active ? "page" : undefined}
-              className={`rounded-lg border px-3 py-1.5 text-sm font-medium ${active ? "border-slate-900 bg-slate-900 text-white" : "border-slate-200 bg-white text-slate-700"}`}
+              className={`rounded-lg border px-3 py-1.5 text-sm font-medium ${active ? "border-slate-900 bg-pop-selected text-white" : "border-slate-200 bg-white text-slate-700"}`}
             >
               {label}
             </Link>

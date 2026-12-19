@@ -89,7 +89,7 @@ export function CityActivity() {
             aria-current={city === c ? "page" : undefined}
             className={
               "rounded-full px-3 py-1 text-sm " +
-              (city === c ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700")
+              (city === c ? "bg-pop-selected text-white" : "bg-slate-100 text-slate-700")
             }
           >
             {c}

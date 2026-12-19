@@ -1,8 +1,8 @@
 "use client";
 import { FilterPills } from "./filter-pills";
-import { ReasonChip, ReasonChips, seriousReason } from "./reason-chip";
+import { ReasonChips } from "./reason-chip";
 import Image from "next/image";
-import Link from "next/link";
+
 import { useEffect, useState } from "react";
 import {
   button,
@@ -10,52 +10,163 @@ import {
   fmt,
   trustRead,
   trustWrite,
+  trustWritable,
   type CaseRow,
   type CaseDetail,
-  type Party,
+  type Monitor,
 } from "@/lib/supabase/admin-trust";
-import { TrustMonitor } from "./trust-monitor";
-const userLink = (id: string) => "/admin-super/dashboard/trust/users/" + id;
-function Person({ p, label }: { p: Party | null; label: string }) {
+import { CaseVerdict, verdictLabels } from "./trust-case-verdict";
+import { systemMessageLabel } from "./trust-system-message";
+import { CaseTimeline } from "./trust-case-timeline";
+import {
+  BondChip,
+  StripePaymentLink,
+  VoidedPayment,
+  bondAmount,
+  RefundStatus,
+} from "./trust-case-bond";
+export function CasePayments({ detail, reload }: { detail: CaseDetail; reload: () => void }) {
+  if (!Array.isArray(detail.payments))
+    return (
+      <section className={panel} role="alert">
+        <p>Could not load payment history. Reload the case before assessing payments.</p>
+        <button className={button} onClick={reload}>
+          Reload case
+        </button>
+      </section>
+    );
+  if (detail.payments.length === 0)
+    return <p className={panel}>No payment requests linked to this case.</p>;
+  return detail.payments.map((p) => (
+    <PaymentReview key={p.id} payment={p} detail={detail} reload={reload} />
+  ));
+}
+
+function PaymentReview({
+  payment: p,
+  detail,
+  reload,
+}: {
+  payment: NonNullable<CaseDetail["payments"]>[number];
+  detail: CaseDetail;
+  reload: () => void;
+}) {
+  const [reason, setReason] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<"stale" | "failed" | null>(null);
+  const fullyRefunded = p.refunded >= p.amount;
+  async function record(action: string) {
+    if (
+      busy ||
+      !reason.trim() ||
+      Array.from(reason.trim()).length > 1000 ||
+      (fullyRefunded && action === "refund_review")
+    )
+      return;
+    setBusy(true);
+    setError(null);
+    try {
+      await trustWrite("payment", {
+        case: detail.case_key,
+        request: p.id,
+        action,
+        reason: reason.trim(),
+      });
+      reload();
+    } catch (e) {
+      setError(
+        e instanceof Error && e.message === "PAYMENT_REVIEW_UNAVAILABLE" ? "stale" : "failed",
+      );
+    } finally {
+      setBusy(false);
+    }
+  }
   return (
     <section className={panel}>
-      <h3>{label}</h3>
-      {p ? (
+      <strong>
+        PopOut Pay · {p.state} · {bondAmount(p.amount, true)}
+      </strong>
+      <p>
+        {fmt(p.at)} · {p.id}
+      </p>
+      {p.fee !== null && p.net !== null && (
+        <p>
+          Processing {bondAmount(p.fee, true)} · PopOut A$0 · Original net {bondAmount(p.net, true)}
+        </p>
+      )}
+      <p>
+        Refunded {bondAmount(p.refunded, true)} {p.refundState} · Dispute {p.dispute ?? "none"}{" "}
+        {p.disputeFee != null && bondAmount(p.disputeFee, true)}
+      </p>
+      {p.intent && (
+        <StripePaymentLink
+          bond={{ payment_intent_id: p.intent, seller_account: p.account }}
+          mode={detail.stripe_mode}
+        />
+      )}
+      {p.reviews.map((entry, i) => (
+        <p key={i}>
+          {fmt(entry.at)} · {entry.action === "refund_review" ? "Refund review" : "Dispute review"}{" "}
+          · {entry.reason}
+        </p>
+      ))}
+      {error === "stale" && (
+        <p role="alert">
+          Payment status changed. Your review was not saved.{" "}
+          <button className={button} onClick={reload}>
+            Reload case
+          </button>
+        </p>
+      )}
+      {trustWritable && p.state === "paid" && error !== "stale" && (
         <>
-          <Link
-            href={userLink(p.id)}
-            className="rounded-md bg-slate-100 px-2 py-1 font-semibold text-slate-800 hover:bg-slate-200"
+          <p>
+            Record a review here. An authorised Stripe operator must handle refunds and dispute
+            evidence in Stripe.
+          </p>
+          {fullyRefunded && <p>Fully refunded. Only dispute reviews are available.</p>}
+          <textarea
+            aria-label="Payment review reason"
+            className="w-full rounded-lg border p-2"
+            value={reason}
+            onChange={(e) => setReason(e.target.value)}
+          />
+          {Array.from(reason.trim()).length > 1000 && (
+            <p role="alert">Use at most 1,000 characters.</p>
+          )}
+          <button
+            className={button}
+            disabled={
+              busy || !reason.trim() || Array.from(reason.trim()).length > 1000 || fullyRefunded
+            }
+            onClick={() => void record("refund_review")}
           >
-            {p.nickname}
-          </Link>
-          <p>
-            Trust Meter {p.score} · {p.trades} trades
-          </p>
-          <p>
-            Warning {p.warning_used ? "used" : "available"} · {p.filed} filed · {p.received}{" "}
-            received
-          </p>
-          <details>
-            <summary>Past verdicts</summary>
-            {p.past.length === 0
-              ? "None yet"
-              : p.past.map((v) => (
-                  <p key={v.id}>
-                    {fmt(v.decided_at)} · {v.direction} · <ReasonChip code={v.reason} /> ·{" "}
-                    {v.evidence}
-                    {v.voided_at ? " · voided" : ""}
-                  </p>
-                ))}
-          </details>
+            Log refund review
+          </button>
+          <button
+            className={button}
+            disabled={busy || !reason.trim() || Array.from(reason.trim()).length > 1000}
+            onClick={() => void record("dispute_review")}
+          >
+            Log dispute review
+          </button>
+          {error === "failed" && <p role="alert">Could not record the review.</p>}
         </>
-      ) : (
-        <p>Account unavailable</p>
       )}
     </section>
   );
 }
+function Person({ p, label }: { p: CaseDetail["subject"]; label: string }) {
+  return (
+    <div className="flex gap-2 text-sm">
+      <span>{label}</span>
+      <strong>{p?.nickname || "Account unavailable"}</strong>
+    </div>
+  );
+}
 type Msg = {
   id: string;
+  sender_only?: boolean;
   sender_id: string | null;
   content: string | null;
   message_type: string;
@@ -103,6 +214,19 @@ function Chat({ detail }: { detail: CaseDetail }) {
             }}
           />
           {rows.map((r) => {
+            if (r.message_type === "system")
+              return (
+                <div
+                  key={r.id}
+                  className="mx-auto flex w-fit items-center gap-2 px-3 py-2 text-sm text-slate-600"
+                >
+                  <span aria-hidden className="size-2 shrink-0 rounded-full bg-slate-400" />
+                  {systemMessageLabel(r.content)}
+                  <time dateTime={r.created_at} className="text-xs text-slate-500">
+                    {fmt(r.created_at)}
+                  </time>
+                </div>
+              );
             const reporter = r.sender_id != null && r.sender_id === detail.reporter?.id;
             const subject = r.sender_id != null && r.sender_id === detail.subject?.id;
             const name = reporter
@@ -124,6 +248,9 @@ function Chat({ detail }: { detail: CaseDetail }) {
               >
                 <strong>{name}</strong>{" "}
                 <span className="text-xs text-slate-500">{fmt(r.created_at)}</span>
+                {r.sender_only && (
+                  <div className="text-xs text-slate-500">Sender only · Not delivered</div>
+                )}
                 {r.message_type === "image" ? (
                   r.photo ? (
                     <a href={r.photo} target="_blank" rel="noreferrer">
@@ -167,13 +294,98 @@ function Chat({ detail }: { detail: CaseDetail }) {
     </section>
   );
 }
-export function CaseView({ caseKey, onChange }: { caseKey: string; onChange: () => void }) {
-  const [d, set] = useState<CaseDetail | null>(null),
-    [err, fail] = useState(""),
-    [busy, lock] = useState(false),
-    [rev, reload] = useState(0),
-    [reason, note] = useState(""),
-    [voiding, showVoid] = useState(false);
+function useClock() {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), 30000);
+    return () => clearInterval(timer);
+  }, []);
+  return now;
+}
+
+function remaining(due: string, now: number) {
+  const ms = Date.parse(due) - now;
+  const minutes = Math.ceil(Math.abs(ms) / 60000);
+  return (
+    (minutes >= 60 ? Math.floor(minutes / 60) + "h" : minutes + "m") +
+    (ms < 0 ? " overdue" : " left")
+  );
+}
+
+function VoidHistory({ detail }: { detail: CaseDetail }) {
+  const verdicts = detail.voided_verdicts ?? [];
+  const bonds = detail.voided_bonds ?? [];
+  const reopened = detail.state === "waiting" && verdicts.length > 0;
+  if (!verdicts.length && !bonds.length) return null;
+  const byVerdict = new Map(bonds.map((bond) => [bond.verdict_id, bond]));
+  return (
+    <section
+      className={
+        reopened ? "space-y-2 rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm" : panel
+      }
+    >
+      <h3 className="font-semibold">{reopened ? "Reopened after a void" : "Voided verdict"}</h3>
+      {verdicts.map((v) => {
+        const bond = byVerdict.get(v.verdict_id);
+        const outcome = v.evidence ? verdictLabels[v.evidence] : "Verdict unavailable";
+        const reason = v.void_reason ?? bond?.void_reason;
+        return (
+          <div key={v.verdict_id} className="space-y-1 whitespace-pre-wrap break-words">
+            <p>
+              {v.decided_at && (
+                <>
+                  <time dateTime={v.decided_at} className="text-slate-500">
+                    {fmt(v.decided_at)}
+                  </time>{" "}
+                  ·{" "}
+                </>
+              )}
+              {outcome}
+              {v.decision_reason != null && <> · “{v.decision_reason}”</>}
+            </p>
+            <p>
+              <time dateTime={v.voided_at} className="text-slate-500">
+                {fmt(v.voided_at)}
+              </time>{" "}
+              · Voided{reopened && v.void_reason != null && <> · “{v.void_reason}”</>}
+            </p>
+            {!reopened && (
+              <p>
+                <strong>Void reason</strong> · {reason ?? "No reason recorded"}
+              </p>
+            )}
+            {bond && <VoidedPayment bond={bond} detail={detail} />}
+          </div>
+        );
+      })}
+      {!reopened &&
+        bonds
+          .filter((b) => !verdicts.some((v) => v.verdict_id === b.verdict_id))
+          .map((b) => (
+            <div key={b.verdict_id} className="space-y-2">
+              <p>
+                <strong>Void reason</strong> · {b.void_reason ?? "No reason recorded"}
+              </p>
+              <VoidedPayment bond={b} detail={detail} />
+            </div>
+          ))}
+    </section>
+  );
+}
+
+export function CaseView({
+  caseKey,
+  drafts,
+  onChange,
+}: {
+  caseKey: string;
+  drafts: Map<string, string>;
+  onChange: () => void;
+}) {
+  const [d, set] = useState<CaseDetail | null>(null);
+  const [error, fail] = useState("");
+  const [revision, reload] = useState(0);
+  const now = useClock();
   useEffect(() => {
     const a = new AbortController();
     set(null);
@@ -186,211 +398,154 @@ export function CaseView({ caseKey, onChange }: { caseKey: string; onChange: () 
         if (!a.signal.aborted) fail(e.message);
       });
     return () => a.abort();
-  }, [caseKey, rev]);
-  if (!d) return <p role="status">{err || "Loading case…"}</p>;
-  const subjective = ["turned_up_late", "rude_or_pushy"].includes(d.tag || "");
-  const severe = seriousReason(d.tag || "");
-  async function decide(outcome: string) {
-    if (!d || busy) return;
-    lock(true);
-    fail("");
-    try {
-      await trustWrite(
-        outcome === "void" ? "void" : "decide",
-        outcome === "void"
-          ? { verdict: d.verdict_id!, reason }
-          : { case: d.case_key, outcome, version: d.version },
-      );
-      showVoid(false);
-      note("");
-      reload((n) => n + 1);
-      onChange();
-    } catch (e) {
-      fail(e instanceof Error ? e.message : "Decision failed");
-    } finally {
-      lock(false);
-    }
-  }
-  const who = (id: string | null) =>
-    id === d.reporter?.id
-      ? "Reporter"
-      : id === d.subject?.id
-        ? "Reported user"
-        : "System or unavailable";
+  }, [caseKey, revision]);
+  if (!d)
+    return (
+      <p role="status">
+        {error || "Loading case…"}{" "}
+        {error && (
+          <button className={button} onClick={() => reload((n) => n + 1)}>
+            Reload case
+          </button>
+        )}
+      </p>
+    );
+  const reporter = d.reporter?.nickname || "Reporter";
+  const subject = d.subject?.nickname || "Reported user";
+  const waiting = d.state === "waiting";
+  const reopened = waiting && (d.voided_verdicts?.length ?? 0) > 0;
   return (
-    <article className="space-y-4">
-      <div className="grid gap-3 sm:grid-cols-2">
-        <Person p={d.reporter} label="Reporter" />
-        <Person p={d.subject} label="Reported user" />
-      </div>
+    <article className="min-w-0 space-y-4">
       <section className={panel}>
-        <p>
-          {fmt(d.created_at)} ·{" "}
-          {d.reasons.length ? (
-            <ReasonChips codes={d.reasons} source={d.case_key} />
-          ) : (
-            "No recorded reason"
-          )}
-        </p>
-        <p className="whitespace-pre-wrap">{d.note || "No private note"}</p>
-      </section>
-      <section className={panel}>
-        <h3>Appointment timeline</h3>
-        {!d.appointments.length && <p>No linked appointment</p>}
-        {d.appointments.map((a) => (
-          <div key={a.id} className="border-t py-2">
-            <p>
-              Scheduled {fmt(a.scheduled_at)} · {a.status}
-            </p>
-            <p>
-              Proposed by {who(a.proposer_id)} · {fmt(a.proposed_at)}
-            </p>
-            {a.accepted_at && (
-              <p>
-                Accepted by {who(a.recipient_id)} · {fmt(a.accepted_at)}
-              </p>
-            )}
-            {a.declined_at && (
-              <p>
-                Declined by {who(a.recipient_id)} · {fmt(a.declined_at)}
-              </p>
-            )}
-            {a.cancelled_at && (
-              <p>
-                Cancelled by {who(a.cancelled_by)} · {fmt(a.cancelled_at)}
-              </p>
-            )}
-            {[d.reporter, d.subject].filter(Boolean).map((p) => (
-              <p key={p.id}>
-                {who(p.id)} ·{" "}
-                {a.arrivals
-                  .filter((z) => z.user_id === p.id)
-                  .map(
-                    (z) =>
-                      fmt(z.checked_at) +
-                      (z.accuracy_m === null ? "" : " (±" + z.accuracy_m + " m)"),
-                  )
-                  .join(", ") || "No check-in record"}
-              </p>
-            ))}
-          </div>
-        ))}
-      </section>
-      <Chat detail={d} />
-      <section className={panel}>
-        <h3 className="font-semibold">Verdict</h3>
-        {d.state === "archive" ? (
-          <strong>Before 3.2.0 — not scored</strong>
-        ) : d.state === "judged" ? (
-          <>
-            <strong>{d.evidence || d.disposition}</strong>
-            {d.verdict_id && (
-              <button className={button} onClick={() => showVoid(!voiding)}>
-                Void verdict
-              </button>
-            )}
-            {voiding && (
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-lg font-semibold">
+            {d.sale ? (
               <>
-                <textarea
-                  aria-label="Reason for voiding"
-                  value={reason}
-                  onChange={(e) => note(e.target.value)}
-                />
-                <button
-                  className={button}
-                  disabled={busy || !reason.trim()}
-                  onClick={() => decide("void")}
-                >
-                  Confirm void
-                </button>
+                {reporter} says the trade with {subject} didn’t happen
+              </>
+            ) : (
+              <>
+                {reporter} reported {subject}
               </>
             )}
-          </>
-        ) : (
-          <>
-            {d.tag ? (
-              <p>
-                {subjective
-                  ? "Counts only when another neighbour reports the same type of problem."
-                  : severe
-                    ? "Confirmed serious evidence can affect the score at the next batch."
-                    : d.subject?.warning_used
-                      ? "Warning already used. A confirmed qualifying offence can reduce the score at the next batch."
-                      : "Warning available. If this is the first qualifying offence at the next batch, it uses the warning and the score stays the same."}
-              </p>
-            ) : (
-              <p>No Trust Meter reason</p>
-            )}
-            <div className="flex flex-wrap gap-2">
-              {(d.tag
-                ? [
-                    ...(!subjective ? [["confirmed", "Confirmed"]] : []),
-                    ["unconfirmed", "Unconfirmed"],
-                    ["false", "Not true"],
-                  ]
-                : [["dismiss", "Dismiss"]]
-              ).map(([v, l]) => (
-                <button
-                  key={v}
-                  className={
-                    v === "confirmed"
-                      ? "rounded-lg bg-red-700 px-4 py-2 text-sm font-semibold text-white hover:bg-red-800 disabled:opacity-50"
-                      : v === "false"
-                        ? "rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-50"
-                        : v === "unconfirmed"
-                          ? "rounded-lg bg-slate-700 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-50"
-                          : button
-                  }
-                  disabled={busy}
-                  onClick={() => decide(v)}
-                >
-                  {l}
-                </button>
-              ))}
-              {(severe || !d.tag) && d.subject && (
-                <Link
-                  className={button}
-                  href={userLink(d.subject.id) + "?case=" + encodeURIComponent(caseKey)}
-                >
-                  Account action
-                </Link>
-              )}
-            </div>
-          </>
+          </h2>
+          <span className="text-xs text-slate-600">
+            Reported {fmt(d.created_at)}
+            {waiting && " · " + remaining(d.due_at, now)}
+          </span>
+        </div>
+        {d.sale && (
+          <p>
+            Marked sold by {subject} · {fmt(d.sale.sold_at)} · {d.sale.title}
+          </p>
         )}
-        {err && <p role="alert">{err}</p>}
+        {reopened && <VoidHistory detail={d} />}
+        <div className="flex flex-wrap items-center gap-1">
+          <ReasonChips codes={d.reasons} source={d.case_key} />
+          {d.bond && <BondChip cents={d.bond.amount} />}
+        </div>
+        {d.bond?.state === "charged" &&
+          !d.voided_bonds?.some((b) => b.charge_id && b.charge_id === d.bond?.charge_id) && (
+            <RefundStatus amount={d.bond.amount} refund={d.bond.refund} />
+          )}
+        {d.note?.trim() && (
+          <blockquote className="whitespace-pre-wrap break-words border-l-4 border-slate-300 pl-3">
+            {d.note}
+          </blockquote>
+        )}
+        <div className="grid gap-2 sm:grid-cols-2">
+          <Person p={d.reporter} label="Reporter" />
+          <Person p={d.subject} label="Reported" />
+        </div>
       </section>
+      {!!d.related?.length && (
+        <section className={panel}>
+          <h3 className="font-semibold">Same meetup · earlier records</h3>
+          {d.related.map((row) => (
+            <div key={row.case_key} className="text-sm">
+              {row.reporter} → {row.subject} · {row.source} ·{" "}
+              <ReasonChips codes={row.reasons} source={row.case_key} /> · {fmt(row.at)} ·{" "}
+              <span
+                className={
+                  row.outcome === "confirmed"
+                    ? "rounded-full bg-green-100 px-2 py-1 text-xs font-semibold text-green-800"
+                    : "rounded-full bg-slate-100 px-2 py-1 text-xs font-semibold text-slate-700"
+                }
+              >
+                {row.outcome === "voided"
+                  ? "Voided"
+                  : row.outcome
+                    ? verdictLabels[row.outcome]
+                    : "Not judged yet"}
+                {row.outcome && row.outcome_at && (
+                  <>
+                    {" "}
+                    ·{" "}
+                    <time dateTime={row.outcome_at}>
+                      {new Date(row.outcome_at).toLocaleTimeString("en-AU", {
+                        timeZone: "Australia/Melbourne",
+                        timeStyle: "short",
+                      })}
+                    </time>
+                  </>
+                )}
+              </span>
+              {row.note && <p className="whitespace-pre-wrap break-words">{row.note}</p>}
+            </div>
+          ))}
+        </section>
+      )}
+      <CaseTimeline detail={d} />
+      <CasePayments detail={d} reload={() => reload((n) => n + 1)} />
+      <Chat detail={d} />
+      {!reopened && <VoidHistory detail={d} />}
+      <div aria-hidden className="h-8" />
+      <CaseVerdict
+        detail={d}
+        drafts={drafts}
+        now={now}
+        onReload={() => reload((n) => n + 1)}
+        onSaved={() => {
+          reload((n) => n + 1);
+          onChange();
+        }}
+      />
     </article>
   );
 }
-function remaining(due: string, now: number) {
-  const ms = Date.parse(due) - now;
-  const minutes = Math.ceil(Math.abs(ms) / 60000);
-  return Math.floor(minutes / 60) + "h " + (minutes % 60) + "m " + (ms < 0 ? "overdue" : "left");
-}
+
 export function TrustCases() {
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    const t = setInterval(() => setNow(Date.now()), 30000);
-    return () => clearInterval(t);
-  }, []);
+  const [drafts] = useState(() => new Map<string, string>());
+  const now = useClock();
   const [state, filter] = useState("waiting"),
-    [category, kind] = useState("all"),
     [offset, page] = useState(0),
     [rows, set] = useState<CaseRow[]>([]),
     [selected, choose] = useState(""),
     [rev, reload] = useState(0),
     [error, fail] = useState(""),
     [loading, load] = useState(true);
+  const [count, setCount] = useState<number | null>(null);
+  useEffect(() => {
+    const a = new AbortController();
+    trustRead<Monitor>("monitor", {}, a.signal)
+      .then((m) => {
+        if (!a.signal.aborted) setCount(m.waiting);
+      })
+      .catch(() => {
+        if (!a.signal.aborted) setCount(null);
+      });
+    return () => a.abort();
+  }, [rev]);
   useEffect(() => {
     const a = new AbortController();
     load(true);
     fail("");
     set([]);
-    trustRead<CaseRow[]>("cases", { state, category, offset: String(offset) }, a.signal)
+    trustRead<CaseRow[]>("cases", { state, category: "all", offset: String(offset) }, a.signal)
       .then((r) => {
         if (!a.signal.aborted) {
           set(r);
+          choose((current) => current || r[0]?.case_key || "");
           load(false);
         }
       })
@@ -401,92 +556,94 @@ export function TrustCases() {
         }
       });
     return () => a.abort();
-  }, [state, category, offset, rev]);
+  }, [state, offset, rev]);
+  const waitingCount =
+    count ??
+    (state === "waiting" && !loading && !error && rows.length < 50 ? offset + rows.length : null);
   return (
-    <div className="space-y-4">
-      <TrustMonitor summary revision={rev} />
-      <div className="grid items-start gap-4 lg:grid-cols-[minmax(16rem,1fr)_2fr]">
-        <section className={panel}>
-          <div className="flex flex-wrap gap-2">
-            <FilterPills
-              label="Case status"
-              value={state}
-              options={{
-                waiting: "Waiting",
-                judged: "Judged",
-                archive: "Before 3.2.0 — not scored",
-              }}
-              onChange={(v) => {
-                filter(v);
-                page(0);
-                choose("");
-              }}
-            />
-            <FilterPills
-              label="Source"
-              value={category}
-              options={{ all: "All", rating: "Ratings", report: "User reports" }}
-              onChange={(v) => {
-                kind(v);
-                page(0);
-                choose("");
-              }}
-            />
-          </div>
-          {loading ? "Loading…" : error || (!rows.length ? "None yet" : "")}
-          {rows.map((r) => (
-            <button
-              aria-pressed={selected === r.case_key}
-              className="block w-full space-y-2 rounded-lg border border-slate-200 p-3 text-left hover:bg-slate-50 aria-pressed:border-sky-600 aria-pressed:bg-sky-50 aria-pressed:ring-1 aria-pressed:ring-sky-600"
-              onClick={() => choose(r.case_key)}
-              key={r.case_key}
-            >
-              <span className="block font-semibold">
+    <div className="grid items-start gap-4 pb-8 lg:grid-cols-[minmax(13rem,1fr)_minmax(0,3fr)]">
+      <section className={panel}>
+        <FilterPills
+          label="Case status"
+          value={state}
+          options={{
+            waiting: "Waiting" + (waitingCount != null ? " " + waitingCount : ""),
+            judged: "Judged",
+          }}
+          onChange={(v) => {
+            if (v === state) return;
+            filter(v);
+            page(0);
+            choose("");
+          }}
+        />
+        <p className="text-xs text-slate-500">
+          {state === "waiting" ? "Soonest deadline first" : "Newest decision first"}
+        </p>
+        {loading ? "Loading…" : error || (!rows.length ? "None yet" : "")}
+        {rows.map((r) => (
+          <button
+            aria-pressed={selected === r.case_key}
+            key={r.case_key}
+            onClick={() => choose(r.case_key)}
+            className="block w-full space-y-2 rounded-lg border border-slate-200 p-3 text-left hover:bg-slate-50 aria-pressed:border-sky-600 aria-pressed:bg-sky-50"
+          >
+            <span className="flex items-baseline justify-between gap-2">
+              <strong className="break-words">
                 {r.reporter_name || "Unknown reporter"} → {r.subject_name || "Unknown user"}
-              </span>
+              </strong>
+              {r.state === "waiting" && (
+                <span
+                  className={
+                    "shrink-0 text-xs font-medium " +
+                    (Date.parse(r.due_at) - now < 12 * 3600000 ? "text-red-700" : "text-slate-600")
+                  }
+                >
+                  {remaining(r.due_at, now)}
+                </span>
+              )}
+            </span>
+            <span className="flex flex-wrap items-center gap-1">
               {r.reasons.length ? (
                 <ReasonChips codes={r.reasons} source={r.case_key} />
               ) : (
                 "No recorded reason"
               )}
-              <span className="block text-xs text-slate-600">
-                {fmt(r.created_at)}
-                {r.state === "waiting" && (
-                  <>
-                    {" "}
-                    · <strong>{remaining(r.due_at, now)}</strong>
-                  </>
-                )}
-              </span>
-            </button>
-          ))}
-          <div className="flex gap-2">
-            <button
-              className={button}
-              disabled={!offset}
-              onClick={() => {
-                choose("");
-                page(offset - 50);
-              }}
-            >
-              Previous
-            </button>
-            <button
-              className={button}
-              disabled={rows.length < 50}
-              onClick={() => {
-                choose("");
-                page(offset + 50);
-              }}
-            >
-              Next
-            </button>
-          </div>
-        </section>
-        {rows.some((row) => row.case_key === selected) && (
-          <CaseView key={selected} caseKey={selected} onChange={() => reload((n) => n + 1)} />
-        )}
-      </div>
+              {r.bond && <BondChip cents={r.bond.amount_cents} />}
+            </span>
+          </button>
+        ))}
+        <div className="flex gap-2">
+          <button
+            className={button}
+            disabled={!offset || loading}
+            onClick={() => {
+              choose("");
+              page(offset - 50);
+            }}
+          >
+            Previous
+          </button>
+          <button
+            className={button}
+            disabled={rows.length < 50 || loading}
+            onClick={() => {
+              choose("");
+              page(offset + 50);
+            }}
+          >
+            Next
+          </button>
+        </div>
+      </section>
+      {selected && (
+        <CaseView
+          drafts={drafts}
+          key={selected}
+          caseKey={selected}
+          onChange={() => reload((n) => n + 1)}
+        />
+      )}
     </div>
   );
 }

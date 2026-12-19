@@ -20,7 +20,7 @@ export function FilterPills({
           disabled={disabled}
           aria-pressed={id === value}
           onClick={() => onChange(id)}
-          className="rounded-full bg-slate-100 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-200 aria-pressed:bg-slate-900 aria-pressed:text-white"
+          className="rounded-full bg-slate-100 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-200 aria-pressed:bg-pop-selected aria-pressed:text-white"
         >
           {text}
         </button>

@@ -14,7 +14,7 @@ export default function AdminSuperEntryPage() {
         </p>
         <Link
           href="/admin-super/admin-login"
-          className="mt-5 inline-flex rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-black"
+          className="mt-5 inline-flex rounded-xl bg-pop-selected px-4 py-2 text-sm font-semibold text-white transition hover:bg-pop-ink"
         >
           Sign In
         </Link>

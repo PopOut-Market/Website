@@ -13,6 +13,7 @@ import { clientIp, rateLimit } from "@/lib/rate-limit";
  *   1. Validate the bearer token -> resolve the Supabase user id.
  *   2. Confirm that user id exists in the RLS-locked `reward_admins` table,
  *      read with the service-role client (only the server can read it).
+ *   3. Require the same active profile as assert_reward_admin().
  *   Fail-closed: a missing row (or a lookup error) denies. There is NO
  *   "any authenticated user" fallback.
  *
@@ -35,7 +36,7 @@ export type AdminIdentity = { userId: string; phone: string | null; email: strin
 
 /**
  * Returns the authorized admin's identity, or a `NextResponse`
- * (401/403/429/500) to return immediately. Usage:
+ * (401/403/429/500/503) to return immediately. Usage:
  *   const gate = await requireAdmin(req);
  *   if (gate instanceof NextResponse) return gate;
  */
@@ -63,18 +64,36 @@ export async function requireAdmin(req: Request): Promise<AdminIdentity | NextRe
     auth: { persistSession: false, autoRefreshToken: false },
   });
 
-  const { data: userData, error: userErr } = await sb.auth.getUser(token);
-  const user = userData?.user;
-  if (userErr || !user?.id) return deny(401, "Invalid or expired session.");
+  const unavailable = () => deny(503, "Could not verify administrator access.");
+  try {
+    const { data, error } = await sb.auth.getUser(token);
+    if (error) {
+      return [400, 401, 403].includes(error.status ?? 0)
+        ? deny(401, "Invalid or expired session.")
+        : unavailable();
+    }
+    const user = data.user;
+    if (!user?.id) return deny(401, "Invalid or expired session.");
 
-  const { data: row, error: lookupErr } = await sb
-    .from("reward_admins")
-    .select(ADMIN_ID_COLUMN)
-    .eq(ADMIN_ID_COLUMN, user.id)
-    .maybeSingle();
+    const membership = await sb
+      .from("reward_admins")
+      .select(ADMIN_ID_COLUMN)
+      .eq(ADMIN_ID_COLUMN, user.id)
+      .maybeSingle();
+    if (membership.error) return unavailable();
+    if (membership.data?.user_id !== user.id) return deny(403, "Not authorized.");
 
-  // Fail closed: a lookup error or a missing row both deny.
-  if (lookupErr || !row) return deny(403, "Not authorized.");
+    const { data: profile, error: profileError } = await sb
+      .from("profiles")
+      .select("id,is_deleted,is_banned")
+      .eq("id", user.id)
+      .maybeSingle();
+    if (profileError) return unavailable();
+    if (profile?.id !== user.id || profile.is_deleted !== false || profile.is_banned !== false)
+      return deny(403, "Not authorized.");
 
-  return { userId: user.id, phone: user.phone ?? null, email: user.email ?? null };
+    return { userId: user.id, phone: user.phone ?? null, email: user.email ?? null };
+  } catch {
+    return unavailable();
+  }
 }

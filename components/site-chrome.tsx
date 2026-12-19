@@ -2,6 +2,7 @@
 
 import { showModalQuietly } from "@/lib/show-modal";
 import { FreeDownloadLink } from "./free-download-link";
+import { PopoutWordmark } from "./popout-wordmark";
 import { SiteHeaderNav } from "./site-header-nav";
 import { StoreQrDialog, canInstallHere, type StoreCodes } from "./store-qr-dialog";
 import Image from "next/image";
@@ -65,6 +66,18 @@ function FooterSocialLink({
 const FOOTER_ACN_EN = "ACN 696 464 945";
 const FOOTER_ABN_EN = "ABN 76 696 464 945";
 
+// Switching locale remounts the localized layout, including the globe button.
+let globeFocusDestination: string | null = null;
+
+function rememberGlobeFocus(destination: string) {
+  globeFocusDestination = destination;
+}
+
+function restoreGlobeFocus(pathname: string, globe: HTMLButtonElement | null) {
+  if (globeFocusDestination === pathname) globe?.focus({ preventScroll: true });
+  globeFocusDestination = null;
+}
+
 export function SiteChrome({
   children,
   initialLocale = "en",
@@ -96,6 +109,7 @@ export function SiteChrome({
     const nextPath = toLocalePath(currentPath, nextLocale);
     const search = typeof window !== "undefined" ? window.location.search : "";
     const hash = typeof window !== "undefined" ? window.location.hash : "";
+    if (nextPath !== currentPath) rememberGlobeFocus(nextPath);
     router.push(`${nextPath}${search}${hash}`);
   }
 
@@ -114,6 +128,7 @@ export function SiteChrome({
       localeFromPathname(typeof window !== "undefined" ? window.location.pathname : pathname) ??
       initialLocale;
     setLocale(pathLocale);
+    restoreGlobeFocus(pathname, languageButtonRef.current);
   }, [pathname, initialLocale]);
 
   // Keep the browser tab title in sync when the language is switched client-side.
@@ -135,7 +150,7 @@ export function SiteChrome({
       heading: footerHeadings.product,
       links: [
         { href: withLocale("/market"), label: t.home.secondhand },
-        { href: withLocale("/housing"), label: t.home.roomNav },
+        { href: withLocale("/housing"), label: t.home.rentalsLabel },
         { href: DOWNLOAD_PATH, label: t.heroGetAppCta },
       ],
     },
@@ -168,14 +183,16 @@ export function SiteChrome({
         localizePath: withLocale,
       }}
     >
-      <main className={`flex min-h-screen flex-col bg-white ${localeFontClass}`}>
+      <main
+        data-site-page={pagePath === "/privacy" ? undefined : "public"}
+        className={`flex min-h-screen flex-col bg-white ${localeFontClass}`}
+      >
         <header className="pop-header">
           <div className="pop-header-inner">
             <Link className="pop-brand" href={withLocale("/")} aria-label={t.homeAria}>
-              <Image src={LOGO_MARK_SRC} alt="" width={36} height={36} />
-              PopOut
+              <PopoutWordmark />
             </Link>
-            <SiteHeaderNav key={pathname} path={pagePath} />
+            <SiteHeaderNav path={pagePath} />
             <div className="pop-header-actions">
               <button
                 className="pop-language"
@@ -216,7 +233,24 @@ export function SiteChrome({
           tabIndex={-1}
           ref={languageDialogRef}
           aria-labelledby="language-dialog-title"
-          onClose={() => setLanguageModalOpen(false)}
+          onClose={() => {
+            setLanguageModalOpen(false);
+            languageButtonRef.current?.focus({ preventScroll: true });
+          }}
+          onKeyDown={(event) => {
+            if (event.key !== "Tab") return;
+            const dialog = event.currentTarget;
+            const options = dialog.querySelectorAll("button");
+            const first = options[0];
+            const last = options[options.length - 1];
+            if (event.shiftKey && (event.target === dialog || event.target === first)) {
+              event.preventDefault();
+              last.focus();
+            } else if (!event.shiftKey && event.target === last) {
+              event.preventDefault();
+              first.focus();
+            }
+          }}
           onClick={(event) => {
             // The panel fills the dialog, so a click on the dialog itself is the backdrop.
             if (event.target === event.currentTarget) setLanguageModalOpen(false);
@@ -224,27 +258,14 @@ export function SiteChrome({
           className="m-auto w-[min(576px,calc(100vw-32px))] max-w-none max-h-[min(84vh,calc(100dvh-32px))] overflow-hidden rounded-3xl bg-white p-0 shadow-card backdrop:bg-black/40"
         >
           <div className="flex max-h-[min(84vh,calc(100dvh-32px))] w-full flex-col overflow-hidden">
-            <div className="flex items-start justify-between gap-4 border-b border-black/5 p-4 sm:p-6">
-              <div>
-                <h2
-                  id="language-dialog-title"
-                  className="text-lg font-semibold text-black sm:text-xl"
-                >
-                  {t.languageModalTitle}
-                </h2>
-                <p className="mt-1 text-xs text-black/55 sm:text-sm">{t.languageModalHint}</p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setLanguageModalOpen(false)}
-                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-black/10 bg-surface-base text-black/55 transition-colors hover:border-brand-500 hover:text-black"
-                aria-label={t.languageModalCloseAria}
-              >
-                ×
-              </button>
-            </div>
+            <h2
+              id="language-dialog-title"
+              className="shrink-0 px-4 pt-4 text-lg font-semibold text-pop-ink sm:px-6 sm:pt-6 sm:text-xl"
+            >
+              {t.languageModalTitle}
+            </h2>
 
-            <div className="overflow-y-auto p-4 sm:p-6">
+            <div className="overflow-y-auto px-4 pt-3 pb-4 sm:px-6 sm:pb-6">
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 {LANGUAGE_LIBRARY.map((item) => {
                   const selected = item.code === locale;
@@ -252,22 +273,25 @@ export function SiteChrome({
                     <button
                       key={item.code}
                       type="button"
+                      aria-pressed={selected}
                       onClick={() => {
                         switchLocale(item.code);
                       }}
                       className={`group rounded-2xl border px-4 py-3 text-left transition-colors ${
                         selected
-                          ? "border-brand-500 bg-brand-tint"
-                          : "border-black/10 bg-surface-base hover:border-brand-500"
+                          ? "border-pop-selected bg-pop-selected text-white"
+                          : "border-black/10 bg-surface-base text-pop-ink hover:border-brand-500"
                       }`}
                     >
                       <div className="flex items-start justify-between">
-                        <span className="text-base font-semibold text-black">{item.display}</span>
-                        <span className="align-super text-[10px] font-semibold tracking-wide text-black/40">
+                        <span className="text-base font-semibold">{item.display}</span>
+                        <span className="align-super text-[10px] font-semibold tracking-wide text-black/40 group-aria-pressed:text-white">
                           {item.short}
                         </span>
                       </div>
-                      <div className="mt-1 text-xs text-black/55">{item.native}</div>
+                      <div className="mt-1 text-xs text-black/55 group-aria-pressed:text-white">
+                        {item.native}
+                      </div>
                     </button>
                   );
                 })}
@@ -276,8 +300,11 @@ export function SiteChrome({
           </div>
         </dialog>
 
-        <footer id="download" className={`${SHELL_X} border-t border-black/5 bg-surface-base py-8`}>
-          <div className={INNER_MAX}>
+        <footer
+          id="download"
+          className={`${pagePath === "/privacy" ? SHELL_X : ""} border-t border-black/5 bg-surface-base py-8`}
+        >
+          <div className={pagePath === "/privacy" ? INNER_MAX : "site-container"}>
             {!isHomepage && (
               <div className="py-4 sm:py-6">
                 <div className="flex w-full flex-col items-center gap-3 min-[760px]:flex-row min-[760px]:items-center min-[760px]:justify-between min-[760px]:gap-5">

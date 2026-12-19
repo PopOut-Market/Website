@@ -1,4 +1,7 @@
 @import "tailwindcss";
+@import "./site-tokens.css";
+
+@custom-variant mobile (@media (width <= 600px));
 
 /*
  * PopOut "app-exact" theme tokens (Tailwind v4 `@theme`).
@@ -30,8 +33,9 @@
   --color-gray-600: #6b6b6b;
   --color-gray-700: #4a4a4a;
   --color-gray-800: #2e2e2e;
-  --color-gray-900: #1a1a1a;
-  --color-gray-950: #0d0d0d;
+  --color-gray-900: var(--pop-ink);
+  --color-gray-950: var(--pop-ink);
+  --color-slate-900: var(--pop-ink);
 
   /* Neutral, low-opacity, flat shadows (pure black) — replaces the warm-tinted set. */
   --shadow-2xs: 0 1px 1px 0 rgb(0 0 0 / 4%);
@@ -63,12 +67,14 @@
 }
 
 :root {
-  --pop-header-height: 72px;
+  --pop-header-height: 68px;
+  --pill-motion: 220ms cubic-bezier(0.77, 0, 0.175, 1);
 
   color-scheme: light;
 }
 
 body {
+  color: var(--pop-ink);
   margin: 0;
   font-family:
     -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -174,6 +180,10 @@ body {
 /* Dialogs take focus themselves when they open (lib/show-modal.ts), so a mouse
    user sees no ring; the controls inside keep theirs for the keyboard. Safari
    would otherwise draw one around the whole dialog. */
+dialog {
+  color: inherit;
+}
+
 dialog:focus {
   outline: none;
 }
@@ -182,8 +192,8 @@ dialog:focus {
   --color-pop-brand: #ff8c00;
   --color-pop-tag: #ad5600;
   --color-pop-tint: #fff1e0;
-  --color-pop-ink: #222;
-  --color-pop-selected: #333;
+  --color-pop-ink: var(--pop-ink);
+  --color-pop-selected: var(--pop-selected);
   --color-pop-canvas: #f3f3f3;
   --color-pop-surface: #fff;
   --color-pop-secondary: rgb(0 0 0 / 60%);
@@ -230,11 +240,11 @@ dialog:focus {
   width: calc(100% - 64px);
   margin: auto;
   height: var(--pop-header-height);
+  padding-top: 4px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  border-bottom: 1px solid var(--color-pop-hairline);
 }
 
 .pop-header-actions,
@@ -246,6 +256,7 @@ dialog:focus {
 }
 
 .pop-brand {
+  position: relative;
   font-size: 20px;
   line-height: 28px;
   font-weight: 700;
@@ -261,62 +272,102 @@ dialog:focus {
   cursor: pointer;
 }
 
-.pop-brand img {
-  border-radius: 8px;
+/* Preserve the previous link's intrinsic width in each locale's header font.
+   Only the outlined wordmark is painted or exposed as the logo. */
+.pop-brand::before {
+  content: "PopOut";
+  visibility: hidden;
+  padding-inline-start: 44px;
+}
+
+.pop-brand svg {
+  position: absolute;
+  inset-inline-start: 0;
+  width: auto;
+  height: 32px;
 }
 
 .pop-site-nav {
-  gap: clamp(4px, 1.2vw, 18px);
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
   color: var(--color-pop-secondary);
-  font-size: 15px;
+  font-size: 16px;
   line-height: 24px;
   font-weight: 600;
 }
 
+.pop-site-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.pop-nav-track {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: max-content;
+  gap: 8px;
+  flex: none;
+}
+
+.sliding-pill {
+  position: absolute;
+  grid-column: var(--pill-column) / span 1;
+  inset-inline: 0;
+  align-self: center;
+  height: 40px;
+  border-radius: 999px;
+  background: var(--pop-selected);
+  pointer-events: none;
+}
+
+.sliding-pill[data-measured] {
+  grid-column: auto;
+  inset-inline: 0 auto;
+  transform: translateX(var(--pill-x));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sliding-pill[data-slide] {
+    transition:
+      transform var(--pill-motion),
+      width var(--pill-motion);
+  }
+
+  .pop-site-nav a span {
+    transition: color var(--pill-motion);
+  }
+}
+
 .pop-site-nav a {
-  display: inline-flex;
-  min-height: 44px;
-  padding-inline: 8px;
+  position: relative;
+  display: flex;
+  flex: none;
   align-items: center;
-  justify-content: center;
-  border-radius: var(--radius-pop-small);
+  height: 48px;
+}
+
+.pop-site-nav a span {
+  color: var(--color-pop-secondary);
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding-inline: 16px;
+  border-radius: 999px;
   white-space: nowrap;
 }
 
-.pop-site-nav a > span {
-  position: relative;
-  display: grid;
-  align-self: stretch;
+[data-site-page] footer a {
+  display: inline-flex;
   align-items: center;
-  transition: transform 140ms ease-out;
 }
 
-.pop-site-nav a:active > span {
-  transform: translateY(1px);
-}
-
-.pop-site-nav a > span::after {
-  position: absolute;
-  inset: auto 0 5px;
-  height: 3px;
-  border-radius: 3px;
-  background: var(--color-pop-brand);
-  content: "";
-  opacity: 0;
-  transform: scaleX(0.35);
-  transition:
-    transform 180ms ease-out,
-    opacity 150ms ease-out;
-}
-
-.pop-site-nav a[aria-current],
-.pop-site-nav a:is(:hover, :focus-visible, :active) {
+.pop-site-nav a:hover span {
   color: var(--color-pop-ink);
 }
 
-.pop-site-nav a[aria-current] > span::after {
-  opacity: 1;
-  transform: scaleX(1);
+.pop-site-nav a[aria-current] span {
+  color: white;
 }
 
 .pop-site-nav a:focus-visible {
@@ -368,14 +419,33 @@ dialog:focus {
   border-radius: var(--radius-pop-media);
 }
 
+/* Dim the entire filled CTA so its label and currentColor icons stay white. */
+@layer base {
+  :where(button, a):where(
+      .bg-brand-500,
+      .pop-download,
+      .listing-download,
+      .seller-message,
+      .area-confirm button
+    ):is(:disabled, [aria-disabled="true"]),
+  :where(a[aria-disabled="true"]) > :where(.bg-brand-500) {
+    opacity: 0.5;
+  }
+}
+
 @media (width <= 820px) {
+  .pop-brand svg {
+    height: 28px;
+  }
+
   :root {
-    --pop-header-height: 96px;
+    --pop-header-height: 103px;
   }
 
   .pop-header-inner {
     display: grid;
-    grid-template: 51px 44px / auto 1fr;
+    grid-template: 51px 40px / auto minmax(0, 1fr);
+    padding-block: 0 12px;
     gap: 0 8px;
   }
 
@@ -386,46 +456,98 @@ dialog:focus {
 
   .pop-site-nav {
     grid-area: 2 / 1 / 3 / -1;
-    justify-content: space-between;
-    gap: 4px;
-    font-size: clamp(12px, 3.4vw, 14px);
-    line-height: 20px;
-  }
-
-  .pop-site-nav a {
-    flex: 1 1 auto;
-    min-width: 44px;
-    padding-inline: 0;
-  }
-}
-
-@media (width <= 600px) {
-  .pop-header-inner {
-    width: calc(100% - 32px);
-  }
-}
-
-@media (width <= 379px) {
-  .pop-site-nav {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) 44px;
-  }
-
-  .pop-site-nav a {
-    white-space: normal;
-    text-align: center;
-    text-wrap: balance;
-    line-height: 15px;
   }
 }
 
 @media (width <= 359px) {
-  .pop-header-inner {
-    width: calc(100% - 24px);
-  }
-
   .pop-header .pop-download.medium {
     padding-inline: 10px;
     font-size: 12px;
   }
+}
+
+/* The privacy document retains its existing chrome while under legal review. */
+[data-site-page] .pop-header-inner {
+  width: var(--site-width);
+  max-width: none;
+}
+
+@media (width < 640px) {
+  :root {
+    --pop-header-height: 110px;
+  }
+
+  .pop-header .pop-header-inner {
+    grid-template-rows: 40px 40px;
+    row-gap: 12px;
+    padding-block: 6px 12px;
+    width: calc(100% - 32px);
+  }
+
+  .pop-header .pop-header-actions :is(.pop-download, .pop-language) {
+    position: relative;
+    height: 40px;
+    min-height: 40px;
+  }
+
+  .pop-header .pop-header-actions .pop-language {
+    width: 40px;
+  }
+
+  .pop-header-actions :is(.pop-download, .pop-language)::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+  }
+
+  .pop-site-nav {
+    margin-inline: -16px;
+    padding-inline: 16px;
+    scroll-padding-inline: 16px;
+  }
+}
+
+[data-site-page] :is(.pop-brand, .pop-language, .pop-download, dialog button, footer a) {
+  min-height: var(--site-hit);
+}
+
+[data-site-page] :is(.pop-language, .store-qr-close) {
+  width: var(--site-hit);
+}
+
+[data-site-page] :is(a, button):is(.bg-brand-500, .rounded-xl.border) {
+  min-height: var(--site-hit);
+  border-radius: var(--site-radius-button);
+}
+
+[data-site-page] .pop-download {
+  border-radius: var(--site-radius-button);
+}
+
+[data-site-page] dialog h2 {
+  font-size: var(--site-title);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+[data-site-page] .store-qr-card {
+  padding: var(--site-dialog-inset);
+}
+
+[data-site-page] .store-qr-card h2 {
+  padding-inline: var(--site-hit);
+}
+
+[data-site-page] .store-qr-codes {
+  margin-top: 24px;
+}
+
+[data-site-page] .store-qr-codes figure {
+  padding: var(--site-card-inset);
+  border-radius: var(--site-radius-panel);
+}
+
+[data-site-page] :is(.browse-heading button, a.h-9, .app-handoff input) {
+  min-height: var(--site-hit);
 }

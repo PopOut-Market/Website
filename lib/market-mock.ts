@@ -161,6 +161,9 @@ export function createMockMarketProducts(
     return {
       id: `demo-${i + 1}`,
       title: pickTitle(locale, i),
+      createdAt: null,
+      status: "available",
+      priceCents: cents,
       priceLabel: formatAud(locale, cents),
       distanceLabel,
       sellerLabel: `${sellerPrefix} ${(i % 9) + 1}`,
