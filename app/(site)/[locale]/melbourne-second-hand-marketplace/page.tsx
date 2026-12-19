@@ -663,9 +663,7 @@ export default async function Page({ params }: LocaleParams) {
   return (
     <section className="flex flex-1 flex-col py-12">
       <div className="site-container site-prose">
-        <h1 className="site-display text-balance text-gray-900">
-          {c.h1}
-        </h1>
+        <h1 className="site-display text-balance text-gray-900">{c.h1}</h1>
         <UpdatedOn iso={dateModifiedFor(PATH)} locale={locale} />
         <p className="site-lead mt-4 text-gray-700">{c.description}</p>
         <SiteFacts locale={locale} />

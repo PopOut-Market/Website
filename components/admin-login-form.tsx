@@ -55,9 +55,14 @@ export function AdminLoginForm({
     const normalized = toFullPhone(phone);
     // Stop before the verified staging test-OTP configuration expires: never
     // let this test convenience fall through to an actual SMS afterward.
-    const stagingTestPhone = isLocalStaging() && normalized === "+61400000000" &&
+    const stagingTestPhone =
+      isLocalStaging() &&
+      normalized === "+61400000000" &&
       Date.now() < Date.parse("2027-06-01T00:00:00Z");
-    if (!stagingTestPhone && !ALLOWED_PHONES.includes(normalized as (typeof ALLOWED_PHONES)[number])) {
+    if (
+      !stagingTestPhone &&
+      !ALLOWED_PHONES.includes(normalized as (typeof ALLOWED_PHONES)[number])
+    ) {
       setErrorText("This phone number is not authorized for admin access.");
       return;
     }

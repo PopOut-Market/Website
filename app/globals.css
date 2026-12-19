@@ -329,7 +329,9 @@ dialog:focus {
 
 @media (prefers-reduced-motion: no-preference) {
   .sliding-pill[data-slide] {
-    transition: transform var(--pill-motion), width var(--pill-motion);
+    transition:
+      transform var(--pill-motion),
+      width var(--pill-motion);
   }
 
   .pop-site-nav a span {

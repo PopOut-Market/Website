@@ -9,9 +9,7 @@ function ChildSafetySection({ title, children }: { title: string; children: Reac
   return (
     <section className="space-y-3">
       <h2 className="site-title text-gray-900">{title}</h2>
-      <div className="site-body space-y-3 text-gray-700">
-        {children}
-      </div>
+      <div className="site-body space-y-3 text-gray-700">{children}</div>
     </section>
   );
 }
@@ -25,9 +23,7 @@ export function ChildSafetyPageContent() {
         <BackNavLink href={localizePath("/")}>{t.footerBackHome}</BackNavLink>
 
         <div className="site-panel border border-black/5 bg-white shadow-soft">
-          <h1 className="site-h3 text-gray-900">
-            Child Safety Standards
-          </h1>
+          <h1 className="site-h3 text-gray-900">Child Safety Standards</h1>
           <div className="site-meta mt-3 space-y-1 text-gray-600">
             <UpdatedOn iso={dateModifiedFor("/child-safety")} locale="en" className="" />
           </div>

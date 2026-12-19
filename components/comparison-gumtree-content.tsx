@@ -92,9 +92,7 @@ export function ComparisonGumtreeContent() {
           {copy.backLabel}
         </BackNavLink>
 
-        <h1 className="site-display text-balance text-gray-900">
-          {copy.h1}
-        </h1>
+        <h1 className="site-display text-balance text-gray-900">{copy.h1}</h1>
         <UpdatedOn iso={dateModifiedFor("/comparison/gumtree")} locale={locale} />
         <p className="site-lead mt-4 text-gray-700">{copy.lead}</p>
         <SiteFacts locale={locale} />

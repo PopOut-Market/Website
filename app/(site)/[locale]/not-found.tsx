@@ -17,9 +17,7 @@ export default async function NotFoundPage() {
     <div className="flex min-h-[70vh] items-center justify-center bg-gray-300 py-12">
       <section className="site-container site-prose site-panel border border-black/5 bg-white text-center shadow-soft">
         <p className="text-sm font-semibold uppercase tracking-wider text-brand-700">404</p>
-        <h1 className="mt-2 site-h3 text-gray-900">
-          {t.notFoundTitle}
-        </h1>
+        <h1 className="mt-2 site-h3 text-gray-900">{t.notFoundTitle}</h1>
         <p className="mt-3 text-gray-600">{t.notFoundDescription}</p>
         <div className="mt-6">
           <Link

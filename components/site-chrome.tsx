@@ -289,7 +289,9 @@ export function SiteChrome({
                           {item.short}
                         </span>
                       </div>
-                      <div className="mt-1 text-xs text-black/55 group-aria-pressed:text-white">{item.native}</div>
+                      <div className="mt-1 text-xs text-black/55 group-aria-pressed:text-white">
+                        {item.native}
+                      </div>
                     </button>
                   );
                 })}

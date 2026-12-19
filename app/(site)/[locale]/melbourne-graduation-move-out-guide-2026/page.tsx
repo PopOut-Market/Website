@@ -124,9 +124,7 @@ export default async function GraduationMoveOutGuidePage({ params }: LocaleParam
   return (
     <section className="flex flex-1 flex-col py-12">
       <div className="site-container site-prose">
-        <h1 className="site-display text-balance text-gray-900">
-          {title}
-        </h1>
+        <h1 className="site-display text-balance text-gray-900">{title}</h1>
         <UpdatedOn iso={dateModifiedFor(PATH)} locale={"zh-Hans"} />
         <p className="site-lead mt-4 text-gray-700">{description}</p>
         <SiteFacts locale={"zh-Hans"} />
@@ -146,7 +144,9 @@ export default async function GraduationMoveOutGuidePage({ params }: LocaleParam
             <p className="site-meta mt-3 font-semibold text-gray-900">
               S2 毕业清仓：11 月中旬 - 12 月初（考试 11/2–11/20 结束后）
             </p>
-            <p className="site-meta mt-1 text-gray-700">全年需求最强窗口，建议提前备图并分批上架。</p>
+            <p className="site-meta mt-1 text-gray-700">
+              全年需求最强窗口，建议提前备图并分批上架。
+            </p>
             <p className="site-meta mt-3 font-semibold text-gray-900">春节前离澳人群提醒</p>
             <p className="site-meta mt-1 text-gray-700">
               如计划春节前回国，建议 1 月初先处理大件物品，减少最后一周集中清仓压力。
@@ -156,16 +156,12 @@ export default async function GraduationMoveOutGuidePage({ params }: LocaleParam
 
         <section className="site-section-start site-panel border border-black/5 bg-white shadow-sm">
           <h2 className="site-h2 text-gray-900">2) 核心区域与公寓交易场景</h2>
-          <h3 className="site-title mt-4 text-gray-900">
-            Parkville & Carlton（墨大主场）
-          </h3>
+          <h3 className="site-title mt-4 text-gray-900">Parkville & Carlton（墨大主场）</h3>
           <p className="site-body mt-2 text-gray-700">
             常见学生居住圈覆盖 Little Hall、UniLodge、Scape
             等。区域内买家同校比例高，近距离面交效率更高。
           </p>
-          <h3 className="site-title mt-4 text-gray-900">
-            Melbourne CBD（RMIT / Monash City）
-          </h3>
+          <h3 className="site-title mt-4 text-gray-900">Melbourne CBD（RMIT / Monash City）</h3>
           <p className="site-body mt-2 text-gray-700">
             常见公寓群包括 Scape
             Swanston、Journal、Iglu。适合“下楼即取”类型交易，对响应速度要求更高。

@@ -10,9 +10,7 @@ export function HousingDetailStatus({ retry }: { retry?: () => void }) {
       <BackNavLink href={`${localizePath("/")}#room-share`} className="min-h-11">
         {t.home.roomTitle}
       </BackNavLink>
-      <h1 className="site-h3 mt-8">
-        {retry ? t.housing.loadError : t.housing.unavailable}
-      </h1>
+      <h1 className="site-h3 mt-8">{retry ? t.housing.loadError : t.housing.unavailable}</h1>
       {retry && (
         <button
           type="button"

@@ -142,9 +142,7 @@ export function MarketPostPageContent() {
   if (!safePostId) {
     return (
       <section className="flex min-h-0 flex-1 flex-col py-8">
-        <div
-          className="site-container flex min-h-0 flex-1 flex-col items-center justify-center gap-3 text-center"
-        >
+        <div className="site-container flex min-h-0 flex-1 flex-col items-center justify-center gap-3 text-center">
           <p className="max-w-md text-sm text-black/55">{t.marketPostNotFoundBody}</p>
           <Link
             href={backHref}
@@ -174,9 +172,7 @@ export function MarketPostPageContent() {
   if (fetchFailed) {
     return (
       <section className="flex min-h-0 flex-1 flex-col py-8">
-        <div
-          className="site-container flex min-h-0 flex-1 flex-col items-center justify-center gap-3 text-center"
-        >
+        <div className="site-container flex min-h-0 flex-1 flex-col items-center justify-center gap-3 text-center">
           <p className="max-w-md text-sm text-black/55">{t.marketSupabaseLoadError}</p>
           <button
             type="button"
@@ -193,9 +189,7 @@ export function MarketPostPageContent() {
   if (!detail) {
     return (
       <section className="flex min-h-0 flex-1 flex-col py-8">
-        <div
-          className="site-container flex min-h-0 flex-1 flex-col items-center justify-center gap-3 text-center"
-        >
+        <div className="site-container flex min-h-0 flex-1 flex-col items-center justify-center gap-3 text-center">
           <h1 className="text-lg font-semibold text-pop-ink">{t.marketPostNotFoundTitle}</h1>
           <p className="max-w-md text-sm text-black/55">{t.marketPostNotFoundBody}</p>
           <Link

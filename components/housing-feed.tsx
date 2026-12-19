@@ -4,11 +4,7 @@ import { useCallback, useState } from "react";
 import { HousingCard } from "@/components/housing-card";
 import { ListingFeed } from "@/components/listing-feed";
 import type { HousingCardCopy } from "@/lib/housing-card-copy";
-import {
-  parseHousingFeed,
-  type HousingCursor,
-  type HousingFeedPage,
-} from "@/lib/housing-feed";
+import { parseHousingFeed, type HousingCursor, type HousingFeedPage } from "@/lib/housing-feed";
 import type { Locale, SiteCopy } from "@/lib/site-i18n";
 import {
   getSupabaseBrowserClient,

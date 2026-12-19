@@ -7,9 +7,7 @@ function TermsSection({ title, children }: { title: string; children: React.Reac
   return (
     <section className="space-y-3">
       <h2 className="site-title text-gray-900">{title}</h2>
-      <div className="site-body space-y-3 text-gray-700">
-        {children}
-      </div>
+      <div className="site-body space-y-3 text-gray-700">{children}</div>
     </section>
   );
 }
@@ -23,9 +21,7 @@ export function TermsPageContent() {
         <BackNavLink href={localizePath("/")}>{t.footerBackHome}</BackNavLink>
 
         <div className="site-panel border border-black/5 bg-white shadow-soft">
-          <h1 className="site-h3 text-gray-900">
-            Mobile App Terms and Conditions of Use
-          </h1>
+          <h1 className="site-h3 text-gray-900">Mobile App Terms and Conditions of Use</h1>
           <div className="site-meta mt-3 space-y-1 text-gray-600">
             <p>POPOUT MARKET PTY LTD</p>
             <p>ACN 696 464 945</p>

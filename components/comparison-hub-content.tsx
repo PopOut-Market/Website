@@ -68,15 +68,11 @@ export function ComparisonHubContent() {
         {/* h2, not h1. `/comparison` already renders its own <h1> in
             app/(site)/[locale]/comparison/page.tsx before mounting this
             component; two <h1>s were being served on every locale of that page. */}
-        <h2 className="site-h2 text-balance text-gray-900">
-          {copy.title}
-        </h2>
+        <h2 className="site-h2 text-balance text-gray-900">{copy.title}</h2>
         <p className="site-lead mt-4  text-gray-700">{copy.intro}</p>
 
         <div className="site-panel mt-6 border border-black/5 bg-white shadow-soft">
-          <h2 className="site-title uppercase tracking-wide text-gray-600">
-            {copy.purposeTitle}
-          </h2>
+          <h2 className="site-title uppercase tracking-wide text-gray-600">{copy.purposeTitle}</h2>
           <p className="site-body mt-2 text-gray-700">{copy.purposeBody}</p>
         </div>
 

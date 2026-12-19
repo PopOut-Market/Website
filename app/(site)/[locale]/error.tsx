@@ -15,9 +15,7 @@ export default function SiteError({ reset }: { error: Error; reset: () => void }
         <p className="text-sm font-semibold uppercase tracking-wider text-brand-700">
           Something went wrong
         </p>
-        <h1 className="mt-2 site-h3 text-gray-900">
-          We hit a snag loading this page
-        </h1>
+        <h1 className="mt-2 site-h3 text-gray-900">We hit a snag loading this page</h1>
         <p className="mt-3 text-gray-600">
           Please try again. If it keeps happening, head back to the home page.
         </p>

@@ -34,9 +34,7 @@ export function CategoryPageContent({
   const market = localizePath("/market");
   return (
     <>
-      <section
-        className="browse-feed flex min-h-0 flex-1 flex-col bg-surface-raised pt-12 mobile:pt-6"
-      >
+      <section className="browse-feed flex min-h-0 flex-1 flex-col bg-surface-raised pt-12 mobile:pt-6">
         <div className="site-container flex min-h-0 flex-1 flex-col">
           <BackNavLink href={market} className="mb-2 self-start">
             {copy.allSecondhand}
