@@ -93,7 +93,7 @@ export const rules: Record<Locale, Rules> = {
             },
             {
               title: "Restricted plants and seeds",
-              body: "Declared weeds and invasive species that Victoria restricts moving.",
+              body: "Declared weeds, invasive plants and their seeds if moving them is prohibited at the pickup location or destination.",
             },
           ],
         },
@@ -112,7 +112,7 @@ export const rules: Record<Locale, Rules> = {
             },
             {
               title: "Travel and concession cards",
-              body: "Active Myki cards, e-TAG and other toll tags, and government concession or benefit cards.",
+              body: "Active myki cards used on public transport in Victoria, toll tags such as e-TAG, and government concession or benefit cards.",
             },
           ],
         },
@@ -210,7 +210,7 @@ export const rules: Record<Locale, Rules> = {
           title: "How we apply this",
           paragraphs: [
             "These rules are short on purpose. They describe the spirit of a problem, not every version of it. We use judgment, and we explain our reasoning when we act.",
-            "When we review a report, we look at what was actually said, whether it targeted a specific person, how much harm it could cause, and whether it has happened before. We assume you did not mean to break a rule. We review posts in the language they were written in, never in translation.",
+            "We review the original post or comment in the language it was written in. We consider the context, who was targeted, the risk of harm and any previous incidents. We don’t assume you meant to break a rule.",
             "We will not remove a post just because it is negative, blunt, an opinion you disagree with, or written in a language you do not read.",
           ],
         },
@@ -218,9 +218,9 @@ export const rules: Record<Locale, Rules> = {
           kind: "prose",
           title: "What happens",
           paragraphs: [
-            "First time, we remove the content and tell you why. After that, your posting is paused, for longer each time.",
-            "Serious harm, meaning scams, threats, intimate images, or anything involving a minor, is removed immediately with no warning.",
-            "You can appeal any decision. Tell us what we got wrong and we will look again.",
+            "If a post or comment breaks the rules, we can hide it. We tell the author why we restricted their post. Repeated violations may lead to further restrictions.",
+            "We can hide content immediately without warning in serious cases such as scams, threats, sharing intimate images or putting a child at risk.",
+            "If we restrict your Community post, you can appeal once for that restriction from the post itself. If we accept your appeal, we restore the post. If we decline it, the restriction stays in place.",
           ],
         },
         reporting: {
@@ -318,7 +318,7 @@ export const rules: Record<Locale, Rules> = {
             },
             {
               title: "受管制的植物和种子",
-              body: "维多利亚州限制迁移的有害杂草和入侵物种。",
+              body: "在取货地或目的地禁止转移的法定有害杂草、入侵植物及其种子。",
             },
           ],
         },
@@ -337,7 +337,7 @@ export const rules: Record<Locale, Rules> = {
             },
             {
               title: "交通卡和优惠卡",
-              body: "仍在使用的 Myki 卡、e-TAG 等电子收费标签，以及政府发放的优惠卡或福利卡。",
+              body: "仍可使用的维多利亚州公共交通卡 myki、e-TAG 等电子收费标签，以及政府发放的优惠卡或福利卡。",
             },
           ],
         },
@@ -434,7 +434,7 @@ export const rules: Record<Locale, Rules> = {
           title: "我们如何执行这些规则",
           paragraphs: [
             "这些规则写得很短，是有意为之。它们描述的是一类问题的本质，而不是它的每一种形态。我们会作出判断，并在处理时说明理由。",
-            "收到举报后，我们会看当时实际说了什么、是否针对特定的某个人、可能造成多大的伤害，以及此前是否发生过类似的情况。我们默认你不是故意要违反规则的。我们只按帖子原本使用的语言来审核，绝不看翻译后的版本。",
+            "我们会用帖子或评论的原文进行审核，考虑上下文、针对的对象、可能造成的伤害以及是否曾发生类似情况。我们不会假定你有意违规。",
             "我们不会仅仅因为一条帖子是负面的、说话直接、观点你不认同，或者用了你看不懂的语言，就把它删掉。",
           ],
         },
@@ -442,9 +442,9 @@ export const rules: Record<Locale, Rules> = {
           kind: "prose",
           title: "违规之后会怎样",
           paragraphs: [
-            "第一次，我们会删除相关内容并告诉你原因。之后会暂停你的发帖权限，每一次暂停的时间都会更长。",
-            "造成严重伤害的内容，包括诈骗、威胁、私密影像，以及任何涉及未成年人的内容，会被立即删除，不作事先警告。",
-            "任何处理结果你都可以申诉。告诉我们哪里判断错了，我们会重新再看一遍。",
+            "我们可以隐藏违规的帖子或评论。限制帖子时，我们会告知作者原因。多次违规可能导致进一步限制。",
+            "遇到诈骗、威胁、传播私密影像或危及儿童安全等严重情况时，我们可以不经预警立即隐藏相关内容。",
+            "如果你的社区帖子受到限制，你可以在该帖中针对这次限制申诉一次。申诉通过后，帖子会恢复。申诉被驳回，限制将维持。",
           ],
         },
         reporting: {
@@ -541,7 +541,7 @@ export const rules: Record<Locale, Rules> = {
             },
             {
               title: "受管制的植物與種子",
-              body: "維多利亞州列管、限制移動的有害雜草與入侵種。",
+              body: "在取貨地或目的地禁止移動的法定有害雜草、入侵植物及其種子。",
             },
           ],
         },
@@ -560,7 +560,7 @@ export const rules: Record<Locale, Rules> = {
             },
             {
               title: "交通卡與優待卡",
-              body: "仍可使用的 Myki 卡、e-TAG 等收費道路感應標籤，以及政府核發的優待卡或補助卡。",
+              body: "仍可使用的維多利亞州大眾運輸卡 myki、e-TAG 等電子收費標籤，以及政府核發的優待卡或補助卡。",
             },
           ],
         },
@@ -657,7 +657,7 @@ export const rules: Record<Locale, Rules> = {
           title: "我們怎麼執行這些規範",
           paragraphs: [
             "這些規範刻意寫得很短。它們描述的是一個問題的精神，而不是它的每一種變形。我們會依情況判斷，並且在採取行動時說明我們的理由。",
-            "審視檢舉時，我們會看實際說了什麼、是不是針對特定的人、可能造成多大的傷害，以及過去有沒有發生過。我們會先假設你不是故意違規。我們一律以貼文原本的語言進行審視，絕不看翻譯後的版本。",
+            "我們會依貼文或留言的原文審查，考量前後文、針對的對象、可能造成的傷害，以及過去是否發生過類似情況。我們不會認定你是故意違規。",
             "我們不會只因為一則貼文語氣負面、講話直接、意見和你不同，或是用你看不懂的語言寫成，就把它移除。",
           ],
         },
@@ -665,9 +665,9 @@ export const rules: Record<Locale, Rules> = {
           kind: "prose",
           title: "違規後會怎麼樣",
           paragraphs: [
-            "第一次，我們會移除該內容並告訴你原因。之後，你的發文權限會被暫停，而且每次暫停的時間都會更長。",
-            "嚴重的傷害，也就是詐騙、威脅、私密影像，或任何涉及未成年人的內容，一律立即移除，不會另行警告。",
-            "任何處置你都可以申訴。告訴我們哪裡判斷錯了，我們會再看一次。",
+            "我們可以隱藏違規的貼文或留言。限制貼文時，我們會告知作者原因。多次違規可能導致進一步限制。",
+            "遇到詐騙、威脅、散布私密影像或危及兒童安全等嚴重情況時，我們可以不經預警立即隱藏相關內容。",
+            "如果你的社群貼文受到限制，你可以在該貼文中針對這次限制申訴一次。申訴通過後，貼文會恢復。若申訴遭駁回，限制將維持。",
           ],
         },
         reporting: {
@@ -766,7 +766,7 @@ export const rules: Record<Locale, Rules> = {
             },
             {
               title: "반입이 제한된 식물과 씨앗",
-              body: "빅토리아주에서 이동을 제한하는 지정 잡초와 침입종.",
+              body: "거래 장소나 도착지에서 이동이 금지된 유해 잡초와 침입 식물, 그 씨앗.",
             },
           ],
         },
@@ -785,7 +785,7 @@ export const rules: Record<Locale, Rules> = {
             },
             {
               title: "교통카드와 할인카드",
-              body: "사용 중인 Myki 카드, e-TAG를 비롯한 통행료 태그, 정부에서 발급한 할인카드나 복지카드.",
+              body: "빅토리아주의 대중교통 카드인 myki 중 사용 가능한 카드, e-TAG 같은 통행료 태그, 정부가 발급한 할인·복지 카드.",
             },
           ],
         },
@@ -882,7 +882,7 @@ export const rules: Record<Locale, Rules> = {
           title: "규칙을 적용하는 방식",
           paragraphs: [
             "이 규칙은 일부러 짧게 썼습니다. 모든 경우를 나열하기보다 문제의 취지를 담으려 했습니다. 저희는 상황을 살펴 판단하고, 조치를 할 때는 그 이유를 설명합니다.",
-            "신고를 검토할 때는 실제로 어떤 말이 오갔는지, 특정한 사람을 겨냥했는지, 얼마나 큰 피해가 생길 수 있는지, 전에도 같은 일이 있었는지를 봅니다. 일부러 규칙을 어긴 건 아닐 거라고 전제합니다. 게시글은 번역본이 아니라 작성된 언어 그대로 검토합니다.",
+            "게시글과 댓글은 작성된 언어의 원문으로 검토합니다. 어떤 상황에서 누구를 대상으로 한 말인지, 피해가 얼마나 클 수 있는지, 비슷한 일이 반복됐는지 살펴봅니다. 일부러 규칙을 어겼다고 단정하지 않습니다.",
             "내용이 부정적이라서, 직설적이라서, 동의하지 않는 의견이라서, 또는 읽지 못하는 언어로 쓰였다는 이유만으로 글을 삭제하지는 않습니다.",
           ],
         },
@@ -890,9 +890,9 @@ export const rules: Record<Locale, Rules> = {
           kind: "prose",
           title: "규칙을 어기면",
           paragraphs: [
-            "처음에는 해당 내용을 삭제하고 이유를 알려드립니다. 그 다음부터는 글쓰기가 일시적으로 중지되며, 반복될수록 기간이 길어집니다.",
-            "사기, 협박, 사적인 사진 유포, 미성년자가 관련된 일처럼 피해가 큰 경우에는 사전 경고 없이 즉시 삭제합니다.",
-            "모든 조치에 이의를 제기할 수 있습니다. 무엇이 잘못되었는지 알려주시면 다시 살펴보겠습니다.",
+            "규칙을 위반한 게시글이나 댓글은 숨길 수 있습니다. 게시글을 제한하면 작성자에게 이유를 알립니다. 위반이 반복되면 추가로 이용을 제한할 수 있습니다.",
+            "사기, 협박, 사적인 성적 이미지 유포, 아동을 위험에 빠뜨리는 행위처럼 피해가 큰 경우에는 사전 경고 없이 즉시 숨길 수 있습니다.",
+            "내 커뮤니티 게시글이 제한되면 해당 글에서 제한 건당 한 번 이의를 제기할 수 있습니다. 이의가 받아들여지면 글이 복원되고, 기각되면 제한이 유지됩니다.",
           ],
         },
         reporting: {
@@ -993,7 +993,7 @@ export const rules: Record<Locale, Rules> = {
             },
             {
               title: "規制されている植物と種子",
-              body: "ビクトリア州が移動を制限している指定雑草や外来侵入種。",
+              body: "受け渡し場所や持ち込み先で移動が禁止されている指定雑草や侵略的外来植物、その種子。",
             },
           ],
         },
@@ -1013,7 +1013,7 @@ export const rules: Record<Locale, Rules> = {
             },
             {
               title: "交通カードと割引カード",
-              body: "有効な Myki カード、e-TAG などの通行料金タグ、政府発行の割引カードや給付カード。",
+              body: "ビクトリア州の有効な公共交通カード myki、e-TAG などの通行料金タグ、政府発行の割引カードや給付カード。",
             },
           ],
         },
@@ -1111,7 +1111,7 @@ export const rules: Record<Locale, Rules> = {
           title: "ルールの運用について",
           paragraphs: [
             "このルールは意図的に短くしています。問題のすべてのパターンではなく、その本質を書いているからです。私たちは状況を見て判断し、対応するときはその理由をお伝えします。",
-            "通報を確認するときは、実際に書かれた内容、特定の誰かに向けられたものかどうか、どれくらいの害につながりうるか、これまでにも同じことがあったかを見ます。ルールを破るつもりはなかったという前提で確認します。投稿は書かれた言語のまま確認し、翻訳して判断することはありません。",
+            "投稿やコメントは書かれた言語の原文で確認します。前後のやり取り、誰に向けたものか、被害の大きさ、同じことが以前にもあったかを考慮します。故意に違反したと決めつけることはありません。",
             "内容が否定的だから、言い方が率直だから、自分と違う意見だから、読めない言語で書かれているから、という理由だけで投稿を削除することはありません。",
           ],
         },
@@ -1119,9 +1119,9 @@ export const rules: Record<Locale, Rules> = {
           kind: "prose",
           title: "違反したときの対応",
           paragraphs: [
-            "初回は、その内容を削除して理由をお伝えします。それ以降は投稿を一時的に停止し、繰り返すごとに停止する期間が長くなります。",
-            "詐欺、脅迫、性的な画像、未成年が関わるものなど、重大な被害につながるものは、警告なしにすぐ削除します。",
-            "どの判断にも異議を申し立てられます。どこが間違っていたかを教えてください。もう一度確認します。",
+            "ルールに違反した投稿やコメントは非表示にすることがあります。投稿を制限した場合は投稿者に理由をお知らせします。違反が続くと、さらに利用を制限することがあります。",
+            "詐欺、脅迫、私的な性的画像の拡散、子どもを危険にさらす行為など、重大な場合は事前の警告なしに直ちに非表示にすることがあります。",
+            "コミュニティの投稿が制限された場合は、その投稿から制限1件につき1回、異議を申し立てられます。申し立てが認められると投稿は復元され、却下されると制限が続きます。",
           ],
         },
         reporting: {
@@ -1221,7 +1221,7 @@ export const rules: Record<Locale, Rules> = {
             },
             {
               title: "Cây và hạt giống bị hạn chế",
-              body: "Các loài cỏ dại được công bố và các loài xâm lấn mà bang Victoria hạn chế di chuyển.",
+              body: "Cỏ dại nằm trong danh sách kiểm soát, thực vật xâm lấn và hạt giống bị cấm vận chuyển tại nơi nhận hoặc nơi mang đến.",
             },
           ],
         },
@@ -1240,7 +1240,7 @@ export const rules: Record<Locale, Rules> = {
             },
             {
               title: "Thẻ đi lại và thẻ ưu đãi",
-              body: "Thẻ Myki còn hiệu lực, e-TAG và các thẻ thu phí đường bộ khác, cùng thẻ ưu đãi hay thẻ trợ cấp của nhà nước.",
+              body: "Thẻ giao thông công cộng myki còn hiệu lực ở bang Victoria, thẻ thu phí đường bộ như e-TAG và thẻ ưu đãi hoặc trợ cấp do chính phủ cấp.",
             },
           ],
         },
@@ -1338,7 +1338,7 @@ export const rules: Record<Locale, Rules> = {
           title: "Chúng tôi áp dụng thế nào",
           paragraphs: [
             "Những quy tắc này ngắn gọn là có chủ đích. Chúng mô tả tinh thần của vấn đề, chứ không liệt kê mọi biến thể của nó. Chúng tôi cân nhắc từng trường hợp, và luôn giải thích lý do khi đưa ra quyết định.",
-            "Khi xem xét một báo cáo, chúng tôi nhìn vào những gì thực sự đã được nói ra, liệu nó có nhắm vào một người cụ thể hay không, mức độ tổn hại có thể gây ra, và chuyện này đã từng xảy ra trước đó chưa. Chúng tôi luôn giả định rằng bạn không cố ý vi phạm. Chúng tôi xem xét bài đăng bằng chính ngôn ngữ nó được viết ra, không bao giờ qua bản dịch.",
+            "Chúng tôi xem xét bài viết và bình luận bằng ngôn ngữ gốc, cân nhắc bối cảnh, người bị nhắm đến, mức độ thiệt hại có thể xảy ra và những lần trước đó. Chúng tôi không mặc định bạn cố tình vi phạm.",
             "Chúng tôi sẽ không gỡ một bài đăng chỉ vì nó tiêu cực, thẳng thắn, là ý kiến mà bạn không đồng tình, hay được viết bằng thứ tiếng bạn không đọc được.",
           ],
         },
@@ -1346,9 +1346,9 @@ export const rules: Record<Locale, Rules> = {
           kind: "prose",
           title: "Điều gì sẽ xảy ra",
           paragraphs: [
-            "Lần đầu, chúng tôi gỡ nội dung và cho bạn biết lý do. Sau đó, việc đăng bài của bạn sẽ bị tạm dừng, và mỗi lần sau sẽ lâu hơn lần trước.",
-            "Những tổn hại nghiêm trọng, tức là lừa đảo, đe doạ, hình ảnh riêng tư, hoặc bất cứ điều gì liên quan tới trẻ vị thành niên, sẽ bị gỡ ngay lập tức mà không cảnh báo.",
-            "Bạn có thể khiếu nại bất kỳ quyết định nào. Hãy cho chúng tôi biết chúng tôi đã sai ở đâu và chúng tôi sẽ xem lại.",
+            "Chúng tôi có thể ẩn bài viết hoặc bình luận vi phạm. Khi hạn chế bài viết, chúng tôi sẽ thông báo lý do cho tác giả. Vi phạm nhiều lần có thể dẫn đến các hạn chế khác.",
+            "Trong trường hợp nghiêm trọng như lừa đảo, đe dọa, phát tán hình ảnh thân mật hoặc gây nguy hiểm cho trẻ em, chúng tôi có thể ẩn nội dung ngay mà không cần cảnh báo trước.",
+            "Nếu bài viết của bạn trong Cộng đồng bị hạn chế, bạn có thể khiếu nại ngay trên bài viết đó một lần cho mỗi quyết định hạn chế. Nếu khiếu nại được chấp nhận, bài viết sẽ được khôi phục. Nếu bị từ chối, hạn chế vẫn có hiệu lực.",
           ],
         },
         reporting: {
@@ -1449,7 +1449,7 @@ export const rules: Record<Locale, Rules> = {
             },
             {
               title: "Plantes et graines réglementées",
-              body: "Les espèces déclarées nuisibles ou envahissantes dont le Victoria restreint le déplacement.",
+              body: "Les mauvaises herbes réglementées, les plantes envahissantes et leurs graines dont le transport est interdit au lieu de remise ou de destination.",
             },
           ],
         },
@@ -1469,7 +1469,7 @@ export const rules: Record<Locale, Rules> = {
             },
             {
               title: "Cartes de transport et de réduction",
-              body: "Cartes Myki actives, badges e-TAG et autres badges de péage, cartes de réduction ou d'aide publique.",
+              body: "Les cartes de transport en commun myki actives de l’État de Victoria, les badges de péage comme e-TAG et les cartes de réduction ou d’aide délivrées par les pouvoirs publics.",
             },
           ],
         },
@@ -1567,7 +1567,7 @@ export const rules: Record<Locale, Rules> = {
           title: "Comment nous appliquons ces règles",
           paragraphs: [
             "Ces règles sont courtes volontairement. Elles décrivent l'esprit d'un problème, pas chacune de ses formes. Nous faisons preuve de discernement et nous expliquons notre raisonnement quand nous intervenons.",
-            "Quand nous examinons un signalement, nous regardons ce qui a réellement été dit, si cela visait une personne précise, l'ampleur du tort possible et si cela s'était déjà produit. Nous partons du principe que vous n'aviez pas l'intention d'enfreindre une règle. Nous lisons les publications dans la langue où elles ont été écrites, jamais traduites.",
+            "Nous examinons les publications et les commentaires dans leur langue d’origine. Nous tenons compte du contexte, des personnes visées, du risque de préjudice et des incidents précédents. Nous ne présumons pas que vous avez enfreint les règles volontairement.",
             "Nous ne retirerons pas une publication simplement parce qu'elle est négative, directe, parce que c'est un avis que vous ne partagez pas, ou parce qu'elle est écrite dans une langue que vous ne lisez pas.",
           ],
         },
@@ -1575,9 +1575,9 @@ export const rules: Record<Locale, Rules> = {
           kind: "prose",
           title: "Ce qui se passe ensuite",
           paragraphs: [
-            "La première fois, nous retirons le contenu et nous vous expliquons pourquoi. Ensuite, votre droit de publier est suspendu, un peu plus longtemps à chaque fois.",
-            "Les cas graves, à savoir les arnaques, les menaces, les images intimes ou tout ce qui implique un mineur, sont retirés immédiatement et sans avertissement.",
-            "Vous pouvez contester toute décision. Dites-nous ce que nous avons mal jugé et nous réexaminerons.",
+            "Nous pouvons masquer une publication ou un commentaire qui enfreint les règles. Nous indiquons à l’auteur pourquoi sa publication a été restreinte. Des infractions répétées peuvent entraîner d’autres restrictions.",
+            "En cas de fraude, de menaces, de diffusion d’images intimes ou de mise en danger d’un enfant, nous pouvons masquer immédiatement le contenu sans avertissement.",
+            "Si votre publication dans la communauté est restreinte, vous pouvez contester cette décision une fois depuis la publication. Si nous acceptons votre recours, nous rétablissons la publication. En cas de refus, la restriction reste en vigueur.",
           ],
         },
         reporting: {
@@ -1677,7 +1677,7 @@ export const rules: Record<Locale, Rules> = {
             },
             {
               title: "Plantas y semillas restringidas",
-              body: "Malas hierbas declaradas y especies invasoras cuyo traslado Victoria restringe.",
+              body: "Las malas hierbas reguladas, las plantas invasoras y sus semillas cuyo traslado esté prohibido en el lugar de recogida o de destino.",
             },
           ],
         },
@@ -1697,7 +1697,7 @@ export const rules: Record<Locale, Rules> = {
             },
             {
               title: "Tarjetas de transporte y de descuento",
-              body: "Tarjetas Myki activas, e-TAG y otros dispositivos de peaje, y tarjetas oficiales de descuento o de ayudas.",
+              body: "Tarjetas myki de transporte público de Victoria que sigan activas, dispositivos de peaje como e-TAG y tarjetas de descuento o de prestaciones emitidas por el gobierno.",
             },
           ],
         },
@@ -1795,7 +1795,7 @@ export const rules: Record<Locale, Rules> = {
           title: "Cómo aplicamos esto",
           paragraphs: [
             "Estas normas son cortas a propósito. Describen el espíritu de un problema, no todas sus variantes. Usamos el criterio y explicamos nuestro razonamiento cuando actuamos.",
-            "Al revisar una denuncia miramos qué se dijo realmente, si iba dirigido a una persona concreta, cuánto daño podía causar y si ya había pasado antes. Damos por hecho que no querías incumplir ninguna norma. Revisamos las publicaciones en el idioma en el que se escribieron, nunca traducidas.",
+            "Revisamos las publicaciones y los comentarios en su idioma original. Tenemos en cuenta el contexto, a quién iban dirigidos, el daño que podrían causar y los antecedentes. No damos por hecho que hayas infringido las reglas a propósito.",
             "No retiramos una publicación solo por ser negativa, directa, una opinión con la que no estás de acuerdo o estar escrita en un idioma que no lees.",
           ],
         },
@@ -1803,9 +1803,9 @@ export const rules: Record<Locale, Rules> = {
           kind: "prose",
           title: "Qué pasa después",
           paragraphs: [
-            "La primera vez retiramos el contenido y te decimos por qué. A partir de ahí, se te pausan las publicaciones, cada vez durante más tiempo.",
-            "El daño grave, es decir estafas, amenazas, imágenes íntimas o cualquier cosa que implique a un menor, se retira de inmediato y sin aviso.",
-            "Puedes recurrir cualquier decisión. Cuéntanos en qué nos equivocamos y lo revisaremos otra vez.",
+            "Podemos ocultar las publicaciones o los comentarios que infrinjan las reglas. Si restringimos una publicación, explicamos el motivo a su autor. Las infracciones reiteradas pueden dar lugar a otras restricciones.",
+            "En casos graves como estafas, amenazas, difusión de imágenes íntimas o situaciones que pongan en riesgo a menores, podemos ocultar el contenido de inmediato y sin previo aviso.",
+            "Si restringimos tu publicación en la comunidad, puedes apelar una vez por cada restricción desde la propia publicación. Si aceptamos la apelación, restauramos la publicación. Si la rechazamos, se mantiene la restricción.",
           ],
         },
         reporting: {

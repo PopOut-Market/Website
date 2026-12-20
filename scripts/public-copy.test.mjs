@@ -30,3 +30,21 @@ for (const path of ["/why-popout", "/help/no-show-bond", "/rules"]) {
     assert.match(entries[0].contentUpdated, /^\d{4}-\d{2}-\d{2}$/);
   });
 }
+
+test("all localized guidance sitemap dates match the date readers see", () => {
+  const { LOCALE_SEGMENT_TO_CODE } = load("../lib/site-locale-routing.ts");
+  const { dateModifiedFor } = load("../lib/content-dates.ts");
+  const sitemap = load("../app/sitemap.ts").default();
+  for (const path of ["/why-popout", "/help/no-show-bond", "/rules"]) {
+    for (const segment of Object.keys(LOCALE_SEGMENT_TO_CODE)) {
+      const target = "/" + segment + path;
+      const matches = sitemap.filter((entry) => new URL(entry.url).pathname === target);
+      assert.equal(matches.length, 1, target);
+      assert.equal(
+        matches[0].lastModified.toISOString().slice(0, 10),
+        dateModifiedFor(path),
+        target,
+      );
+    }
+  }
+});
