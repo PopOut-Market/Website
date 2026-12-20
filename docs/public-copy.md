@@ -12,3 +12,9 @@ edit to that page. A deployment alone does not change that date.
 Check [the localized links and production deployment](help.md) separately.
 Run `node --test scripts/public-copy.test.mjs` for both contracts and
 `npm run check:claims` for the wider multilingual checks.
+
+The [Rules guide](rules.md) covers the wording shared with the app. After a
+substantive edit, compare the visible update date in all eight languages
+with the static date. The public copy test checks the sitemap against the same
+date helper for all 24 localized guidance pages. Check the deployed pages again
+after publication because a local pass cannot detect a stale deployment.

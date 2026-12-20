@@ -365,3 +365,29 @@ for (const state of ["waiting", "judged"]) {
     assert.match(view({ status: "review", needs_review: true }), /Review the refund in Stripe/);
   });
 }
+
+test("missing Stripe configuration keeps case history but never guesses a dashboard URL", async (t) => {
+  const keys = [
+    "STRIPE_SECRET_KEY",
+    "STRIPE_PUBLISHABLE_KEY",
+    "NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY",
+    "EXPO_PUBLIC_STRIPE_PUBLISHABLE_KEY",
+  ];
+  for (const key of keys) {
+    const saved = process.env[key];
+    t.after(() => {
+      if (saved === undefined) delete process.env[key];
+      else process.env[key] = saved;
+    });
+    delete process.env[key];
+  }
+  backend(t);
+  const d = await (await route("detail")).json();
+  assert.equal(d.stripe_mode, null);
+  assert.equal(d.payments[0].id, input.request);
+  const html = render(StripePaymentLink, {
+    mode: d.stripe_mode,
+    bond: { payment_intent_id: "pi_sample", seller_account: "acct_sample" },
+  });
+  assert.doesNotMatch(html, /href=/);
+});

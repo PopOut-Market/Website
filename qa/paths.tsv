@@ -181,7 +181,7 @@ docs/trust-operations.md	docs	15.11,19.03
 docs/unified-review.md	docs	18.06,18.07,18.08,18.10
 lib/admin-city-activity.ts	code	18.02
 lib/app-handoff-copy.ts	code	20.05
-lib/content-dates.ts	code	20.01,20.08
+lib/content-dates.ts	code	04.06,20.01,20.08
 lib/deposit-copy.ts	code	20.09
 lib/download-metadata.ts	code	20.07
 lib/home-feature-copy.ts	code	20.01
