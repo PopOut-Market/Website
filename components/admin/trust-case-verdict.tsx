@@ -90,7 +90,10 @@ function Consequences({
           {bond?.state === "collecting" && !bond.captured_at && !bond.charge_id && (
             <li>
               Check Stripe to see if the charge went through. If it did, wait for the new verdict
-              before considering a refund. Otherwise, the hold will be released.
+              before considering a refund.{" "}
+              {bond.deferred_charge
+                ? "Otherwise, do not collect."
+                : "Otherwise, the hold will be released."}
             </li>
           )}
         </>
@@ -103,14 +106,26 @@ function Consequences({
             (action === "confirmed" && charge ? (
               <li>
                 <strong>
-                  Request a charge of {bondAmount(reportedBond.amount)} on {bondBuyer(detail)}’s
-                  card. Check the payment result before confirming collection.
+                  {reportedBond.deferred_charge
+                    ? "Allow one charge of " +
+                      bondAmount(reportedBond.amount) +
+                      " when seller payouts are ready. If needed, the seller has seven days to complete setup."
+                    : "Request a charge of " +
+                      bondAmount(reportedBond.amount) +
+                      " on " +
+                      bondBuyer(detail) +
+                      "’s card."}{" "}
+                  Check the payment result before confirming collection.
                 </strong>{" "}
                 If you void this verdict, wait for the new decision and check for automatic refunds
                 before taking action.
               </li>
             ) : (
-              <li>Request release of the {bondAmount(reportedBond.amount)} hold.</li>
+              <li>
+                {reportedBond.deferred_charge
+                  ? "Do not collect the bond."
+                  : "Request release of the " + bondAmount(reportedBond.amount) + " hold."}
+              </li>
             ))}
         </>
       )}
@@ -332,7 +347,9 @@ export function CaseVerdict({
                   : pending === "void"
                     ? "Confirm void"
                     : pending === "confirmed" && charge
-                      ? "Confirm and request charge of " + amount
+                      ? (detail.bond?.deferred_charge
+                          ? "Confirm and allow collection of "
+                          : "Confirm and request charge of ") + amount
                       : pending === "dismiss"
                         ? "Confirm dismiss"
                         : "Confirm verdict"}
@@ -361,7 +378,13 @@ export function CaseVerdict({
                       >
                         {labels[v]}
                         {charge &&
-                          (v === "confirmed" ? " · request charge of " + amount : " · release")}
+                          (detail.bond?.deferred_charge
+                            ? v === "confirmed"
+                              ? " · allow collection"
+                              : " · no charge"
+                            : v === "confirmed"
+                              ? " · request charge of " + amount
+                              : " · release")}
                       </button>
                     ))
                 ) : (

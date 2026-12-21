@@ -15,7 +15,7 @@
 - [상점 등록과 소유권 승인·거절](docs/shop-ownership.md)
 - [Community 신고 검토](docs/content-reports.md)
 - [PopOut Rules 복원과 정책 검토](docs/rules.md)
-- [서비스 소개·보증금 도움말 배포 확인](docs/help.md)
+- [서비스 소개·보증금 도움말 배포 확인](docs/help.md) · [보증금 안내 기준](docs/deposit-copy.md)
 - [Public product claims](docs/public-copy.md)
 
 ### Trust operator writes

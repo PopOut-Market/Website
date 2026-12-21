@@ -57,6 +57,48 @@ for (const [name, changes, expected] of [
     assert.equal(canCharge({ ...detail, ...changes }, now), expected);
   });
 }
+test("deferred collection needs buyer evidence and an open decision window, never a hold", () => {
+  const saved = { ...bond, deferred_charge: true, capture_before: null };
+  const proof = {
+    buyer_id: "buyer",
+    terms_version: "6",
+    consent_for: bond.scheduled_at,
+    consent_text: "Agreed terms",
+  };
+  const page = { ...detail, bond: saved, no_show_record: { consent: [proof] } };
+  for (const current of [saved, { ...bond, hybrid: true }]) {
+    assert.equal(canCharge({ ...page, bond: current }, now), true);
+    for (const stale of [
+      { consent_for: at(60000) },
+      { terms_version: "5" },
+      { consent_text: null },
+      { buyer_id: "other" },
+    ]) {
+      assert.equal(
+        canCharge(
+          { ...page, bond: current, no_show_record: { consent: [{ ...proof, ...stale }] } },
+          now,
+        ),
+        false,
+      );
+    }
+  }
+  assert.equal(canCharge(page, now), true);
+  assert.equal(canCharge({ ...page, no_show_record: null }, now), false);
+  assert.equal(canCharge(page, now + 600000), false);
+  assert.equal(canCharge({ ...page, bond: { ...saved, amount: 999 } }, now), false);
+  const view = (extra) => render(BondStatus, { detail: { ...page, bond: { ...saved, ...extra } } });
+  assert.match(view({}), /without a hold/);
+  assert.doesNotMatch(view({}), /Held on/);
+  assert.match(
+    view({ state: "collecting", awaiting_registration: true, registration_due: at(600000) }),
+    /Waiting for seller/,
+  );
+  assert.match(
+    view({ state: "not_charged", reason: "registration_expired" }),
+    /expired. No charge/,
+  );
+});
 test("bond review distinguishes a hold, pending release and a captured amount", () => {
   assert.match(render(BondStatus, { detail }), /not charged yet/);
   assert.match(render(BondStatus, { detail }), /insufficient, choose Unconfirmed/);

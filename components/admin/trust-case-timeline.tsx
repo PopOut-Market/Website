@@ -206,16 +206,17 @@ export const CaseTimeline = memo(function CaseTimeline({ detail }: { detail: Cas
       ["held", "reported", "charged", "collecting"].includes(bond.state))
   ) {
     const buyerId = record?.consent[0]?.buyer_id ?? null;
-    add(
-      bond.scheduled_at,
-      buyerId,
-      <>
-        {bondAmount(bond.amount)} held on{" "}
-        <strong className={actor(buyerId).style}>{bondBuyer(detail)}</strong>’s card
-      </>,
-      "",
-      "bond",
-    );
+    if (!bond.deferred_charge)
+      add(
+        bond.scheduled_at,
+        buyerId,
+        <>
+          {bondAmount(bond.amount)} held on{" "}
+          <strong className={actor(buyerId).style}>{bondBuyer(detail)}</strong>’s card
+        </>,
+        "",
+        "bond",
+      );
     add(
       bond.captured_at,
       buyerId,
@@ -380,7 +381,7 @@ export const CaseTimeline = memo(function CaseTimeline({ detail }: { detail: Cas
               </div>
             );
           })}
-          {detail.bond?.state === "released" && (
+          {detail.bond?.state === "released" && !detail.bond.deferred_charge && (
             <div className="grid grid-cols-[4.1rem_3.6rem_0.5rem_minmax(0,1fr)] items-baseline gap-1.5 px-1 py-1 text-sm">
               <span className="col-span-2 text-xs text-slate-500">Time unavailable</span>
               <span aria-hidden className="size-2 rounded-full bg-orange-500" />

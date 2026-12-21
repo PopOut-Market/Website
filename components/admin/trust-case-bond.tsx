@@ -44,8 +44,21 @@ export function canCharge(detail: CaseDetail, now: number) {
   return (
     !!bond?.deadline &&
     Date.parse(bond.deadline) > now &&
-    !!bond.capture_before &&
-    Date.parse(bond.capture_before) - 5 * 60000 > now &&
+    (!(bond.hybrid || bond.deferred_charge) ||
+      !!detail.no_show_record?.consent.some(
+        (proof) =>
+          proof.terms_version === "6" &&
+          !!proof.consent_text &&
+          !!proof.consent_for &&
+          !!detail.subject?.id &&
+          proof.buyer_id === detail.subject.id &&
+          Date.parse(proof.consent_for) === Date.parse(bond.scheduled_at),
+      )) &&
+    (bond.deferred_charge === true
+      ? bond.amount === 500 &&
+        detail.no_show_record?.consent[0]?.buyer_id === detail.subject?.id &&
+        !!detail.subject?.id
+      : !!bond.capture_before && Date.parse(bond.capture_before) - 5 * 60000 > now) &&
     Date.parse(detail.created_at) > Date.parse(bond.scheduled_at) - 2 * 3600000 &&
     Date.parse(detail.created_at) < Date.parse(bond.scheduled_at) + 86400000
   );
@@ -81,12 +94,40 @@ export function BondStatus({ detail }: { detail: CaseDetail }) {
       </div>
     );
   }
+  if (bond?.deferred_charge && bond.state !== "reported") {
+    const status =
+      bond.awaiting_registration && bond.registration_due
+        ? "Waiting for seller payout setup until " +
+          fmt(bond.registration_due) +
+          ". No payment collected."
+        : bond.reason === "registration_expired"
+          ? "Payout setup expired. No charge."
+          : bond.state === "collecting"
+            ? "Collection pending. Check the payment result before confirming receipt."
+            : bond.state === "charged"
+              ? "Charged. Check refund status separately."
+              : bond.state === "scheduled"
+                ? "Card saved. No hold or charge."
+                : bond.state === "releasing"
+                  ? "Reversal pending. Verify the final payment status."
+                  : "No collection. Check the payment history before taking action.";
+    return (
+      <p className="text-sm">
+        <BondChip cents={bond.amount} /> {status}
+      </p>
+    );
+  }
   if (!bond || (bond.state !== "held" && bond.state !== "reported")) return null;
   return (
     <p className="flex flex-wrap items-center gap-2 text-sm">
       <BondChip cents={bond.amount} />
-      Held on {bondBuyer(detail)}’s card · not charged yet
-      {bond.deadline && " · decide by " + fmt(bond.deadline) + " or it is released"}
+      {bond.deferred_charge
+        ? "Card saved without a hold. Confirming enables one collection attempt once payouts are ready. The seller has seven days to finish setup."
+        : "Held on " + bondBuyer(detail) + "’s card · not charged yet"}
+      {bond.deadline &&
+        " · decide by " +
+          fmt(bond.deadline) +
+          (bond.deferred_charge ? " or no charge applies" : " or it is released")}
       {reportedNoShowBond(detail) && (
         <span>
           Confirm only if the buyer was responsible. Check who first said they would cancel and

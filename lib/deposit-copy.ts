@@ -9,7 +9,7 @@ export const depositCopy = {
         heading: "When the bond is placed on your card",
         bullets: [
           "Stripe processes your card number. PopOut does not store it.",
-          "A hold is placed 1 day before the meetup, or straight away if the meetup is sooner.",
+          "A temporary hold may appear 24 hours before your meetup, or when you accept if it’s sooner. With your consent, Stripe can save your card for a single A$5 charge after review.",
           "A hold is not a charge. Your bank may show it as pending.",
         ],
       },
@@ -53,7 +53,7 @@ export const depositCopy = {
         heading: "何时冻结款项",
         bullets: [
           "您的银行卡号由 Stripe 处理，PopOut 不会保存该卡号。",
-          "见面前 1 天会冻结款项。如果距离见面不足 1 天，则立即冻结。",
+          "见面前 24 小时，或在不足 24 小时的情况下接受邀约时，银行卡可能会有一笔预授权。经您同意，Stripe 可保存您的银行卡信息，以便审核后一次性收取 A$5。",
           "冻结并非扣款。银行可能会显示为待处理。",
         ],
       },
@@ -94,7 +94,7 @@ export const depositCopy = {
         heading: "何時圈存款項",
         bullets: [
           "您的卡號由 Stripe 處理，PopOut 不會儲存該卡號。",
-          "見面前 1 天會圈存款項。如果距離見面不足 1 天，則立即圈存。",
+          "見面前 24 小時，或在不足 24 小時的情況下接受邀約時，卡片可能會有一筆預授權。經您同意，Stripe 可儲存您的卡片資訊，以便審核後一次收取 A$5。",
           "圈存並非扣款。銀行可能會顯示為待處理。",
         ],
       },
@@ -136,7 +136,7 @@ export const depositCopy = {
         heading: "카드에 보증금을 거는 시점",
         bullets: [
           "카드 번호는 결제사 Stripe가 처리하며 PopOut에 저장되지 않습니다.",
-          "약속 하루 전에 카드에 보증금을 겁니다. 약속까지 하루가 채 남지 않았다면 수락 즉시 보증금을 겁니다.",
+          "약속 24시간 전이나 약속까지 24시간이 남지 않은 경우 수락 시 카드에 A$5가 임시로 잡힐 수 있습니다. 동의하시면 Stripe에 카드를 저장하고 심사 결과에 따라 A$5를 한 번 청구할 수 있습니다.",
           "보증금을 걸어도 바로 결제되지는 않습니다. 은행 앱에는 ‘대기 중’으로 표시될 수 있습니다.",
         ],
       },
@@ -181,7 +181,7 @@ export const depositCopy = {
         heading: "カードの利用枠が確保されるとき",
         bullets: [
           "カード番号はStripeが処理し、PopOutには保存されません。",
-          "待ち合わせの1日前に利用枠を確保します。待ち合わせまで1日を切っている場合は、すぐに確保します。",
+          "待ち合わせの24時間前、または残り24時間以内に承諾した時点で、カードの利用枠を一時的に確保する場合があります。同意いただくと、Stripeにカード情報を保存し、審査結果に応じてA$5を1回限り請求することがあります。",
           "利用枠の確保は請求ではありません。銀行では保留中と表示されることがあります。",
         ],
       },
@@ -226,7 +226,7 @@ export const depositCopy = {
         heading: "Khi nào thẻ bị tạm giữ tiền",
         bullets: [
           "Stripe xử lý số thẻ của quý vị. PopOut không lưu số thẻ này.",
-          "Khoản tiền được tạm giữ trước buổi hẹn 1 ngày, hoặc ngay lập tức nếu còn chưa đầy 1 ngày.",
+          "Thẻ có thể bị tạm giữ tiền 24 giờ trước buổi hẹn hoặc ngay khi bạn đồng ý nếu còn ít hơn 24 giờ. Khi bạn đồng ý, Stripe có thể lưu thẻ để thu A$5 một lần sau khi xét duyệt.",
           "Tạm giữ không phải là trừ tiền. Ngân hàng có thể hiển thị giao dịch đang chờ xử lý.",
         ],
       },
@@ -271,7 +271,7 @@ export const depositCopy = {
         heading: "Quand le montant est bloqué",
         bullets: [
           "Stripe traite votre numéro de carte. PopOut ne le conserve pas.",
-          "Le montant est bloqué sur votre carte la veille du rendez-vous, ou immédiatement s’il a lieu dans moins d’un jour.",
+          "Une empreinte bancaire peut être prise 24 h avant le rendez-vous ou dès votre accord s’il reste moins de 24 h. Avec votre accord, Stripe peut enregistrer votre carte pour un débit unique de 5 AUD après examen.",
           "Ce blocage n’est pas un débit. Votre banque peut l’afficher comme une opération en attente.",
         ],
       },
@@ -316,7 +316,7 @@ export const depositCopy = {
         heading: "Cuándo se retiene el importe",
         bullets: [
           "Stripe procesa el número de su tarjeta. PopOut no lo almacena.",
-          "El importe se retiene en su tarjeta un día antes de la cita, o de inmediato si falta menos de un día.",
+          "Puede haber una retención 24 horas antes de la cita o al aceptarla si faltan menos de 24 horas. Con su consentimiento, Stripe puede guardar su tarjeta para un único cargo de 5 AUD tras la revisión.",
           "Una retención no es un cargo. Su banco puede mostrarla como pendiente.",
         ],
       },

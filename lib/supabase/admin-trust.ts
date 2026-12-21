@@ -91,6 +91,10 @@ export type BondRefund = {
   checked_at: string;
 };
 export type Bond = {
+  hybrid?: boolean;
+  deferred_charge?: boolean;
+  registration_due?: string | null;
+  awaiting_registration?: boolean;
   refund?: BondRefund | null;
   id: string;
   state: string;
@@ -181,7 +185,12 @@ export type CaseDetail = Omit<CaseRow, "bond"> & {
       sender_only?: boolean;
       image_path: string | null;
     }[];
-    consent: { buyer_id: string }[];
+    consent: {
+      buyer_id: string;
+      terms_version?: string;
+      consent_for?: string;
+      consent_text?: string;
+    }[];
     report: { case: string; at: string; reasons: string[]; note: string | null };
   } | null;
   tag: string | null;

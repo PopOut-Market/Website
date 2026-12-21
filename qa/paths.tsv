@@ -168,6 +168,7 @@ docs/branching.md	reference	-
 docs/content-reports.md	docs	18.06,18.07,18.08,18.10
 docs/feature-checks.md	reference	-
 docs/feedback.md	docs	04.07,18.05
+docs/deposit-copy.md	docs	20.09
 docs/help.md	docs	20.09
 docs/listing-appeals.md	docs	18.08
 docs/notifications.md	docs	16.01,16.02,16.03,16.04,16.05,16.06,16.07,16.08
@@ -223,6 +224,7 @@ scripts/deploy-indexing.test.mjs	tests	20.08
 scripts/download-preview.test.mjs	tests	20.07
 scripts/feature-check.test.py	tests	21.10
 scripts/feedback.test.mjs	tests	04.07,18.05
+scripts/deposit-copy.test.mjs	tests	20.09
 scripts/help.test.mjs	tests	20.09
 scripts/home-inventory.test.mjs	tests	20.01,20.03
 scripts/housing-moderation.staging.sql	staging	09.12,18.10
