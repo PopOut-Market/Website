@@ -90,9 +90,22 @@ test("deferred collection needs buyer evidence and an open decision window, neve
   const view = (extra) => render(BondStatus, { detail: { ...page, bond: { ...saved, ...extra } } });
   assert.match(view({}), /without a hold/);
   assert.doesNotMatch(view({}), /Held on/);
-  assert.match(
-    view({ state: "collecting", awaiting_registration: true, registration_due: at(600000) }),
-    /Waiting for seller/,
+  const waiting = view({
+    state: "collecting",
+    awaiting_registration: true,
+    registration_due: at(600000),
+    seller_account: null,
+    payment_intent_id: null,
+  });
+  assert.match(waiting, /Waiting for seller/);
+  assert.match(waiting, /No payment collected/);
+  assert.doesNotMatch(waiting, /Held on|Collection pending|Open payment in Stripe/);
+  assert.equal(
+    canCharge(
+      { ...page, bond: { ...saved, state: "collecting", awaiting_registration: true } },
+      now,
+    ),
+    false,
   );
   assert.match(
     view({ state: "not_charged", reason: "registration_expired" }),
