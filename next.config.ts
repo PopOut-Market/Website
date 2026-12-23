@@ -1,3 +1,5 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import type { NextConfig } from "next";
 import { shouldAllowIndexing } from "./lib/deploy-context";
 
@@ -6,6 +8,12 @@ const supabaseUrl =
   process.env.EXPO_PUBLIC_SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
 const supabaseAnonKey =
   process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "";
+
+// Inline the single public verification file at build time. Edge middleware has no filesystem.
+const publicDir = join(__dirname, "public");
+const baiduFile = readdirSync(publicDir).find((name) =>
+  /^baidu_verify_codeva-[A-Za-z0-9_-]+\.html$/.test(name),
+);
 
 const nextConfig: NextConfig = {
   experimental: { globalNotFound: true },
@@ -16,6 +24,8 @@ const nextConfig: NextConfig = {
     root: __dirname,
   },
   env: {
+    BAIDU_VERIFICATION_PATH: baiduFile ? "/" + baiduFile.slice(0, -5) : "",
+    BAIDU_VERIFICATION_BODY: baiduFile ? readFileSync(join(publicDir, baiduFile), "utf8") : "",
     NEXT_PUBLIC_SUPABASE_URL: supabaseUrl,
     NEXT_PUBLIC_SUPABASE_ANON_KEY: supabaseAnonKey,
   },
