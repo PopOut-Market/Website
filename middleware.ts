@@ -91,6 +91,24 @@ function localeFromReferer(referer: string | null): Locale | null {
 function resolveLocaleRouting(request: NextRequest): NextResponse {
   const { pathname } = request.nextUrl;
 
+  // Netlify strips .html before the file is served. Also handle cached redirects to the bare path.
+  const baiduPath = process.env.BAIDU_VERIFICATION_PATH;
+  if (
+    baiduPath &&
+    (pathname === baiduPath || pathname === baiduPath + ".html") &&
+    (request.method === "GET" || request.method === "HEAD")
+  ) {
+    return new NextResponse(
+      request.method === "HEAD" ? null : process.env.BAIDU_VERIFICATION_BODY,
+      {
+        headers: {
+          "Content-Type": "text/html; charset=utf-8",
+          "Cache-Control": "public, max-age=0, must-revalidate",
+        },
+      },
+    );
+  }
+
   const downloadPath = pathname.replace(/\/$/, "");
   const explicitChannel = downloadPath.startsWith(DOWNLOAD_PATH + "/")
     ? downloadChannel(downloadPath.slice(DOWNLOAD_PATH.length + 1))
